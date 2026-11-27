@@ -1,21 +1,45 @@
 import Link from '@/components/IntentLink';
-import { MessageIcon, MailIcon, MapPinIcon, ClockIcon, InstagramIcon, FacebookIcon } from './Icons';
+import { MessageIcon, MailIcon, MapPinIcon, InstagramIcon, FacebookIcon, WhatsAppIcon, ChevronDownIcon } from './Icons';
 import Logo from './Logo';
 import styles from './Footer.module.css';
 import CookieSettingsLink from './CookieSettingsLink';
-import { WHATSAPP_URL, PHONE_DISPLAY, waLink, INSTAGRAM_URL, FACEBOOK_URL } from '@/lib/contact';
+import { FooterAccordions, FooterLangSwitch } from './FooterClient';
+import { WHATSAPP_URL, PHONE_DISPLAY, INSTAGRAM_URL, FACEBOOK_URL } from '@/lib/contact';
+
+/*
+ * Arabic footer: the same redesign as Footer.tsx (28 Nov 2026), right to
+ * left. Every existing link keeps its URL and its text; the WhatsApp card
+ * and the language switch are the only additions.
+ */
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+    return (
+        <details className={styles.column} data-footer-acc open>
+            <summary className={styles.summary}>
+                <h3 className={styles.heading}>{title}</h3>
+                <ChevronDownIcon size={16} className={styles.chevron} />
+            </summary>
+            <ul className={styles.list}>{children}</ul>
+        </details>
+    );
+}
 
 const ArabicFooter = () => {
     return (
-        <footer className={styles.footer}>
+        <footer className={`${styles.footer} ${styles.footerAr}`}>
+            <FooterAccordions />
             <div className="container">
-                <div className={styles.grid}>
-                    <div className={styles.column}>
-                        <div style={{ marginBottom: '1.5rem' }}>
+                <div className={styles.top}>
+                    <div className={styles.brand}>
+                        <div className={styles.footerLogoLink}>
                             <Logo size={32} variant="white" />
                         </div>
                         <p className={styles.text}>
-                            شريكك الموثوق لخدمات النقل والتاكسي في جميع أنحاء المملكة العربية السعودية. نخدم معتمري العمرة والسياح والمسافرين براحة وأمان منذ عام 2014.
+                            شريكك الموثوق لخدمات النقل والتاكسي في جميع أنحاء المملكة العربية السعودية منذ عام 2014.
+                        </p>
+                        <p className={styles.address}>
+                            <MapPinIcon className={styles.contactIcon} size={16} />
+                            مكة المكرمة، المملكة العربية السعودية
                         </p>
                         <div className={styles.socialLinks}>
                             <a data-wa-cta="footer-social" href={WHATSAPP_URL} className={styles.socialLink} aria-label="واتساب" target="_blank" rel="noopener noreferrer">
@@ -33,83 +57,64 @@ const ArabicFooter = () => {
                         </div>
                     </div>
 
-                    <div className={styles.column}>
-                        <h4 className={styles.heading}>خدماتنا</h4>
-                        <ul className={styles.list}>
-                            <li className={styles.listItem}><Link href="/ar/border-crossing" className={styles.link}>عبور الحدود</Link></li>
-                            <li className={styles.listItem}><Link href="/airport-transfers" className={styles.link}>النقل من المطار</Link></li>
-                            <li className={styles.listItem}><Link href="/umrah-transport-package" className={styles.link}>باقة نقل العمرة</Link></li>
-                            <li className={styles.listItem}><Link href="/hotel-transfers" className={styles.link}>النقل من الفندق</Link></li>
-                        </ul>
+                    <div className={styles.bookCard}>
+                        <span className={styles.bookCardIcon} aria-hidden="true"><WhatsAppIcon size={26} /></span>
+                        <div>
+                            <p className={styles.bookCardTitle}>اذهب إلى أي مكان.</p>
+                            <p className={styles.bookCardText}>الحجز عبر واتساب سهل وسريع.</p>
+                        </div>
+                        <a data-wa-cta="footer-card" href={WHATSAPP_URL} className={`btn btn-whatsapp btn-sm ${styles.bookCardCta}`} target="_blank" rel="noopener noreferrer">
+                            <WhatsAppIcon size={15} /> احجز عبر واتساب
+                        </a>
                     </div>
+                </div>
 
-                    <div className={styles.column}>
-                        <h4 className={styles.heading}>الرحلات عبر الحدود</h4>
-                        <ul className={styles.list}>
-                            <li className={styles.listItem}><Link href="/ar/dammam-to-bahrain-taxi-service" className={styles.link}>الدمام ← البحرين</Link></li>
-                            <li className={styles.listItem}><Link href="/ar/dammam-airport-to-bahrain-taxi-service" className={styles.link}>مطار الدمام ← البحرين</Link></li>
-                            <li className={styles.listItem}><Link href="/ar/dammam-airport-to-qatar-taxi-service" className={styles.link}>مطار الدمام ← قطر</Link></li>
-                            <li className={styles.listItem}><Link href="/ar/bahrain-to-dammam-taxi-service" className={styles.link}>البحرين ← الدمام</Link></li>
-                            {/* Label corrected: it read "قطر ← الرياض" (Qatar →
-                                Riyadh) while linking to the Riyadh → Qatar page.
-                                The three entries above it all put the origin
-                                first, so this one contradicted both its own
-                                href and its neighbours. Only the text changed —
-                                the link target is untouched. */}
-                            <li className={styles.listItem}><Link href="/ar/riyadh-to-qatar-taxi-service" className={styles.link}>الرياض ← قطر</Link></li>
-                            {/* The three below were missing, and they were the
-                                three least-visible Arabic pages in Search
-                                Console for Oct 1 – Nov 3 2026: 114 impressions
-                                for الرياض ← البحرين, 1 for الدوحة ← الرياض and 0
-                                for الرياض ← الكويت, against 523 for the
-                                footer-linked الرياض ← قطر and 162 for البحرين ←
-                                الدمام. /ar/qatar-to-riyadh-taxi-service had no
-                                inbound internal link at all — see the note in
-                                routeDataAr.ts, where Google derived the URL
-                                from the hreflang pair rather than from a link.
-                                Reaching an Arabic route page only through the
-                                language switcher on its English twin leaves the
-                                Arabic section with no path between its own
-                                pages. Labels are the reviewed breadcrumbLabel
-                                strings from routeDataAr.ts, not new wording. */}
-                            <li className={styles.listItem}><Link href="/ar/qatar-to-riyadh-taxi-service" className={styles.link}>الدوحة ← الرياض</Link></li>
-                            <li className={styles.listItem}><Link href="/ar/riyadh-to-bahrain-taxi-service" className={styles.link}>الرياض ← البحرين</Link></li>
-                            <li className={styles.listItem}><Link href="/ar/riyadh-to-kuwait-taxi-service" className={styles.link}>الرياض ← الكويت</Link></li>
-                        </ul>
-                    </div>
+                <div className={`${styles.grid} ${styles.gridAr}`}>
+                    <Column title="خدماتنا">
+                        <li className={styles.listItem}><Link href="/ar/border-crossing" className={styles.link}>عبور الحدود</Link></li>
+                        <li className={styles.listItem}><Link href="/airport-transfers" className={styles.link}>النقل من المطار</Link></li>
+                        <li className={styles.listItem}><Link href="/umrah-transport-package" className={styles.link}>باقة نقل العمرة</Link></li>
+                        <li className={styles.listItem}><Link href="/hotel-transfers" className={styles.link}>النقل من الفندق</Link></li>
+                    </Column>
 
-                    <div className={styles.column}>
-                        <h4 className={styles.heading}>معلومات الاتصال</h4>
-                        <ul className={styles.list}>
-                            <li className={styles.listItem}>
-                                <MapPinIcon className={styles.contactIcon} size={18} />
-                                <span className={styles.link}>مكة المكرمة، المملكة العربية السعودية</span>
-                            </li>
-                            <li className={styles.listItem}>
-                                <MessageIcon className={styles.contactIcon} size={18} />
+                    <Column title="الرحلات عبر الحدود">
+                        <li className={styles.listItem}><Link href="/ar/dammam-to-bahrain-taxi-service" className={styles.link}>الدمام ← البحرين</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/dammam-airport-to-bahrain-taxi-service" className={styles.link}>مطار الدمام ← البحرين</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/dammam-airport-to-qatar-taxi-service" className={styles.link}>مطار الدمام ← قطر</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/bahrain-to-dammam-taxi-service" className={styles.link}>البحرين ← الدمام</Link></li>
+                        {/* Origin first, like its neighbours (label corrected Nov 2026). */}
+                        <li className={styles.listItem}><Link href="/ar/riyadh-to-qatar-taxi-service" className={styles.link}>الرياض ← قطر</Link></li>
+                        {/* These three give the Arabic route pages a path between
+                            each other (they were the least-visible Arabic pages in
+                            Search Console, Oct–Nov 2026). */}
+                        <li className={styles.listItem}><Link href="/ar/qatar-to-riyadh-taxi-service" className={styles.link}>الدوحة ← الرياض</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/riyadh-to-bahrain-taxi-service" className={styles.link}>الرياض ← البحرين</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/riyadh-to-kuwait-taxi-service" className={styles.link}>الرياض ← الكويت</Link></li>
+                    </Column>
+
+                    <Column title="معلومات الاتصال">
+                        <li className={`${styles.listItem} ${styles.contactItem}`}>
+                            <MessageIcon className={styles.contactIcon} size={16} />
+                            <span className={styles.contactLine}>
                                 <a data-wa-cta="footer-contact" href={WHATSAPP_URL} className={styles.link} target="_blank" rel="noopener noreferrer">واتساب <span dir="ltr">{PHONE_DISPLAY}</span></a>
-                            </li>
-                            <li className={styles.listItem}>
-                                <MailIcon className={styles.contactIcon} size={18} />
-                                <a href="mailto:info@gulftripservice.com" className={styles.link} dir="ltr">info@gulftripservice.com</a>
-                            </li>
-                            <li className={styles.listItem}>
-                                <ClockIcon className={styles.contactIcon} size={18} />
-                                <span className={styles.link}>متوفرون على مدار الساعة طوال أيام الأسبوع</span>
-                            </li>
-                        </ul>
-                    </div>
+                                <span className={styles.badge}>24/7</span>
+                            </span>
+                        </li>
+                        <li className={`${styles.listItem} ${styles.contactItem}`}>
+                            <MailIcon className={styles.contactIcon} size={16} />
+                            <a href="mailto:info@gulftripservice.com" className={styles.link} dir="ltr">info@gulftripservice.com</a>
+                        </li>
+                    </Column>
                 </div>
 
                 <div className={styles.bottom}>
                     <div className={styles.copyright}>
                         &copy; {new Date().getFullYear()} Gulf Trip Service. جميع الحقوق محفوظة.
                     </div>
+                    <FooterLangSwitch current="ar" />
                     <div className={styles.bottomLinks}>
                         <Link href="/ar/contact-us" className={styles.bottomLink}>تواصل معنا</Link>
-                        <span className={styles.divider}>|</span>
                         <Link href="/ar/book-online" className={styles.bottomLink}>احجز الآن</Link>
-                        <span className={styles.divider}>|</span>
                         <CookieSettingsLink className={styles.bottomLink} label="إعدادات ملفات تعريف الارتباط" />
                     </div>
                 </div>

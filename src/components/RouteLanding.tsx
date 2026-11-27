@@ -6,17 +6,20 @@ import {
   MapPin, Clock, Landmark, Route, Coffee, Tag, Car, ShieldCheck, House, Luggage, Fuel,
   MessageCircle, Users, Briefcase, Plane, FileCheck, BadgeCheck, CalendarCheck, Navigation,
   Headset, CreditCard, Banknote, Mail, Receipt, Building2, Languages, Anchor, Flag,
-  ArrowRight, ArrowLeft, ChevronDown, Info, CircleCheck, type LucideIcon,
+  ArrowRight, ArrowLeft, ChevronDown, Info, CircleCheck, ShoppingBag, UtensilsCrossed, Waves, BedDouble,
+  type LucideIcon,
 } from "lucide-react";
 // Lucide ships no brand logos, so WhatsApp buttons keep the WhatsApp mark.
 import { WhatsAppIcon } from "@/components/Icons";
 import QuickBookForm from "@/components/QuickBookForm";
 import Reveal from "@/components/Reveal";
+import RouteTabs from "@/components/RouteTabs";
+import DriveRoute from "@/components/DriveRoute";
 import type { RouteData } from "@/components/RoutePage";
 import { serviceSchema, faqSchema, breadcrumbSchema, videoSchema, jsonLd } from "@/lib/jsonld";
 import { waLink, pageWhatsAppMessage, EMAIL } from "@/lib/contact";
 import { formatRoutePrice } from "@/lib/routePricing";
-import type { LandingIcon, LandingImage, LandingSection, LandingVehicle } from "@/lib/routeLanding";
+import type { LandingIcon, LandingImage, LandingPlaceCards, LandingSection, LandingVehicle } from "@/lib/routeLanding";
 import s from "./RouteLanding.module.css";
 
 /** The only icons this page bundles: imported by name, so Lucide's other
@@ -28,6 +31,7 @@ const ICONS: Record<LandingIcon, LucideIcon> = {
   fileCheck: FileCheck, badgeCheck: BadgeCheck, calendarCheck: CalendarCheck,
   navigation: Navigation, headset: Headset, creditCard: CreditCard, banknote: Banknote,
   mail: Mail, receipt: Receipt, building: Building2, languages: Languages, anchor: Anchor, flag: Flag,
+  shoppingBag: ShoppingBag, utensils: UtensilsCrossed, waves: Waves, bed: BedDouble,
 };
 
 type Locale = "en" | "ar";
@@ -62,7 +66,12 @@ const UI = {
       documents: "Documents", airport: "Airport", destinations: "Things to see", hotels: "Where to stay",
       finalCta: "Ready when you are", pickup: "Pickup", compare: "Compare", timing: "When to travel",
       steps: "Step by step", ideas: "Ideas", crossLinks: "Other ways", fares: "Fares",
+      malls: "Shopping", dining: "Food and dining", cities: "Cities we cover",
     },
+    routeTo: (origin: string, place: string) => `${origin} to ${place}`,
+    dropMeAt: (place: string) => `Drop me at ${place}`,
+    placeMessage: (origin: string, place: string, city: string) => `Hi, I want to book ${origin} to ${place}, ${city}`,
+    dropOffMessage: (origin: string, destination: string, place: string, city: string) => `Hi, I want to book ${origin} to ${destination}, drop-off at ${place}, ${city}`,
   },
   ar: {
     home: "الرئيسية", homeHref: "/ar", borderCrossing: "عبور الحدود", borderHref: "/ar/border-crossing",
@@ -86,7 +95,12 @@ const UI = {
       documents: "المستندات", airport: "المطار", destinations: "معالم الكويت", hotels: "أين تقيم",
       finalCta: "جاهزون متى ما كنت جاهزاً", pickup: "الاستلام", compare: "مقارنة", timing: "متى تسافر",
       steps: "خطوة بخطوة", ideas: "أفكار", crossLinks: "خيارات أخرى", fares: "الأسعار",
+      malls: "التسوق", dining: "المطاعم", cities: "المدن التي نخدمها",
     },
+    routeTo: (origin: string, place: string) => `من ${origin} إلى ${place}`,
+    dropMeAt: (place: string) => `أوصلني إلى ${place}`,
+    placeMessage: (origin: string, place: string, city: string) => `السلام عليكم، أرغب في حجز رحلة من ${origin} إلى ${place}، ${city}`,
+    dropOffMessage: (origin: string, destination: string, place: string, city: string) => `السلام عليكم، أرغب في حجز رحلة من ${origin} إلى ${destination}، والنزول في ${place}، ${city}`,
   },
 } as const;
 
@@ -191,6 +205,31 @@ function WhatsAppButton({ message, cta, label }: { message: string; cta: string;
   );
 }
 
+/** Small line drawings for the animated booking steps: a driver in a cap
+ *  at the first step, a traveller with a suitcase at the last. Decorative
+ *  inline SVG (no image request, no animation library). */
+function Chauffeur() {
+  return (
+    <svg className={s.driveArt} viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false">
+      <circle cx="32" cy="22" r="9" fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <path d="M22 16h20l-2-6H24z" fill="currentColor" />
+      <path d="M14 56c0-10 8-17 18-17s18 7 18 17" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M28 39l4 7 4-7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Traveller() {
+  return (
+    <svg className={s.driveArt} viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false">
+      <circle cx="26" cy="18" r="8" fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <path d="M12 56c0-10 6-18 14-18s14 8 14 18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="42" y="36" width="14" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <path d="M46 36v-4h6v4M49 56v4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** Sections in their original order, for routes that don't set `order`. */
 const DEFAULT_ORDER: LandingSection[] = [
   "highlights", "prices", "videos", "timeline", "crossing", "waysToTravel",
@@ -253,6 +292,7 @@ export default function RouteLanding({ data, locale = "en" }: { data: RouteData;
           price: v.amount as number,
           priceCurrency: prices.currency,
         })),
+      startingPrice: prices.basis === "starting",
     }),
     faqSchema(data.faqs.map((f) => ({ question: f.q, answer: plain(f.a) }))),
     breadcrumbSchema([
@@ -267,6 +307,43 @@ export default function RouteLanding({ data, locale = "en" }: { data: RouteData;
   ];
 
   const bookOnline = (cls: string) => <Link href={hero.bookOnlineHref} className={cls}>{t.bookOnline}</Link>;
+
+  /** Malls and dining areas: icon cards with a WhatsApp button that names
+   *  the place. Shared by the "malls" and "dining" sections. */
+  const placeCards = (bg: string, P: LandingPlaceCards, eyebrow: string, cta: string) => (
+    <section className={`section ${bg}`}>
+      <div className="container">
+        <SectionHeader eyebrow={P.eyebrow ?? eyebrow} title={P.heading} intro={P.intro} />
+        <ul className={s.placeCards}>
+          {P.items.map((p) => (
+            <li key={p.name} className={s.placeCard}>
+              <div className={s.placeCardHead}>
+                <Icon name={p.icon} chip />
+                <div>
+                  <h3>{p.name}</h3>
+                  <p className={s.placeCardArea}>{p.area}, {p.city}</p>
+                </div>
+              </div>
+              <p className={s.placeCardBlurb}>{p.blurb}</p>
+              <a
+                href={waLink(P.cta === "route"
+                  ? t.placeMessage(data.origin, p.name, p.city)
+                  : t.dropOffMessage(data.origin, data.destination, p.name, p.city))}
+                className={`btn btn-whatsapp btn-sm ${s.placeCardCta}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-cta={cta}
+              >
+                <span className={s.icon} aria-hidden="true"><WhatsAppIcon size={14} /></span>
+                {P.cta === "route" ? t.routeTo(data.origin, p.name) : t.dropMeAt(p.name)}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {P.note && <p className={s.sectionNote}>{P.note}</p>}
+      </div>
+    </section>
+  );
 
   /** One renderer per section. `bg` is the alternating background class;
    *  a renderer returns null when the route has no data for it. */
@@ -686,17 +763,39 @@ export default function RouteLanding({ data, locale = "en" }: { data: RouteData;
     howToBook: (bg) => L.howToBook && (
       <section className={`section ${bg}`}>
         <div className="container">
-          <SectionHeader eyebrow={t.eyebrow.howToBook} title={L.howToBook.heading} />
-          <ol className={s.steps}>
-            {L.howToBook.steps.map((st, i) => (
-              <li key={st.title} className={s.step}>
-                <span className={s.stepNumber} aria-hidden="true">{i + 1}</span>
-                <Icon name={st.icon} chip />
-                <h3>{st.title}</h3>
-                <p>{st.body}</p>
-              </li>
-            ))}
-          </ol>
+          <SectionHeader eyebrow={t.eyebrow.howToBook} title={L.howToBook.heading} intro={L.howToBook.intro} />
+          {L.howToBook.animated ? (
+            /* A car drives a dotted line past the steps as they scroll in
+               (DriveRoute: transform and opacity only, no layout shift;
+               nothing moves with reduced motion). */
+            <DriveRoute className={s.drive}>
+              <div className={s.driveLine} data-drive-line aria-hidden="true" />
+              <span className={s.driveCar} data-drive-car aria-hidden="true"><Car size={18} strokeWidth={2} aria-hidden="true" /></span>
+              <ol className={s.driveSteps}>
+                {L.howToBook.steps.map((st, i) => (
+                  <li key={st.title} className={s.driveStep} style={{ "--i": i } as React.CSSProperties}>
+                    <span className={s.driveIcon} data-drive-icon><Icon name={st.icon} size={22} /></span>
+                    <span className={s.driveNumber} aria-hidden="true">{i + 1}</span>
+                    <h3>{st.title}</h3>
+                    <p>{st.body}</p>
+                    {i === 0 && <Chauffeur />}
+                    {i === L.howToBook!.steps.length - 1 && <Traveller />}
+                  </li>
+                ))}
+              </ol>
+            </DriveRoute>
+          ) : (
+            <ol className={s.steps}>
+              {L.howToBook.steps.map((st, i) => (
+                <li key={st.title} className={s.step}>
+                  <span className={s.stepNumber} aria-hidden="true">{i + 1}</span>
+                  <Icon name={st.icon} chip />
+                  <h3>{st.title}</h3>
+                  <p>{st.body}</p>
+                </li>
+              ))}
+            </ol>
+          )}
           <div className={`${s.ctaRow} ${s.stepsCta}`}>
             <WhatsAppButton message={genericMessage} cta="how-to-book" label={t.bookWhatsApp} />
             {bookOnline("btn btn-primary btn-lg")}
@@ -765,6 +864,76 @@ export default function RouteLanding({ data, locale = "en" }: { data: RouteData;
             ))}
           </ul>
           <p className={s.sectionNote}>{L.hotels.note}</p>
+        </div>
+      </section>
+    ),
+
+    /* Hotels in tabs, one per city: image slot, type, area, and a
+       WhatsApp button naming the hotel. */
+    hotelTabs: (bg) => L.hotelTabs && (
+      <section className={`section ${bg}`}>
+        <div className="container">
+          <SectionHeader eyebrow={L.hotelTabs.eyebrow ?? t.eyebrow.hotels} title={L.hotelTabs.heading} intro={L.hotelTabs.intro} />
+          <RouteTabs idBase="hotels" tabs={L.hotelTabs.tabs.map((x) => ({ id: x.id, label: x.label }))}>
+            {L.hotelTabs.tabs.map((tab) => (
+              <div key={tab.id}>
+                <h3 className="sr-only">{tab.label}</h3>
+                <ul className={s.hotelCards}>
+                  {tab.hotels.map((h) => (
+                    <li key={h.name} className={s.hotelCard}>
+                      <Media image={h.image} ratio="3 / 2" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 45vw, 360px" label={t.photoSoon} />
+                      <div className={s.hotelCardBody}>
+                        <span className={s.hotelType}>{h.type}</span>
+                        <h4>{h.name}</h4>
+                        <p className={s.hotelMeta}><Icon name="mapPin" size={16} /> {h.area}, {tab.city}</p>
+                        <a
+                          href={waLink(t.placeMessage(data.origin, h.name, tab.city))}
+                          className={`btn btn-whatsapp btn-sm ${s.hotelCta}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-wa-cta="hotel-card"
+                        >
+                          <span className={s.icon} aria-hidden="true"><WhatsAppIcon size={14} /></span> {t.routeTo(data.origin, h.name)}
+                        </a>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </RouteTabs>
+          <p className={s.sectionNote}>{L.hotelTabs.note}</p>
+        </div>
+      </section>
+    ),
+
+    malls: (bg) => L.malls && placeCards(bg, L.malls, t.eyebrow.malls, "mall-card"),
+    dining: (bg) => L.dining && placeCards(bg, L.dining, t.eyebrow.dining, "dining-card"),
+
+    /* Cities at the destination: a link where we have a page, a WhatsApp
+       button where we don't. */
+    cities: (bg) => L.cities && (
+      <section className={`section ${bg}`}>
+        <div className="container">
+          <SectionHeader eyebrow={L.cities.eyebrow ?? t.eyebrow.cities} title={L.cities.heading} intro={L.cities.intro} />
+          <ul className={s.cityGrid}>
+            {L.cities.items.map((c) => (
+              <li key={c.name} className={s.cityCard}>
+                <Icon name="building" chip />
+                <h3>{c.name}</h3>
+                <p>{c.blurb}</p>
+                {c.href ? (
+                  <Link href={c.href} className={s.guideLink}>
+                    {c.linkLabel ?? t.view(c.name)} <Arrow size={16} strokeWidth={2.25} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <a href={waLink(t.placeMessage(data.origin, c.name, "UAE"))} className="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" data-wa-cta="city-card">
+                    <span className={s.icon} aria-hidden="true"><WhatsAppIcon size={14} /></span> {t.routeTo(data.origin, c.name)}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     ),

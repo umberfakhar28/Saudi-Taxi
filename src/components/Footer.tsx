@@ -1,28 +1,53 @@
 import Link from '@/components/IntentLink';
-import { MessageIcon, MailIcon, MapPinIcon, ClockIcon, InstagramIcon, FacebookIcon } from './Icons';
+import { MessageIcon, MailIcon, MapPinIcon, InstagramIcon, FacebookIcon, WhatsAppIcon, ChevronDownIcon } from './Icons';
 import Logo from './Logo';
 import HomeLogoLink from './HomeLogoLink';
 import styles from './Footer.module.css';
 import CookieSettingsLink from './CookieSettingsLink';
-import { WHATSAPP_URL, PHONE_DISPLAY, waLink, INSTAGRAM_URL, FACEBOOK_URL } from '@/lib/contact';
+import { FooterAccordions, FooterLangSwitch } from './FooterClient';
+import { WHATSAPP_URL, PHONE_DISPLAY, INSTAGRAM_URL, FACEBOOK_URL } from '@/lib/contact';
 import { locationLinks } from '@/config/navigation';
+
+/*
+ * Footer redesign, 28 Nov 2026 (owner brief): design only. Every link the
+ * footer had before keeps its URL and its anchor text; the two additions the
+ * brief asked for are the WhatsApp booking card and the language switch.
+ *
+ * Layout: brand block and a WhatsApp card on top, the link columns in a
+ * grid, then the bottom bar. On phones each column is an accordion: a
+ * <details> that is open in the HTML (all links crawlable, and usable
+ * without JavaScript) and closed by FooterAccordions on narrow screens.
+ * Links use IntentLink: prefetch on hover, focus or touch, not on scroll.
+ */
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+    return (
+        <details className={styles.column} data-footer-acc open>
+            <summary className={styles.summary}>
+                <h3 className={styles.heading}>{title}</h3>
+                <ChevronDownIcon size={16} className={styles.chevron} />
+            </summary>
+            <ul className={styles.list}>{children}</ul>
+        </details>
+    );
+}
 
 const Footer = () => {
     return (
         <footer className={styles.footer}>
+            <FooterAccordions />
             <div className="container">
-                <div className={styles.grid}>
-                    <div className={styles.column}>
-                        {/* Was a bare <Logo> — not a link at all, so the one
-                            logo a visitor reaches after scrolling did nothing
-                            when clicked. */}
-                        <div style={{ marginBottom: '1.5rem' }}>
-                            <HomeLogoLink className={styles.footerLogoLink}>
-                                <Logo size={32} variant="white" />
-                            </HomeLogoLink>
-                        </div>
+                <div className={styles.top}>
+                    <div className={styles.brand}>
+                        <HomeLogoLink className={styles.footerLogoLink}>
+                            <Logo size={32} variant="white" />
+                        </HomeLogoLink>
                         <p className={styles.text}>
-                            Your trusted partner for reliable taxi and transportation services across Saudi Arabia. Serving Umrah pilgrims, tourists and travelers with comfort, safety and dedication since 2014.
+                            Your trusted partner for reliable taxi and transportation services across Saudi Arabia, since 2014.
+                        </p>
+                        <p className={styles.address}>
+                            <MapPinIcon className={styles.contactIcon} size={16} />
+                            Makkah, Makkah Province, Saudi Arabia
                         </p>
                         <div className={styles.socialLinks}>
                             <a data-wa-cta="footer-social" href={WHATSAPP_URL} className={styles.socialLink} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
@@ -40,101 +65,87 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    <div className={styles.column}>
-                        <h4 className={styles.heading}>Our Services</h4>
-                        <ul className={styles.list}>
-                            <li className={styles.listItem}><Link href="/airport-transfers" className={styles.link}>Airport Transfers</Link></li>
-                            <li className={styles.listItem}><Link href="/hotel-transfers" className={styles.link}>Hotel Transfers</Link></li>
-                            <li className={styles.listItem}><Link href="/private-taxi" className={styles.link}>Private Taxi</Link></li>
-                            <li className={styles.listItem}><Link href="/umrah-transport-package" className={styles.link}>Umrah Transport Package</Link></li>
-                            <li className={styles.listItem}><Link href="/ziyarat-services-in-saudi-arabia" className={styles.link}>Ziyarat Services</Link></li>
-                            <li className={styles.listItem}><Link href="/border-crossing" className={styles.link}>Border Crossing</Link></li>
-                        </ul>
+                    <div className={styles.bookCard}>
+                        <span className={styles.bookCardIcon} aria-hidden="true"><WhatsAppIcon size={26} /></span>
+                        <div>
+                            <p className={styles.bookCardTitle}>Go anywhere.</p>
+                            <p className={styles.bookCardText}>WhatsApp booking makes it easy.</p>
+                        </div>
+                        <a data-wa-cta="footer-card" href={WHATSAPP_URL} className={`btn btn-whatsapp btn-sm ${styles.bookCardCta}`} target="_blank" rel="noopener noreferrer">
+                            <WhatsAppIcon size={15} /> Book on WhatsApp
+                        </a>
                     </div>
+                </div>
 
-                    <div className={styles.column}>
-                        <h4 className={styles.heading}>Locations</h4>
-                        <ul className={styles.list}>
-                            {locationLinks.map((item) => (
-                                <li key={item.href} className={styles.listItem}>
-                                    <Link href={item.href} className={styles.link}>{item.label}</Link>
-                                </li>
-                            ))}
-                            <li className={styles.listItem}><Link href="/locations" className={styles.link}>View All Locations →</Link></li>
-                        </ul>
-                    </div>
+                <div className={styles.grid}>
+                    <Column title="Our Services">
+                        <li className={styles.listItem}><Link href="/airport-transfers" className={styles.link}>Airport Transfers</Link></li>
+                        <li className={styles.listItem}><Link href="/hotel-transfers" className={styles.link}>Hotel Transfers</Link></li>
+                        <li className={styles.listItem}><Link href="/private-taxi" className={styles.link}>Private Taxi</Link></li>
+                        <li className={styles.listItem}><Link href="/umrah-transport-package" className={styles.link}>Umrah Transport Package</Link></li>
+                        <li className={styles.listItem}><Link href="/ziyarat-services-in-saudi-arabia" className={styles.link}>Ziyarat Services</Link></li>
+                        <li className={styles.listItem}><Link href="/border-crossing" className={styles.link}>Border Crossing</Link></li>
+                    </Column>
 
-                    <div className={styles.column}>
-                        <h4 className={styles.heading}>Cross-Border Routes</h4>
-                        <ul className={styles.list}>
-                            <li className={styles.listItem}><Link href="/dammam-to-bahrain-taxi-service" className={styles.link}>Dammam → Bahrain</Link></li>
-                            <li className={styles.listItem}><Link href="/dammam-airport-to-bahrain-taxi-service" className={styles.link}>Dammam Airport → Bahrain</Link></li>
-                            <li className={styles.listItem}><Link href="/dammam-airport-to-qatar-taxi-service" className={styles.link}>Dammam Airport → Qatar</Link></li>
-                            <li className={styles.listItem}><Link href="/khafji-to-kuwait-taxi-service" className={styles.link}>Khafji → Kuwait</Link></li>
-                            <li className={styles.listItem}><Link href="/riyadh-to-dubai-taxi-service" className={styles.link}>Riyadh → Dubai</Link></li>
-                            <li className={styles.listItem}><Link href="/dammam-to-abu-dhabi-taxi-service" className={styles.link}>Dammam → Abu Dhabi</Link></li>
-                            {/* Full route list lives on /routes (Execution Brief v3 W8) —
-                                this column stays a curated sample so the footer doesn't
-                                balloon past ~25 links. */}
-                            <li className={styles.listItem}><Link href="/routes" className={styles.link}>View All Routes →</Link></li>
-                        </ul>
-                    </div>
-
-                    <div className={styles.column}>
-                        <h4 className={styles.heading}>Tours & Quick Links</h4>
-                        <ul className={styles.list}>
-                            <li className={styles.listItem}><Link href="/jeddah-city-tour-services-in-saudi-arabia" className={styles.link}>Jeddah City Tour</Link></li>
-                            <li className={styles.listItem}><Link href="/reliable-alula-tour-taxi-service-in-saudi-arabia" className={styles.link}>AlUla Tour</Link></li>
-                            <li className={styles.listItem}><Link href="/taif-ziyarat-taxi-service" className={styles.link}>Taif Ziyarat Tour</Link></li>
-                            <li className={styles.listItem}><Link href="/blog" className={styles.link}>Travel Blog</Link></li>
-                            <li className={styles.listItem}><Link href="/our-gallery" className={styles.link}>Our Gallery</Link></li>
-                            <li className={styles.listItem}><Link href="/testimonials" className={styles.link}>Testimonials</Link></li>
-                            <li className={styles.listItem}><Link href="/about-us" className={styles.link}>About Us</Link></li>
-                            <li className={styles.listItem}><Link href="/contact-us" className={styles.link}>Contact Us</Link></li>
-                            <li className={styles.listItem}><Link href="/privacy-policy" className={styles.link}>Privacy Policy</Link></li>
-                        </ul>
-                    </div>
-
-                    <div className={styles.column}>
-                        <h4 className={styles.heading}>Contact Info</h4>
-                        <ul className={styles.list}>
-                            <li className={styles.listItem}>
-                                <MapPinIcon className={styles.contactIcon} size={18} />
-                                <span className={styles.link}>Makkah, Makkah Province, Saudi Arabia</span>
+                    <Column title="Locations">
+                        {locationLinks.map((item) => (
+                            <li key={item.href} className={styles.listItem}>
+                                <Link href={item.href} className={styles.link}>{item.label}</Link>
                             </li>
-                            <li className={styles.listItem}>
-                                <MessageIcon className={styles.contactIcon} size={18} />
+                        ))}
+                        <li className={styles.listItem}><Link href="/locations" className={`${styles.link} ${styles.more}`}>View All Locations →</Link></li>
+                    </Column>
+
+                    <Column title="Cross-Border Routes">
+                        <li className={styles.listItem}><Link href="/dammam-to-bahrain-taxi-service" className={styles.link}>Dammam → Bahrain</Link></li>
+                        <li className={styles.listItem}><Link href="/dammam-airport-to-bahrain-taxi-service" className={styles.link}>Dammam Airport → Bahrain</Link></li>
+                        <li className={styles.listItem}><Link href="/dammam-airport-to-qatar-taxi-service" className={styles.link}>Dammam Airport → Qatar</Link></li>
+                        <li className={styles.listItem}><Link href="/khafji-to-kuwait-taxi-service" className={styles.link}>Khafji → Kuwait</Link></li>
+                        <li className={styles.listItem}><Link href="/riyadh-to-dubai-taxi-service" className={styles.link}>Riyadh → Dubai</Link></li>
+                        <li className={styles.listItem}><Link href="/dammam-to-abu-dhabi-taxi-service" className={styles.link}>Dammam → Abu Dhabi</Link></li>
+                        {/* Full route list lives on /routes; this column stays a curated sample. */}
+                        <li className={styles.listItem}><Link href="/routes" className={`${styles.link} ${styles.more}`}>View All Routes →</Link></li>
+                    </Column>
+
+                    <Column title="Tours & Quick Links">
+                        <li className={styles.listItem}><Link href="/jeddah-city-tour-services-in-saudi-arabia" className={styles.link}>Jeddah City Tour</Link></li>
+                        <li className={styles.listItem}><Link href="/reliable-alula-tour-taxi-service-in-saudi-arabia" className={styles.link}>AlUla Tour</Link></li>
+                        <li className={styles.listItem}><Link href="/taif-ziyarat-taxi-service" className={styles.link}>Taif Ziyarat Tour</Link></li>
+                        <li className={styles.listItem}><Link href="/blog" className={styles.link}>Travel Blog</Link></li>
+                        <li className={styles.listItem}><Link href="/our-gallery" className={styles.link}>Our Gallery</Link></li>
+                        <li className={styles.listItem}><Link href="/testimonials" className={styles.link}>Testimonials</Link></li>
+                        <li className={styles.listItem}><Link href="/about-us" className={styles.link}>About Us</Link></li>
+                        <li className={styles.listItem}><Link href="/contact-us" className={styles.link}>Contact Us</Link></li>
+                        <li className={styles.listItem}><Link href="/privacy-policy" className={styles.link}>Privacy Policy</Link></li>
+                    </Column>
+
+                    <Column title="Contact Info">
+                        <li className={`${styles.listItem} ${styles.contactItem}`}>
+                            <MessageIcon className={styles.contactIcon} size={16} />
+                            <span className={styles.contactLine}>
                                 <a data-wa-cta="footer-contact" href={WHATSAPP_URL} className={styles.link} target="_blank" rel="noopener noreferrer">WhatsApp {PHONE_DISPLAY}</a>
-                            </li>
-                            <li className={styles.listItem}>
-                                <MailIcon className={styles.contactIcon} size={18} />
-                                <a href="mailto:info@gulftripservice.com" className={styles.link}>info@gulftripservice.com</a>
-                            </li>
-                            <li className={styles.listItem}>
-                                <ClockIcon className={styles.contactIcon} size={18} />
-                                <span className={styles.link}>Available 24/7</span>
-                            </li>
-                        </ul>
-                    </div>
+                                <span className={styles.badge}>24/7</span>
+                            </span>
+                        </li>
+                        <li className={`${styles.listItem} ${styles.contactItem}`}>
+                            <MailIcon className={styles.contactIcon} size={16} />
+                            <a href="mailto:info@gulftripservice.com" className={styles.link}>info@gulftripservice.com</a>
+                        </li>
+                    </Column>
                 </div>
 
                 <div className={styles.bottom}>
                     <div className={styles.copyright}>
                         &copy; {new Date().getFullYear()} Gulf Trip Service. All Rights Reserved.
                     </div>
+                    <FooterLangSwitch current="en" />
                     <div className={styles.bottomLinks}>
                         <Link href="/privacy-policy" className={styles.bottomLink}>Privacy Policy</Link>
-                        <span className={styles.divider}>|</span>
                         <Link href="/terms-conditions" className={styles.bottomLink}>Terms & Conditions</Link>
-                        <span className={styles.divider}>|</span>
                         <Link href="/contact-us" className={styles.bottomLink}>Contact</Link>
-                        <span className={styles.divider}>|</span>
                         <Link href="/about-us" className={styles.bottomLink}>About</Link>
-                        <span className={styles.divider}>|</span>
                         <Link href="/book-online" className={styles.bottomLink}>Book Now</Link>
-                        <span className={styles.divider}>|</span>
                         <Link href="/site-map" className={styles.bottomLink}>Site Map</Link>
-                        <span className={styles.divider}>|</span>
                         <CookieSettingsLink className={styles.bottomLink} />
                     </div>
                 </div>

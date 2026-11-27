@@ -636,7 +636,7 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
       { q: "How far is Riyadh to Dubai by road?", a: "About **1,000 km**, via Route 10, the Al Batha border and the E11 through Abu Dhabi." },
       { q: "How many hours from Riyadh to Dubai by car?", a: "About **10–11 hours** of driving, or **11–12.5 hours** with the border and rest stops." },
       { q: "Which border do you cross to the UAE?", a: "**Al Batha** (Saudi Arabia) and **Al Ghuwaifat** (UAE), the main Saudi–UAE road crossing." },
-      { q: "Is there a car with driver from Riyadh to Dubai?", a: "**Yes.** One private car and driver, door to door, priced on WhatsApp." },
+      { q: "Is there a car with driver from Riyadh to Dubai?", a: "**Yes.** A private GMC Yukon or Chevrolet Tahoe with driver, door to door, **starting from {{fare:riyadh-to-dubai-taxi-service}}** per car." },
       { q: "Should I fly or drive from Riyadh to Dubai?", a: "Fly if you are alone with light luggage. **Drive** with family, a group or a lot of luggage." },
     ],
     transferBenefits: ["One car for the whole day", "Same car through Al Batha", "Two planned rest stops"],

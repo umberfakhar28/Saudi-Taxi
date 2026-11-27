@@ -2275,3 +2275,452 @@ a.inlineLink {
         padding: var(--space-3);
     }
 }
+
+/* ── Riyadh to Dubai sections (28 Nov 2026) ─────────────────────── */
+
+/* Hotel tabs. The tab row scrolls sideways on narrow screens rather than
+   wrapping into an uneven second line. */
+.tabs {
+    margin-top: var(--space-2);
+}
+
+.tabList {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0 auto var(--space-8);
+    padding: 4px;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border: 1px solid var(--rl-border);
+    border-radius: var(--radius-full);
+    background: var(--rl-surface);
+}
+
+.tabList::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--rl-primary);
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: background-color var(--ease-base), color var(--ease-base);
+}
+
+.tab[aria-selected="true"] {
+    background: var(--rl-primary);
+    color: var(--rl-on-dark);
+}
+
+.tab:focus-visible {
+    outline: 2px solid var(--rl-link);
+    outline-offset: 2px;
+}
+
+.hotelCards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.hotelCard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--rl-surface);
+    border: 1px solid var(--rl-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.hotelCard .placeholder {
+    border-width: 0 0 1.5px;
+}
+
+.hotelCardBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+    padding: var(--space-5);
+}
+
+.hotelCardBody h4 {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-lg);
+    line-height: 1.3;
+    color: var(--rl-primary);
+}
+
+.hotelCardBody .hotelMeta {
+    margin-bottom: var(--space-3);
+}
+
+/* Malls and dining areas */
+.placeCards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.placeCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--rl-surface);
+    border: 1px solid var(--rl-border);
+    border-radius: var(--radius-lg);
+}
+
+.surface .placeCard {
+    background: var(--rl-tint);
+}
+
+.placeCardHead {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+}
+
+.placeCardHead h3 {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.3;
+    color: var(--rl-primary);
+}
+
+.placeCardArea {
+    margin: 2px 0 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--rl-accent-ink);
+}
+
+.placeCardBlurb {
+    margin: 0;
+    color: var(--rl-muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.placeCardCta {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* UAE cities */
+.cityGrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.cityCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    background: var(--rl-surface);
+    border: 1px solid var(--rl-border);
+    border-top: 3px solid var(--rl-accent);
+    border-radius: var(--radius-lg);
+}
+
+.surface .cityCard {
+    background: var(--rl-tint);
+}
+
+.cityCard h3 {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-xl);
+    color: var(--rl-primary);
+}
+
+.cityCard p {
+    margin: 0 0 var(--space-2);
+    color: var(--rl-muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.cityCard > :last-child {
+    margin-top: auto;
+}
+
+/* Animated booking steps: a dotted road behind the step icons, with a car
+   that drives along it once the section scrolls in. Transform, opacity and
+   an absolutely positioned car only, so nothing around it shifts. Without
+   JS or with reduced motion everything is shown and the car stays put. */
+.drive {
+    position: relative;
+    --drive-icon: 56px;
+}
+
+.driveLine {
+    position: absolute;
+    top: calc(var(--drive-icon) / 2);
+    inset-inline: 10%;
+    height: 0;
+    border-top: 3px dotted var(--rl-accent);
+}
+
+/* The car sits centred on the first icon (DriveRoute sets left/top) and
+   drives by transform only, to --drive-travel (just short of the last
+   icon). */
+.driveCar {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--drive-icon) / 2);
+    inset-inline-start: 10%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border-radius: 50%;
+    background: var(--rl-primary);
+    color: var(--rl-accent);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+}
+
+[dir="rtl"] .driveCar svg {
+    transform: scaleX(-1);
+}
+
+.drive[data-axis] .driveCar {
+    opacity: 1;
+}
+
+.drive[data-reveal="in"][data-axis="x"] .driveCar {
+    animation: driveX 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.2s forwards;
+}
+
+.drive[data-reveal="in"][data-axis="y"] .driveCar {
+    animation: driveY 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.2s forwards;
+}
+
+@keyframes driveX {
+    from { transform: translateX(0); }
+    to { transform: translateX(var(--drive-travel, 0px)); }
+}
+
+@keyframes driveY {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--drive-travel, 0px)); }
+}
+
+/* Once measured, the road runs exactly between the first and last icons,
+   across or down depending on the layout. */
+.drive[data-axis="x"] .driveLine {
+    border-top: 3px dotted var(--rl-accent);
+    border-inline-start: 0;
+    margin-top: -1px;
+}
+
+.drive[data-axis="y"] .driveLine {
+    border-top: 0;
+    border-inline-start: 3px dotted var(--rl-accent);
+    margin-left: -1px;
+}
+
+.driveSteps {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.driveStep {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.drive[data-reveal="pending"] .driveStep {
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+.drive[data-reveal="in"] .driveStep {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition-delay: calc(0.3s + var(--i, 0) * 0.45s);
+}
+
+.driveIcon {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--drive-icon);
+    height: var(--drive-icon);
+    border-radius: 50%;
+    background: var(--rl-surface);
+    border: 2px solid var(--rl-accent);
+    color: var(--rl-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.drive[data-reveal="in"] .driveIcon {
+    animation: popIn 0.45s ease both;
+    animation-delay: calc(0.3s + var(--i, 0) * 0.45s);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.6); }
+    70% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.driveNumber {
+    margin-top: var(--space-3);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-sm);
+    color: var(--rl-accent-ink);
+    letter-spacing: 0.1em;
+}
+
+.driveStep h3 {
+    margin: var(--space-1) 0 var(--space-2);
+    font-size: var(--text-base);
+    color: var(--rl-primary);
+}
+
+.driveStep p {
+    margin: 0;
+    color: var(--rl-muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.driveArt {
+    margin-top: var(--space-3);
+    color: var(--rl-accent-ink);
+    opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drive[data-reveal="in"] .driveCar,
+    .drive[data-reveal="in"] .driveIcon {
+        animation: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .hotelCards,
+    .placeCards,
+    .cityGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones and small tablets: the road turns vertical, down the side of
+   the steps, and the car drives down it. */
+@media (max-width: 768px) {
+    .driveSteps {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .driveStep {
+        display: grid;
+        grid-template-columns: var(--drive-icon) 1fr;
+        column-gap: var(--space-4);
+        align-items: start;
+        text-align: start;
+    }
+
+    .driveIcon {
+        grid-row: 1 / span 4;
+    }
+
+    .driveNumber {
+        margin-top: 0;
+    }
+
+    .driveArt {
+        display: none;
+    }
+
+    .driveLine {
+        top: calc(var(--drive-icon) / 2);
+        bottom: calc(var(--drive-icon) / 2);
+        inset-inline-start: calc(var(--drive-icon) / 2);
+        inset-inline-end: auto;
+        height: auto;
+        width: 0;
+        border-top: 0;
+        border-inline-start: 3px dotted var(--rl-accent);
+    }
+
+    .driveCar {
+        top: calc(var(--drive-icon) / 2);
+        inset-inline-start: calc(var(--drive-icon) / 2);
+    }
+}
+
+@media (max-width: 640px) {
+    .hotelCards,
+    .placeCards,
+    .cityGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Buttons that name a hotel or a place: long names wrap inside the
+   button instead of running past its edge. */
+.hotelCardBody .hotelCta,
+.placeCardCta {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    height: auto;
+    min-height: 40px;
+    padding-block: 10px;
+}
+
+.placeCardCta {
+    align-self: stretch;
+    justify-content: center;
+}
+
+/* A fare group with exactly two cars: two centred cards instead of two
+   cards and an empty half row. Phones keep their own card layout. */
+@media (min-width: 641px) {
+    .carGrid:has(> :nth-child(2):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 340px));
+        justify-content: center;
+    }
+}

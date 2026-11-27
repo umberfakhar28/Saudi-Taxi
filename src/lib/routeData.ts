@@ -1594,6 +1594,34 @@ export const bahrainToRiyadh: RouteData = {
 };
 
 /* ── 17. Riyadh → Dubai ─────────────────────────────────────── */
+/*
+ * Riyadh to Dubai: redesigned 28 Nov 2026 (owner brief; report in
+ * docs/seo/routes/riyadh-to-dubai-report.md). Moved from RoutePage to the
+ * designed layout.
+ *
+ * Fare: GMC Yukon and Chevrolet Tahoe, starting from 3,000 SAR per car, one
+ * way (owner, 28 Nov 2026). Executive Sedan and Van removed from this page.
+ * Capacities as on the Riyadh to Bahrain page: Yukon 1–6 / 6 bags, Tahoe
+ * 1–5 / 4 bags. Whether border and road fees are inside the fare is not
+ * confirmed, so the page does not say.
+ *
+ * Figures match /distance/riyadh-to-dubai: ~1,000 km, 10–11 h driving,
+ * 11–12.5 h with the border; ~440 km to Al Batha, ~450 km Al Ghuwaifat to
+ * Dubai.
+ *
+ * Hotels checked 28 Nov 2026: Burj Al Arab (closed April 2026 for an
+ * 18-month restoration) and Armani Hotel Dubai (closed April 2026 for
+ * refurbishment) left out. Names and areas only; no photos, prices,
+ * ratings or partnership claims.
+ */
+const R2D_HERO = `${R2B_IMAGES}/gmc-yukon-riyadh-to-bahrain`;
+const hotelSlot = (name: string, area: string, city: string) => ({
+  todo: "1200×800 photo of the hotel (owner to supply)",
+  alt: `${name}, ${area}, ${city}: Riyadh to ${city} taxi drop-off`,
+  width: 1200,
+  height: 800,
+});
+
 export const riyadhToDubai: RouteData = {
   slug: "riyadh-to-dubai-taxi-service",
   tags: ["gcc"],
@@ -1604,47 +1632,50 @@ export const riyadhToDubai: RouteData = {
   destination: "Dubai",
   isCrossBorder: true,
   borderCrossingName: "Al Batha / Ghuwaifat Border",
-  eyebrow: "Long-Distance Border Transfer",
-  h1: "Riyadh to Dubai — Private Taxi & Cross-Border Transfer",
-  intro: "Private long-distance overland transfer from Riyadh to Dubai via the Al Batha (Ghuwaifat) border crossing into the UAE. A single executive vehicle for the full journey — a private, direct alternative to flying for groups and travelers with luggage.",
-  breadcrumbLabel: "Riyadh → Dubai",
-  // Map routing (OSRM), Nov 2026: 996 km, about 10.4 h driving via Route 10 and Al Batha. Was ~1,000 km.
+  eyebrow: "Saudi Arabia to UAE · Private Car with Driver",
+  h1: "Riyadh to Dubai Taxi: Private Car with Driver, Door to Door",
+  intro: "Private Riyadh to Dubai taxi: one GMC Yukon or Chevrolet Tahoe with a licensed driver, door to door via the Al Batha / Ghuwaifat border. About 1,000 km in 11–12.5 hours, starting from 3,000 SAR per car.",
+  breadcrumbLabel: "Riyadh to Dubai Taxi",
+  // Map routing (OSRM), Nov 2026: 996 km, about 10.4 h driving via Route 10 and Al Batha.
   distance: "~1,000 km",
   travelTime: "11 – 12.5 hours (incl. border)",
-  heroImage: "/images/chauffeur.jpg",
+  heroImage: `${R2D_HERO}.webp`,
   overviewTitle: "Direct Overland Transfer from Riyadh to Dubai",
   overviewParagraphs: [
-    "This is a genuine long-haul overland journey — about 1,000 km — and is best suited to travelers who specifically want a private, direct drive rather than flying: groups moving together, those with significant luggage, or travelers who prefer to avoid airport-to-airport connections on both ends.",
-    "The route runs east from Riyadh across the Najd plateau and Eastern Province toward the Al Batha / Ghuwaifat border crossing into the UAE, then continues across Abu Dhabi emirate to Dubai.",
-    "Given the distance, we schedule one or more rest stops along the way and use executive-grade vehicles built for long-distance comfort.",
+    "A private car with driver from any Riyadh address to Dubai, about 1,000 km via Route 10, the Al Batha / Ghuwaifat border and the E11 through Abu Dhabi.",
   ],
   borderProcessTitle: "Crossing at Al Batha / Ghuwaifat",
   borderProcessParagraphs: [
-    "The drive from Riyadh to the Ghuwaifat border post takes several hours via the eastern highway network.",
-    "GCC nationals cross with their national ID; other nationalities should confirm current UAE visa-on-arrival eligibility or arrange a visa in advance. Vehicle customs checks apply on both sides.",
-    "After clearing into the UAE, the remaining drive continues via Abu Dhabi and the E11 highway into Dubai.",
+    "Saudi exit at Al Batha, UAE entry at Al Ghuwaifat, in the same car.",
   ],
   documents: [
-    "Valid passport (6+ months validity)",
-    "UAE entry visa or visa-on-arrival eligibility confirmation (non-GCC nationals — please confirm current requirements for your nationality)",
-    "GCC national ID (for Saudi/Emirati/GCC citizens)",
-    "Iqama or Saudi residency proof (for expatriates)",
-    "Dubai drop-off address confirmation",
+    "Passport valid for 6+ months",
+    "UAE visa or visa on arrival, if your nationality allows it",
+    "GCC national ID for GCC citizens",
+    "Iqama and exit and re-entry visa for Saudi residents",
   ],
-  pickupPoints: ["Riyadh hotels (Olaya, KAFD)", "King Khalid International Airport", "Diriyah", "Riyadh corporate offices"],
-  dropoffInfo: "Direct drop-off anywhere in Dubai — Downtown, Marina, Business Bay, or Dubai International Airport for onward connections.",
+  pickupPoints: ["Olaya", "KAFD", "Diplomatic Quarter", "King Khalid International Airport (RUH)"],
+  dropoffInfo: "Anywhere in Dubai: Downtown, Dubai Marina, Business Bay, Palm Jumeirah, or Dubai International (DXB) and Al Maktoum (DWC) airports.",
   vehicleOptions: [
-    { name: "Executive Sedan", capacity: "1–3 passengers", note: "Reclining seats and extra comfort for the multi-hour drive." },
-    { name: "Luxury SUV", capacity: "1–5 passengers", note: "Recommended for this distance — extra legroom, comfort, and luggage space." },
-    { name: "Van", capacity: "6–10 passengers", note: "For families or groups traveling together on the long-haul route." },
+    { name: "GMC Yukon", capacity: "1–6 passengers · 6 bags", note: "Starting from 3,000 SAR per car, one way." },
+    { name: "Chevrolet Tahoe", capacity: "1–5 passengers · 4 bags", note: "Starting from 3,000 SAR per car, one way." },
   ],
+  // One-line answers (owner brief): the key fact in bold. FAQPage schema
+  // carries the same text without the markup.
   faqs: [
-    { q: "Is this really a private taxi drive the whole way?", a: "Yes — one vehicle and driver cover the entire ~1,000 km route from Riyadh through the Ghuwaifat border to Dubai. Given the distance, we recommend this option mainly for groups, those with heavy luggage, or travelers who specifically prefer a private overland journey; flying remains the faster option for solo travelers in a hurry." },
-    { q: "How long does the full journey take?", a: "Typically 11–12.5 hours including the border crossing and scheduled rest stops, depending on traffic and border processing times." },
-    { q: "Do I need a UAE visa for this route?", a: "GCC nationals cross with just their national ID. Other nationalities should confirm current UAE visa-on-arrival eligibility or arrange a visa in advance of travel — requirements vary by nationality." },
-    { q: "Can this be booked for a group or delegation?", a: "Yes, we arrange multi-vehicle convoys for delegations, corporate groups, and families making this trip together." },
-    { q: "Do you recommend flying instead for this distance?", a: "For a single traveler in a hurry, flying is usually faster and more practical. This overland option suits groups, those with excess luggage, or travelers who value a private, uninterrupted journey over airport processes on both ends." },
-    { q: "Can I get a car with driver instead of renting and self-driving?", a: "Yes — this service is exactly that: a private car with a professional driver for the full Riyadh-to-Dubai journey, so you're not navigating an 11-12.5 hour cross-border drive yourself." },
+    { q: "How much is a taxi from Riyadh to Dubai?", a: "**Starting from 3,000 SAR** per car, one way, in a GMC Yukon or Chevrolet Tahoe." },
+    { q: "Is the price per person or per car?", a: "**Per car.** One fare covers the whole vehicle, however many seats you fill." },
+    { q: "How far is Riyadh to Dubai by road?", a: "About **1,000 km**, via Route 10, the Al Batha border and the E11 through Abu Dhabi." },
+    { q: "How long is the drive from Riyadh to Dubai?", a: "**11–12.5 hours** door to door, including the border and rest stops." },
+    { q: "Which border do you cross?", a: "**Al Batha** (Saudi exit) and **Al Ghuwaifat** (UAE entry), in the same car." },
+    { q: "What documents do I need?", a: "A passport valid **6+ months**, plus a UAE visa if your nationality needs one. GCC citizens use their ID." },
+    { q: "Can you go from Riyadh airport (RUH) to Dubai airport (DXB)?", a: "**Yes.** Pickup at RUH arrivals, drop-off at DXB, DWC, Sharjah or Abu Dhabi airport." },
+    { q: "How many people fit in a GMC Yukon or Tahoe?", a: "GMC Yukon: **up to 6** with 6 bags. Chevrolet Tahoe: **up to 5** with 4 bags." },
+    { q: "How can I pay?", a: "**Cash to the driver, bank transfer or a payment link**, confirmed when you book." },
+    { q: "Do I get an invoice?", a: "**Yes.** An invoice is issued for every booking." },
+    { q: "Can I book the return trip?", a: "**Yes.** Book both legs together, or see our [Dubai to Riyadh taxi](/dubai-to-riyadh-taxi-service)." },
+    { q: "Car with driver or self-drive?", a: "A **car with driver** spares you 1,000 km at the wheel and the car's border paperwork." },
+    { q: "Should I fly or take a taxi to Dubai?", a: "Fly alone with light luggage. A **private taxi** suits families, groups and heavy luggage." },
   ],
   relatedRoutes: [
     { href: "/distance/riyadh-to-dubai", label: "Riyadh to Dubai Distance & Travel Time Guide" },
@@ -1655,14 +1686,279 @@ export const riyadhToDubai: RouteData = {
     { href: "/border-crossing", label: "All Border Crossing Routes" },
   ],
   ctaText: "Book Your Dubai Transfer",
-  lastReviewed: "August 2026",
+  lastReviewed: "28 November 2026",
   stops: [
-    { name: "Scheduled rest stop", note: "One or more breaks are built into this ~1,000 km drive across the Eastern Province toward the Ghuwaifat border." },
+    { name: "Rest and prayer stops", note: "At least two breaks on the drive to the Al Batha border and beyond." },
   ],
   practicalInfo: [
-    { title: "This is a genuine long-haul drive", note: "About 1,000 km — best suited to groups, heavy luggage, or travelers who specifically prefer a private overland journey over flying." },
+    { title: "A full day on the road", note: "About 1,000 km and 11–12.5 hours with the border." },
   ],
   reviews: [],
+  landing: {
+    airportsServed: [
+      { name: "King Khalid International Airport", iataCode: "RUH" },
+      { name: "Dubai International Airport", iataCode: "DXB" },
+      { name: "Al Maktoum International Airport", iataCode: "DWC" },
+      { name: "Sharjah International Airport", iataCode: "SHJ" },
+      { name: "Zayed International Airport", iataCode: "AUH" },
+    ],
+    hero: {
+      subheading: "One private GMC Yukon or Chevrolet Tahoe with a licensed driver, from your door in Riyadh to your address in Dubai, via the Al Batha border.",
+      chips: [
+        { icon: "tag", label: "Per car, not per person" },
+        { icon: "clock", label: "24/7" },
+        { icon: "languages", label: "English & Arabic drivers" },
+        { icon: "receipt", label: "Invoice issued" },
+      ],
+      priceBadge: "Starting from 3,000 SAR",
+      bookOnlineHref: "/book-online?mode=transfers&from=Riyadh&to=Dubai",
+      // Until the owner's cover photo arrives: the GMC Yukon photo from the
+      // Riyadh to Bahrain fleet set.
+      image: {
+        src: `${R2D_HERO}.webp`,
+        srcSet: [
+          { src: `${R2D_HERO}-400.webp`, width: 400 },
+          { src: `${R2D_HERO}.webp`, width: 800 },
+        ],
+        width: 800,
+        height: 640,
+        alt: "GMC Yukon, private car with driver from Riyadh to Dubai",
+        title: "Riyadh to Dubai Taxi – GMC Yukon – Gulf Trip Service",
+      },
+    },
+    form: {
+      heading: "Online Booking for Riyadh to Dubai Taxi",
+      headingStyle: "banner",
+      subheading: "Car with driver · RUH to DXB · GMC Yukon & Chevrolet Tahoe",
+      maxPassengers: 6,
+      footerNote: "Prices may vary by date, vehicle and availability. Final fare confirmed before booking.",
+    },
+    highlights: {
+      heading: "Riyadh to Dubai Route at a Glance",
+      intro: "A private, door-to-door taxi from any Riyadh address to Dubai: about **1,000 km by road**, **11–12.5 hours** with the Al Batha border, **starting from 3,000 SAR** per car.",
+      items: [
+        { icon: "route", label: "Distance", value: "~1,000 km by road" },
+        { icon: "clock", label: "Journey", value: "11–12.5 hrs incl. border", emphasis: true },
+        { icon: "flag", label: "Border", value: "Al Batha / Ghuwaifat" },
+        { icon: "car", label: "Transfer", value: "Private, door to door" },
+        { icon: "tag", label: "Fare", value: "Starting from 3,000 SAR", emphasis: true },
+        { icon: "plane", label: "Airports", value: "RUH to DXB, DWC, SHJ or AUH" },
+      ],
+      note: "About 10–11 hours of driving; border time varies with the day and hour.",
+      link: { href: "/distance/riyadh-to-dubai", label: "Riyadh to Dubai distance by road" },
+    },
+    prices: {
+      heading: "Riyadh to Dubai Taxi Fare: GMC Yukon & Chevrolet Tahoe",
+      intro: "Two premium SUVs, one price per car: **starting from 3,000 SAR** one way, whichever you choose.",
+      currency: "SAR",
+      basis: "starting",
+      confirmedOn: "28 November 2026",
+      groups: [
+        {
+          heading: "Premium SUV · from 3,000 SAR",
+          vehicles: [
+            r2bVehicle("gmc-yukon", "GMC Yukon", "Premium SUV", "1–6", "6", 3000, "GMC Yukon, car with driver from Riyadh to Dubai"),
+            r2bVehicle("chevrolet-tahoe", "Chevrolet Tahoe", "Premium SUV", "1–5", "4", 3000, "Chevrolet Tahoe for a Riyadh to Dubai taxi, RUH to DXB"),
+          ],
+        },
+      ],
+      privateVsShared: {
+        title: "Per car, not per person",
+        body: "Six travellers in a GMC Yukon pay the same fare as one. Shared-seat services charge each passenger.",
+      },
+      note: "Prices may vary by date, vehicle and availability. Your final fare is confirmed before you book. For larger groups, two cars travel together.",
+    },
+    timeline: {
+      heading: "Your Journey from Riyadh to Dubai",
+      intro: "One car and one driver for a full day on the road, from your door in Riyadh to your address in Dubai.",
+      steps: [
+        { icon: "mapPin", title: "Pickup in Riyadh", body: "From your home, hotel or office in Olaya, KAFD or the Diplomatic Quarter, or at King Khalid Airport (RUH)." },
+        { icon: "route", title: "Route 10 via Haradh", body: "About 440 km south-east across the desert to the UAE border." },
+        { icon: "coffee", title: "Rest and prayer stops", body: "At least two breaks on the way, at times that suit you." },
+        { icon: "flag", title: "Al Batha: Saudi exit", body: "Passport and vehicle checks on the Saudi side. You stay in the same car." },
+        { icon: "fileCheck", title: "Al Ghuwaifat: UAE entry", body: "UAE immigration and customs, then onto the E11 highway." },
+        { icon: "building", title: "Along the E11 past Abu Dhabi", body: "About 450 km up the coast from the border to Dubai." },
+        { icon: "home", title: "Drop-off in Dubai", body: "Downtown, Dubai Marina, Business Bay, Palm Jumeirah, or DXB and DWC airports." },
+      ],
+      image: {
+        todo: "1600×900 photo: SUV on the E11 or the desert highway towards Dubai (owner to supply)",
+        alt: "Private car on the highway from Riyadh to Dubai",
+        width: 1600,
+        height: 900,
+      },
+    },
+    crossing: {
+      heading: "Crossing the Al Batha / Ghuwaifat Border",
+      intro: "The main road border between Saudi Arabia and the UAE, about 440 km from Riyadh. You stay in the same car through both posts.",
+      driverHeading: "What your driver handles",
+      driver: [
+        "The car's registration, insurance and border papers",
+        "The right lanes at Al Batha and Al Ghuwaifat",
+        "Keeping you and your luggage in one car, door to door",
+      ],
+      passengerHeading: "What you need",
+      passenger: [
+        "A passport valid for at least 6 months",
+        "A UAE visa, or visa on arrival if your nationality qualifies",
+        "GCC citizens: your national ID card",
+        "Saudi residents: a valid Iqama and an exit and re-entry visa",
+      ],
+      callout: "Entry rules change and depend on your nationality. Please verify with official sources before you travel.",
+      outro: "See every Saudi land border we cross on our [border crossings](/border-crossing) page.",
+      links: [
+        { href: "/border-crossing#al-batha-ghuwaifat", label: "Al Batha border details" },
+        { href: "/saudi-arabia-to-uae-taxi-service", label: "Saudi Arabia to UAE taxi" },
+      ],
+    },
+    included: {
+      heading: "Included in Every Riyadh to Dubai Taxi",
+      items: [
+        { icon: "car", title: "Private vehicle", body: "A GMC Yukon or Chevrolet Tahoe, only for you." },
+        { icon: "shieldCheck", title: "Licensed driver", body: "Experienced on the long road to the UAE." },
+        { icon: "home", title: "Door to door", body: "From your address in Riyadh to your address in Dubai." },
+        { icon: "luggage", title: "Help with luggage", body: "Your driver loads and unloads your bags." },
+        { icon: "coffee", title: "Rest stops", body: "Breaks for food and prayer on the way." },
+        { icon: "headset", title: "24/7 WhatsApp support", body: "Message us any time, before or during the trip." },
+        { icon: "creditCard", title: "Flexible payment", body: "Cash to the driver, bank transfer or a payment link." },
+        { icon: "receipt", title: "Invoice issued", body: "For every booking, personal or business." },
+      ],
+    },
+    hotelTabs: {
+      eyebrow: "Where to stay",
+      heading: "Top Hotels in Dubai, Sharjah and Abu Dhabi",
+      intro: "Going straight to your hotel? Tap a hotel to send its name on WhatsApp with your booking.",
+      tabs: [
+        {
+          id: "dubai", label: "Top Hotels in Dubai", city: "Dubai",
+          hotels: [
+            { name: "Atlantis The Palm", area: "Palm Jumeirah", type: "Family resort", image: hotelSlot("Atlantis The Palm", "Palm Jumeirah", "Dubai") },
+            { name: "Atlantis The Royal", area: "Palm Jumeirah", type: "Luxury", image: hotelSlot("Atlantis The Royal", "Palm Jumeirah", "Dubai") },
+            { name: "Address Downtown", area: "Downtown Dubai", type: "Luxury", image: hotelSlot("Address Downtown", "Downtown Dubai", "Dubai") },
+            { name: "JW Marriott Marquis Dubai", area: "Business Bay", type: "Business", image: hotelSlot("JW Marriott Marquis Dubai", "Business Bay", "Dubai") },
+            { name: "Jumeirah Beach Hotel", area: "Umm Suqeim", type: "Family beach", image: hotelSlot("Jumeirah Beach Hotel", "Umm Suqeim", "Dubai") },
+            { name: "Rove Downtown", area: "Downtown Dubai", type: "Value", image: hotelSlot("Rove Downtown", "Downtown Dubai", "Dubai") },
+          ],
+        },
+        {
+          id: "sharjah", label: "Top Hotels in Sharjah", city: "Sharjah",
+          hotels: [
+            { name: "Sheraton Sharjah Beach Resort", area: "Al Muntazah", type: "Beach resort", image: hotelSlot("Sheraton Sharjah Beach Resort", "Al Muntazah", "Sharjah") },
+            { name: "Al Bait Sharjah", area: "Heart of Sharjah", type: "Heritage luxury", image: hotelSlot("Al Bait Sharjah", "Heart of Sharjah", "Sharjah") },
+            { name: "Hilton Sharjah", area: "Khalid Lagoon", type: "Business", image: hotelSlot("Hilton Sharjah", "Khalid Lagoon", "Sharjah") },
+            { name: "Centro Sharjah", area: "Near Sharjah Airport", type: "Value", image: hotelSlot("Centro Sharjah", "Near Sharjah Airport", "Sharjah") },
+            { name: "Radisson Blu Resort Sharjah", area: "Corniche", type: "Beach resort", image: hotelSlot("Radisson Blu Resort Sharjah", "Corniche", "Sharjah") },
+          ],
+        },
+        {
+          id: "abu-dhabi", label: "Top Hotels in Abu Dhabi", city: "Abu Dhabi",
+          hotels: [
+            { name: "Emirates Palace Mandarin Oriental", area: "Corniche West", type: "Luxury", image: hotelSlot("Emirates Palace Mandarin Oriental", "Corniche West", "Abu Dhabi") },
+            { name: "Jumeirah at Etihad Towers", area: "Corniche", type: "Luxury", image: hotelSlot("Jumeirah at Etihad Towers", "Corniche", "Abu Dhabi") },
+            { name: "Shangri-La Qaryat Al Beri", area: "Khor Al Maqta", type: "Resort", image: hotelSlot("Shangri-La Qaryat Al Beri", "Khor Al Maqta", "Abu Dhabi") },
+            { name: "W Abu Dhabi Yas Island", area: "Yas Island", type: "Lifestyle", image: hotelSlot("W Abu Dhabi Yas Island", "Yas Island", "Abu Dhabi") },
+            { name: "Rosewood Abu Dhabi", area: "Al Maryah Island", type: "Luxury", image: hotelSlot("Rosewood Abu Dhabi", "Al Maryah Island", "Abu Dhabi") },
+          ],
+        },
+      ],
+      note: "Hotel names are for directions only; we have no partnership with these hotels. Hotels sometimes close for renovation, so check yours is open for your dates.",
+    },
+    malls: {
+      heading: "Shop on Arrival: Drop-off at Top Malls",
+      intro: "Head straight to the shops after the drive. Tap a mall to book with that drop-off.",
+      cta: "route",
+      items: [
+        { icon: "shoppingBag", name: "The Dubai Mall", area: "Downtown Dubai", city: "Dubai", blurb: "Beside the Burj Khalifa and the Dubai Fountain." },
+        { icon: "shoppingBag", name: "Mall of the Emirates", area: "Al Barsha", city: "Dubai", blurb: "On Sheikh Zayed Road, home of Ski Dubai." },
+        { icon: "shoppingBag", name: "Dubai Festival City Mall", area: "Dubai Festival City", city: "Dubai", blurb: "On Dubai Creek, close to Dubai International Airport." },
+        { icon: "shoppingBag", name: "Ibn Battuta Mall", area: "Jebel Ali", city: "Dubai", blurb: "Themed courts, on the way into Dubai from Abu Dhabi." },
+        { icon: "shoppingBag", name: "City Centre Deira", area: "Deira", city: "Dubai", blurb: "A long-standing mall in the older heart of Dubai." },
+        { icon: "shoppingBag", name: "Yas Mall", area: "Yas Island", city: "Abu Dhabi", blurb: "Next to the Yas Island theme parks." },
+        { icon: "shoppingBag", name: "The Galleria Al Maryah Island", area: "Al Maryah Island", city: "Abu Dhabi", blurb: "Waterfront shopping in the financial district." },
+        { icon: "shoppingBag", name: "City Centre Sharjah", area: "Al Wahda Street", city: "Sharjah", blurb: "Sharjah's large family mall." },
+        { icon: "shoppingBag", name: "Sahara Centre", area: "Al Nahda", city: "Sharjah", blurb: "On the Dubai–Sharjah border." },
+      ],
+    },
+    dining: {
+      heading: "Where to Eat: Dining Areas in the UAE",
+      intro: "Restaurants change often, so here are the areas to head for. Tap one to be dropped there.",
+      cta: "dropOff",
+      items: [
+        { icon: "waves", name: "Dubai Marina Walk", area: "Dubai Marina", city: "Dubai", blurb: "Cafés and restaurants along the marina promenade." },
+        { icon: "waves", name: "JBR The Walk", area: "Jumeirah Beach Residence", city: "Dubai", blurb: "Beachfront dining and evening strolls." },
+        { icon: "utensils", name: "Downtown Dubai", area: "Burj Khalifa and the Dubai Fountain", city: "Dubai", blurb: "Restaurants with views of the fountain shows." },
+        { icon: "utensils", name: "City Walk", area: "Al Wasl", city: "Dubai", blurb: "Open-air streets of cafés and restaurants." },
+        { icon: "waves", name: "La Mer", area: "Jumeirah 1", city: "Dubai", blurb: "Relaxed beachside dining for families." },
+        { icon: "utensils", name: "Al Seef", area: "Dubai Creek, Bur Dubai", city: "Dubai", blurb: "Emirati food in restored creekside buildings." },
+        { icon: "waves", name: "Bluewaters", area: "Bluewaters Island", city: "Dubai", blurb: "An island promenade facing JBR." },
+        { icon: "waves", name: "Abu Dhabi Corniche", area: "Corniche", city: "Abu Dhabi", blurb: "Seafront cafés and family spots." },
+        { icon: "utensils", name: "Al Qasba", area: "Al Qasba canal", city: "Sharjah", blurb: "Canal-side restaurants and evening walks." },
+      ],
+    },
+    cities: {
+      heading: "UAE Cities We Cover from Riyadh",
+      intro: "Dubai is the most booked, but the same car can take you anywhere in the UAE.",
+      items: [
+        { name: "Dubai", blurb: "Downtown, Marina, Palm Jumeirah and both Dubai airports.", href: "/destinations/dubai", linkLabel: "Dubai private transfers" },
+        { name: "Abu Dhabi", blurb: "The capital, on the E11 before Dubai.", href: "/destinations/abu-dhabi", linkLabel: "Abu Dhabi transfers" },
+        { name: "Sharjah", blurb: "Next to Dubai, with its own airport (SHJ).", href: "/destinations/sharjah", linkLabel: "Sharjah transfers" },
+        { name: "Ras Al Khaimah", blurb: "Mountains and beaches in the far north.", href: "/destinations/ras-al-khaimah", linkLabel: "Ras Al Khaimah transfers" },
+        { name: "Ajman", blurb: "A beach town between Sharjah and Umm Al Quwain." },
+        { name: "Al Ain", blurb: "The garden city, inland from Abu Dhabi." },
+      ],
+    },
+    airport: {
+      heading: "Riyadh Airport (RUH) to Dubai, Sharjah or Abu Dhabi Airport",
+      intro: "Landing in Riyadh, or catching a flight in the UAE? We plan the drive around your flight.",
+      items: [
+        { icon: "plane", title: "Pickup at RUH", body: "Meet and greet at your terminal's arrivals exit, with your flight tracked." },
+        { icon: "plane", title: "Drop-off at DXB or DWC", body: "Dubai International or Al Maktoum. Arrive at least 3 hours before an international flight." },
+        { icon: "plane", title: "Sharjah (SHJ) or Abu Dhabi (AUH)", body: "Same car, another drop-off. Abu Dhabi airport is on the way, so the trip is shorter." },
+        { icon: "clock", title: "Plan the timing", body: "For an evening flight, leave Riyadh at dawn. For a morning flight, travel the day before." },
+      ],
+      links: "Arriving by air? See our [Riyadh Airport taxi](/riyadh-airport-taxi-service). Coming back? Book a [taxi from Dubai to Riyadh](/dubai-to-riyadh-taxi-service).",
+      whatsappMessage: "Hi, I want to book Riyadh airport (RUH) to Dubai. Flight number:",
+      ctaLabel: "Book RUH to DXB on WhatsApp",
+    },
+    howToBook: {
+      heading: "Booking Your Riyadh to Dubai Transfer",
+      intro: "Five steps from your first message to your Dubai drop-off.",
+      animated: true,
+      steps: [
+        { icon: "messageCircle", title: "Send your route", body: "On WhatsApp or the form: pickup, drop-off, date and passengers." },
+        { icon: "tag", title: "Get your fare", body: "We confirm the price per car before anything is booked." },
+        { icon: "badgeCheck", title: "Confirm and get driver details", body: "Your driver's name and contact arrive before the trip." },
+        { icon: "car", title: "Pickup in Riyadh", body: "Your driver meets you at your door or at RUH arrivals." },
+        { icon: "home", title: "Arrive in Dubai", body: "Drop-off at your hotel, home or airport in the UAE." },
+      ],
+    },
+    returnTrip: { text: "Travelling the other way? We drive Dubai to Riyadh too.", href: "/dubai-to-riyadh-taxi-service", label: "Dubai to Riyadh taxi" },
+    order: [
+      "highlights", "prices", "timeline", "crossing", "included", "hotelTabs", "malls", "dining",
+      "cities", "airport", "howToBook", "faq", "returnRoutes", "finalCta",
+    ],
+    finalCta: {
+      heading: "Book Your Riyadh to Dubai Taxi",
+      body: "Starting from 3,000 SAR per car, door to door via the Al Batha border. Message us on WhatsApp or book online, 24/7.",
+    },
+    popularRoutes: {
+      heading: "More Routes Between Saudi Arabia and the Gulf",
+      items: [
+        { href: "/dubai-to-riyadh-taxi-service", from: "Dubai", to: "Riyadh", tag: "Return trip" },
+        { href: "/dammam-to-dubai-taxi-service", from: "Dammam", to: "Dubai", tag: "UAE" },
+        { href: "/dammam-to-abu-dhabi-taxi-service", from: "Dammam", to: "Abu Dhabi", tag: "UAE" },
+        { href: "/saudi-arabia-to-uae-taxi-service", from: "Saudi Arabia", to: "UAE", tag: "UAE" },
+        { href: "/riyadh-to-bahrain-taxi-service", from: "Riyadh", to: "Bahrain", tag: "Bahrain" },
+        { href: "/riyadh-to-qatar-taxi-service", from: "Riyadh", to: "Doha", tag: "Qatar" },
+        { href: "/riyadh-to-kuwait-taxi-service", from: "Riyadh", to: "Kuwait", tag: "Kuwait" },
+      ],
+      servicesHeading: "Also useful",
+      services: [
+        { href: "/riyadh-airport-taxi-service", label: "Riyadh Airport Taxi" },
+        { href: "/border-crossing", label: "All Border Crossings" },
+        { href: "/services/riyadh", label: "Riyadh Taxi Service" },
+      ],
+    },
+  },
 };
 
 /* ── 18. Dubai → Riyadh ─────────────────────────────────────── */

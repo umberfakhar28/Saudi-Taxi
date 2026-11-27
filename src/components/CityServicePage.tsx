@@ -651,7 +651,7 @@ export default function CityServicePage({ data }: { data: CityData }) {
                   <div className="divider" style={{ margin: "var(--space-4) 0" }} />
                   <p style={{ color: "var(--accent)", fontWeight: 700 }}>⏱ {r.time}</p>
                   <Link href={r.href ?? bookingHref({ from: r.from, to: r.to })} className={`btn btn-primary ${styles.routeCta}`}>
-                    Book Your Ride
+                    Book Your Ride<span className="sr-only">: {r.from} to {r.to} taxi</span>
                   </Link>
                 </div>
               ))}

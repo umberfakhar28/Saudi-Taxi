@@ -15,7 +15,9 @@ export type LandingIcon =
     | "shieldCheck" | "home" | "luggage" | "fuel" | "messageCircle" | "users"
     | "briefcase" | "plane" | "fileCheck" | "badgeCheck" | "calendarCheck"
     | "navigation" | "headset" | "creditCard" | "banknote" | "mail" | "receipt"
-    | "building" | "languages" | "anchor" | "flag";
+    | "building" | "languages" | "anchor" | "flag"
+    // Riyadh to Dubai (28 Nov 2026): malls, dining areas, hotels.
+    | "shoppingBag" | "utensils" | "waves" | "bed";
 
 /** The sections after the hero and the form, in the order a route lists
  *  them. Routes without `order` keep the original sequence (DEFAULT_ORDER
@@ -27,7 +29,22 @@ export type LandingSection =
     | "destinations" | "hotels" | "nearby" | "faq" | "returnRoutes" | "finalCta"
     // Phase A route pages (docs/seo/routes/new-routes-plan.md): section types
     // that let each page have its own structure, not one fixed skeleton.
-    | "pickupAreas" | "compare" | "timingGuide" | "checklist" | "ideas" | "crossLinks" | "fares";
+    | "pickupAreas" | "compare" | "timingGuide" | "checklist" | "ideas" | "crossLinks" | "fares"
+    // Riyadh to Dubai redesign (28 Nov 2026).
+    | "hotelTabs" | "malls" | "dining" | "cities";
+
+/** Cards for places at the destination (malls, dining areas), each with a
+ *  WhatsApp button naming the place. Names, area and one line only: no
+ *  photos, prices, ratings or partnership claims. */
+export interface LandingPlaceCards {
+    eyebrow?: string;
+    heading: string;
+    intro?: string;
+    /** "route": button "Riyadh to {name}". "dropOff": "Drop me at {name}". */
+    cta: "route" | "dropOff";
+    items: { icon: LandingIcon; name: string; area: string; city: string; blurb: string }[];
+    note?: string;
+}
 
 /** A real image, or a sized slot waiting for one. A slot renders as a
  *  styled placeholder with a fixed aspect ratio, so adding the photo later
@@ -172,6 +189,9 @@ export interface RouteLanding {
     };
     howToBook?: {
         heading: string;
+        intro?: string;
+        /** A car travels a dotted line along the steps as they scroll in. */
+        animated?: boolean;
         steps: { icon: LandingIcon; title: string; body: string }[];
     };
     nearby?: {
@@ -227,6 +247,30 @@ export interface RouteLanding {
         note: string;
     };
     finalCta?: { heading: string; body: string };
+    /** Hotels in tabs, one tab per city. Each card has an image slot (a
+     *  placeholder until the owner sends a photo) and a WhatsApp button. */
+    hotelTabs?: {
+        eyebrow?: string;
+        heading: string;
+        intro?: string;
+        tabs: {
+            id: string;
+            label: string;
+            city: string;
+            hotels: { name: string; area: string; type: string; image: LandingImage }[];
+        }[];
+        note: string;
+    };
+    malls?: LandingPlaceCards;
+    dining?: LandingPlaceCards;
+    /** Cities at the destination: linked when we have a page, otherwise a
+     *  WhatsApp button "{origin} to {city}". */
+    cities?: {
+        eyebrow?: string;
+        heading: string;
+        intro?: string;
+        items: { name: string; blurb: string; href?: string; linkLabel?: string }[];
+    };
     /** Offers for the Service schema when they differ from the vehicle
      *  cards (e.g. one car, two drop-off fares). Omit for no Offer. */
     schemaOffers?: { name: string; price: number }[];

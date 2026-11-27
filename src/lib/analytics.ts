@@ -155,8 +155,15 @@ const BUTTON_LOCATIONS: Record<string, string> = {
   "blog-hero": "hero",
   "blog-inline": "blog_inline",
   "blog-final": "blog_final",
+  // Riyadh to Dubai sections (28 Nov 2026). hotel-card is above.
+  "mall-card": "mall_card",
+  "dining-card": "dining_card",
+  "city-card": "city_card",
+  "airport-block": "airport",
+  faq: "faq",
   "footer-social": "footer",
   "footer-contact": "footer",
+  "footer-card": "footer",
   "unlabelled-footer": "footer",
 };
 

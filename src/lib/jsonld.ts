@@ -126,6 +126,7 @@ export function serviceSchema({
   offers,
   image,
   airportsServed,
+  startingPrice,
 }: {
   name: string;
   description: string;
@@ -136,6 +137,9 @@ export function serviceSchema({
   /** One Offer per vehicle with a confirmed fare. Must be the same figures
    * the page shows; unpriced vehicles are left out, not given a guess. */
   offers?: { name: string; price: number; priceCurrency: string }[];
+  /** The fares are "starting from" figures: each Offer then also carries a
+   * PriceSpecification with that figure as its minPrice. */
+  startingPrice?: boolean;
   /** Root-relative path of the page's main image. */
   image?: string;
 }) {
@@ -146,6 +150,9 @@ export function serviceSchema({
         name: o.name,
         price: String(o.price),
         priceCurrency: o.priceCurrency,
+        ...(startingPrice && {
+          priceSpecification: { "@type": "PriceSpecification", minPrice: String(o.price), priceCurrency: o.priceCurrency },
+        }),
         url: `${BASE_URL}${url}`,
         availability: "https://schema.org/InStock",
       })),

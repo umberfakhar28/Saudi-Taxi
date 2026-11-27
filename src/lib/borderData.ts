@@ -246,12 +246,12 @@ export const saudiToUae: BorderData = {
     { href: "/services/dammam", label: "Dammam" },
   ],
   routeLinks: [
-    { href: "/riyadh-to-dubai-taxi-service", label: "Riyadh → Dubai" },
-    { href: "/dubai-to-riyadh-taxi-service", label: "Dubai → Riyadh" },
-    { href: "/dammam-to-dubai-taxi-service", label: "Dammam → Dubai" },
-    { href: "/dubai-to-dammam-taxi-service", label: "Dubai → Dammam" },
-    { href: "/dammam-to-abu-dhabi-taxi-service", label: "Dammam → Abu Dhabi" },
-    { href: "/abu-dhabi-to-dammam-taxi-service", label: "Abu Dhabi → Dammam" },
+    { href: "/riyadh-to-dubai-taxi-service", label: "Riyadh to Dubai taxi" },
+    { href: "/dubai-to-riyadh-taxi-service", label: "Dubai to Riyadh taxi" },
+    { href: "/dammam-to-dubai-taxi-service", label: "Dammam to Dubai taxi" },
+    { href: "/dubai-to-dammam-taxi-service", label: "Dubai to Dammam taxi" },
+    { href: "/dammam-to-abu-dhabi-taxi-service", label: "Dammam to Abu Dhabi taxi" },
+    { href: "/abu-dhabi-to-dammam-taxi-service", label: "Abu Dhabi to Dammam taxi" },
   ],
   hotelLink: { href: "/hotel-transfers", label: "Hotel Transfers" },
   specificHotelLinks: [

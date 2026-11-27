@@ -67,6 +67,10 @@ const ALL_URLS = [
   `${BASE_URL}/guides/bahrain-saudi-commuter-guide`,
   `${BASE_URL}/guides/king-khalid-airport`,
   `${BASE_URL}/guides/king-abdulaziz-airport`,
+  // Riyadh to Dubai redesign (28 Nov 2026) and the pages whose links changed with it.
+  `${BASE_URL}/riyadh-to-dubai-taxi-service`,
+  `${BASE_URL}/distance/riyadh-to-dubai`,
+  `${BASE_URL}/saudi-arabia-to-uae-taxi-service`,
   // City tours
   `${BASE_URL}/jeddah-city-tour-services-in-saudi-arabia`,
   `${BASE_URL}/jeddah-to-makkah-taxi-service`,
