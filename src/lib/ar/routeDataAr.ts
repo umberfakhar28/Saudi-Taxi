@@ -391,7 +391,7 @@ export const riyadhToKuwaitAr: RouteData = {
             ],
             privateVsShared: {
                 title: "السعر للسيارة وليس للمقعد",
-                body: "تدفع ثمن السيارة كاملة. عائلة من أربعة أشخاص في سيارة تبدأ من 230 دينار كويتي تدفع نحو 58 ديناراً للشخص.",
+                body: "تدفع ثمن السيارة كاملة.",
             },
             fareFactors: {
                 heading: "ما الذي يؤثر على السعر",

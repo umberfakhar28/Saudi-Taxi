@@ -16,7 +16,7 @@ export interface HomeFaq {
 export const homeFaqs: HomeFaq[] = [
   {
     question: "How much is a taxi from Jeddah Airport to Makkah?",
-    answer: "**From 150 SAR**, a fixed all-inclusive fare with **no hidden fees** or surge pricing.",
+    answer: "A **fixed all-inclusive fare**, confirmed before you book, with **no hidden fees** or surge pricing.",
   },
   {
     question: "Do you drive to Bahrain, Qatar, the UAE and Kuwait?",
@@ -51,7 +51,7 @@ export const homeFaqs: HomeFaq[] = [
 export const homeFaqsAr: HomeFaq[] = [
   {
     question: "كم تكلفة التاكسي من مطار جدة إلى مكة؟",
-    answer: "**يبدأ من 150 ريال** بسعر ثابت شامل **بدون رسوم خفية** أو زيادة في السعر.",
+    answer: "**سعر ثابت شامل** نؤكده قبل الحجز، **بدون رسوم خفية** أو زيادة في السعر.",
   },
   {
     question: "هل توصلون إلى البحرين وقطر والإمارات والكويت؟",

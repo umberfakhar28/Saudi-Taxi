@@ -3056,7 +3056,7 @@ export const riyadhToKuwait: RouteData = {
       ],
       privateVsShared: {
         title: "Priced per car, not per seat",
-        body: "The fare is for the whole vehicle. A family of four in one car starting from 230 KWD pays about 58 KWD each.",
+        body: "The fare is for the whole vehicle.",
       },
       fareFactors: {
         heading: "What affects the fare",
