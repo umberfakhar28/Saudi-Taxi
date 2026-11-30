@@ -3,7 +3,6 @@ import SocialProof from "@/components/SocialProof";
 import TrendingDestinations from "@/components/TrendingDestinations";
 import Features from "@/components/Features";
 import FAQSection from "@/components/FAQSection";
-import FlightDisruptionBanner from "@/components/FlightDisruptionBanner";
 import VehiclesSection from "@/components/VehiclesSection";
 import ServicesSection from "@/components/ServicesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -62,15 +61,9 @@ export default function Home() {
     <main className={styles.homepage}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(homeSchemas) }} />
       {/* ═══════════════════════════════════════════════════════════════════
-          HERO — Balance: 2-col asymmetric layout
+          HERO — navy band, H1, booking form, Riyadh flight notice
           ═══════════════════════════════════════════════════════════════════ */}
       <Hero />
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          FLIGHT DISRUPTION — entry point for travellers whose Riyadh flight
-          has fallen through, routing to /riyadh-alternative-airports.
-          ═══════════════════════════════════════════════════════════════════ */}
-      <FlightDisruptionBanner />
 
       {/* ═══════════════════════════════════════════════════════════════════
           TRENDING DESTINATIONS — Popular Gulf cities

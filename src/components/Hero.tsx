@@ -1,92 +1,57 @@
-'use client';
-
 import Link from '@/components/IntentLink';
-import { ShieldIcon, WhatsAppIcon } from './Icons';
+import { CircleCheck, ShieldCheck } from 'lucide-react';
 import HeroSearchBar from './HeroSearchBar';
-import HeroImageSlider from './HeroImageSlider';
-import { waLink } from '@/lib/contact';
-import { HERO_SLIDES } from '@/lib/heroSliderConfig';
+import FlightDisruptionBanner from './FlightDisruptionBanner';
 import styles from './Hero.module.css';
 
-const Hero = () => {
+/**
+ * Homepage hero (redesign, 30 Nov 2026). A plain navy band with a faint dot
+ * pattern instead of the old photo slider: the H1 is the first thing to
+ * paint, and there is no image to wait for.
+ *
+ * Order: badge, H1, one-line subheading, then the booking form with the
+ * free-cancellation chip beside its tabs (policy confirmed by the owner on
+ * 30 Nov, see /terms-conditions §2), then the Riyadh flight notice.
+ * The old Book Now / WhatsApp buttons are gone: the form sits right below,
+ * and the form's own "Instant quote on WhatsApp" link is the one WhatsApp
+ * link left in the hero.
+ *
+ * The navbar floats over the top of this band on "/" (PublicLayout), so the
+ * band starts with room for it.
+ */
+export default function Hero() {
     return (
-        <>
-            <section className={styles.hero}>
-                {/* Fills exactly one viewport (see .hero) — the navbar/topbar float
-                    over this as a transparent overlay (PublicLayout passes
-                    `transparent` on "/") instead of sitting above it, so the photo
-                    starts at the very top of the page. */}
-                <div className={styles.photoFrame}>
-                    {/* Crossfading background slider (Saudi Arabia, then the wider
-                        Gulf/GCC) — see src/lib/heroSliderConfig.ts for the slide
-                        list and HeroImageSlider.tsx for the autoplay/crossfade/dots
-                        mechanics. The badge/H1/paragraph/CTAs below never change
-                        with the slide. */}
-                    <HeroImageSlider slides={HERO_SLIDES} imageClassName={styles.heroImage} />
-                    {/* Dark scrim over the photo so white headline text stays AA-compliant
-                        at every point in the image, not just wherever it happens to be
-                        dark already — same pattern as AirportPage.tsx's hero. Shared
-                        across every slide (not per-slide) so the overlay treatment reads
-                        as one consistent premium look rather than shifting per photo. */}
-                    <div className={styles.heroScrim} />
+        <section className={styles.hero}>
+            <div className={styles.pattern} aria-hidden="true" />
+            <div className={`container ${styles.inner}`}>
+                <div className={styles.content}>
+                    <p className={styles.badge}>
+                        <ShieldCheck size={15} strokeWidth={2} aria-hidden="true" className={styles.badgeIcon} />
+                        Trusted private transfers across Saudi Arabia &amp; the GCC
+                    </p>
 
-                    {/* Headline, subtitle, and the two primary CTAs — the search bar
-                        lives in its own section below so the hero photo stays fully
-                        visible instead of the bar sitting on top of it. Wrapped in the
-                        same global .container the navbar's logo uses (not a hardcoded
-                        left offset), so they share one horizontal alignment edge at
-                        every viewport width. */}
-                    <div className={styles.contentOuter}>
-                        <div className="container">
-                            <div className={styles.content}>
-                                <div className={styles.badge}>
-                                    <ShieldIcon size={14} className={styles.badgeIcon} />
-                                    Most Reliable Ride in Saudi Arabia
-                                </div>
+                    <h1 className={styles.title}>
+                        Book a Private Taxi with Driver <em>in Saudi Arabia</em>, Online
+                    </h1>
 
-                                <h1 className={styles.title}>
-                                    Book Taxi Service Online <br />
-                                    <em> in Saudi Arabia </em>
-                                </h1>
-
-                                <p className={styles.subtitle}>
-                                    Airport transfers, intercity travel, Umrah &amp; Hajj transport —
-                                    across all of Saudi Arabia. Professional chauffeurs, fixed rates,
-                                    zero hidden fees. Available 24/7.
-                                </p>
-
-                                {/* Book Now leads — it's the primary conversion action;
-                                    WhatsApp follows as the secondary green CTA. */}
-                                <div className={styles.ctaRow}>
-                                    <Link href="/book-online" className="btn btn-primary btn-lg">
-                                        Book Now
-                                    </Link>
-                                    <a
-                                        href={waLink("Hi, I'd like to book a ride.")}
-                                        data-wa-cta="hero"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="btn btn-whatsapp btn-lg"
-                                    >
-                                        <WhatsAppIcon size={18} /> WhatsApp
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <p className={styles.subtitle}>
+                        Airport transfers, intercity and cross-border trips to Bahrain, Qatar,
+                        the UAE and Kuwait, and Umrah transport with professional chauffeurs.
+                        Fixed fares, 24/7.
+                    </p>
                 </div>
-            </section>
 
-            {/* Multi-mode search bar (Transfers / Hourly Driver / Day Trips), in
-                its own section directly below the hero photo — see the Homepage
-                Hero + Multi-Mode Search addendum, §1/§2.5. */}
-            <section className={styles.searchSection}>
-                <div className={styles.searchWrap}>
-                    <HeroSearchBar />
-                </div>
-            </section>
-        </>
+                <HeroSearchBar
+                    aside={
+                        <Link href="/terms-conditions" className={styles.chip}>
+                            <CircleCheck size={16} strokeWidth={2} aria-hidden="true" />
+                            Free cancellation up to 24 hours before pickup
+                        </Link>
+                    }
+                />
+
+                <FlightDisruptionBanner />
+            </div>
+        </section>
     );
-};
-
-export default Hero;
+}

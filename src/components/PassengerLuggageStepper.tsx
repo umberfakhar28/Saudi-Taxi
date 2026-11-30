@@ -12,6 +12,9 @@ interface PassengerLuggageStepperProps {
     passengers: number;
     luggage: number;
     onChange: (next: { passengers: number; luggage: number }) => void;
+    /** Optional icons (the homepage passes Lucide Users / Luggage). Callers
+     * that pass nothing keep the original icons and no label icon. */
+    icons?: { label?: React.ReactNode; passengers?: React.ReactNode; luggage?: React.ReactNode };
 }
 
 /**
@@ -20,9 +23,11 @@ interface PassengerLuggageStepperProps {
  * steppers. The van hint is informational only (aria-live, not a blocking
  * error) since a van is a suggestion, not a requirement.
  */
-export default function PassengerLuggageStepper({ passengers, luggage, onChange }: PassengerLuggageStepperProps) {
+export default function PassengerLuggageStepper({ passengers, luggage, onChange, icons }: PassengerLuggageStepperProps) {
     const [open, setOpen] = useState(false);
     const baseId = useId();
+    const paxIcon = icons?.passengers ?? <UserIcon size={14} />;
+    const bagIcon = icons?.luggage ?? <PackageIcon size={14} />;
 
     const showVanHint = passengers > VAN_HINT_THRESHOLD_PASSENGERS || luggage > VAN_HINT_THRESHOLD_LUGGAGE;
 
@@ -60,7 +65,7 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange 
 
     return (
         <div className={styles.wrap}>
-            <span className={styles.label}>Passengers &amp; Luggage</span>
+            <span className={styles.label}>{icons?.label}Passengers &amp; Luggage</span>
             <button
                 type="button"
                 className={styles.trigger}
@@ -69,8 +74,8 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange 
                 onClick={() => setOpen((o) => !o)}
             >
                 <span className={styles.triggerCounts}>
-                    <UserIcon size={14} /> {passengers}
-                    <PackageIcon size={14} /> {luggage}
+                    {paxIcon} {passengers}
+                    {bagIcon} {luggage}
                 </span>
                 <ChevronDownIcon size={14} className={open ? styles.arrowOpen : undefined} />
             </button>
@@ -78,7 +83,7 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange 
                 <div id={`${baseId}-panel`} className={styles.panel} role="group" aria-label="Passengers and luggage">
                     <Stepper
                         label="Passengers"
-                        icon={<UserIcon size={14} />}
+                        icon={paxIcon}
                         value={passengers}
                         max={MAX_PASSENGERS}
                         onDec={() => onChange({ passengers: Math.max(1, passengers - 1), luggage })}
@@ -87,7 +92,7 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange 
                     />
                     <Stepper
                         label="Luggage"
-                        icon={<PackageIcon size={14} />}
+                        icon={bagIcon}
                         value={luggage}
                         max={MAX_LUGGAGE}
                         onDec={() => onChange({ passengers, luggage: Math.max(0, luggage - 1) })}

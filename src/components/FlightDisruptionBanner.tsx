@@ -1,10 +1,11 @@
 import Link from '@/components/IntentLink';
-import { PlaneIcon, ArrowRightIcon } from './Icons';
+import { ArrowRight, PlaneTakeoff } from 'lucide-react';
 import styles from './FlightDisruptionBanner.module.css';
 
 /**
- * Homepage callout for travellers whose Riyadh flight has fallen through —
- * sits directly under the hero (src/app/page.tsx), above TrendingDestinations.
+ * Homepage callout for travellers whose Riyadh flight has fallen through.
+ * Since the 30 Nov 2026 redesign it sits inside the navy hero, under the
+ * booking form (Hero.tsx), as a slim bar.
  *
  * Why it exists: regional disruption has driven a step change in demand for
  * overland runs to alternative airports (see docs/seo-action-plan-2026-10.md
@@ -29,28 +30,23 @@ import styles from './FlightDisruptionBanner.module.css';
  */
 export default function FlightDisruptionBanner() {
     return (
-        <section className={styles.wrap} aria-labelledby="flight-disruption-heading">
-            <div className="container">
-                <div className={styles.banner}>
-                    <PlaneIcon size={22} className={styles.icon} />
+        <aside className={styles.banner} aria-labelledby="flight-disruption-heading">
+            <span className={styles.iconWrap} aria-hidden="true">
+                <PlaneTakeoff size={18} strokeWidth={2} />
+            </span>
 
-                    <p className={styles.copy}>
-                        <strong id="flight-disruption-heading" className={styles.lead}>
-                            Riyadh flight cancelled?
-                        </strong>{' '}
-                        We drive you from Riyadh to Dammam, Bahrain, Doha or Dubai airport.
-                        Fixed fares, one car for your group.
-                    </p>
+            <p className={styles.copy}>
+                <strong id="flight-disruption-heading" className={styles.lead}>
+                    Riyadh flight cancelled?
+                </strong>{' '}
+                We drive you from Riyadh to Dammam, Bahrain, Doha or Dubai airport.
+                Fixed fares, one car for your group.
+            </p>
 
-                    <Link
-                        href="/riyadh-alternative-airports"
-                        className={`btn btn-outline-gold btn-sm ${styles.cta}`}
-                    >
-                        Compare airports
-                        <ArrowRightIcon size={15} />
-                    </Link>
-                </div>
-            </div>
-        </section>
+            <Link href="/riyadh-alternative-airports" className={styles.cta}>
+                Compare airports
+                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" className={styles.arrow} />
+            </Link>
+        </aside>
     );
 }

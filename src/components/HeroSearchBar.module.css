@@ -1,15 +1,12 @@
-/* Multi-mode search bar — Homepage Hero + Multi-Mode Search addendum.
-   Own visual language (v6 tokens: navy/gold accent + --accent-green for the
-   WhatsApp path, our radius/shadow/spacing scale) — not a rebuild of any
-   reference site's tab/pill/icon treatment. Logical properties throughout
-   so RTL mirrors for free; the one physical-direction exception (the tab
-   indicator's translateX) is flipped in JS — see HeroSearchBar.tsx. */
+/* Homepage booking form (redesign 30 Nov 2026). Sits on the navy hero.
+   Desktop: one white capsule. Tablet: the capsule wraps to two rows.
+   Phones: a stacked rounded card. Logical properties throughout, so RTL
+   mirrors for free (the tab indicator's translateX is flipped in JS). */
 
 .wrap {
     position: relative;
     z-index: 10;
     width: 100%;
-    max-width: 1120px;
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
@@ -27,24 +24,31 @@
     border: 0;
 }
 
-/* ---- Tab control ---- */
+/* Mirror arrows in Arabic. */
+:global([dir="rtl"]) .flipRtl {
+    transform: scaleX(-1);
+}
+
+/* ---- Tabs row: tabs at the start, the hero's trust chip at the end ---- */
+.tabRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+}
+
 .tablist {
     position: relative;
     display: inline-flex;
-    align-self: center;
-    /* Hero's background is light (see Hero.module.css), not the dark navy
-       the reference screenshot used — a translucent-white pill with
-       translucent-white text was designed for a dark hero and was nearly
-       invisible here. Subtle gray pill + dark muted text instead. */
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: var(--radius-full);
     padding: 4px;
     gap: 2px;
 }
 
-/* Flat gold, no gradient — this pill is an active-state indicator, one of
-   gold's allowed roles (and exactly one is ever visible at a time). */
+/* Flat gold active pill (one visible at a time). */
 .tabIndicator {
     position: absolute;
     inset-block: 4px;
@@ -52,24 +56,26 @@
     width: calc((100% - 8px) / 3);
     background: var(--gold);
     border-radius: var(--radius-full);
-    box-shadow: 0 4px 16px rgba(8, 24, 39, 0.25);
     transition: transform var(--ease-base);
 }
 
 .tab {
     position: relative;
     z-index: 1;
+    flex: 1 1 0;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
-    padding: 10px 20px;
+    min-height: 40px;
+    padding: 8px 18px;
     background: none;
     border: none;
     border-radius: var(--radius-full);
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 700;
-    color: var(--text-muted);
+    color: var(--on-dark-muted, rgba(245, 242, 234, 0.78));
     white-space: nowrap;
     cursor: pointer;
     transition: color var(--ease-fast);
@@ -80,32 +86,23 @@
 }
 
 .tab:hover {
-    color: var(--text-primary);
+    color: var(--on-dark, #F5F2EA);
 }
 
-.tabActive {
-    color: var(--navy);
-}
-
+.tabActive,
 .tabActive:hover {
     color: var(--navy);
 }
 
-.tab:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-/* ---- Bar ---- */
+/* ---- The capsule ---- */
 .bar {
     display: flex;
-    align-items: stretch;
-    background: var(--surface-1);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xl);
-    padding: var(--space-2);
-    gap: 0;
+    align-items: center;
+    background: var(--white, #fff);
+    border-radius: var(--radius-full);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    padding: 8px;
+    padding-inline-start: 12px;
 }
 
 .field {
@@ -115,11 +112,19 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: var(--space-2) var(--space-5);
+    padding: 6px var(--space-5);
     border-inline-end: 1px solid var(--line);
 }
 
-.field:last-of-type {
+/* Departure holds a date and a time side by side, so it gets more room. */
+@media (min-width: 1024px) {
+    .bar > .field:nth-child(3) {
+        flex-grow: 1.35;
+    }
+}
+
+/* The field before the button has no divider. */
+.field:has(+ .submit) {
     border-inline-end: none;
 }
 
@@ -135,41 +140,43 @@
     white-space: nowrap;
 }
 
-.fieldLabel svg {
-    color: var(--navy);
+/* One icon colour inside the capsule, including the shared autocomplete
+   and passenger controls. */
+.field svg {
+    color: var(--gold);
     flex-shrink: 0;
 }
 
-/* Marks a field the customer may leave blank. Deliberately quieter than the
-   label it follows — it should read as permission, not as another demand. */
-.optionalHint {
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0;
-    opacity: 0.75;
-}
-
-.select {
+.select,
+.textInput,
+.dateInput,
+.timeInput {
     border: none;
     background: transparent;
     padding: 0;
     outline: none;
-    width: 100%;
     min-width: 0;
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--text-primary);
+}
+
+.select,
+.textInput {
+    width: 100%;
+}
+
+.select {
     cursor: pointer;
 }
 
-.select::placeholder {
+.select::placeholder,
+.textInput::placeholder {
     color: var(--text-muted);
     font-weight: 500;
 }
 
-/* "Choose from list instead" — reverts the Day Trip field's custom-text
-   entry back to the dropdown. */
 .backToListBtn {
     align-self: flex-start;
     margin-top: 2px;
@@ -189,107 +196,22 @@
     min-width: 210px;
 }
 
-.dateInput,
-.timeInput {
-    border: none;
-    background: transparent;
-    padding: 0;
-    outline: none;
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--text-primary);
-    cursor: pointer;
-}
-
-/* Native date/time inputs render their own segments (dd/mm/yyyy, hh:mm) and
-   a calendar/clock icon — `min-width: 0` (the old value) let flexbox shrink
-   them past the width that content needs, which is what actually clipped
-   the value on tablet widths. These floors are sized to the widest they
-   render at in Chrome/Safari/Firefox, so the field wraps onto its own line
-   (via .departureInputs below) instead of the input itself compressing. */
+/* Native date/time inputs need these floors or their value is clipped. */
 .dateInput {
     flex: 1.3 1 118px;
     min-width: 118px;
+    cursor: pointer;
 }
 
 .timeInput {
     flex: 1 1 92px;
     min-width: 92px;
+    cursor: pointer;
 }
 
 .dateInput[aria-invalid="true"],
 .timeInput[aria-invalid="true"],
-.select[aria-invalid="true"] {
-    color: var(--error);
-}
-
-/* The primary CTA of this widget — flat gold/navy, no gradient, matching
-   the sitewide .btn-primary treatment exactly. */
-.submit {
-    flex-shrink: 0;
-    align-self: center;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-inline-start: var(--space-2);
-    padding: 0 var(--space-8);
-    height: 52px;
-    background: var(--gold);
-    color: var(--navy);
-    font-family: var(--font-body);
-    font-weight: 800;
-    font-size: var(--text-sm);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border: none;
-    border-radius: var(--radius-md);
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(8, 24, 39, 0.2);
-    transition: background var(--ease-base), transform var(--ease-base), box-shadow var(--ease-base);
-}
-
-.submit:hover {
-    background: var(--gold-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(8, 24, 39, 0.3);
-}
-
-.submit:focus-visible,
-.tab:focus-visible,
-.dateInput:focus-visible,
-.timeInput:focus-visible,
-.select:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-/* ---- Step 2 (customer details) ---- */
-.textInput {
-    border: none;
-    background: transparent;
-    padding: 0;
-    outline: none;
-    width: 100%;
-    min-width: 0;
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--text-primary);
-    resize: vertical;
-}
-
-.textInput::placeholder {
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
-.textInput:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
+.select[aria-invalid="true"],
 .textInput[aria-invalid="true"] {
     color: var(--error);
 }
@@ -298,15 +220,59 @@
     color: var(--error);
 }
 
+/* Gold round "Next" button at the end of the capsule. */
+.submit {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 56px;
+    padding: 0 var(--space-6);
+    margin-inline-start: var(--space-2);
+    background: var(--gold);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: var(--text-sm);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--ease-base), transform var(--ease-base);
+}
+
+.submit:hover {
+    background: var(--gold-dark);
+    transform: translateY(-1px);
+}
+
+.submit:focus-visible,
+.tab:focus-visible,
+.dateInput:focus-visible,
+.timeInput:focus-visible,
+.select:focus-visible,
+.textInput:focus-visible {
+    outline: 2px solid var(--teal, #2F6F73);
+    outline-offset: 2px;
+}
+
+.tab:focus-visible {
+    outline-color: var(--gold);
+}
+
+/* ---- Step 2 header ---- */
 .stepHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-4);
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-lg);
     padding: var(--space-3) var(--space-5);
 }
 
@@ -322,387 +288,314 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: var(--text-muted);
+    color: var(--gold-300, #D8BE8F);
 }
 
 .stepSummary {
     font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--on-dark, #F5F2EA);
     overflow-wrap: anywhere;
 }
 
 .stepBack {
     flex-shrink: 0;
     min-height: 40px;
-    padding: 0 var(--space-3);
+    padding: 0 var(--space-4);
     background: none;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: var(--radius-full);
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 700;
-    color: var(--navy);
+    color: var(--on-dark, #F5F2EA);
     cursor: pointer;
 }
 
 .stepBack:hover {
-    border-color: var(--navy);
+    border-color: var(--gold);
 }
 
-/* ---- Add-return toggle (Transfers only) ---- */
+/* ---- Return trip switch ---- */
 .returnRow {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: var(--radius-md);
-    padding: var(--space-3) var(--space-5);
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    padding-inline: var(--space-4);
 }
 
-.returnToggle {
+.switchLabel {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-3);
+    min-height: 44px;
     font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--on-dark, #F5F2EA);
     cursor: pointer;
-    width: fit-content;
+}
+
+/* The real checkbox sits on top of the drawn switch, invisible, so it
+   keeps its keyboard, screen-reader and click behaviour. */
+.switchInput {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 40px;
+    height: 24px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.switchTrack {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.22);
+    transition: background var(--ease-fast);
+}
+
+.switchThumb {
+    position: absolute;
+    top: 3px;
+    inset-inline-start: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--white, #fff);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: inset-inline-start var(--ease-fast);
+}
+
+.switchInput:checked + .switchTrack {
+    background: var(--gold);
+}
+
+.switchInput:checked + .switchTrack .switchThumb {
+    inset-inline-start: 19px;
+}
+
+.switchInput:focus-visible + .switchTrack {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
 }
 
 .returnFields {
     display: flex;
-    gap: var(--space-6);
+    flex-wrap: wrap;
+    gap: var(--space-3);
 }
 
-.returnFields .field {
-    border-inline-end: none;
-    padding: 0;
-    flex: 0 1 200px;
+.returnField {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--white, #fff);
+    border-radius: var(--radius-full);
+    padding: 6px 6px 6px var(--space-4);
+    padding-inline: var(--space-4) var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.returnField input {
+    border: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    min-height: 32px;
+}
+
+.returnField input[aria-invalid="true"] {
+    color: var(--error);
 }
 
 /* ---- Validation ---- */
-.errorBoxDesktop,
 .errorBox {
-    background: rgba(179, 38, 30, 0.08);
-    border: 1px solid rgba(179, 38, 30, 0.25);
+    background: #FDECEA;
+    border: 1px solid rgba(179, 38, 30, 0.35);
     border-radius: var(--radius-md);
     padding: var(--space-3) var(--space-5);
-    color: var(--error);
+    color: #8C1D18;
     font-size: var(--text-sm);
 }
 
-.errorBoxDesktop p,
 .errorBox p {
     margin: 0;
 }
 
-.errorBoxDesktop p+p,
-.errorBox p+p {
+.errorBox p + p {
     margin-top: 4px;
 }
 
-/* ---- Trust row + WhatsApp (spec §2.5) ---- */
+/* ---- Trust row + WhatsApp quote link ---- */
 .trustRow {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: var(--space-3) var(--space-6);
+    padding-inline: var(--space-4);
 }
 
 .trustItems {
     display: flex;
     align-items: center;
-    gap: var(--space-6);
     flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .trustItem {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     font-size: var(--text-sm);
-    color: var(--muted);
     font-weight: 600;
+    color: var(--on-dark-muted, rgba(245, 242, 234, 0.78));
 }
 
 .trustItem svg {
-    color: var(--navy);
+    color: var(--gold);
     flex-shrink: 0;
 }
 
+/* Compact text link, WhatsApp green, not a big button. */
 .whatsappLink {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    background: var(--accent-green);
-    color: var(--white);
+    min-height: 40px;
+    color: #3DDC84;
     font-weight: 700;
     font-size: var(--text-sm);
-    padding: 10px 20px;
-    border-radius: var(--radius-full);
-    box-shadow: 0 6px 18px rgba(37, 199, 102, 0.28);
-    transition: background var(--ease-fast), transform var(--ease-base);
+    text-decoration: none;
+    text-underline-offset: 4px;
 }
 
-.whatsappLink:hover {
-    background: var(--accent-green-hover);
-    transform: translateY(-2px);
+.whatsappLink:hover,
+.whatsappLink:focus-visible {
+    text-decoration: underline;
 }
 
-/* ---- Mobile collapsed summary (<768px only) ---- */
-.mobileSummary {
-    display: none;
-    align-items: center;
-    gap: var(--space-3);
-    width: 100%;
-    background: var(--surface-1);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xl);
-    padding: var(--space-5);
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    font-weight: 600;
-    color: var(--text-primary);
-    cursor: pointer;
-}
-
-.mobileSummary svg {
-    color: var(--navy);
-    flex-shrink: 0;
-}
-
-/* ---- Full-screen mobile sheet ---- */
-.sheetOverlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1200;
-    background: var(--surface-1);
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-}
-
-.sheetHeader {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding: var(--space-5);
-    padding-top: max(var(--space-5), env(safe-area-inset-top));
-    background: var(--bg-dark);
-}
-
-.sheetHeader .tablist {
-    background: rgba(255, 255, 255, 0.08);
-    /* Fills the space actually left after the close button, rather than
-       the tabs' own full-padding intrinsic width (~422px) forcing the
-       close button off the right edge of a 375px sheet. */
-    flex: 1;
-    min-width: 0;
-}
-
-/* The tablist's default text colours (var(--text-muted)/var(--text-primary))
-   assume a light background — inside the navy sheet header they'd render
-   as dark-on-dark. The active tab's own text still sits on the gold
-   indicator pill, so it's unaffected and stays navy. Padding/font-size
-   are also trimmed here — the full-padding desktop tab size is what was
-   pushing the row past 375px in the first place. */
-.sheetHeader .tab {
-    flex: 1;
-    justify-content: center;
-    padding: 8px 4px;
-    gap: 4px;
-    font-size: 0.7rem;
-    color: var(--on-dark-muted);
-}
-
-.sheetHeader .tab svg {
-    display: none;
-}
-
-.sheetHeader .tab:hover {
-    color: var(--on-dark);
-}
-
-.sheetClose {
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(255, 255, 255, 0.14);
-    color: var(--on-dark);
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-.sheetForm {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-    padding: var(--space-6) var(--space-5);
-    padding-bottom: max(var(--space-8), env(safe-area-inset-bottom));
-}
-
-.sheetForm .field {
-    border-inline-end: none;
-    border-bottom: 1px solid var(--line);
-    padding: var(--space-4) 0;
-}
-
-.sheetForm .field:last-of-type {
-    border-bottom: none;
-}
-
-.sheetSubmit {
-    position: sticky;
-    bottom: max(var(--space-4), env(safe-area-inset-bottom));
-    background: var(--gold);
-    color: var(--navy);
-    border: none;
-    border-radius: var(--radius-md);
-    padding: 16px;
-    font-weight: 800;
-    font-size: var(--text-base);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: var(--shadow-xl);
+.whatsappLink:focus-visible {
+    outline: 2px solid #3DDC84;
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
 /* ===== RESPONSIVE ===== */
 
-/* 1024–1279px — condensed padding, no other structural change */
 @media (max-width: 1279px) {
     .field {
-        padding: var(--space-2) var(--space-4);
+        padding: 6px var(--space-4);
     }
 
     .submit {
-        padding: 0 var(--space-6);
+        padding: 0 var(--space-5);
     }
 }
 
-/* 768–1023px — two rows: From/To on row one, Departure+Pax+Search on row two */
+/* 768–1023px: two rows, From | To, then Departure | Passengers | Next. */
 @media (max-width: 1023px) {
     .bar {
         flex-wrap: wrap;
+        border-radius: 28px;
+        padding: 8px;
     }
 
-    .bar>.field:nth-child(1),
-    .bar>.field:nth-child(2) {
-        flex: 1 1 50%;
-    }
-
-    /* Real flex-basis values (not `auto`) so .bar's existing flex-wrap can
-       do its job — Departure reserves enough room for its date+time pair
-       to render uncropped, and Passengers wraps onto its own line instead
-       of both being squeezed to fit on one. */
-    .bar>.field:nth-child(3) {
-        flex: 1 1 260px;
-        min-width: 260px;
-        border-bottom: none;
-    }
-
-    .bar>.field:nth-child(4) {
-        flex: 1 1 160px;
-        border-bottom: none;
-    }
-
-    .bar>.field:nth-child(1) {
+    .bar > .field:nth-child(1),
+    .bar > .field:nth-child(2) {
+        flex: 1 1 45%;
         border-bottom: 1px solid var(--line);
+        padding-block: 10px;
     }
 
-    .bar>.field:nth-child(2) {
-        border-bottom: 1px solid var(--line);
+    .bar > .field:nth-child(2) {
         border-inline-end: none;
     }
 
-    .submit {
-        flex: 1 1 100%;
-        margin-inline-start: 0;
-        margin-top: var(--space-2);
+    .bar > .field:nth-child(3) {
+        flex: 1 1 260px;
+        min-width: 260px;
+        padding-block: 10px;
     }
 
-    .returnFields {
-        flex-wrap: wrap;
+    .bar > .field:nth-child(4) {
+        flex: 1 1 160px;
+        padding-block: 10px;
     }
 }
 
-/* <768px — bar + return row + trust row collapse behind the tap-to-open sheet */
+/* Phones: a stacked card, full-width fields and a full-width button. */
 @media (max-width: 767px) {
-
-    .bar,
-    .returnRow,
-    .desktopOnly {
-        display: none;
+    .bar {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 20px;
+        padding: var(--space-2) var(--space-4) var(--space-4);
     }
 
-    .mobileSummary {
-        display: flex;
+    .bar > .field,
+    .bar > .field:nth-child(n) {
+        flex: none;
+        min-width: 0;
+        padding: 12px 0;
+        border-inline-end: none;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .bar > .field:has(+ .submit) {
+        border-bottom: none;
+    }
+
+    .submit {
+        width: 100%;
+        height: 52px;
+        margin: var(--space-2) 0 0;
+    }
+
+    .departureInputs {
+        min-width: 0;
+    }
+
+    .returnRow,
+    .trustRow {
+        padding-inline: var(--space-1);
     }
 
     .trustRow {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .trustItems {
-        justify-content: center;
-        width: 100%;
-    }
-
-    .whatsappLink {
-        width: 100%;
-        justify-content: center;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
     }
 }
 
-@media (min-width: 768px) {
-
-    .mobileSummary,
-    .sheetOverlay {
-        display: none;
-    }
-}
-/* ---- Narrow phones: the mode tabs must fit the screen ----
-   `.tablist` is an `inline-flex` pill sized by its own content (~422px for
-   Transfers / Hourly Drive / Day Trips at full padding) and centred, so on a
-   320px viewport it measured x=-51 to 371 — hanging off *both* edges, hidden
-   by the global overflow-x. This is the hero's primary conversion control,
-   so it needs to fit rather than be clipped.
-
-   Same approach the mobile sheet already uses for the same component
-   (`.sheetHeader .tablist` above): let the pill take the available width and
-   let each tab flex inside it. `.tabIndicator` is width: calc((100% - 8px)/3)
-   so it tracks automatically. */
+/* Narrow phones: the three tabs share the width. */
 @media (max-width: 520px) {
     .tablist {
         display: flex;
-        align-self: stretch;
         width: 100%;
-        min-width: 0;
     }
 
     .tab {
-        flex: 1 1 0;
         min-width: 0;
-        justify-content: center;
-        padding: 10px 6px;
+        padding: 8px 6px;
         font-size: var(--text-xs);
-        white-space: nowrap;
     }
 }
 
-/* Below ~380px even the compact labels need the icon's 16px + gap back. The
-   icons are decorative — each tab keeps its text label. */
 @media (max-width: 380px) {
     .tab svg {
         display: none;
@@ -710,27 +603,15 @@
 
     .tab {
         gap: 0;
-        padding: 10px 4px;
+        padding: 8px 4px;
     }
 }
 
-/* ---- "Add return trip" toggle ----
-   The native checkbox renders at 13x13, which is a small target on a touch
-   screen. The surrounding <label> is the real hit area (clicking it toggles
-   the box), so the row gets a comfortable minimum height and the box itself
-   is sized up a little. Nothing about the control's behaviour changes. */
-.returnToggle {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 44px;
-    cursor: pointer;
-}
-
-.returnToggle input[type="checkbox"] {
-    inline-size: 18px;
-    block-size: 18px;
-    flex-shrink: 0;
-    cursor: pointer;
-    accent-color: var(--gold);
+@media (prefers-reduced-motion: reduce) {
+    .tabIndicator,
+    .switchTrack,
+    .switchThumb,
+    .submit {
+        transition: none;
+    }
 }

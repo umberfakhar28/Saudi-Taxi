@@ -18,6 +18,9 @@ interface SearchAutocompleteProps {
      * ring) for use as a standalone input, e.g. Book Online Step 2 and the
      * route/airport quick-booking form (booking-flow revision brief §6). */
     variant?: 'bar' | 'field';
+    /** Optional icon before the label ('bar' variant), e.g. the homepage's
+     * Lucide MapPin / Flag. Other callers pass nothing and look unchanged. */
+    icon?: React.ReactNode;
 }
 
 /**
@@ -27,7 +30,7 @@ interface SearchAutocompleteProps {
  * yet), grouped by type, with full keyboard support and ARIA listbox
  * semantics rather than a plain unstyled <input>.
  */
-export default function SearchAutocomplete({ label, placeholder, value, onChange, required, invalid, variant = 'bar' }: SearchAutocompleteProps) {
+export default function SearchAutocomplete({ label, placeholder, value, onChange, required, invalid, variant = 'bar', icon }: SearchAutocompleteProps) {
     const [open, setOpen] = useState(false);
     const [activeId, setActiveId] = useState<string | null>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -125,7 +128,7 @@ export default function SearchAutocomplete({ label, placeholder, value, onChange
 
     return (
         <div className={variant === 'field' ? styles.wrapField : styles.wrap}>
-            <label htmlFor={inputId} className={variant === 'field' ? styles.labelField : styles.label}>{label}</label>
+            <label htmlFor={inputId} className={variant === 'field' ? styles.labelField : styles.label}>{variant === 'bar' && icon}{label}</label>
             <div className={variant === 'field' ? styles.inputBox : undefined}>
                 {variant === 'field' && <MapPinIcon size={16} className={styles.fieldIcon} />}
                 <input
