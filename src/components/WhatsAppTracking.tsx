@@ -153,6 +153,9 @@ export default function WhatsAppTracking() {
       const target = event.target;
       if (!(target instanceof Element)) return;
 
+      // Share buttons on posts (ShareButtons) are not enquiries.
+      if (target.closest("[data-share]")) return;
+
       const anchor = target.closest(WHATSAPP_LINK_SELECTOR);
       const mailAnchor = anchor ? null : target.closest(EMAIL_LINK_SELECTOR);
       const bookAnchor = anchor || mailAnchor ? null : target.closest(BOOK_LINK_SELECTOR);

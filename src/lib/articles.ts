@@ -14,7 +14,9 @@ export type ArticleTopic = "bahrain" | "family" | "airports" | "umrah" | "driver
 export type ArticleIcon =
   | "car" | "users" | "plane" | "flag" | "map" | "clock" | "route" | "shield" | "sun"
   | "mountain" | "waves" | "moon" | "luggage" | "baby" | "briefcase" | "train" | "bus"
-  | "star" | "check" | "calendar" | "info" | "building" | "wallet" | "hotel";
+  | "star" | "check" | "calendar" | "info" | "building" | "wallet" | "hotel"
+  // Travel guides (blog batch 1, Nov 2026)
+  | "landmark" | "pin" | "shirt" | "footprints" | "phone" | "shopping" | "utensils" | "camera";
 
 export const TOPICS: Record<ArticleTopic, { label: string; blurb: string; icon: ArticleIcon }> = {
   bahrain: { label: "Bahrain & cross-border", blurb: "The King Fahd Causeway, commuting, and the land borders to Kuwait, Qatar and the UAE.", icon: "flag" },
@@ -48,6 +50,10 @@ export interface ArticleSummary {
   cover?: ArticleImage;
   /** Shown first on its index. */
   featured?: boolean;
+  /** Short category pill on cards, e.g. "Madinah Guide". */
+  tag?: string;
+  /** Reading time in minutes, when known. */
+  minutes?: number;
 }
 
 const CAUSEWAY_D2B: ArticleImage = {
@@ -115,6 +121,9 @@ export const ARTICLES: ArticleSummary[] = [
     excerpt: "Flight tracking, a fixed price and a driver waiting at arrivals." },
 
   // Umrah & Hajj
+  { path: "/blog/places-to-visit-in-madinah", kind: "blog", topic: "umrah", featured: true, updated: "2026-11-30", tag: "Madinah Guide", minutes: 5,
+    title: "Best places to visit in Madinah: Ziyarat guide",
+    excerpt: "Masjid an-Nabawi and the Rawdah, Quba, Qiblatayn, Uhud, Jannat al-Baqi and the Seven Mosques, with a half-day route by car." },
   { path: "/guides/umrah-transportation", kind: "guide", topic: "umrah",
     title: "Umrah transportation guide",
     excerpt: "Moving between Jeddah, Makkah and Madinah: roads, the train and private transfers." },
@@ -176,7 +185,29 @@ export type ArticleBlock =
   | { type: "callout"; tone: "tip" | "warn" | "info"; title?: string; text: RichText }
   | { type: "cta"; heading?: string; body?: string }
   | { type: "image"; image: ArticleImage; caption?: string }
-  | { type: "subhead"; text: string; id?: string };
+  | { type: "subhead"; text: string; id?: string }
+  /** Travel guides: one card per place, with an image slot and a ride CTA. */
+  | { type: "places"; items: PlaceCard[] }
+  /** Travel guides: a grid of short tips, each with an icon. */
+  | { type: "tips"; items: { icon: ArticleIcon; text: RichText }[] }
+  /** Travel guides: a ✓ checklist (etiquette, what to bring). */
+  | { type: "checklist"; items: RichText[] };
+
+export interface PlaceCard {
+  /** Becomes the card's H3 and its #anchor. */
+  name: string;
+  id: string;
+  /** Small pill on the image, e.g. "Mosque", "History". */
+  tag: string;
+  body: RichText;
+  area: string;
+  time: string;
+  best: string;
+  note?: RichText;
+  image?: ArticleImage;
+  /** For the WhatsApp message: "Hi, I want a ride to {ridePlace}". */
+  ridePlace: string;
+}
 
 export interface ArticleSection {
   id: string;
@@ -220,4 +251,18 @@ export interface ArticleData {
   related: string[];
   /** Short note on where figures come from, shown under the article. */
   sourcesNote?: RichText;
+  /** Travel-guide layout (TravelGuidePage): sidebar and city CTA. */
+  travel?: TravelExtras;
+}
+
+export interface TravelExtras {
+  /** Category pill and breadcrumb label, e.g. "Madinah Guide". */
+  tag: string;
+  /** "Need a reliable ride in {city}?" */
+  city: string;
+  sidebar: {
+    title: string;
+    body: string;
+    routes: { href: string; title: string; line: string; icon?: ArticleIcon }[];
+  };
 }

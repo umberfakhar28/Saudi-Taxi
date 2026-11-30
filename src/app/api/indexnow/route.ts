@@ -62,6 +62,7 @@ const ALL_URLS = [
   `${BASE_URL}/blog/bahrain-to-dammam-travel-options`,
   `${BASE_URL}/blog/family-saudi-destinations`,
   `${BASE_URL}/blog/abha-vs-taif-summer-family-trip`,
+  `${BASE_URL}/blog/places-to-visit-in-madinah`,
   `${BASE_URL}/guides/rent-a-car-vs-private-driver`,
   `${BASE_URL}/guides/red-sea-coast-travel`,
   `${BASE_URL}/guides/bahrain-saudi-commuter-guide`,

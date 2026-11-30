@@ -373,6 +373,8 @@ export function buildSitemapEntries(): SitemapEntry[] {
     "bahrain-to-dammam-travel-options",
     // New post, 20 Nov 2026.
     "abha-vs-taif-summer-family-trip",
+    // Blog batch 1, travel guides (Dec 2026).
+    "places-to-visit-in-madinah",
   ];
   const blogPages: SitemapEntry[] = blogSlugs.map((slug) => ({
     url: `${BASE_URL}/blog/${slug}`,

@@ -155,6 +155,10 @@ const BUTTON_LOCATIONS: Record<string, string> = {
   "blog-hero": "hero",
   "blog-inline": "blog_inline",
   "blog-final": "blog_final",
+  // Travel guides (blog batch 1, Nov 2026).
+  "blog-card": "blog_card",
+  "blog-sidebar": "blog_sidebar",
+  "blog-sticky": "sticky",
   "footer-social": "footer",
   "footer-contact": "footer",
   "unlabelled-footer": "footer",
