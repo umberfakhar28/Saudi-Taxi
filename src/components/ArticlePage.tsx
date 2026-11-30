@@ -4,7 +4,8 @@ import {
   Car, Users, Plane, Flag, Map, Clock, Route, ShieldCheck, Sun, Mountain, Waves, Moon, Luggage,
   Baby, Briefcase, TrainFront, Bus, Star, CircleCheck, Calendar, Info, Building2, Wallet, Hotel,
   Lightbulb, TriangleAlert, ArrowRight, ChevronDown, Landmark, MapPin, Shirt, Footprints, Smartphone,
-  ShoppingBag, UtensilsCrossed, Camera, type LucideIcon,
+  ShoppingBag, UtensilsCrossed, Camera, Ticket, Trophy, Laptop, Tent, TrafficCone, FileText, PartyPopper,
+  type LucideIcon,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
@@ -24,6 +25,7 @@ const ICONS: Record<ArticleIcon, LucideIcon> = {
   calendar: Calendar, info: Info, building: Building2, wallet: Wallet, hotel: Hotel,
   landmark: Landmark, pin: MapPin, shirt: Shirt, footprints: Footprints, phone: Smartphone,
   shopping: ShoppingBag, utensils: UtensilsCrossed, camera: Camera,
+  ticket: Ticket, trophy: Trophy, laptop: Laptop, tent: Tent, traffic: TrafficCone, document: FileText, party: PartyPopper,
 };
 
 export { Icon };
@@ -74,7 +76,8 @@ function blockText(b: ArticleBlock): string {
 }
 
 export function readingMinutes(d: ArticleData): number {
-  const text = [d.lead, ...d.sections.flatMap((x) => [x.heading, ...x.blocks.map(blockText)]), ...d.faqs.flatMap((f) => [f.q, f.a])].join(" ");
+  const events = (d.travel?.events ?? []).flatMap((e) => [e.name, e.venue, e.body]);
+  const text = [d.lead, ...d.sections.flatMap((x) => [x.heading, ...x.blocks.map(blockText)]), ...events, ...d.faqs.flatMap((f) => [f.q, f.a])].join(" ");
   return Math.max(3, Math.round(plain(text).split(/\s+/).length / 200));
 }
 

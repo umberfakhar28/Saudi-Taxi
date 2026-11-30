@@ -10,6 +10,7 @@ import {
   BriefcaseIcon, MoonIcon, GlobeIcon, ChauffeurCapIcon,
 } from "@/components/Icons";
 import { waLink } from "@/lib/contact";
+import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import DestinationEnquiryForm from "@/components/DestinationEnquiryForm";
 import styles from "./CityServicePage.module.css";
 
@@ -828,6 +829,9 @@ export default function CityServicePage({ data }: { data: CityData }) {
             </div>
           </div>
         </section>
+
+        {/* Upcoming events / travel guides written for this city (lib/articles.ts GUIDE_BACKLINKS). */}
+        <TravelGuidesBlock path={`/services/${data.slug}`} />
 
         {/* CTA */}
         <section style={{ background: "var(--bg-dark)", padding: "var(--space-20) 0", textAlign: "center" }}>

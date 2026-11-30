@@ -9,14 +9,16 @@
 
 /* ───────────────────────── Topics ───────────────────────── */
 
-export type ArticleTopic = "bahrain" | "family" | "airports" | "umrah" | "driver" | "destinations";
+export type ArticleTopic = "bahrain" | "family" | "airports" | "umrah" | "driver" | "destinations" | "events";
 
 export type ArticleIcon =
   | "car" | "users" | "plane" | "flag" | "map" | "clock" | "route" | "shield" | "sun"
   | "mountain" | "waves" | "moon" | "luggage" | "baby" | "briefcase" | "train" | "bus"
   | "star" | "check" | "calendar" | "info" | "building" | "wallet" | "hotel"
   // Travel guides (blog batch 1, Nov 2026)
-  | "landmark" | "pin" | "shirt" | "footprints" | "phone" | "shopping" | "utensils" | "camera";
+  | "landmark" | "pin" | "shirt" | "footprints" | "phone" | "shopping" | "utensils" | "camera"
+  // Event guides (blog batch 2, Dec 2026)
+  | "ticket" | "trophy" | "laptop" | "tent" | "traffic" | "document" | "party";
 
 export const TOPICS: Record<ArticleTopic, { label: string; blurb: string; icon: ArticleIcon }> = {
   bahrain: { label: "Bahrain & cross-border", blurb: "The King Fahd Causeway, commuting, and the land borders to Kuwait, Qatar and the UAE.", icon: "flag" },
@@ -25,9 +27,10 @@ export const TOPICS: Record<ArticleTopic, { label: string; blurb: string; icon: 
   umrah: { label: "Umrah & Hajj", blurb: "Planning the trip and moving between Jeddah, Makkah and Madinah.", icon: "moon" },
   driver: { label: "Car with driver", blurb: "Rental, taxi or a car with a driver, business travel and long road trips.", icon: "car" },
   destinations: { label: "Riyadh, Jeddah & beyond", blurb: "City guides, the Red Sea coast and AlUla.", icon: "map" },
+  events: { label: "Events", blurb: "What's on in Saudi Arabia and the UAE this season, and how to get there by road.", icon: "calendar" },
 };
 
-export const TOPIC_ORDER: ArticleTopic[] = ["bahrain", "family", "airports", "umrah", "driver", "destinations"];
+export const TOPIC_ORDER: ArticleTopic[] = ["events", "bahrain", "family", "airports", "umrah", "driver", "destinations"];
 
 /* ───────────────────────── Registry ───────────────────────── */
 
@@ -36,6 +39,10 @@ export interface ArticleImage {
   alt: string;
   width: number;
   height: number;
+  /** Pre-sized WebP files (blog batch 2): rendered as a plain <img> with
+   * this srcset instead of next/image, e.g. "/a-600.webp 600w, /a.webp 1200w". */
+  srcSet?: string;
+  sizes?: string;
 }
 
 export interface ArticleSummary {
@@ -84,6 +91,14 @@ const KUWAIT_ROAD: ArticleImage = {
 export const COVERS = { CAUSEWAY_D2B, CAUSEWAY_BORDER, CHAUFFEUR_LUGGAGE, KUWAIT_ROAD };
 
 export const ARTICLES: ArticleSummary[] = [
+  // Events (blog batch 2, Dec 2026): evergreen URLs, refreshed each season.
+  { path: "/blog/upcoming-events-in-uae", kind: "blog", topic: "events", featured: true, updated: "2026-12-01", tag: "Events Guide", minutes: 6,
+    title: "UAE events in December 2026 & January 2027",
+    excerpt: "The Abu Dhabi Grand Prix, GITEX Global, the Al Dhafra Festival and more, with dates, venues and the drive from Riyadh or Dammam." },
+  { path: "/blog/upcoming-events-in-saudi-arabia", kind: "blog", topic: "events", featured: true, updated: "2026-12-01", tag: "Events Guide", minutes: 6,
+    title: "Saudi Arabia events in December 2026 & January 2027",
+    excerpt: "Riyadh Season, Khobar Season, AlUla's winter calendar and January expos, with the drive in from Bahrain, Qatar and Kuwait." },
+
   // Bahrain & cross-border
   { path: "/blog/bahrain-weekend-trip-from-saudi-arabia", kind: "blog", topic: "bahrain", featured: true, updated: "2026-11-30", tag: "Bahrain Guide", minutes: 4,
     title: "Bahrain weekend trip from Saudi Arabia",
@@ -208,6 +223,13 @@ export const GUIDE_BACKLINKS: Record<string, string[]> = {
     "/riyadh-to-qatar-taxi-service", "/qatar-to-riyadh-taxi-service", "/dammam-airport-to-qatar-taxi-service",
     "/qatar-to-dammam-taxi-service", "/destinations/doha",
   ],
+  // Event guides (blog batch 2): shown as "Upcoming events" on these pages.
+  "/blog/upcoming-events-in-uae": [
+    "/riyadh-to-dubai-taxi-service", "/dammam-to-abu-dhabi-taxi-service",
+  ],
+  "/blog/upcoming-events-in-saudi-arabia": [
+    "/services/riyadh", "/services/khobar", "/bahrain-to-riyadh-taxi-service",
+  ],
 };
 
 /** The guides written for a page, newest first. */
@@ -230,7 +252,7 @@ export type ArticleBlock =
   | { type: "timeline"; items: { when: string; title: string; body: RichText }[] }
   | { type: "cards"; items: { icon?: ArticleIcon; tag?: string; title: string; body: RichText; href?: string; linkLabel?: string }[] }
   | { type: "callout"; tone: "tip" | "warn" | "info"; title?: string; text: RichText }
-  | { type: "cta"; heading?: string; body?: string }
+  | { type: "cta"; heading?: string; body?: string; image?: ArticleImage }
   | { type: "image"; image: ArticleImage; caption?: string }
   | { type: "subhead"; text: string; id?: string }
   /** Travel guides: one card per place, with an image slot and a ride CTA. */
@@ -238,7 +260,45 @@ export type ArticleBlock =
   /** Travel guides: a grid of short tips, each with an icon. */
   | { type: "tips"; items: { icon: ArticleIcon; text: RichText }[] }
   /** Travel guides: a ✓ checklist (etiquette, what to bring). */
-  | { type: "checklist"; items: RichText[] };
+  | { type: "checklist"; items: RichText[] }
+  /** Event guides: the month toggle (filters the table and cards below). */
+  | { type: "monthFilter" }
+  /** Event guides: summary table built from travel.events. */
+  | { type: "eventTable"; caption?: string }
+  /** Event guides: the event cards of one city group (travel.events[].group). */
+  | { type: "events"; group: string };
+
+/**
+ * One event in an event guide (blog batch 2). Facts only from the official
+ * page in `source`; no prices, attendance or opening hours of our own.
+ */
+export interface EventItem {
+  id: string;
+  name: string;
+  /** City group the card sits under, e.g. "Abu Dhabi". */
+  group: string;
+  /** City for the summary table and the WhatsApp message. */
+  city: string;
+  /** "Sport", "Culture", "Tech expo", "Business", "Festival", "Season". */
+  category: string;
+  /** Date badge: big line ("3–6") and small line ("Dec"). */
+  badge: { big: string; small: string };
+  /** Shown on the card and in the table, e.g. "3–6 December 2026". */
+  dates: string;
+  /** Which month tabs the event belongs to: "m1" (first month), "m2" (second). */
+  months: ("m1" | "m2")[];
+  venue: string;
+  body: RichText;
+  source: { href: string; label: string };
+  /** Card photo (4:3, pre-sized WebP with srcSet). */
+  image?: ArticleImage;
+  /** "Getting there" chips: only pages that exist. */
+  getThere: { from: string; time: string; href: string }[];
+  /** "Hi, I want a ride to {event} at {place} on {date}"; label = button text after "Book a ride to". */
+  ride: { event: string; place: string; date: string; label: string; message?: string };
+  /** The summary table's "Get there" link. */
+  tableLink: { href: string; label: string };
+}
 
 export interface PlaceCard {
   /** Becomes the card's H3 and its #anchor. */
@@ -315,6 +375,18 @@ export interface TravelExtras {
   sidebar: {
     title: string;
     body: string;
+    /** Default "Popular routes for this trip". */
+    routesHeading?: string;
     routes: { href: string; title: string; line: string; icon?: ArticleIcon }[];
   };
+  /** Breadcrumb label for the topic level when it differs from `tag`. */
+  crumb?: string;
+  /** Key-facts box title; default "Key facts". */
+  factsTitle?: string;
+  /** Event guides (blog batch 2): the events and the month tabs. */
+  events?: EventItem[];
+  /** Tab labels for "m1" and "m2", e.g. "December 2026", "January 2027". */
+  months?: { id: "m1" | "m2"; label: string }[];
+  /** Short vertical video after the intro (muted, controls, preload none). */
+  video?: { src: string; poster: string; label: string; width: number; height: number };
 }

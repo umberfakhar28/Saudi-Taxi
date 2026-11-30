@@ -1,17 +1,19 @@
 import Link from "@/components/IntentLink";
 import Image from "next/image";
 import {
-  ArrowRight, BadgeCheck, Calendar, ChevronDown, CircleCheck, Clock, Info, MapPin, Sun, UserRound, Users,
+  ArrowRight, BadgeCheck, Calendar, CalendarDays, Car, ChevronDown, CircleCheck, Clock, ExternalLink, Info, MapPin,
+  RefreshCw, Sun, UserRound, Users,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
 import ShareButtons from "@/components/ShareButtons";
+import MonthFilter from "@/components/MonthFilter";
 import { Block, Icon, PostCard, longDate, plain, readingMinutes, rich } from "@/components/ArticlePage";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { waLink } from "@/lib/contact";
 import { SITE_CONFIG } from "@/lib/seo";
 import {
   ARTICLES, TOPICS, TOPIC_ORDER,
-  type ArticleBlock, type ArticleData, type ArticleSummary, type PlaceCard,
+  type ArticleBlock, type ArticleData, type ArticleImage, type ArticleSection, type ArticleSummary, type EventItem, type PlaceCard,
 } from "@/lib/articles";
 import a from "./ArticlePage.module.css";
 import s from "./TravelGuidePage.module.css";
@@ -73,9 +75,157 @@ function PlaceCards({ items, city }: { items: PlaceCard[]; city: string }) {
   );
 }
 
+/*
+  EVENT GUIDES (blog batch 2, Dec 2026): the same layout plus month tabs,
+  a summary table and event cards grouped by city. Each card: date badge,
+  category, name (H3), dates, venue, our own short description, "Getting
+  there" chips to existing route pages, a WhatsApp ride button
+  (data-wa-cta="event-card" → button_location "event_card") and the
+  official source with the "dates may change" line. No Event schema.
+*/
+
+const NOTICE = "Dates and details may change. Check the official site before you travel.";
+
+/** Pre-sized WebP with its own srcset (blog batch 2). Width/height are set,
+ * so the box is reserved before the file loads (no layout shift). */
+function Pic({ img, eager = false, className }: { img: ArticleImage; eager?: boolean; className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={img.src}
+      srcSet={img.srcSet}
+      sizes={img.sizes}
+      alt={img.alt}
+      width={img.width}
+      height={img.height}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
+      decoding="async"
+      className={className}
+    />
+  );
+}
+
+function EventCards({ items }: { items: EventItem[] }) {
+  return (
+    <ul className={s.events}>
+      {items.map((e) => (
+        <li
+          key={e.id}
+          id={e.id}
+          className={`${s.event} ${e.image ? s.eventWithMedia : ""} ${s.monthItem}`}
+          data-months={e.months.join(" ")}
+          data-route={`Event: ${e.name}`}
+        >
+          {e.image && (
+            <div className={s.eventMedia}>
+              <Pic img={e.image} className={s.eventImg} />
+            </div>
+          )}
+          <div className={s.eventBadge} aria-hidden="true">
+            <span className={s.badgeBig}>{e.badge.big}</span>
+            <span className={s.badgeSmall}>{e.badge.small}</span>
+          </div>
+          <div className={s.eventBody}>
+            <span className={s.eventTag}>{e.category}</span>
+            <h3 className={s.eventName}>{e.name}</h3>
+            <ul className={s.eventFacts}>
+              <li><CalendarDays size={15} aria-hidden="true" /><span><span className={s.srOnly}>Dates: </span>{e.dates}</span></li>
+              <li><MapPin size={15} aria-hidden="true" /><span><span className={s.srOnly}>Venue: </span>{e.venue}</span></li>
+            </ul>
+            <p className={s.eventText}>{rich(e.body)}</p>
+            {e.getThere.length > 0 && (
+              <div className={s.getThere}>
+                <p className={s.getThereLabel}>Getting there by road</p>
+                <ul className={s.chips}>
+                  {e.getThere.map((g) => (
+                    <li key={g.from}>
+                      <Link href={g.href} className={s.routeChip}>
+                        <Car size={14} aria-hidden="true" />
+                        <span>{g.from}</span>
+                        <span className={s.chipTime}>{g.time}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className={s.eventFoot}>
+              <a
+                href={waLink(e.ride.message ?? `Hi, I want a ride to ${e.ride.event} at ${e.ride.place} on ${e.ride.date}`)}
+                className={s.placeCta}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-cta="event-card"
+              >
+                <WhatsAppIcon size={15} /> Book a ride to {e.ride.label}
+              </a>
+              <div className={s.source}>
+                <a href={e.source.href} target="_blank" rel="noopener nofollow" className={s.sourceLink}>
+                  Source: {e.source.label} <ExternalLink size={12} aria-hidden="true" />
+                  <span className={s.srOnly}> (opens in a new tab)</span>
+                </a>
+                <span className={s.sourceNote}>{NOTICE}</span>
+              </div>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function EventTable({ events, caption }: { events: EventItem[]; caption?: string }) {
+  const label = caption ?? "Events at a glance";
+  return (
+    <figure className={a.tableFigure}>
+      <figcaption className={a.tableCaption}>{label}</figcaption>
+      <div className={a.tableWrap} role="region" aria-label={label} tabIndex={0}>
+        <table className={`${a.table} ${s.eventTable}`}>
+          <thead>
+            <tr>
+              <th scope="col">Event</th>
+              <th scope="col">Dates</th>
+              <th scope="col">City</th>
+              <th scope="col">Venue</th>
+              <th scope="col">Get there</th>
+            </tr>
+          </thead>
+          <tbody>
+            {events.map((e) => (
+              <tr key={e.id} className={s.monthItem} data-months={e.months.join(" ")}>
+                <th scope="row"><a href={`#${e.id}`}>{e.name}</a></th>
+                <td>{e.dates}</td>
+                <td>{e.city}</td>
+                <td>{e.venue}</td>
+                <td><Link href={e.tableLink.href}>{e.tableLink.label}</Link></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  );
+}
+
+/** Months of the events in a section (for hiding a city group under a tab). */
+function sectionMonths(x: ArticleSection, d: ArticleData): string | undefined {
+  const groups = x.blocks.flatMap((b) => (b.type === "events" ? [b.group] : []));
+  if (groups.length === 0) return undefined;
+  const months = new Set((d.travel?.events ?? []).filter((e) => groups.includes(e.group)).flatMap((e) => e.months));
+  return [...months].join(" ");
+}
+
 function TravelBlock({ b, d }: { b: ArticleBlock; d: ArticleData }) {
   const city = d.travel?.city ?? "";
+  const events = d.travel?.events ?? [];
   switch (b.type) {
+    case "monthFilter":
+      return d.travel?.months ? <MonthFilter months={d.travel.months} /> : null;
+    case "eventTable":
+      return <EventTable events={events} caption={b.caption} />;
+    case "events":
+      return <EventCards items={events.filter((e) => e.group === b.group)} />;
     case "places":
       return <PlaceCards items={b.items} city={city} />;
     case "tips":
@@ -99,7 +249,8 @@ function TravelBlock({ b, d }: { b: ArticleBlock; d: ArticleData }) {
       );
     case "cta":
       return (
-        <aside className={s.banner} aria-label="Book a private car">
+        <aside className={`${s.banner} ${b.image ? s.bannerWithImage : ""}`} aria-label="Book a private car">
+          {b.image && <Pic img={b.image} className={s.bannerImg} />}
           <div>
             <span className={s.bannerBadge}><span className={s.dot} aria-hidden="true" /> 24/7 private cars</span>
             <p className={s.bannerTitle}>{b.heading ?? `Need a reliable ride in ${city}?`}</p>
@@ -141,7 +292,7 @@ function Sidebar({ d, recent }: { d: ArticleData; recent: ArticleSummary[] }) {
       </div>
 
       <div className={s.sideBox}>
-        <p className={s.sideHeading}>Popular routes for this trip</p>
+        <p className={s.sideHeading}>{t.sidebar.routesHeading ?? "Popular routes for this trip"}</p>
         <ul className={s.sideRoutes}>
           {t.sidebar.routes.map((r) => (
             <li key={r.href}>
@@ -199,6 +350,7 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
   const url = `${base}${d.path}`;
   const topic = TOPICS[d.topic];
   const minutes = readingMinutes(d);
+  const isEvents = !!t.events?.length;
   const image = d.ogImage ?? d.cover?.src ?? SITE_CONFIG.defaultOgImage;
 
   const schemas = [
@@ -247,7 +399,7 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
                   <ol>
                     <li><Link href="/">Home</Link></li>
                     <li><Link href="/blog">Blog</Link></li>
-                    <li><Link href={`/blog?topic=${d.topic}`}>{t.tag}</Link></li>
+                    <li><Link href={`/blog?topic=${d.topic}`}>{t.crumb ?? t.tag}</Link></li>
                     <li aria-current="page">{d.h1}</li>
                   </ol>
                 </nav>
@@ -257,7 +409,14 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
                 <div className={s.metaRow}>
                   <p className={s.meta}>
                     <span><UserRound size={15} aria-hidden="true" /> Gulf Trip Service Travel Team</span>
-                    <span><Calendar size={15} aria-hidden="true" /> Updated <time dateTime={d.updated}>{longDate(d.updated)}</time></span>
+                    {isEvents ? (
+                      <>
+                        <span><Calendar size={15} aria-hidden="true" /> Published: <time dateTime={d.published}>{longDate(d.published)}</time></span>
+                        <span><RefreshCw size={15} aria-hidden="true" /> Last updated: <time dateTime={d.updated}>{longDate(d.updated)}</time></span>
+                      </>
+                    ) : (
+                      <span><Calendar size={15} aria-hidden="true" /> Updated <time dateTime={d.updated}>{longDate(d.updated)}</time></span>
+                    )}
                     <span><Clock size={15} aria-hidden="true" /> {minutes} min read</span>
                   </p>
                   <ShareButtons url={url} title={d.h1} />
@@ -265,18 +424,43 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
               </header>
 
               <figure className={s.cover}>
-                {d.cover ? (
+                {d.cover?.srcSet ? (
+                  <Pic img={d.cover} eager />
+                ) : d.cover ? (
                   <Image src={d.cover.src} alt={d.cover.alt} width={d.cover.width} height={d.cover.height} priority sizes="(max-width: 1024px) 100vw, 760px" />
                 ) : (
                   <span className={s.coverPlaceholder} aria-hidden="true">
-                    <MapPin size={40} strokeWidth={1.5} />
+                    {isEvents ? <CalendarDays size={40} strokeWidth={1.5} /> : <MapPin size={40} strokeWidth={1.5} />}
                     <span>{t.tag}</span>
                   </span>
                 )}
               </figure>
 
+              {t.video && (
+                <figure className={s.video}>
+                  <video
+                    className={s.videoEl}
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                    poster={t.video.poster}
+                    width={t.video.width}
+                    height={t.video.height}
+                    aria-label={t.video.label}
+                  >
+                    <source src={t.video.src} type="video/mp4" />
+                  </video>
+                  <figcaption className={s.videoCaption}>
+                    <span className={s.videoKicker}>Watch</span>
+                    <span className={s.videoTitle}>{t.video.label}</span>
+                    <span className={s.videoNote}>Muted by default · 8 seconds</span>
+                  </figcaption>
+                </figure>
+              )}
+
               <section className={s.facts} aria-labelledby="key-facts">
-                <h2 id="key-facts" className={s.factsTitle}>Key facts</h2>
+                <h2 id="key-facts" className={s.factsTitle}>{t.factsTitle ?? "Key facts"}</h2>
                 <ul className={s.factGrid}>
                   {d.quickAnswer.stats.map((st) => (
                     <li key={st.label} className={s.fact}>
@@ -307,7 +491,12 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
               </nav>
 
               {d.sections.map((x) => (
-                <section key={x.id} id={x.id} className={s.section}>
+                <section
+                  key={x.id}
+                  id={x.id}
+                  className={sectionMonths(x, d) !== undefined ? `${s.section} ${s.monthItem}` : s.section}
+                  data-months={sectionMonths(x, d)}
+                >
                   <h2 className={s.h2}>{x.heading}</h2>
                   {x.blocks.map((b, i) => <TravelBlock key={i} b={b} d={d} />)}
                 </section>

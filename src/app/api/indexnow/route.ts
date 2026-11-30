@@ -67,6 +67,13 @@ const ALL_URLS = [
   `${BASE_URL}/blog/hotels-near-masjid-al-haram`,
   `${BASE_URL}/blog/bahrain-weekend-trip-from-saudi-arabia`,
   `${BASE_URL}/blog/doha-travel-guide-from-riyadh`,
+  // Blog batch 2: event guides, and the pages that now link to them (Dec 2026).
+  `${BASE_URL}/blog/upcoming-events-in-uae`,
+  `${BASE_URL}/blog/upcoming-events-in-saudi-arabia`,
+  `${BASE_URL}/riyadh-to-dubai-taxi-service`,
+  `${BASE_URL}/dammam-to-abu-dhabi-taxi-service`,
+  `${BASE_URL}/services/riyadh`,
+  `${BASE_URL}/services/khobar`,
   // Pages that now link to the blog batch 1 guides (Dec 2026).
   `${BASE_URL}/jeddah-airport-to-madinah-taxi-service`,
   `${BASE_URL}/madinah-to-jeddah-airport-taxi-service`,
