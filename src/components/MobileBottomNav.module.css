@@ -1,10 +1,9 @@
 /*
-  MOBILE BOTTOM NAV — fixed, mobile-only (hidden ≥901px, matching the
-  header's own hamburger breakpoint so there's no gap where neither the
-  header's WhatsApp CTA nor this bar's WhatsApp item is available).
-  z-index sits above the mobile drawer (999) and its backdrop (998) so the
-  "Menu" button stays reachable to close the drawer even while it's open —
-  see the z-index hierarchy note in FloatingWhatsApp.module.css.
+  MOBILE BOTTOM BAR (redesigned 30 Nov 2026) — fixed, phones and small
+  tablets only (hidden at 901px and up, the header's drawer breakpoint).
+  Five slots; "Book now" is a raised gold circle in the middle.
+  z-index sits above the mobile drawer (999) and its backdrop (998), so
+  "Menu" can still close the drawer while it is open.
 */
 
 .bar {
@@ -13,58 +12,131 @@
 
 @media (max-width: 900px) {
     .bar {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: stretch;
         position: fixed;
         bottom: 0;
         left: 0;
         width: 100%;
-        height: var(--bottom-nav-height);
+        height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
         padding-bottom: env(safe-area-inset-bottom);
         background: var(--navy);
-        border-top: 1px solid var(--line-dark);
-        box-shadow: 0 -4px 20px rgba(8, 24, 39, 0.2);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 -6px 24px rgba(8, 24, 39, 0.22);
         z-index: 1002;
     }
 }
 
 .item {
-    flex: 1;
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    height: 100%;
+    gap: 3px;
     min-width: 0;
+    padding: 0 2px;
     background: none;
     border: none;
-    color: var(--on-dark-muted);
+    color: var(--on-dark-muted, #B6C2CE);
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.01em;
     white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
     transition: color var(--ease-fast);
+}
+
+.item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.item svg {
+    flex-shrink: 0;
+    transition: transform var(--ease-fast);
+}
+
+.item:active svg {
+    transform: scale(0.92);
 }
 
 .item:hover,
 .item:focus-visible {
-    color: var(--on-dark);
+    color: #F5F2EA;
 }
 
-/* Current page — gold, matching the sitewide "active state" role. */
+.item:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -4px;
+    border-radius: 10px;
+}
+
+/* Current page (and Menu while the drawer is open): gold, with a short
+   marker on the top edge of the bar. */
 .itemActive {
     color: var(--gold);
 }
 
-/* Book Now — the one primary action in this bar; a gold icon is enough
-   emphasis without turning the whole tab into a competing button shape. */
-.itemPrimary {
-    color: var(--on-dark);
+.itemActive::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 22px;
+    height: 3px;
+    margin-left: -11px;
+    border-radius: 0 0 3px 3px;
+    background: var(--gold);
 }
 
-.itemPrimary svg {
+/* WhatsApp: its own green on the icon. */
+.whatsapp svg {
+    color: #25D366;
+}
+
+/* Book now: raised gold circle, label underneath. */
+.book {
+    justify-content: flex-end;
+    padding-bottom: 7px;
+    color: #F5F2EA;
+}
+
+.bookCircle {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-left: -27px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    border: 4px solid var(--navy);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    transition: transform var(--ease-fast);
+}
+
+.book:active .bookCircle {
+    transform: scale(0.95);
+}
+
+.book[aria-current="page"] {
     color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item,
+    .item svg,
+    .bookCircle {
+        transition: none;
+    }
 }
