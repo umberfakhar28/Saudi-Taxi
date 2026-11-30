@@ -81,3 +81,8 @@
     font-size: var(--text-sm);
     color: var(--accent, #2F6F73);
 }
+
+/* Event guides and travel guides on the same page (Dec 2026). */
+.group + .group {
+    margin-top: var(--space-10);
+}

@@ -161,7 +161,8 @@
 .filtered[data-filter="airports"] .item:not([data-topic="airports"]),
 .filtered[data-filter="umrah"] .item:not([data-topic="umrah"]),
 .filtered[data-filter="driver"] .item:not([data-topic="driver"]),
-.filtered[data-filter="destinations"] .item:not([data-topic="destinations"]) {
+.filtered[data-filter="destinations"] .item:not([data-topic="destinations"]),
+.filtered[data-filter="events"] .item:not([data-topic="events"]) {
     display: none;
 }
 

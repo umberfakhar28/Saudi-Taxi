@@ -379,6 +379,9 @@ export function buildSitemapEntries(): SitemapEntry[] {
     "hotels-near-masjid-al-haram",
     "bahrain-weekend-trip-from-saudi-arabia",
     "doha-travel-guide-from-riyadh",
+    // Blog batch 2, event guides (Dec 2026): evergreen URLs, refreshed each season.
+    "upcoming-events-in-uae",
+    "upcoming-events-in-saudi-arabia",
   ];
   const blogPages: SitemapEntry[] = blogSlugs.map((slug) => ({
     url: `${BASE_URL}/blog/${slug}`,
