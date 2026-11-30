@@ -27,6 +27,15 @@ export const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/review/gulftrip
 export const TRUSTPILOT_URL = TRUSTPILOT_REVIEW_URL;
 
 /**
+ * Whether the public website shows the Trustpilot badge (homepage
+ * SocialProof row). Switched off 30 Nov 2026 at the owner's request: a
+ * temporary unlink from the site only. The Trustpilot profile, its reviews,
+ * the completion-email review button, the WhatsApp review message and the
+ * BCC invitations are all untouched. Set back to true to restore the badge.
+ */
+export const SHOW_TRUSTPILOT_ON_SITE = false;
+
+/**
  * The BCC address, or null when it is unset or not a Trustpilot invite
  * address — a typo here would blind-copy every completion email to a
  * stranger, so the domain is checked rather than trusted.

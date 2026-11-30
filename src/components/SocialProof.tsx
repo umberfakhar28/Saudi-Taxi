@@ -1,6 +1,7 @@
 import styles from './SocialProof.module.css';
 import { CheckCircleIcon, StarIcon, ExternalLinkIcon } from './Icons';
-import { TRUSTPILOT_URL } from '@/lib/trustpilot';
+// The Trustpilot badge is switched off for now; see SHOW_TRUSTPILOT_ON_SITE.
+import { TRUSTPILOT_URL, SHOW_TRUSTPILOT_ON_SITE } from '@/lib/trustpilot';
 
 const SocialProof = () => {
     return (
@@ -16,6 +17,7 @@ const SocialProof = () => {
                     Free cancellation up to 24 hours before pickup
                 </a>
 
+                {SHOW_TRUSTPILOT_ON_SITE && (<>
                 <span className={styles.divider} aria-hidden="true" />
 
                 <a
@@ -32,6 +34,7 @@ const SocialProof = () => {
                     <span className={styles.trustpilotLabel}>Verified reviews</span>
                     <ExternalLinkIcon size={13} className={styles.externalIcon} />
                 </a>
+                </>)}
             </div>
         </div>
     );
