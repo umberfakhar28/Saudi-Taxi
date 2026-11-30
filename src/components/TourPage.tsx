@@ -1,4 +1,5 @@
 import Link from "@/components/IntentLink";
+import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import Image from "next/image";
 import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { WhatsAppIcon, CheckCircleIcon, MapPinIcon } from "@/components/Icons";
@@ -567,6 +568,8 @@ export default function TourPage({ data }: { data: TourPageData }) {
             </div>
           </div>
         </section>
+
+        <TravelGuidesBlock path={`/${data.slug}`} />
 
         {/* Final CTA */}
         <section style={{ background: "var(--bg-dark)", padding: "var(--space-20) 0", textAlign: "center" }}>

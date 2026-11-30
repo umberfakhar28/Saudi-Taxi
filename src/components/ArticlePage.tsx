@@ -3,7 +3,8 @@ import Image from "next/image";
 import {
   Car, Users, Plane, Flag, Map, Clock, Route, ShieldCheck, Sun, Mountain, Waves, Moon, Luggage,
   Baby, Briefcase, TrainFront, Bus, Star, CircleCheck, Calendar, Info, Building2, Wallet, Hotel,
-  Lightbulb, TriangleAlert, ArrowRight, ChevronDown, type LucideIcon,
+  Lightbulb, TriangleAlert, ArrowRight, ChevronDown, Landmark, MapPin, Shirt, Footprints, Smartphone,
+  ShoppingBag, UtensilsCrossed, Camera, type LucideIcon,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
@@ -21,7 +22,11 @@ const ICONS: Record<ArticleIcon, LucideIcon> = {
   shield: ShieldCheck, sun: Sun, mountain: Mountain, waves: Waves, moon: Moon, luggage: Luggage,
   baby: Baby, briefcase: Briefcase, train: TrainFront, bus: Bus, star: Star, check: CircleCheck,
   calendar: Calendar, info: Info, building: Building2, wallet: Wallet, hotel: Hotel,
+  landmark: Landmark, pin: MapPin, shirt: Shirt, footprints: Footprints, phone: Smartphone,
+  shopping: ShoppingBag, utensils: UtensilsCrossed, camera: Camera,
 };
+
+export { Icon };
 
 function Icon({ name, size = 20 }: { name: ArticleIcon; size?: number }) {
   const C = ICONS[name];
@@ -50,7 +55,7 @@ export function rich(text: string): React.ReactNode {
 /** The same text without markup: JSON-LD and word counts. */
 export const plain = (text: string) => text.replace(INLINE, (_, bold, anchor) => bold ?? anchor);
 
-const longDate = (iso: string) =>
+export const longDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 function blockText(b: ArticleBlock): string {
@@ -61,11 +66,14 @@ function blockText(b: ArticleBlock): string {
     case "timeline": return b.items.map((i) => `${i.title} ${i.body}`).join(" ");
     case "cards": return b.items.map((i) => `${i.title} ${i.body}`).join(" ");
     case "callout": return `${b.title ?? ""} ${b.text}`;
+    case "places": return b.items.map((i) => `${i.name} ${i.body} ${i.note ?? ""}`).join(" ");
+    case "tips": return b.items.map((i) => i.text).join(" ");
+    case "checklist": return b.items.join(" ");
     default: return "";
   }
 }
 
-function readingMinutes(d: ArticleData): number {
+export function readingMinutes(d: ArticleData): number {
   const text = [d.lead, ...d.sections.flatMap((x) => [x.heading, ...x.blocks.map(blockText)]), ...d.faqs.flatMap((f) => [f.q, f.a])].join(" ");
   return Math.max(3, Math.round(plain(text).split(/\s+/).length / 200));
 }
@@ -86,7 +94,7 @@ function BookButton({ href, cta, className }: { href: string; cta: string; class
 
 /* ── Blocks ────────────────────────────────────────────────────────── */
 
-function Block({ b, d }: { b: ArticleBlock; d: ArticleData }) {
+export function Block({ b, d }: { b: ArticleBlock; d: ArticleData }) {
   switch (b.type) {
     case "p":
       return <p className={s.p}>{rich(b.text)}</p>;
@@ -180,6 +188,10 @@ function Block({ b, d }: { b: ArticleBlock; d: ArticleData }) {
           </div>
         </aside>
       );
+    case "places":
+    case "tips":
+    case "checklist":
+      return null;
     case "image":
       return (
         <figure className={s.figure}>
@@ -202,9 +214,10 @@ function PostCard({ a }: { a: ArticleSummary }) {
           : <span className={s.postMediaIcon}><Icon name={topic.icon} size={34} /></span>}
       </div>
       <div className={s.postBody}>
-        <span className={s.postTag}>{a.kind === "guide" ? "Guide" : "Blog"} · {topic.label}</span>
+        <span className={s.postTag}>{a.tag ?? `${a.kind === "guide" ? "Guide" : "Blog"} · ${topic.label}`}</span>
         <h3 className={s.postTitle}>{a.title}</h3>
         <p className={s.postExcerpt}>{a.excerpt}</p>
+        {a.minutes && <span className={s.postMeta}><Clock size={13} aria-hidden="true" /> {a.minutes} min read</span>}
       </div>
     </Link>
   );

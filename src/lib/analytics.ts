@@ -161,6 +161,10 @@ const BUTTON_LOCATIONS: Record<string, string> = {
   "city-card": "city_card",
   "airport-block": "airport",
   faq: "faq",
+  // Travel guides (blog batch 1, Nov 2026).
+  "blog-card": "blog_card",
+  "blog-sidebar": "blog_sidebar",
+  "blog-sticky": "sticky",
   "footer-social": "footer",
   "footer-contact": "footer",
   "footer-card": "footer",

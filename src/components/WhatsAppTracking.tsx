@@ -154,6 +154,9 @@ export default function WhatsAppTracking() {
       const target = event.target;
       if (!(target instanceof Element)) return;
 
+      // Share buttons on posts (ShareButtons) are not enquiries.
+      if (target.closest("[data-share]")) return;
+
       // Homepage route cards (PopularRoutes): their own event.
       const routeCard = target.closest("a[data-route-card]");
       if (routeCard) {
