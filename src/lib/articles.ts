@@ -85,6 +85,12 @@ export const COVERS = { CAUSEWAY_D2B, CAUSEWAY_BORDER, CHAUFFEUR_LUGGAGE, KUWAIT
 
 export const ARTICLES: ArticleSummary[] = [
   // Bahrain & cross-border
+  { path: "/blog/bahrain-weekend-trip-from-saudi-arabia", kind: "blog", topic: "bahrain", featured: true, updated: "2026-11-30", tag: "Bahrain Guide", minutes: 4,
+    title: "Bahrain weekend trip from Saudi Arabia",
+    excerpt: "Bab Al Bahrain, Bahrain Fort, the National Museum, Al Fateh Mosque and Sakhir, with causeway tips and a 2-day plan." },
+  { path: "/blog/doha-travel-guide-from-riyadh", kind: "blog", topic: "bahrain", featured: true, updated: "2026-11-30", tag: "Qatar Guide", minutes: 4,
+    title: "Doha travel guide from Riyadh",
+    excerpt: "Souq Waqif, the museums, the Corniche, Katara, The Pearl and Lusail, with Salwa–Abu Samra border tips and a 3-day plan." },
   { path: "/blog/bahrain-to-dammam-travel-options", kind: "blog", topic: "bahrain", featured: true, updated: "2026-11-20", cover: CAUSEWAY_D2B,
     title: "Bahrain to Dammam: taxi, Uber, bus or private car?",
     excerpt: "Which ways of travelling actually cross the causeway end to end, from the Dammam train station to Janabiya, and what each one suits." },
@@ -121,6 +127,12 @@ export const ARTICLES: ArticleSummary[] = [
     excerpt: "Flight tracking, a fixed price and a driver waiting at arrivals." },
 
   // Umrah & Hajj
+  { path: "/blog/historic-ziyarat-places-in-makkah", kind: "blog", topic: "umrah", featured: true, updated: "2026-11-30", tag: "Makkah Guide", minutes: 5,
+    title: "Historic Ziyarat sites in Makkah",
+    excerpt: "Jabal al-Nour and the Cave of Hira, Jabal Thawr, Mina, Muzdalifah, Arafat and Masjid Aisha, with a half-day route." },
+  { path: "/blog/hotels-near-masjid-al-haram", kind: "blog", topic: "umrah", featured: true, updated: "2026-11-30", tag: "Makkah Hotels", minutes: 4,
+    title: "Hotels near Masjid al-Haram for easy transfers",
+    excerpt: "Clock Tower, Jabal Omar, Ajyad and the shuttle areas compared by walking time, with drop-off tips for your transfer." },
   { path: "/blog/places-to-visit-in-madinah", kind: "blog", topic: "umrah", featured: true, updated: "2026-11-30", tag: "Madinah Guide", minutes: 5,
     title: "Best places to visit in Madinah: Ziyarat guide",
     excerpt: "Masjid an-Nabawi and the Rawdah, Quba, Qiblatayn, Uhud, Jannat al-Baqi and the Seven Mosques, with a half-day route by car." },
@@ -171,6 +183,41 @@ export const ARTICLES: ArticleSummary[] = [
 
 export const articleByPath = (path: string) => ARTICLES.find((a) => a.path === path);
 
+/**
+ * Which travel guides show in the "Travel guides for this trip" band
+ * (TravelGuidesBlock) on route, airport, service and destination pages.
+ * Each post lists the pages it was written for; those pages link back.
+ */
+export const GUIDE_BACKLINKS: Record<string, string[]> = {
+  "/blog/places-to-visit-in-madinah": [
+    "/makkah-to-madinah-taxi-service", "/jeddah-airport-to-madinah-taxi-service", "/madinah-to-jeddah-airport-taxi-service",
+    "/madina-airport-taxi-service", "/ziyarat-services-in-saudi-arabia",
+  ],
+  "/blog/historic-ziyarat-places-in-makkah": [
+    "/jeddah-to-makkah-taxi-service", "/umrah-taxi-services", "/umrah-transport-package",
+    "/taif-ziyarat-taxi-service", "/ziyarat-services-in-saudi-arabia",
+  ],
+  "/blog/hotels-near-masjid-al-haram": [
+    "/jeddah-to-makkah-taxi-service", "/jeddah-airport-taxi-service", "/hotel-transfers", "/makkah-to-madinah-taxi-service",
+  ],
+  "/blog/bahrain-weekend-trip-from-saudi-arabia": [
+    "/riyadh-to-bahrain-taxi-service", "/dammam-to-bahrain-taxi-service", "/dammam-airport-to-bahrain-taxi-service",
+    "/bahrain-to-dammam-taxi-service", "/bahrain-to-riyadh-taxi-service",
+  ],
+  "/blog/doha-travel-guide-from-riyadh": [
+    "/riyadh-to-qatar-taxi-service", "/qatar-to-riyadh-taxi-service", "/dammam-airport-to-qatar-taxi-service",
+    "/qatar-to-dammam-taxi-service", "/destinations/doha",
+  ],
+};
+
+/** The guides written for a page, newest first. */
+export function guidesForPage(path: string): ArticleSummary[] {
+  return Object.entries(GUIDE_BACKLINKS)
+    .filter(([, pages]) => pages.includes(path))
+    .map(([post]) => articleByPath(post))
+    .filter((a): a is ArticleSummary => !!a);
+}
+
 /* ───────────────────────── Page data ───────────────────────── */
 
 /** Inline text: **bold** and [anchor](/path) are supported. */
@@ -202,8 +249,13 @@ export interface PlaceCard {
   body: RichText;
   area: string;
   time: string;
-  best: string;
+  /** "Best time to go"; hotel cards use goodFor instead. */
+  best?: string;
+  /** Hotel cards: "Families", "Luxury", "Budget". */
+  goodFor?: string;
   note?: RichText;
+  /** Button label; default "Get a ride here". */
+  cta?: string;
   image?: ArticleImage;
   /** For the WhatsApp message: "Hi, I want a ride to {ridePlace}". */
   ridePlace: string;

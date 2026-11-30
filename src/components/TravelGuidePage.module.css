@@ -98,9 +98,11 @@
     color: var(--ap-text);
 }
 
+/* Links inside running text only (not buttons or the contents list). */
 .lead a,
 .main p a,
-.main li a {
+.factPoints a,
+.checklist a {
     color: var(--ap-link);
     font-weight: 600;
     text-decoration: underline;

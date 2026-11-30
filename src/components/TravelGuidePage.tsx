@@ -1,7 +1,7 @@
 import Link from "@/components/IntentLink";
 import Image from "next/image";
 import {
-  ArrowRight, BadgeCheck, Calendar, ChevronDown, CircleCheck, Clock, Info, MapPin, Sun, UserRound,
+  ArrowRight, BadgeCheck, Calendar, ChevronDown, CircleCheck, Clock, Info, MapPin, Sun, UserRound, Users,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
 import ShareButtons from "@/components/ShareButtons";
@@ -53,17 +53,18 @@ function PlaceCards({ items, city }: { items: PlaceCard[]; city: string }) {
             <ul className={s.placeFacts}>
               <li><MapPin size={15} aria-hidden="true" /><span><span className={s.srOnly}>Area: </span>{p.area}</span></li>
               <li><Clock size={15} aria-hidden="true" /><span><span className={s.srOnly}>Time needed: </span>{p.time}</span></li>
-              <li><Sun size={15} aria-hidden="true" /><span><span className={s.srOnly}>Best time: </span>{p.best}</span></li>
+              {p.best && <li><Sun size={15} aria-hidden="true" /><span><span className={s.srOnly}>Best time: </span>{p.best}</span></li>}
+              {p.goodFor && <li><Users size={15} aria-hidden="true" /><span><span className={s.srOnly}>Good for: </span>{p.goodFor}</span></li>}
               {p.note && <li><Info size={15} aria-hidden="true" /><span>{rich(p.note)}</span></li>}
             </ul>
             <a
-              href={waLink(`Hi, I want a ride to ${p.ridePlace}`)}
+              href={waLink(p.cta ? `Hi, I want a transfer to ${p.ridePlace}` : `Hi, I want a ride to ${p.ridePlace}`)}
               className={s.placeCta}
               target="_blank"
               rel="noopener noreferrer"
               data-wa-cta="blog-card"
             >
-              <WhatsAppIcon size={15} /> Get a ride here
+              <WhatsAppIcon size={15} /> {p.cta ?? "Get a ride here"}
             </a>
           </div>
         </li>

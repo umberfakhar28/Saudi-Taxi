@@ -279,7 +279,7 @@ const data: ArticleData = {
     { href: "/jeddah-airport-to-madinah-taxi-service", title: "Jeddah Airport → Madinah", body: "~420 km · ~4.5 hrs · meet at arrivals", icon: "plane" },
     { href: "/madina-airport-taxi-service", title: "Madinah Airport taxi", body: "MED arrivals to your hotel · ~25 min", icon: "plane" },
   ],
-  related: ["/blog/umrah-travel-planning", "/guides/umrah-transportation", "/guides/hajj-transportation"],
+  related: ["/blog/historic-ziyarat-places-in-makkah", "/blog/hotels-near-masjid-al-haram", "/guides/umrah-transportation"],
   sourcesNote: "Distances inside Madinah: OSRM road routing (30 Nov 2026). City-to-city figures: our route pages. Rawdah rules: Saudi Gazette and the Nusuk app. Visiting rules change: check before you go.",
 };
 

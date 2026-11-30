@@ -375,6 +375,10 @@ export function buildSitemapEntries(): SitemapEntry[] {
     "abha-vs-taif-summer-family-trip",
     // Blog batch 1, travel guides (Dec 2026).
     "places-to-visit-in-madinah",
+    "historic-ziyarat-places-in-makkah",
+    "hotels-near-masjid-al-haram",
+    "bahrain-weekend-trip-from-saudi-arabia",
+    "doha-travel-guide-from-riyadh",
   ];
   const blogPages: SitemapEntry[] = blogSlugs.map((slug) => ({
     url: `${BASE_URL}/blog/${slug}`,

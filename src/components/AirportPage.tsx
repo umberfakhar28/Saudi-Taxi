@@ -1,4 +1,5 @@
 import Link from "@/components/IntentLink";
+import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import Image from "next/image";
 import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { waLink } from "@/lib/contact";
@@ -715,6 +716,8 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
               second page. */}
         </div>
       </section>
+
+      <TravelGuidesBlock path={data.pageHref} />
 
       {/* §10 — Closing CTA */}
       <section style={{ background: "var(--bg-dark)", padding: "5rem 0", textAlign: "center" }}>

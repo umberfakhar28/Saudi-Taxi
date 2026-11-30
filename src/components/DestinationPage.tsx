@@ -1,4 +1,5 @@
 import Link from "@/components/IntentLink";
+import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import Image from "next/image";
 import { PlaneIcon, CarIcon, ClockIcon, ChevronRightIcon, CompassIcon, MapPinIcon, WhatsAppIcon, ShieldIcon } from "@/components/Icons";
 import DestinationCard from "@/components/DestinationCard";
@@ -523,6 +524,8 @@ export default function DestinationPage({ data }: { data: DestinationDetail }) {
                     </div>
                 </section>
             )}
+
+            <TravelGuidesBlock path={`/destinations/${data.slug}`} />
 
             {/* Closing CTA */}
             <section style={{ background: "var(--bg-dark)", padding: "5rem 0", textAlign: "center" }}>

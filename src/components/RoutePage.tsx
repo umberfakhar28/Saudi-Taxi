@@ -1,4 +1,5 @@
 import Link from "@/components/IntentLink";
+import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import Image from "next/image";
 import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { distanceLinkForRoute } from "@/lib/distanceRouteData";
@@ -1526,6 +1527,9 @@ export default function RoutePage({ data, locale = 'en' }: { data: RouteData; lo
             </div>
           </div>
         </section>
+
+        {/* Blog posts written for this route (English pages only). */}
+        {showEnglishOnlyLinks && <TravelGuidesBlock path={`/${data.slug}`} />}
 
         {/* CTA */}
         <section style={{ background: "var(--bg-dark)", padding: "var(--space-20) 0", textAlign: "center" }}>

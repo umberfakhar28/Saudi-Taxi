@@ -1,4 +1,5 @@
 import Link from "@/components/IntentLink";
+import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import Image from "next/image";
 import { Fragment } from "react";
 import { preload } from "react-dom";
@@ -1152,6 +1153,8 @@ export default function RouteLanding({ data, locale = "en" }: { data: RouteData;
         </section>
 
         {body}
+        {/* Blog posts written for this route (English pages only). */}
+        {locale === "en" && <TravelGuidesBlock path={pagePath} />}
       </main>
     </>
   );

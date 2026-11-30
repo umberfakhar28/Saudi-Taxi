@@ -1,4 +1,5 @@
 import Link from "@/components/IntentLink";
+import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import { generatePageMetadata } from "@/lib/seo";
 import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { WhatsAppIcon } from "@/components/Icons";
@@ -229,6 +230,8 @@ export default function HotelTransfers() {
             </section>
 
             {/* CTA */}
+            <TravelGuidesBlock path="/hotel-transfers" />
+
             <section style={{ background: 'linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%)', padding: '5rem 0', textAlign: 'center' }}>
                 <div className="container">
                     <h2 style={{ color: 'var(--white)', marginBottom: '1rem' }}>Need a Hotel Transfer?</h2>
