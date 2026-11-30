@@ -39,6 +39,10 @@ export interface ArticleImage {
   alt: string;
   width: number;
   height: number;
+  /** Pre-sized WebP files (blog batch 2): rendered as a plain <img> with
+   * this srcset instead of next/image, e.g. "/a-600.webp 600w, /a.webp 1200w". */
+  srcSet?: string;
+  sizes?: string;
 }
 
 export interface ArticleSummary {
@@ -248,7 +252,7 @@ export type ArticleBlock =
   | { type: "timeline"; items: { when: string; title: string; body: RichText }[] }
   | { type: "cards"; items: { icon?: ArticleIcon; tag?: string; title: string; body: RichText; href?: string; linkLabel?: string }[] }
   | { type: "callout"; tone: "tip" | "warn" | "info"; title?: string; text: RichText }
-  | { type: "cta"; heading?: string; body?: string }
+  | { type: "cta"; heading?: string; body?: string; image?: ArticleImage }
   | { type: "image"; image: ArticleImage; caption?: string }
   | { type: "subhead"; text: string; id?: string }
   /** Travel guides: one card per place, with an image slot and a ride CTA. */
@@ -286,6 +290,8 @@ export interface EventItem {
   venue: string;
   body: RichText;
   source: { href: string; label: string };
+  /** Card photo (4:3, pre-sized WebP with srcSet). */
+  image?: ArticleImage;
   /** "Getting there" chips: only pages that exist. */
   getThere: { from: string; time: string; href: string }[];
   /** "Hi, I want a ride to {event} at {place} on {date}"; label = button text after "Book a ride to". */
@@ -381,4 +387,6 @@ export interface TravelExtras {
   events?: EventItem[];
   /** Tab labels for "m1" and "m2", e.g. "December 2026", "January 2027". */
   months?: { id: "m1" | "m2"; label: string }[];
+  /** Short vertical video after the intro (muted, controls, preload none). */
+  video?: { src: string; poster: string; label: string; width: number; height: number };
 }

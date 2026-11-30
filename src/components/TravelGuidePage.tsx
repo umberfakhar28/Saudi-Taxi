@@ -13,7 +13,7 @@ import { waLink } from "@/lib/contact";
 import { SITE_CONFIG } from "@/lib/seo";
 import {
   ARTICLES, TOPICS, TOPIC_ORDER,
-  type ArticleBlock, type ArticleData, type ArticleSection, type ArticleSummary, type EventItem, type PlaceCard,
+  type ArticleBlock, type ArticleData, type ArticleImage, type ArticleSection, type ArticleSummary, type EventItem, type PlaceCard,
 } from "@/lib/articles";
 import a from "./ArticlePage.module.css";
 import s from "./TravelGuidePage.module.css";
@@ -86,11 +86,42 @@ function PlaceCards({ items, city }: { items: PlaceCard[]; city: string }) {
 
 const NOTICE = "Dates and details may change. Check the official site before you travel.";
 
+/** Pre-sized WebP with its own srcset (blog batch 2). Width/height are set,
+ * so the box is reserved before the file loads (no layout shift). */
+function Pic({ img, eager = false, className }: { img: ArticleImage; eager?: boolean; className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={img.src}
+      srcSet={img.srcSet}
+      sizes={img.sizes}
+      alt={img.alt}
+      width={img.width}
+      height={img.height}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
+      decoding="async"
+      className={className}
+    />
+  );
+}
+
 function EventCards({ items }: { items: EventItem[] }) {
   return (
     <ul className={s.events}>
       {items.map((e) => (
-        <li key={e.id} id={e.id} className={`${s.event} ${s.monthItem}`} data-months={e.months.join(" ")} data-route={`Event: ${e.name}`}>
+        <li
+          key={e.id}
+          id={e.id}
+          className={`${s.event} ${e.image ? s.eventWithMedia : ""} ${s.monthItem}`}
+          data-months={e.months.join(" ")}
+          data-route={`Event: ${e.name}`}
+        >
+          {e.image && (
+            <div className={s.eventMedia}>
+              <Pic img={e.image} className={s.eventImg} />
+            </div>
+          )}
           <div className={s.eventBadge} aria-hidden="true">
             <span className={s.badgeBig}>{e.badge.big}</span>
             <span className={s.badgeSmall}>{e.badge.small}</span>
@@ -218,7 +249,8 @@ function TravelBlock({ b, d }: { b: ArticleBlock; d: ArticleData }) {
       );
     case "cta":
       return (
-        <aside className={s.banner} aria-label="Book a private car">
+        <aside className={`${s.banner} ${b.image ? s.bannerWithImage : ""}`} aria-label="Book a private car">
+          {b.image && <Pic img={b.image} className={s.bannerImg} />}
           <div>
             <span className={s.bannerBadge}><span className={s.dot} aria-hidden="true" /> 24/7 private cars</span>
             <p className={s.bannerTitle}>{b.heading ?? `Need a reliable ride in ${city}?`}</p>
@@ -392,7 +424,9 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
               </header>
 
               <figure className={s.cover}>
-                {d.cover ? (
+                {d.cover?.srcSet ? (
+                  <Pic img={d.cover} eager />
+                ) : d.cover ? (
                   <Image src={d.cover.src} alt={d.cover.alt} width={d.cover.width} height={d.cover.height} priority sizes="(max-width: 1024px) 100vw, 760px" />
                 ) : (
                   <span className={s.coverPlaceholder} aria-hidden="true">
@@ -401,6 +435,29 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
                   </span>
                 )}
               </figure>
+
+              {t.video && (
+                <figure className={s.video}>
+                  <video
+                    className={s.videoEl}
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                    poster={t.video.poster}
+                    width={t.video.width}
+                    height={t.video.height}
+                    aria-label={t.video.label}
+                  >
+                    <source src={t.video.src} type="video/mp4" />
+                  </video>
+                  <figcaption className={s.videoCaption}>
+                    <span className={s.videoKicker}>Watch</span>
+                    <span className={s.videoTitle}>{t.video.label}</span>
+                    <span className={s.videoNote}>Muted by default · 8 seconds</span>
+                  </figcaption>
+                </figure>
+              )}
 
               <section className={s.facts} aria-labelledby="key-facts">
                 <h2 id="key-facts" className={s.factsTitle}>{t.factsTitle ?? "Key facts"}</h2>

@@ -7,7 +7,7 @@ export const metadata = generatePageMetadata({
   brandSuffix: false,
   description: "Saudi events in Dec 2026 and Jan 2027: Riyadh Season, Khobar Season, AlUla winter events and a Riyadh expo, plus the drive from Bahrain, Qatar or Kuwait.",
   path: "/blog/upcoming-events-in-saudi-arabia",
-  ogImage: "/images/blog/upcoming-events-in-saudi-arabia-og.jpg",
+  ogImage: "/images/blog/events/saudi-events-cover-og.webp",
   ogImageAlt: "Saudi Arabia events in December 2026 and January 2027, by Gulf Trip Service",
 });
 
@@ -50,7 +50,8 @@ const data: ArticleData = {
   description: "Saudi events in Dec 2026 and Jan 2027: Riyadh Season, Khobar Season, AlUla winter events and a Riyadh expo, plus the drive from Bahrain, Qatar or Kuwait.",
   published: "2026-12-01",
   updated: "2026-12-01",
-  ogImage: "/images/blog/upcoming-events-in-saudi-arabia-og.jpg",
+  ogImage: "/images/blog/events/saudi-events-cover-og.webp",
+  cover: { src: "/images/blog/events/saudi-events-cover.webp", srcSet: "/images/blog/events/saudi-events-cover-800.webp 800w, /images/blog/events/saudi-events-cover.webp 1600w", sizes: "(max-width: 700px) calc(100vw - 32px), 760px", alt: "Saudi Arabia events this winter, from Riyadh lights to AlUla rocks", width: 1600, height: 900 },
   quickAnswer: {
     stats: [
       { icon: "ticket", label: "Events covered", value: "2 seasons, AlUla, 1 expo" },
@@ -76,6 +77,7 @@ const data: ArticleData = {
     crumb: "Events",
     city: "Saudi Arabia",
     factsTitle: "At a glance",
+    video: { src: "/videos/blog/saudi-events-video.mp4", poster: "/images/blog/events/saudi-events-video-poster.webp", label: "Video: private car ride to Riyadh Season, AlUla and Khobar", width: 720, height: 1280 },
     months: [
       { id: "m1", label: "December 2026" },
       { id: "m2", label: "January 2027" },
@@ -95,6 +97,7 @@ const data: ArticleData = {
     events: [
       {
         id: "riyadh-season",
+        image: { src: "/images/blog/events/riyadh-season-ride.webp", srcSet: "/images/blog/events/riyadh-season-ride-600.webp 600w, /images/blog/events/riyadh-season-ride.webp 1200w", sizes: "(max-width: 700px) calc(100vw - 32px), 690px", alt: "Riyadh Season entertainment zone lit up at night", width: 1200, height: 900 },
         name: "Riyadh Season 2026",
         group: "Riyadh",
         city: "Riyadh",
@@ -116,6 +119,7 @@ const data: ArticleData = {
       },
       {
         id: "khobar-season",
+        image: { src: "/images/blog/events/khobar-season.webp", srcSet: "/images/blog/events/khobar-season-600.webp 600w, /images/blog/events/khobar-season.webp 1200w", sizes: "(max-width: 700px) calc(100vw - 32px), 690px", alt: "Khobar Season evening on the Al Khobar corniche", width: 1200, height: 900 },
         name: "Khobar Season 2026",
         group: "Al Khobar",
         city: "Al Khobar",
@@ -136,6 +140,7 @@ const data: ArticleData = {
       },
       {
         id: "alula-winter-events",
+        image: { src: "/images/blog/events/alula-moments.webp", srcSet: "/images/blog/events/alula-moments-600.webp 600w, /images/blog/events/alula-moments.webp 1200w", sizes: "(max-width: 700px) calc(100vw - 32px), 690px", alt: "AlUla rock formations at sunset during AlUla Moments", width: 1200, height: 900 },
         name: "AlUla winter events",
         group: "AlUla",
         city: "AlUla",
@@ -155,6 +160,7 @@ const data: ArticleData = {
       },
       {
         id: "saudi-franchise-expo",
+        image: { src: "/images/blog/events/the-arena-riyadh.webp", srcSet: "/images/blog/events/the-arena-riyadh-600.webp 600w, /images/blog/events/the-arena-riyadh.webp 1200w", sizes: "(max-width: 700px) calc(100vw - 32px), 690px", alt: "Modern arena venue in Riyadh lit up at night", width: 1200, height: 900 },
         name: "Saudi Franchise Expo 2027",
         group: "Riyadh",
         city: "Riyadh",
@@ -194,6 +200,7 @@ const data: ArticleData = {
         { type: "p", text: "Inside the city, a [chauffeur service in Riyadh](/services/riyadh) takes you between your hotel and the zones, and back late at night." },
         {
           type: "cta",
+          image: { src: "/images/blog/events/event-ride-cta-banner.webp", srcSet: "/images/blog/events/event-ride-cta-banner-1200.webp 1200w, /images/blog/events/event-ride-cta-banner.webp 2400w", sizes: "(max-width: 700px) calc(100vw - 32px), 760px", alt: "Private car drop-off at an event venue", width: 2400, height: 800 },
           heading: "Going to Riyadh Season? Book a private car from Bahrain, Qatar or Kuwait",
           body: "One driver from your door to your Riyadh hotel, through the border, and the ride home when you're ready.",
         },

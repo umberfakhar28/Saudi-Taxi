@@ -7,7 +7,7 @@ export const metadata = generatePageMetadata({
   brandSuffix: false,
   description: "UAE events in December 2026 and January 2027: Abu Dhabi Grand Prix, GITEX Global, Al Dhafra Festival and more, with dates, venues and the drive from Saudi.",
   path: "/blog/upcoming-events-in-uae",
-  ogImage: "/images/blog/upcoming-events-in-uae-og.jpg",
+  ogImage: "/images/blog/events/uae-events-cover-og.webp",
   ogImageAlt: "UAE events in December 2026 and January 2027, by Gulf Trip Service",
 });
 
@@ -42,7 +42,8 @@ const data: ArticleData = {
   description: "UAE events in December 2026 and January 2027: Abu Dhabi Grand Prix, GITEX Global, Al Dhafra Festival and more, with dates, venues and the drive from Saudi.",
   published: "2026-12-01",
   updated: "2026-12-01",
-  ogImage: "/images/blog/upcoming-events-in-uae-og.jpg",
+  ogImage: "/images/blog/events/uae-events-cover-og.webp",
+  cover: { src: "/images/blog/events/uae-events-cover.webp", srcSet: "/images/blog/events/uae-events-cover-800.webp 800w, /images/blog/events/uae-events-cover.webp 1600w", sizes: "(max-width: 700px) calc(100vw - 32px), 760px", alt: "UAE events in December and January, city skyline at night with festive lights", width: 1600, height: 900 },
   quickAnswer: {
     stats: [
       { icon: "ticket", label: "Events covered", value: "5 events" },
@@ -68,6 +69,7 @@ const data: ArticleData = {
     crumb: "Events",
     city: "the UAE",
     factsTitle: "At a glance",
+    video: { src: "/videos/blog/uae-events-video.mp4", poster: "/images/blog/events/uae-events-video-poster.webp", label: "Video: private car ride to UAE events", width: 720, height: 1280 },
     months: [
       { id: "m1", label: "December 2026" },
       { id: "m2", label: "January 2027" },
@@ -86,6 +88,7 @@ const data: ArticleData = {
     events: [
       {
         id: "abu-dhabi-grand-prix",
+        image: { src: "/images/blog/events/abu-dhabi-grand-prix-ride.webp", srcSet: "/images/blog/events/abu-dhabi-grand-prix-ride-600.webp 600w, /images/blog/events/abu-dhabi-grand-prix-ride.webp 1200w", sizes: "(max-width: 700px) calc(100vw - 32px), 690px", alt: "Night race at a marina circuit during the Abu Dhabi Grand Prix weekend", width: 1200, height: 900 },
         name: "Formula 1 Abu Dhabi Grand Prix",
         group: "Abu Dhabi",
         city: "Abu Dhabi",
@@ -105,6 +108,7 @@ const data: ArticleData = {
       },
       {
         id: "al-dhafra-festival",
+        image: { src: "/images/blog/events/al-dhafra-festival.webp", srcSet: "/images/blog/events/al-dhafra-festival-600.webp 600w, /images/blog/events/al-dhafra-festival.webp 1200w", sizes: "(max-width: 700px) calc(100vw - 32px), 690px", alt: "Camels and Bedouin heritage at Al Dhafra Festival in the desert", width: 1200, height: 900 },
         name: "Al Dhafra Festival",
         group: "Al Dhafra",
         city: "Al Dhafra Region",
@@ -124,6 +128,7 @@ const data: ArticleData = {
       },
       {
         id: "gitex-global",
+        image: { src: "/images/blog/events/dubai-tech-expo-conference.webp", srcSet: "/images/blog/events/dubai-tech-expo-conference-600.webp 600w, /images/blog/events/dubai-tech-expo-conference.webp 1200w", sizes: "(max-width: 700px) calc(100vw - 32px), 690px", alt: "Technology exhibition hall in Dubai with digital displays", width: 1200, height: 900 },
         name: "GITEX Global 2026",
         group: "Dubai",
         city: "Dubai",
@@ -143,6 +148,7 @@ const data: ArticleData = {
       },
       {
         id: "shrm-mena-conference",
+        image: { src: "/images/blog/events/dubai-tech-expo-conference.webp", srcSet: "/images/blog/events/dubai-tech-expo-conference-600.webp 600w, /images/blog/events/dubai-tech-expo-conference.webp 1200w", sizes: "(max-width: 700px) calc(100vw - 32px), 690px", alt: "Technology exhibition hall in Dubai with digital displays", width: 1200, height: 900 },
         name: "SHRM MENA Annual Conference & Expo 2026",
         group: "Dubai",
         city: "Dubai",
@@ -162,6 +168,7 @@ const data: ArticleData = {
       },
       {
         id: "world-sports-summit",
+        image: { src: "/images/blog/events/dubai-tech-expo-conference.webp", srcSet: "/images/blog/events/dubai-tech-expo-conference-600.webp 600w, /images/blog/events/dubai-tech-expo-conference.webp 1200w", sizes: "(max-width: 700px) calc(100vw - 32px), 690px", alt: "Technology exhibition hall in Dubai with digital displays", width: 1200, height: 900 },
         name: "World Sports Summit",
         group: "Dubai",
         city: "Dubai",
@@ -200,6 +207,7 @@ const data: ArticleData = {
         { type: "events", group: "Abu Dhabi" },
         {
           type: "cta",
+          image: { src: "/images/blog/events/event-ride-cta-banner.webp", srcSet: "/images/blog/events/event-ride-cta-banner-1200.webp 1200w, /images/blog/events/event-ride-cta-banner.webp 2400w", sizes: "(max-width: 700px) calc(100vw - 32px), 760px", alt: "Private car drop-off at an event venue", width: 2400, height: 800 },
           heading: "Going to the Abu Dhabi Grand Prix? Book a private car from Riyadh, Dammam or Bahrain",
           body: "One driver from your door to Yas Island, across the Al Batha border, and a pickup after the race.",
         },
