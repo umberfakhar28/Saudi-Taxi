@@ -3,9 +3,7 @@ import { LandmarkIcon, PlaneIcon, CarIcon, HotelIcon, CompassIcon, ArrowRightIco
 import styles from "./ServicesSection.module.css";
 
 /*
-  SERVICES — homepage revision brief §5. Positioned right after SocialProof
-  (the Trustpilot + free-cancellation bar), matching the brief's required
-  "Trustpilot + cancellation row → Services section" adjacency.
+  SERVICES — homepage revision brief §5: six service cards.
 
   Every entry links to a real, live service page — nothing here is
   invented. `highlights` are short, factual chips (not marketing claims).
@@ -66,7 +64,7 @@ export default function ServicesSection() {
     <section className={styles.section}>
       <div className="container">
         <div className="section-header centered">
-          <h2 className="section-title">Services Built Around Your Journey</h2>
+          <h2 className="section-title">Umrah, Airport, Hotel &amp; Day Trip Services</h2>
           <p className="section-subtitle">
             From an airport pickup to a full cross-country transfer — find the service that matches your trip.
           </p>

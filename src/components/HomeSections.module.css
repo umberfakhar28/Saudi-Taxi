@@ -1,0 +1,318 @@
+/* Homepage sections added 30 Nov 2026 (HomeSections.tsx). Flat colours. */
+
+.section {
+    padding: var(--space-20) 0;
+    background: var(--white, #fff);
+}
+
+.ivory {
+    background: var(--ivory, #F5F2EA);
+}
+
+.navy {
+    background: var(--navy, #081827);
+}
+
+.header {
+    margin-bottom: var(--space-8);
+    max-width: 760px;
+}
+
+.centered {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.heading {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-3xl);
+    color: var(--text-primary, #081827);
+}
+
+.onDark {
+    color: var(--text-on-dark, #F5F2EA);
+}
+
+.intro {
+    margin: 0;
+    color: var(--text-muted, #5A6569);
+    line-height: 1.6;
+}
+
+:global([dir="rtl"]) .flip {
+    transform: scaleX(-1);
+}
+
+.iconBadge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--gold-050, #F3EADA);
+    color: var(--gold-dark, #A07D46);
+}
+
+/* ---- Cross-border country cards ---- */
+.countryGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.countryCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background: var(--white, #fff);
+    border: 1px solid var(--line, #E4DFD2);
+    border-radius: 16px;
+}
+
+.countryHead {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.countryName {
+    margin: 0;
+    font-size: var(--text-xl);
+    color: var(--text-primary, #081827);
+}
+
+.crossing {
+    margin: 2px 0 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted, #5A6569);
+}
+
+.linkList {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.listLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 44px;
+    border-bottom: 1px solid var(--line, #E4DFD2);
+    font-weight: 600;
+    color: var(--text-primary, #081827);
+    text-decoration: none;
+}
+
+/* Arrow drawn in CSS (lucide arrow-right), mirrored in Arabic. */
+.listLink::after {
+    content: '';
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    background-color: var(--gold, #B8945B);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:global([dir="rtl"]) .listLink::after {
+    transform: scaleX(-1);
+}
+
+.listLink:hover {
+    color: var(--teal, #2F6F73);
+}
+
+.hubLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: auto;
+    min-height: 40px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--teal, #2F6F73);
+    text-decoration: none;
+}
+
+.hubLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---- Airport / Umrah panels ---- */
+.panelGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-8);
+    background: var(--ivory, #F5F2EA);
+    border-radius: 20px;
+}
+
+.panelHeading {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-2xl);
+    color: var(--text-primary, #081827);
+}
+
+.panelIntro {
+    margin: 0;
+    color: var(--text-muted, #5A6569);
+    line-height: 1.6;
+}
+
+.chipList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-2) 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 var(--space-4);
+    background: var(--white, #fff);
+    border: 1px solid var(--line, #E4DFD2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary, #081827);
+    text-decoration: none;
+    transition: border-color var(--ease-fast);
+}
+
+.chip:hover {
+    border-color: var(--gold, #B8945B);
+}
+
+/* ---- 3 steps ---- */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin: 0 0 var(--space-10);
+    padding: 0;
+    list-style: none;
+}
+
+.step {
+    position: relative;
+    padding: var(--space-8) var(--space-6) var(--space-6);
+    background: rgba(245, 242, 234, 0.05);
+    border: 1px solid rgba(245, 242, 234, 0.14);
+    border-radius: 18px;
+}
+
+.stepNumber {
+    position: absolute;
+    top: var(--space-5);
+    inset-inline-end: var(--space-5);
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(184, 148, 91, 0.35);
+}
+
+.stepIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gold, #B8945B);
+    color: var(--navy, #081827);
+    margin-bottom: var(--space-4);
+}
+
+.stepTitle {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xl);
+    color: var(--text-on-dark, #F5F2EA);
+}
+
+.stepBody {
+    margin: 0;
+    color: var(--text-on-dark-muted, #B6C2CE);
+    line-height: 1.6;
+}
+
+.ctaRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-8);
+}
+
+.waLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    font-weight: 700;
+    color: #3DDC84;
+    text-decoration: none;
+}
+
+.waLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+    .countryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .panelGrid,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .section {
+        padding: var(--space-12) 0;
+    }
+
+    .heading {
+        font-size: var(--text-2xl);
+    }
+
+    .countryGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: var(--space-6);
+    }
+
+    .panelHeading {
+        font-size: var(--text-xl);
+    }
+}

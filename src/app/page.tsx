@@ -1,5 +1,4 @@
 import Hero from "@/components/Hero";
-import SocialProof from "@/components/SocialProof";
 import TrendingDestinations from "@/components/TrendingDestinations";
 import Features from "@/components/Features";
 import FAQSection from "@/components/FAQSection";
@@ -8,16 +7,21 @@ import ServicesSection from "@/components/ServicesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import Link from "@/components/IntentLink";
 import Image from "next/image";
-import { CheckCircleIcon, GlobeIcon } from "@/components/Icons";
+import { CheckCircleIcon } from "@/components/Icons";
+import PopularRoutes from "@/components/PopularRoutes";
+import { AirportUmrahSection, BookingSteps, CrossBorderSection } from "@/components/HomeSections";
 import { generatePageMetadata } from "@/lib/seo";
 import AnimatedCounter from "@/components/AnimatedCounter";
-import { homeFaqs } from "@/lib/homeFaqs";
+import { homeFaqs, faqForSchema } from "@/lib/homeFaqs";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import styles from "./page.module.css";
 
 export const metadata = generatePageMetadata({
-  title: "Saudi Arabia Taxi & GCC Transfers",
-  description: "Premium taxi service in Makkah, Jeddah, Madinah, Riyadh and Dammam, plus GCC cross-border transfers to Bahrain and Qatar. Fixed rates, 24/7 availability.",
+  // Redesign 30 Nov 2026: query-based title (GSC: private taxi service,
+  // car with driver, chauffeur service Riyadh, airport taxi service).
+  title: "Taxi with Driver in Saudi Arabia | Book Online 24/7",
+  brandSuffix: false,
+  description: "Private taxi and car with driver in Saudi Arabia: airport transfers, intercity and cross-border trips, Umrah transport. Fixed fares, WhatsApp booking 24/7.",
   path: "/",
   hreflangPath: "/",
 });
@@ -52,7 +56,7 @@ const whyUs = [
    ======================================================================= */
 
 const homeSchemas = [
-  faqSchema(homeFaqs),
+  faqSchema(faqForSchema(homeFaqs)),
   breadcrumbSchema([{ name: "Home", path: "/" }]),
 ];
 
@@ -64,6 +68,15 @@ export default function Home() {
           HERO — navy band, H1, booking form, Riyadh flight notice
           ═══════════════════════════════════════════════════════════════════ */}
       <Hero />
+
+      {/* Most Popular Private Transfer Routes (tabs, all cards in the HTML) */}
+      <PopularRoutes />
+
+      {/* Cross-Border Taxi to Bahrain, Qatar, UAE & Kuwait */}
+      <CrossBorderSection />
+
+      {/* Airport Taxi Service + Umrah Taxi & Ziyarat Transport */}
+      <AirportUmrahSection />
 
       {/* ═══════════════════════════════════════════════════════════════════
           TRENDING DESTINATIONS — Popular Gulf cities
@@ -98,7 +111,7 @@ export default function Home() {
             >
               <div className="section-header">
                 <h2 className="section-title" style={{ color: 'var(--on-dark)' }}>
-                  Why Thousands Choose Gulf Trip Service
+                  Why Choose Our Private Chauffeur Service
                 </h2>
               </div>
               <p style={{ color: 'var(--on-dark)', fontSize: 'var(--text-lg)', marginBottom: 'var(--space-4)', lineHeight: 1.8 }}>
@@ -150,13 +163,7 @@ export default function Home() {
       <Features />
 
       {/* ═══════════════════════════════════════════════════════════════════
-          SOCIAL PROOF — Trustpilot + free-cancellation row
-          ═══════════════════════════════════════════════════════════════════ */}
-      <SocialProof />
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          SERVICES — new section (brief §5), positioned immediately after
-          the Trustpilot/cancellation row per the brief's required ordering.
+          SERVICES — the six service cards.
           ═══════════════════════════════════════════════════════════════════ */}
       <ServicesSection />
 
@@ -199,163 +206,18 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          GCC CROSS-BORDER — supports /border-crossing + route pages beyond
-          the Makkah/Jeddah/Madinah core, covering the Eastern Province and
-          cross-border transfers to Bahrain and Qatar.
-          ═══════════════════════════════════════════════════════════════════ */}
-      <section className="section-lg" style={{ background: 'var(--ivory)' }}>
-        <div className="container">
-          <div className="grid-60-40" style={{ alignItems: 'center' }}>
-            <div>
-              <div className="section-header">
-                <h2 className="section-title" style={{ color: 'var(--text)' }}>Eastern Province &amp; GCC Cross-Border Transfers</h2>
-              </div>
-              <p style={{ color: 'var(--text)', fontSize: 'var(--text-lg)', lineHeight: 1.8, marginBottom: 'var(--space-6)' }}>
-                Beyond Makkah, Jeddah and Madinah, we run daily routes across the Eastern
-                Province — Dammam, Khobar and Dhahran — and connect travelers overland to
-                neighboring GCC countries. Direct transfers to Bahrain via the King Fahd
-                Causeway and to Qatar via the Salwa border, with meet-and-greet pickup from
-                Dammam&apos;s King Fahd International Airport or any Saudi city.
-              </p>
-              <Link href="/border-crossing" className="btn btn-secondary">
-                Explore Border Crossing Routes
-              </Link>
-            </div>
-
-            {/* Right column — full, uncropped King Fahd Causeway photo at its
-                native ~7:5 ratio, centered against the taller text column
-                instead of being stretched/clipped to match its height. */}
-            <div style={{ position: 'relative', width: '100%', aspectRatio: '7 / 5', borderRadius: 'var(--radius-xl)', overflow: 'hidden', boxShadow: '0 20px 48px rgba(8, 24, 39, 0.18)' }}>
-              <Image
-                src="/images/king-fahd-causeway-saudi-bahrain-border-crossing.webp"
-                alt="Aerial view of the King Fahd Causeway connecting Saudi Arabia and Bahrain across the Gulf"
-                title="King Fahd Causeway — Saudi Arabia to Bahrain Border Crossing"
-                fill
-                sizes="(max-width: 900px) 100vw, 40vw"
-                style={{ objectFit: 'cover' }}
-              />
-            </div>
-          </div>
-
-          {/* Popular GCC Routes — a compact link row beneath the photo, not a
-              second card, so the two-column layout above stays a clean
-              text + photo pairing. */}
-          <div style={{ marginTop: 'var(--space-10)', paddingTop: 'var(--space-8)', borderTop: '1px solid var(--line)' }}>
-            <h3 style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', color: 'var(--text)', fontSize: 'var(--text-lg)', marginBottom: 'var(--space-5)' }}>
-              <GlobeIcon size={20} style={{ color: 'var(--navy)', flexShrink: 0 }} /> Popular GCC Routes
-            </h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
-              {[
-                { href: '/dammam-airport-to-bahrain-taxi-service', label: 'Dammam Airport → Bahrain' },
-                { href: '/dammam-airport-to-qatar-taxi-service', label: 'Dammam Airport → Qatar' },
-                { href: '/bahrain-to-dammam-taxi-service', label: 'Bahrain → Dammam' },
-                { href: '/qatar-to-riyadh-taxi-service', label: 'Qatar → Riyadh' },
-              ].map((r) => (
-                <Link
-                  key={r.href}
-                  href={r.href}
-                  style={{
-                    color: 'var(--teal)',
-                    fontWeight: 600,
-                    fontSize: 'var(--text-sm)',
-                    background: 'var(--white)',
-                    border: '1px solid var(--line)',
-                    borderRadius: 'var(--radius-full)',
-                    padding: '8px 16px',
-                  }}
-                >
-                  {r.label} →
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
           TESTIMONIALS — Real customer stories
           ═══════════════════════════════════════════════════════════════════ */}
       <TestimonialsSection />
+
+      {/* Book a Car with Driver in 3 Easy Steps + the one closing CTA pair
+          (replaces the old "Ready to Book Your Ride?" banner). */}
+      <BookingSteps />
 
       {/* ═══════════════════════════════════════════════════════════════════
           FAQ — Repetition: consistent accordion style
           ═══════════════════════════════════════════════════════════════════ */}
       <FAQSection />
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          FINAL CTA BANNER
-          Balance: centered text block + two side-by-side buttons
-          Contrast: white heading & text on dark green gradient background
-          ═══════════════════════════════════════════════════════════════════ */}
-      <section
-        style={{
-          background: 'var(--ivory)',
-          padding: 'var(--space-20) 0',
-          textAlign: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          {/* Badge — a genuine availability/contact fact, not a mechanical
-              section-topic label, so it stays despite the sitewide eyebrow
-              cleanup (brief §6). */}
-          <div
-            style={{
-              display: 'inline-flex',
-              marginBottom: 'var(--space-6)',
-              background: 'var(--ivory-200)',
-              border: '1px solid var(--ivory-300)',
-              color: 'var(--text-muted)',
-              padding: '6px 16px',
-              borderRadius: 'var(--radius-full)',
-              fontSize: 'var(--text-xs)',
-              fontWeight: 700,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-            }}
-          >
-            24/7 Available — Message Us on WhatsApp Anytime
-          </div>
-
-          {/* Heading */}
-          <h2
-            style={{
-              color: 'var(--text)',
-              fontSize: 'var(--text-4xl)',
-              marginBottom: 'var(--space-4)',
-            }}
-          >
-            Ready to Book Your Ride?
-          </h2>
-
-          {/* Body */}
-          <p
-            style={{
-              color: 'var(--text)',
-              fontSize: 'var(--text-lg)',
-              maxWidth: 580,
-              margin: '0 auto var(--space-10)',
-              lineHeight: 1.8,
-            }}
-          >
-            Book your comfortable, reliable taxi service today. Available 24/7
-            across Makkah, Jeddah, and Madinah with fixed, transparent pricing.
-          </p>
-
-          {/* CTA group — gold primary (the one primary button on this screenful),
-              navy secondary — this section sits on ivory, so it needs the
-              solid-navy secondary treatment, not the on-navy outline variant. */}
-          <div style={{ display: 'flex', gap: 'var(--space-4)', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/book-online" className="btn btn-primary btn-lg">
-              Book Now
-            </Link>
-            <Link href="/contact-us" className="btn btn-secondary btn-lg">
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

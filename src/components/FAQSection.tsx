@@ -3,10 +3,27 @@
 import { useState } from 'react';
 import styles from './FAQSection.module.css';
 import { ChevronDownIcon } from './Icons';
-import { homeFaqs as faqs } from '@/lib/homeFaqs';
+import { homeFaqs, type HomeFaq } from '@/lib/homeFaqs';
 
-const FAQSection = () => {
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
+/** "**Yes**, from…" -> <strong>Yes</strong>, from… */
+function withBold(text: string) {
+    return text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+}
+
+/**
+ * Homepage FAQ accordion (EN and AR). Every answer is in the HTML; closed
+ * ones are only collapsed. Answers may mark key words with **bold**.
+ */
+const FAQSection = ({
+    faqs = homeFaqs,
+    title = 'Frequently Asked Questions',
+    subtitle = 'Quick answers about booking a private taxi or car with driver in Saudi Arabia.',
+}: {
+    faqs?: HomeFaq[];
+    title?: string;
+    subtitle?: string;
+}) => {
+    const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     const toggle = (index: number) => {
         setOpenIndex(openIndex === index ? null : index);
@@ -15,16 +32,11 @@ const FAQSection = () => {
     return (
         <section className={styles.faqSection}>
             <div className="container">
-
-                {/* Section header */}
                 <div className="section-header centered">
-                    <h2 className="section-title">Common Questions</h2>
-                    <p className="section-subtitle">
-                        Everything you need to know about booking our Saudi taxi services.
-                    </p>
+                    <h2 className="section-title">{title}</h2>
+                    <p className="section-subtitle">{subtitle}</p>
                 </div>
 
-                {/* Accordion */}
                 <div className={styles.accordion}>
                     {faqs.map((faq, index) => {
                         const isOpen = openIndex === index;
@@ -34,6 +46,7 @@ const FAQSection = () => {
                                 className={`${styles.accordionItem} ${isOpen ? styles.accordionItemOpen : ''}`}
                             >
                                 <button
+                                    type="button"
                                     className={styles.accordionTrigger}
                                     onClick={() => toggle(index)}
                                     aria-expanded={isOpen}
@@ -45,7 +58,7 @@ const FAQSection = () => {
                                     />
                                 </button>
                                 <div className={`${styles.accordionBody} ${isOpen ? styles.accordionBodyOpen : ''}`}>
-                                    <p className={styles.accordionAnswer}>{faq.answer}</p>
+                                    <p className={styles.accordionAnswer}>{withBold(faq.answer)}</p>
                                 </div>
                             </div>
                         );

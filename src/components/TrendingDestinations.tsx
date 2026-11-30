@@ -16,11 +16,10 @@ export default function TrendingDestinations() {
         <section className={`section-lg ${styles.section}`}>
             <div className="container">
                 <div className="section-header centered">
-                    <h2 className="section-title">Premium Travel, Every Ride</h2>
+                    <h2 className="section-title">Private Taxi &amp; Chauffeur Service Across Saudi Arabia</h2>
                     <p className="section-subtitle">
-                        Private chauffeur service, airport transfers, and city-to-city travel across Saudi Arabia
-                        and the wider Gulf — comfortable, reliable transportation to the region&apos;s most popular
-                        destinations, with fixed rates and professional drivers available 24/7.
+                        Airport transfers, city-to-city trips and day travel in Riyadh, Jeddah, Makkah, Madinah,
+                        Dammam and across the Gulf, with fixed fares and licensed drivers.
                     </p>
                 </div>
 

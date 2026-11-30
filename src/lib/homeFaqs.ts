@@ -1,65 +1,89 @@
-export const homeFaqs = [
+/**
+ * Homepage FAQs, English and Arabic (redesign 30 Nov 2026): one-line
+ * answers, key words in **bold**. FAQSection renders the bold; the FAQPage
+ * schema gets the same text with the markers stripped (faqForSchema), so
+ * the schema always matches what is on the page.
+ *
+ * Facts: payment terms follow the approved wording (i18n.ts paymentBody);
+ * free cancellation up to 24 hours before pickup is /terms-conditions §2
+ * (confirmed by the owner, 30 Nov 2026).
+ */
+export interface HomeFaq {
+  question: string;
+  answer: string;
+}
+
+export const homeFaqs: HomeFaq[] = [
   {
     question: "How much is a taxi from Jeddah Airport to Makkah?",
-    answer:
-      "Our fixed price from Jeddah Airport (KAIA) to Makkah starts from 150 SAR — all-inclusive with no hidden fees or surge pricing.",
+    answer: "**From 150 SAR**, a fixed all-inclusive fare with **no hidden fees** or surge pricing.",
+  },
+  {
+    question: "Do you drive to Bahrain, Qatar, the UAE and Kuwait?",
+    answer: "**Yes**, door to door across the **King Fahd Causeway** and the land borders with **Qatar, the UAE and Kuwait**.",
   },
   {
     question: "What happens if my flight is delayed?",
-    answer:
-      "We track your flight in real-time. If there is a delay, your driver automatically adjusts the pickup time at no extra cost. Your driver will be waiting in the arrivals hall with a name board.",
+    answer: "We **track your flight** and move the pickup **at no extra cost**; your driver waits in arrivals with a name board.",
   },
   {
-    question: "Can I book a taxi for Umrah inter-city travel?",
-    answer:
-      "Yes — we specialise in Umrah transport between Makkah and Madinah, and Ziyarat tours to historical sites. Book a one-way trip or a full package for your entire stay.",
+    question: "Can I book a taxi for Umrah travel between cities?",
+    answer: "**Yes**, between **Makkah, Madinah and Jeddah**, plus **Ziyarat** tours, one way or for your whole stay.",
   },
   {
-    question: "Are child seats available in your vehicles?",
-    answer:
-      "Yes, child seats are available upon request during the booking process. We prioritise family safety on every journey.",
+    question: "Can I cancel for free?",
+    answer: "**Yes**, free cancellation **up to 24 hours before pickup**, with a full refund of anything paid in advance.",
   },
   {
     question: "Can I pay in cash or by card?",
-    answer:
-      "Yes. Cash to your driver after drop-off, bank transfer after pickup, or card / payment link. An additional 15% VAT applies to card and payment-link payments, on top of the quoted fare — cash and bank transfer are charged at the quoted price. No advance payment is required.",
+    answer: "**Cash** to your driver after drop-off, **bank transfer** after pickup, or **card / payment link** (+15% VAT); **no advance payment**.",
+  },
+  {
+    question: "Are child seats available?",
+    answer: "**Yes**, child seats are available **on request** when you book.",
   },
   {
     question: "How far in advance should I book?",
-    answer:
-      "We recommend booking at least 24 hours in advance, especially during Hajj and Umrah seasons. However, we also accept same-day bookings subject to availability.",
+    answer: "**At least 24 hours** ahead, earlier in Hajj and Umrah season; **same-day** bookings depend on availability.",
   },
 ];
 
-export const homeFaqsAr = [
+export const homeFaqsAr: HomeFaq[] = [
   {
     question: "كم تكلفة التاكسي من مطار جدة إلى مكة؟",
-    answer:
-      "سعرنا الثابت من مطار جدة إلى مكة يبدأ من 150 ريال سعودي — شامل بالكامل وبدون رسوم خفية أو زيادة في السعر.",
+    answer: "**يبدأ من 150 ريال** بسعر ثابت شامل **بدون رسوم خفية** أو زيادة في السعر.",
+  },
+  {
+    question: "هل توصلون إلى البحرين وقطر والإمارات والكويت؟",
+    answer: "**نعم**، من الباب إلى الباب عبر **جسر الملك فهد** والمنافذ البرية مع **قطر والإمارات والكويت**.",
   },
   {
     question: "ماذا يحدث إذا تأخرت رحلتي الجوية؟",
-    answer:
-      "نتابع رحلتك لحظة بلحظة. في حال حدوث تأخير، يقوم السائق بتعديل موعد الاستلام تلقائياً دون أي تكلفة إضافية، وسيكون بانتظارك في صالة الوصول حاملاً لوحة باسمك.",
+    answer: "**نتابع رحلتك** ونعدّل موعد الاستلام **دون أي تكلفة إضافية**، ويستقبلك السائق في صالة الوصول بلوحة باسمك.",
   },
   {
     question: "هل يمكنني حجز تاكسي للتنقل بين المدن أثناء العمرة؟",
-    answer:
-      "نعم — نحن متخصصون في نقل العمرة بين مكة والمدينة، وجولات الزيارة إلى المواقع التاريخية. يمكنك حجز رحلة واحدة أو باقة كاملة لمدة إقامتك.",
+    answer: "**نعم**، بين **مكة والمدينة وجدة** مع جولات **الزيارة**، لرحلة واحدة أو طوال إقامتك.",
   },
   {
-    question: "هل تتوفر مقاعد أطفال في السيارات؟",
-    answer:
-      "نعم، مقاعد الأطفال متوفرة عند الطلب أثناء عملية الحجز. نولي سلامة العائلة أهمية قصوى في كل رحلة.",
+    question: "هل يمكنني الإلغاء مجاناً؟",
+    answer: "**نعم**، الإلغاء مجاني **حتى 24 ساعة قبل موعد الاستلام** مع استرداد كامل لأي مبلغ مدفوع مقدماً.",
   },
   {
     question: "هل يمكنني الدفع نقداً أو بالبطاقة؟",
-    answer:
-      "نعم. نقداً للسائق بعد الوصول، أو تحويل بنكي بعد الانطلاق، أو بالبطاقة أو رابط دفع. تُضاف ضريبة قيمة مضافة ١٥٪ على مدفوعات البطاقة ورابط الدفع فوق السعر المتفق عليه، أما النقد والتحويل البنكي فيُحتسبان بالسعر المتفق عليه. لا يُطلب أي دفع مقدم.",
+    answer: "**نقداً** للسائق بعد الوصول، أو **تحويل بنكي** بعد الانطلاق، أو **بالبطاقة أو رابط دفع** (+15٪ ضريبة)؛ **لا يُطلب دفع مقدم**.",
+  },
+  {
+    question: "هل تتوفر مقاعد أطفال في السيارات؟",
+    answer: "**نعم**، مقاعد الأطفال متوفرة **عند الطلب** أثناء الحجز.",
   },
   {
     question: "قبل كم من الوقت يجب أن أحجز؟",
-    answer:
-      "ننصح بالحجز قبل 24 ساعة على الأقل، خاصة خلال موسمي الحج والعمرة. كما نقبل الحجوزات في نفس اليوم حسب التوفر.",
+    answer: "**قبل 24 ساعة على الأقل**، وقبل ذلك في موسمي الحج والعمرة؛ والحجز **في نفس اليوم** حسب التوفر.",
   },
 ];
+
+/** The FAQs as the FAQPage schema needs them: same text, no ** markers. */
+export function faqForSchema(faqs: HomeFaq[]): HomeFaq[] {
+  return faqs.map((f) => ({ question: f.question, answer: f.answer.replace(/\*\*/g, "") }));
+}

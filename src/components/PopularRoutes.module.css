@@ -1,0 +1,300 @@
+/* Homepage "Most Popular Private Transfer Routes" (redesign 30 Nov 2026). */
+
+.section {
+    padding: var(--space-20) 0;
+    background: var(--white, #fff);
+}
+
+.header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-6);
+}
+
+.heading {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-3xl, 2rem);
+    color: var(--text-primary, #081827);
+}
+
+.intro {
+    margin: 0;
+    max-width: 640px;
+    color: var(--text-muted, #5A6569);
+    line-height: 1.6;
+}
+
+.allLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--teal, #2F6F73);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.allLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+:global([dir="rtl"]) .flip {
+    transform: scaleX(-1);
+}
+
+/* ---- Filter pills ---- */
+.tabList {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px;
+}
+
+.tabList::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0 var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    background: #F1EFEA;
+    color: var(--text-primary, #081827);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--ease-fast), color var(--ease-fast);
+}
+
+.tab:hover {
+    background: #E6E2D8;
+}
+
+.tab[aria-selected="true"] {
+    background: var(--navy, #081827);
+    color: var(--white, #fff);
+}
+
+.tab:focus-visible {
+    outline: 2px solid var(--gold, #B8945B);
+    outline-offset: 2px;
+}
+
+/* ---- Cards ---- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.item {
+    min-width: 0;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 16px;
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--gold, #B8945B);
+    outline-offset: 3px;
+}
+
+.media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--navy, #081827);
+}
+
+.img {
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .img {
+    transform: scale(1.04);
+}
+
+/* Until the owner's photos arrive: navy, faint gold dots, a route icon. */
+.placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold, #B8945B);
+    background-color: var(--navy-800, #0E2438);
+    background-image: radial-gradient(rgba(184, 148, 91, 0.22) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    padding: var(--space-4) var(--space-1) 0;
+}
+
+.name {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary, #081827);
+}
+
+.card:hover .name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    color: var(--text-muted, #5A6569);
+}
+
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
+}
+
+.price {
+    font-weight: 800;
+    color: var(--text-primary, #081827);
+}
+
+.quote {
+    font-weight: 700;
+    color: var(--teal, #2F6F73);
+}
+
+
+
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones: one sideways swipe row, the next card peeking in. */
+@media (max-width: 640px) {
+    .section {
+        padding: var(--space-12) 0;
+    }
+
+    .heading {
+        font-size: var(--text-2xl, 1.6rem);
+    }
+
+    .grid {
+        display: flex;
+        gap: var(--space-4);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--space-4);
+        margin-inline: calc(-1 * var(--space-4));
+        padding-inline: var(--space-4);
+        padding-bottom: var(--space-2);
+        scrollbar-width: none;
+    }
+
+    .grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .item {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .img {
+        transition: none;
+    }
+}
+
+/* ---- Icons drawn in CSS (one mask image each, not one SVG per card) ---- */
+.placeholder::before,
+.meta::before,
+.footer::after {
+    content: '';
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+/* Lucide "route" */
+.placeholder::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='19' r='3'/%3E%3Cpath d='M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15'/%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3C/svg%3E");
+    width: 32px;
+    height: 32px;
+}
+
+/* Lucide "clock" */
+.meta::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+    width: 14px;
+    height: 14px;
+    background-color: var(--gold, #B8945B);
+}
+
+/* Lucide "arrow-right", mirrored in Arabic */
+.footer::after {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+    width: 16px;
+    height: 16px;
+    background-color: var(--gold, #B8945B);
+    transition: transform var(--ease-fast);
+}
+
+.card:hover .footer::after {
+    transform: translateX(3px);
+}
+
+:global([dir="rtl"]) .footer::after {
+    transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .card:hover .footer::after {
+    transform: scaleX(-1) translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer::after {
+        transition: none;
+    }
+}

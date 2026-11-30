@@ -273,6 +273,30 @@ export function trackBookOnlineClick(
   });
 }
 
+/* ───────────────────────── Route card clicks ───────────────────────── */
+
+/** A homepage route card pressed (Nov 2026): which route, from which tab. */
+export const ROUTE_CARD_CLICK_EVENT = "route_card_click";
+
+export function trackRouteCardClick(o: {
+  routeName: string;
+  linkUrl: string;
+  list?: string;
+  pagePath: string;
+  pageLocation: string;
+}): void {
+  if (isRepeat(`routecard|${o.linkUrl}|${o.pagePath}`)) return;
+  gaEvent(ROUTE_CARD_CLICK_EVENT, {
+    route_name: o.routeName,
+    link_url: o.linkUrl,
+    route_list: o.list,
+    page_path: o.pagePath,
+    page_location: o.pageLocation,
+    site_language: pageLanguage(o.pagePath),
+    transport_type: "beacon",
+  });
+}
+
 /* ───────────────────────── Email clicks ───────────────────────── */
 
 export const EMAIL_CLICK_EVENT = "email_click";

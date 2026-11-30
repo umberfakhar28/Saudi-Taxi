@@ -1,0 +1,150 @@
+/* /ar homepage sections that are not shared components (30 Nov 2026).
+   Same look as the English homepage; logical properties for RTL. */
+
+.section {
+    padding: var(--space-20) 0;
+    background: var(--white, #fff);
+}
+
+.ivory {
+    background: var(--ivory, #F5F2EA);
+}
+
+.header {
+    max-width: 760px;
+    margin: 0 auto var(--space-8);
+    text-align: center;
+}
+
+.heading {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-3xl);
+    color: var(--text-primary, #081827);
+}
+
+.intro {
+    margin: 0;
+    color: var(--text-muted, #5A6569);
+    line-height: 1.7;
+}
+
+.serviceGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.serviceCard {
+    padding: var(--space-6);
+    background: var(--white, #fff);
+    border: 1px solid var(--line, #E4DFD2);
+    border-radius: 16px;
+}
+
+.iconBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--gold-050, #F3EADA);
+    color: var(--gold-dark, #A07D46);
+    margin-bottom: var(--space-4);
+}
+
+.cardTitle {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xl);
+    color: var(--text-primary, #081827);
+}
+
+.cardText {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--text-muted, #5A6569);
+}
+
+.whyGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.whyTile {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--white, #fff);
+    border: 1px solid var(--line, #E4DFD2);
+    border-radius: 14px;
+    line-height: 1.7;
+    color: var(--text-primary, #081827);
+}
+
+.check {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--teal, #2F6F73);
+}
+
+.stats {
+    padding: var(--space-16) 0;
+    background: var(--navy, #081827);
+}
+
+.statGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.statNumber {
+    font-family: var(--font-heading);
+    font-size: var(--text-4xl, 2.25rem);
+    font-weight: 800;
+    color: var(--gold-300, #D8BE8E);
+}
+
+.statLabel {
+    margin-top: var(--space-1);
+    color: var(--text-on-dark-muted, #B6C2CE);
+}
+
+@media (max-width: 900px) {
+    .serviceGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .section {
+        padding: var(--space-12) 0;
+    }
+
+    .heading {
+        font-size: var(--text-2xl);
+    }
+
+    .serviceGrid,
+    .whyGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .statGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

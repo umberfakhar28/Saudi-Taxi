@@ -72,7 +72,7 @@ const Features = () => {
 
                 {/* Section header — Alignment: centered axis */}
                 <div className={styles.header}>
-                    <h2 className={styles.title}>Built Around Your Comfort</h2>
+                    <h2 className={styles.title}>Comfortable Private Transfers, Door to Door</h2>
                     <p className={styles.subtitle}>
                         Every element of our service is built around your comfort, safety,
                         and peace of mind — from first booking to final drop-off.

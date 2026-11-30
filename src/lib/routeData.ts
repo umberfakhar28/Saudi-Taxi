@@ -10,8 +10,8 @@ import {
 } from "@/lib/routePricing";
 
 /**
- * Kuwait <-> Riyadh: starting from 220 KWD one way per vehicle, Prado and
- * Yukon, both directions (owner, 19 Nov 2026). The figure comes from
+ * Kuwait <-> Riyadh: starting from 230 KWD one way per vehicle, Prado and
+ * Yukon, both directions (owner, 30 Nov 2026; was 220 KWD from 19 Nov). The figure comes from
  * KUWAIT_RIYADH_FARE, which the Arabic pages share, so no page can quote
  * a different number.
  */
@@ -1204,7 +1204,7 @@ export const kuwaitToRiyadh: RouteData = {
     { name: "Van", capacity: "6–10 passengers", note: "For delegations or groups traveling together to Riyadh." },
   ],
   faqs: [
-    { q: "How much does a private taxi from Kuwait to Riyadh cost?", a: "Fares start from 220 KWD one way for the whole vehicle, not per seat, for both the Toyota Land Cruiser Prado and the GMC Yukon. Prices may vary depending on date and availability; we confirm your final fare on WhatsApp before you book." },
+    { q: "How much does a private taxi from Kuwait to Riyadh cost?", a: "Fares start from 230 KWD one way for the whole vehicle, not per seat, for both the Toyota Land Cruiser Prado and the GMC Yukon. Prices may vary depending on date and availability; we confirm your final fare on WhatsApp before you book." },
     { q: "What is included in the price?", a: "The private vehicle for your party alone, a licensed driver for the whole journey, door-to-door pickup and drop-off, border fees and vehicle insurance, road tolls and fuel, one free hour of waiting on airport pickups, and a planned rest stop. Your own passport and visa remain your responsibility, and waiting beyond the first hour is charged hourly." },
     { q: "Are border fees and tolls included?", a: "Yes. The border fees, the vehicle insurance for the crossing and the road tolls are all covered by the confirmed fare — there is nothing extra to pay at the border." },
     { q: "Will we have to walk across the border?", a: "No. You stay in the same vehicle with the same driver for the whole journey, and there is no changing cars at the crossing. Passengers do still present their own passports and complete immigration themselves — that part cannot be done on your behalf — but there is no walking across." },
@@ -2918,7 +2918,7 @@ export const riyadhToKuwait: RouteData = {
   borderCrossingName: "Al Khafji / Al Nuwaiseeb Border",
   eyebrow: "Private Cross-Border Taxi",
   h1: "Riyadh to Kuwait Taxi by Road: Private Car Door to Door",
-  intro: "Private Riyadh to Kuwait taxi by road: one car and one licensed driver from your door in Riyadh to your address in Kuwait City, Salmiya or Kuwait Airport. About 648 km via the Al Khafji–Al Nuwaiseeb border, roughly 7 hours 40 minutes of driving, starting from 220 KWD per car.",
+  intro: "Private Riyadh to Kuwait taxi by road: one car and one licensed driver from your door in Riyadh to your address in Kuwait City, Salmiya or Kuwait Airport. About 648 km via the Al Khafji–Al Nuwaiseeb border, roughly 7 hours 40 minutes of driving, starting from 230 KWD per car.",
   breadcrumbLabel: "Riyadh → Kuwait",
   // Route and figures confirmed by the owner, 19 Nov 2026: the coastal
   // Al Khafji / Al Nuwaiseeb crossing, Routes 65, 550 and 95 in Saudi
@@ -2953,15 +2953,15 @@ export const riyadhToKuwait: RouteData = {
   destinationAreas: ["Kuwait City", "Salmiya", "Hawally", "Al Rai", "Farwaniya", "Kuwait International Airport"],
   dropoffInfo: "Direct drop-off anywhere in Kuwait City, Salmiya or at Kuwait International Airport for onward connections.",
   vehicleOptions: [
-    { name: "Toyota Land Cruiser Prado", capacity: "1–6 passengers", note: "Starting from 220 KWD one way." },
-    { name: "GMC Yukon", capacity: "1–6 passengers", note: "Starting from 220 KWD one way, with more room for bags." },
+    { name: "Toyota Land Cruiser Prado", capacity: "1–6 passengers", note: "Starting from 230 KWD one way." },
+    { name: "GMC Yukon", capacity: "1–6 passengers", note: "Starting from 230 KWD one way, with more room for bags." },
   ],
   // Short answers (25 words or fewer) to the searches this page is shown
   // for. FAQPage schema reads the same text.
   faqs: [
     { q: "How far is Riyadh to Kuwait by road?", a: "About **648 km** via the Al Khafji–Al Nuwaiseeb border, roughly **7 hours 40 minutes** of driving plus time at the border." },
     { q: "How long does the drive from Riyadh to Kuwait take?", a: "Roughly **7 hours 40 minutes** of driving. Add a rest stop and the border, where waiting time **varies** with the day and hour." },
-    { q: "How much is a taxi from Riyadh to Kuwait?", a: "**Starting from 220 KWD** one way for the whole car, not per seat. Prices may vary depending on date and availability." },
+    { q: "How much is a taxi from Riyadh to Kuwait?", a: "**Starting from 230 KWD** one way for the whole car, not per seat. Prices may vary depending on date and availability." },
     { q: "Is it better to travel from Riyadh to Kuwait by car or by plane?", a: "Flying is quicker alone. By car you go **door to door** with all your luggage and no airport transfers at either end." },
     { q: "Which border crossing does the Riyadh to Kuwait taxi use?", a: "The coastal **Al Khafji (Saudi) / Al Nuwaiseeb (Kuwait)** crossing, via Routes 65, 550 and 95, then Route 40 into Kuwait." },
     { q: "What happens at the Khafji border?", a: "You stay in the car. Your driver handles the **vehicle papers**; each passenger shows their **own passport and visa** at both posts." },
@@ -2969,7 +2969,7 @@ export const riyadhToKuwait: RouteData = {
     { q: "Can you take me to Kuwait Airport?", a: "**Yes.** We drop off at **Kuwait International Airport (KWI)** and meet arrivals there, with flight tracking and one hour of free waiting." },
     { q: "How do I pay for the Riyadh to Kuwait taxi?", a: "**Cash** to the driver after drop-off, **bank transfer** after pickup, or **card or payment link** (an additional 15% VAT applies to card payments)." },
     { q: "Do I get an invoice?", a: "**Yes.** An invoice is issued for every booking, for company expenses or your own records." },
-    { q: "Can I book a return taxi from Kuwait to Riyadh?", a: "**Yes.** Book both legs together, or see our [taxi from Kuwait to Riyadh](/kuwait-to-riyadh-taxi-service), also **starting from 220 KWD**." },
+    { q: "Can I book a return taxi from Kuwait to Riyadh?", a: "**Yes.** Book both legs together, or see our [taxi from Kuwait to Riyadh](/kuwait-to-riyadh-taxi-service), also **starting from 230 KWD**." },
     { q: "Is the car shared with other passengers?", a: "**No.** The car and driver are yours alone, from your door in Riyadh to your address in Kuwait." },
   ],
   relatedRoutes: [
@@ -3002,7 +3002,7 @@ export const riyadhToKuwait: RouteData = {
         { icon: "languages", label: "English & Arabic drivers" },
         { icon: "receipt", label: "Invoice issued" },
       ],
-      priceBadge: "Starting from 220 KWD",
+      priceBadge: "Starting from 230 KWD",
       priceTag: "Prices may vary depending on date & availability",
       bookOnlineHref: "/book-online?from=Riyadh&to=Kuwait&mode=transfers",
       image: {
@@ -3027,14 +3027,14 @@ export const riyadhToKuwait: RouteData = {
     },
     highlights: {
       heading: "Riyadh to Kuwait Route at a Glance",
-      intro: "Private, door-to-door taxi from any Riyadh address to Kuwait City, Salmiya or Kuwait Airport: about **648 km by road**, roughly **7 h 40 min** of driving, across the **Al Khafji–Al Nuwaiseeb** border, **starting from 220 KWD**.",
+      intro: "Private, door-to-door taxi from any Riyadh address to Kuwait City, Salmiya or Kuwait Airport: about **648 km by road**, roughly **7 h 40 min** of driving, across the **Al Khafji–Al Nuwaiseeb** border, **starting from 230 KWD**.",
       items: [
         { icon: "navigation", label: "Route", value: "Riyadh → Kuwait" },
         { icon: "mapPin", label: "Distance", value: "~648 km by road" },
         { icon: "clock", label: "Driving time", value: "~7 h 40 min + border", emphasis: true },
         { icon: "landmark", label: "Border crossing", value: "Al Khafji / Al Nuwaiseeb" },
         { icon: "car", label: "Transfer type", value: "Private, door to door" },
-        { icon: "tag", label: "Fare", value: "Starting from 220 KWD", emphasis: true },
+        { icon: "tag", label: "Fare", value: "Starting from 230 KWD", emphasis: true },
       ],
       note: "Driving time is an estimate. Border queues, traffic and rest stops add to it.",
       link: { href: "/distance/riyadh-to-kuwait", label: "Riyadh to Kuwait distance by road" },
@@ -3047,16 +3047,16 @@ export const riyadhToKuwait: RouteData = {
       confirmedOn: "19 November 2026",
       groups: [
         {
-          heading: "SUV · starting from 220 KWD",
+          heading: "SUV · starting from 230 KWD",
           vehicles: [
-            r2bVehicle("toyota-land-cruiser-prado", "Toyota Land Cruiser Prado", "SUV", "1–6", undefined, 220, "Toyota Land Cruiser Prado for a private Riyadh to Kuwait taxi"),
-            r2bVehicle("gmc-yukon", "GMC Yukon", "SUV", "1–6", "6", 220, "GMC Yukon for a private Riyadh to Kuwait taxi"),
+            r2bVehicle("toyota-land-cruiser-prado", "Toyota Land Cruiser Prado", "SUV", "1–6", undefined, 230, "Toyota Land Cruiser Prado for a private Riyadh to Kuwait taxi"),
+            r2bVehicle("gmc-yukon", "GMC Yukon", "SUV", "1–6", "6", 230, "GMC Yukon for a private Riyadh to Kuwait taxi"),
           ],
         },
       ],
       privateVsShared: {
         title: "Priced per car, not per seat",
-        body: "The fare is for the whole vehicle. A family of four in one car starting from 220 KWD pays about 55 KWD each.",
+        body: "The fare is for the whole vehicle. A family of four in one car starting from 230 KWD pays about 58 KWD each.",
       },
       fareFactors: {
         heading: "What affects the fare",
@@ -3235,7 +3235,7 @@ export const riyadhToKuwait: RouteData = {
     },
     finalCta: {
       heading: "Book Your Riyadh to Kuwait Taxi Today",
-      body: "Starting from 220 KWD per car, private and door to door. Message us on WhatsApp or book online, 24/7.",
+      body: "Starting from 230 KWD per car, private and door to door. Message us on WhatsApp or book online, 24/7.",
     },
   },
 };

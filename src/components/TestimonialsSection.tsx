@@ -101,7 +101,7 @@ export default function TestimonialsSection() {
         {/* Section header */}
         <div className="section-header centered">
           <span className="section-eyebrow">Testimonials</span>
-          <h2 className="section-title">Real Stories From Our Riders</h2>
+          <h2 className="section-title">What Travellers Say About Our Chauffeur Service</h2>
           <div className="divider-gold" style={{ margin: "1rem auto 1.5rem" }} />
           <p className="section-subtitle">
             Genuine feedback from pilgrims and travelers who trusted us with their journey.

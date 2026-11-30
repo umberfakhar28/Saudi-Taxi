@@ -15,7 +15,32 @@ interface PassengerLuggageStepperProps {
     /** Optional icons (the homepage passes Lucide Users / Luggage). Callers
      * that pass nothing keep the original icons and no label icon. */
     icons?: { label?: React.ReactNode; passengers?: React.ReactNode; luggage?: React.ReactNode };
+    /** Arabic text for the /ar homepage form; English when omitted. */
+    locale?: 'en' | 'ar';
 }
+
+const TEXT = {
+    en: {
+        title: 'Passengers & Luggage',
+        group: 'Passengers and luggage',
+        passengers: 'Passengers',
+        luggage: 'Luggage',
+        decrease: (l: string) => `Decrease ${l.toLowerCase()}`,
+        increase: (l: string) => `Increase ${l.toLowerCase()}`,
+        vanHint: 'A van may suit this group better than a sedan or SUV — we’ll confirm the right vehicle with you.',
+        done: 'Done',
+    },
+    ar: {
+        title: 'الركاب والأمتعة',
+        group: 'الركاب والأمتعة',
+        passengers: 'الركاب',
+        luggage: 'الأمتعة',
+        decrease: (l: string) => `إنقاص ${l}`,
+        increase: (l: string) => `زيادة ${l}`,
+        vanHint: 'قد تناسب سيارة فان هذه المجموعة أكثر من السيدان أو الدفع الرباعي، وسنؤكد معك السيارة المناسبة.',
+        done: 'تم',
+    },
+};
 
 /**
  * Single "Passengers + Luggage" control (Homepage Hero + Multi-Mode Search
@@ -23,7 +48,8 @@ interface PassengerLuggageStepperProps {
  * steppers. The van hint is informational only (aria-live, not a blocking
  * error) since a van is a suggestion, not a requirement.
  */
-export default function PassengerLuggageStepper({ passengers, luggage, onChange, icons }: PassengerLuggageStepperProps) {
+export default function PassengerLuggageStepper({ passengers, luggage, onChange, icons, locale = 'en' }: PassengerLuggageStepperProps) {
+    const t = TEXT[locale];
     const [open, setOpen] = useState(false);
     const baseId = useId();
     const paxIcon = icons?.passengers ?? <UserIcon size={14} />;
@@ -45,7 +71,7 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange,
                     className={styles.stepperBtn}
                     onClick={onDec}
                     disabled={value <= 1}
-                    aria-label={`Decrease ${label.toLowerCase()}`}
+                    aria-label={t.decrease(label)}
                 >
                     −
                 </button>
@@ -55,7 +81,7 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange,
                     className={styles.stepperBtn}
                     onClick={onInc}
                     disabled={value >= max}
-                    aria-label={`Increase ${label.toLowerCase()}`}
+                    aria-label={t.increase(label)}
                 >
                     +
                 </button>
@@ -65,7 +91,7 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange,
 
     return (
         <div className={styles.wrap}>
-            <span className={styles.label}>{icons?.label}Passengers &amp; Luggage</span>
+            <span className={styles.label}>{icons?.label}{t.title}</span>
             <button
                 type="button"
                 className={styles.trigger}
@@ -80,9 +106,9 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange,
                 <ChevronDownIcon size={14} className={open ? styles.arrowOpen : undefined} />
             </button>
             {open && (
-                <div id={`${baseId}-panel`} className={styles.panel} role="group" aria-label="Passengers and luggage">
+                <div id={`${baseId}-panel`} className={styles.panel} role="group" aria-label={t.group}>
                     <Stepper
-                        label="Passengers"
+                        label={t.passengers}
                         icon={paxIcon}
                         value={passengers}
                         max={MAX_PASSENGERS}
@@ -91,7 +117,7 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange,
                         describedBy={showVanHint ? `${baseId}-hint` : undefined}
                     />
                     <Stepper
-                        label="Luggage"
+                        label={t.luggage}
                         icon={bagIcon}
                         value={luggage}
                         max={MAX_LUGGAGE}
@@ -100,10 +126,10 @@ export default function PassengerLuggageStepper({ passengers, luggage, onChange,
                         describedBy={showVanHint ? `${baseId}-hint` : undefined}
                     />
                     <p id={`${baseId}-hint`} className={styles.hint} aria-live="polite">
-                        {showVanHint ? 'A van may suit this group better than a sedan or SUV — we’ll confirm the right vehicle with you.' : ''}
+                        {showVanHint ? t.vanHint : ''}
                     </p>
                     <button type="button" className={styles.doneBtn} onClick={() => setOpen(false)}>
-                        Done
+                        {t.done}
                     </button>
                 </div>
             )}

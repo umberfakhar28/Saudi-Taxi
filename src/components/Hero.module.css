@@ -15,6 +15,11 @@
     border-bottom: 4px solid var(--gold, #B8945B);
 }
 
+/* /ar: a solid navbar with no topbar above it. */
+.heroAr {
+    padding-top: calc(var(--nav-height) + var(--space-12));
+}
+
 .pattern {
     position: absolute;
     inset: 0;

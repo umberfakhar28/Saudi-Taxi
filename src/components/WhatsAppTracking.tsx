@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   pageTemplateFromPath,
   trackBookOnlineClick,
+  trackRouteCardClick,
   trackEmailClick,
   trackFormStart,
   trackWhatsAppClick,
@@ -152,6 +153,20 @@ export default function WhatsAppTracking() {
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
+
+      // Homepage route cards (PopularRoutes): their own event.
+      const routeCard = target.closest("a[data-route-card]");
+      if (routeCard) {
+        const path = pathRef.current || window.location.pathname;
+        trackRouteCardClick({
+          routeName: routeCard.getAttribute("data-route-card") || "",
+          linkUrl: routeCard.getAttribute("href") || "",
+          list: routeCard.closest("[data-route-list]")?.getAttribute("data-route-list") || undefined,
+          pagePath: path,
+          pageLocation: `${window.location.origin}${window.location.pathname}`,
+        });
+        return;
+      }
 
       const anchor = target.closest(WHATSAPP_LINK_SELECTOR);
       const mailAnchor = anchor ? null : target.closest(EMAIL_LINK_SELECTOR);

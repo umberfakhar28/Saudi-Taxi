@@ -101,6 +101,11 @@
     margin: 0;
 }
 
+.accordionAnswer strong {
+    color: var(--text-primary, #081827);
+    font-weight: 700;
+}
+
 /* Responsive */
 @media (max-width: 700px) {
     .accordionTrigger {
