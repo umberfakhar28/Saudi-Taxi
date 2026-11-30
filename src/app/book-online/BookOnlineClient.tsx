@@ -14,7 +14,7 @@ import { getSpamPass, submissionHeaders, honeypotFieldProps } from "@/lib/antiSp
 import { trackLead } from "@/lib/analytics";
 import { stripPersonalParamsFromAddressBar, takePersonalPrefill } from "@/lib/bookingPrefill";
 import { ui, SERVICE_LABELS_AR, bookingErrorMessage, type Locale } from "@/lib/i18n";
-import { BOOKING_SERVICES } from "@/lib/bookingServices";
+import { BOOKING_SERVICES, DAYTRIP_SERVICE_ID } from "@/lib/bookingServices";
 import { bookingRef } from "@/lib/bookingRef";
 import { riyadhToday, isPastDate, isValidPhone, isValidEmail, PASSENGERS_MAX, MAX_LENGTHS } from "@/lib/bookingValidation";
 import styles from "./BookOnlineClient.module.css";
@@ -42,11 +42,7 @@ const services = BOOKING_SERVICES;
 // was the root cause of the "service not reliably carried forward" bug —
 // an unmapped day trip resolved to an empty service, and the old code
 // still jumped to Step 2 with it blank).
-const DAYTRIP_SERVICE_ID: Record<string, string> = {
-    "jeddah-city-tour": "jeddah-tour",
-    "alula-tour": "alula-tour",
-    "taif-ziyarat-tour": "ziyarat",
-};
+// DAYTRIP_SERVICE_ID now lives in lib/bookingServices (shared with the homepage form).
 
 const SUGGESTED_VALUES = new Set(SEARCH_INDEX.map((e) => e.value));
 

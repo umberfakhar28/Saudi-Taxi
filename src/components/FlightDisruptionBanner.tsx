@@ -4,8 +4,8 @@ import styles from './FlightDisruptionBanner.module.css';
 
 /**
  * Homepage callout for travellers whose Riyadh flight has fallen through.
- * Since the 30 Nov 2026 redesign it sits inside the navy hero, under the
- * booking form (Hero.tsx), as a slim bar.
+ * Since the 30 Nov 2026 follow-up it sits on white under the booking form
+ * (Hero.tsx), as a soft cream box with a gold text link.
  *
  * Why it exists: regional disruption has driven a step change in demand for
  * overland runs to alternative airports (see docs/seo-action-plan-2026-10.md
@@ -15,31 +15,25 @@ import styles from './FlightDisruptionBanner.module.css';
  *
  * Scope decisions, so a later edit doesn't undo them by accident:
  *
- * - Airports listed are the four with a commercial Riyadh route page behind
- *   them (DMM, BAH, DOH, DXB). The comparison page now also covers Jeddah,
- *   but Jeddah stays unnamed here: there is still no Riyadh->Jeddah
- *   commercial route page, so the comparison page sends that one to the
- *   quote form and the /distance guide instead of a transfer page. Naming it
- *   in a one-line banner would promise a landing place that isn't there.
- * - Airport names are plain text, not four inline links. The single CTA is a
- *   full-size tap target; four inline links inside a sentence are a poor one,
- *   and 73% of this site's traffic is mobile. The comparison page routes on
- *   to each individual transfer page anyway.
+ * - Airports listed: Dammam, Bahrain, Doha, Jeddah and Dubai. Jeddah was
+ *   added on 30 Nov 2026 (owner's brief): the comparison page this links to
+ *   covers it as an option, even though there is no Riyadh->Jeddah transfer
+ *   page (the comparison page sends that one to the quote form).
+ * - Airport names are plain text, not inline links. The single link goes to
+ *   the comparison page, which routes on to each transfer page.
  * - "Fixed fares" restates an existing site-wide claim
  *   (airportTransferConfig.ts `fixedFareNote`), not a new promise.
  */
 export default function FlightDisruptionBanner() {
     return (
         <aside className={styles.banner} aria-labelledby="flight-disruption-heading">
-            <span className={styles.iconWrap} aria-hidden="true">
-                <PlaneTakeoff size={18} strokeWidth={2} />
-            </span>
+            <PlaneTakeoff size={22} strokeWidth={2} aria-hidden="true" className={styles.icon} />
 
             <p className={styles.copy}>
                 <strong id="flight-disruption-heading" className={styles.lead}>
                     Riyadh flight cancelled?
                 </strong>{' '}
-                We drive you from Riyadh to Dammam, Bahrain, Doha or Dubai airport.
+                We drive you from Riyadh to Dammam, Bahrain, Doha, Jeddah or Dubai airport.
                 Fixed fares, one car for your group.
             </p>
 

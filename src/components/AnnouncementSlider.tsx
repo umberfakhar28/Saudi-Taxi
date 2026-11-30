@@ -2,10 +2,21 @@
 
 import { useState, useEffect } from 'react';
 import Link from '@/components/IntentLink';
+import { Clock, Mail, ShieldCheck } from 'lucide-react';
+import { EMAIL } from '@/lib/contact';
 import styles from './AnnouncementSlider.module.css';
 
-// `short` is shown on phones, where the bar must stay a single line (its
-// height is a fixed CSS variable that the TopBar/Navbar offsets depend on).
+/**
+ * The one slim bar above the navbar (30 Nov 2026: the old separate info bar
+ * was merged into it). Left: email. Centre: the rotating announcement.
+ * Right: two short trust badges. Phones show only the announcement.
+ *
+ * Its height is --announce-height (globals.css), which the Navbar reads to
+ * sit below it, so it stays a single fixed-height line at every width: long
+ * copy truncates rather than wraps.
+ */
+
+// `short` is shown on phones, where the bar must stay a single line.
 const MESSAGES: { text: string; short: string; href: string }[] = [
     {
         text: "Travel Plans Changed? We're Here to Help with Alternative Airport Transfers.",
@@ -35,51 +46,58 @@ export default function AnnouncementSlider() {
 
     useEffect(() => {
         if (isPaused) return;
-
-        // Respect reduced motion
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) return;
-
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const interval = setInterval(() => {
             setCurrentIndex((prev) => (prev + 1) % MESSAGES.length);
         }, 4500);
-
         return () => clearInterval(interval);
     }, [isPaused]);
 
     return (
-        <div
-            className={styles.sliderContainer}
-            data-announcement-bar
-            role="region"
-            aria-label="Announcements"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onFocus={() => setIsPaused(true)}
-            onBlur={() => setIsPaused(false)}
-        >
-            <div className={styles.messageWrapper}>
-                {MESSAGES.map((msg, idx) => {
-                    const active = idx === currentIndex;
-                    return (
-                        <Link
-                            key={idx}
-                            href={msg.href}
-                            className={`${styles.message} ${active ? styles.active : ''}`}
-                            aria-hidden={!active}
-                            tabIndex={active ? 0 : -1}
-                        >
-                            <span className={styles.full}>{msg.text}</span>
-                            <span className={styles.short}>{msg.short}</span>
-                            <span className={styles.arrow} aria-hidden="true">&rarr;</span>
-                        </Link>
-                    );
-                })}
-            </div>
-            <div className={styles.dots} aria-hidden="true">
-                {MESSAGES.map((_, idx) => (
-                    <span key={idx} className={`${styles.dot} ${idx === currentIndex ? styles.dotActive : ''}`} />
-                ))}
+        <div className={styles.bar} data-announcement-bar>
+            <div className={styles.inner}>
+                <a href={`mailto:${EMAIL}`} className={`${styles.item} ${styles.email}`}>
+                    <Mail size={13} strokeWidth={2} aria-hidden="true" />
+                    {EMAIL}
+                </a>
+
+                <div
+                    className={styles.messageWrapper}
+                    role="region"
+                    aria-label="Announcements"
+                    onMouseEnter={() => setIsPaused(true)}
+                    onMouseLeave={() => setIsPaused(false)}
+                    onFocus={() => setIsPaused(true)}
+                    onBlur={() => setIsPaused(false)}
+                >
+                    {MESSAGES.map((msg, idx) => {
+                        const active = idx === currentIndex;
+                        return (
+                            <Link
+                                key={idx}
+                                href={msg.href}
+                                className={`${styles.message} ${active ? styles.active : ''}`}
+                                aria-hidden={!active}
+                                tabIndex={active ? 0 : -1}
+                            >
+                                <span className={styles.full}>{msg.text}</span>
+                                <span className={styles.short}>{msg.short}</span>
+                                <span className={styles.arrow} aria-hidden="true">&rarr;</span>
+                            </Link>
+                        );
+                    })}
+                </div>
+
+                <div className={styles.badges}>
+                    <span className={styles.item}>
+                        <Clock size={13} strokeWidth={2} aria-hidden="true" />
+                        24/7 Private Transfers
+                    </span>
+                    <span className={styles.item}>
+                        <ShieldCheck size={13} strokeWidth={2} aria-hidden="true" />
+                        Licensed Travel Partner
+                    </span>
+                </div>
             </div>
         </div>
     );

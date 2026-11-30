@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import AnnouncementSlider from './AnnouncementSlider';
-import TopBar from './TopBar';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingWhatsApp from './FloatingWhatsApp';
@@ -66,7 +65,6 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
     return (
         <>
             <AnnouncementSlider />
-            <TopBar transparent={transparentHeader} />
             <Navbar transparent={transparentHeader} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((v) => !v)} onCloseMenu={closeMenu} />
             {children}
             <Footer />

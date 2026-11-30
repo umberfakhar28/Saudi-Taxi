@@ -47,6 +47,16 @@
   outline: 2px solid var(--teal);
   outline-offset: 2px;
 }
+
+/* Every section below the hero (the hero is a <div>, not a <section>):
+   the browser skips styling and laying them out until they come near the
+   screen. They stay in the HTML, so search engines, screen readers and
+   find-in-page still see all of it. Cut the first-load style/layout time,
+   which the route cards and new sections had pushed up (30 Nov 2026). */
+.homepage > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
 .homepage .onDark :focus-visible {
   outline-color: var(--gold-300);
 }

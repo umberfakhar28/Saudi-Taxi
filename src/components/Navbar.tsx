@@ -14,7 +14,7 @@ import styles from './Navbar.module.css';
 
 /*
   NAVBAR — 5 Design Principles:
-  Balance:    Logo (left) | Services / Locations / Cross Border / Company (center) | Language + WhatsApp + Book Now (right)
+  Balance:    Logo (left) | Services / Locations / Cross Border / Company (center) | WhatsApp icon + Book Now + language (right)
   Alignment:  Column labels + links left-aligned within each column; columns sit side by side
   Proximity:  Each dropdown groups its links into labeled columns (Services: transport/airports/tours;
               Locations: major cities/Eastern & industrial/tourism; Cross Border: by country/popular routes)
@@ -28,8 +28,15 @@ import styles from './Navbar.module.css';
 
 type DropdownKey = 'services' | 'locations' | 'border' | 'company';
 
-const DropdownPanel = ({ groups, open, onLinkClick }: { groups: NavGroup[]; open: boolean; onLinkClick: () => void }) => (
-    <div className={`${styles.dropdownMenu} ${open ? styles.dropdownMenuOpen : ''}`}>
+/** Columns in a mega-menu: at most 3; four groups sit two by two. */
+const columnsFor = (groups: NavGroup[]) => (groups.length === 4 ? 2 : Math.min(groups.length, 3));
+
+const DropdownPanel = ({ id, groups, open, pathname, onLinkClick }: { id: string; groups: NavGroup[]; open: boolean; pathname: string; onLinkClick: () => void }) => (
+    <div
+        id={id}
+        className={`${styles.dropdownMenu} ${open ? styles.dropdownMenuOpen : ''}`}
+        style={{ '--menu-cols': columnsFor(groups) } as React.CSSProperties}
+    >
         {groups.map((group) => (
             <div key={group.label} className={styles.dropdownColumn}>
                 <div className={styles.dropdownLabel}>{group.label}</div>
@@ -37,7 +44,13 @@ const DropdownPanel = ({ groups, open, onLinkClick }: { groups: NavGroup[]; open
                     // Prefetched on hover/focus/touch only: these panels are
                     // always in the DOM, so a plain Link prefetched all of
                     // them on every page view (components/IntentLink).
-                    <IntentLink key={item.href} href={item.href} className={styles.dropdownItem} onClick={onLinkClick}>
+                    <IntentLink
+                        key={item.href}
+                        href={item.href}
+                        className={styles.dropdownItem}
+                        onClick={onLinkClick}
+                        aria-current={item.href === pathname ? 'page' : undefined}
+                    >
                         {item.label}
                     </IntentLink>
                 ))}
@@ -142,6 +155,20 @@ const Navbar = ({ transparent = false, menuOpen, onToggleMenu, onCloseMenu }: Na
         };
     }, [menuOpen, onCloseMenu]);
 
+    // Desktop dropdowns: Escape closes the open one and puts focus back on
+    // its button (the drawer has its own Escape handling above).
+    useEffect(() => {
+        if (!openDropdown || isDrawer) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key !== 'Escape') return;
+            const button = document.getElementById(`nav-btn-${openDropdown}`);
+            setOpenDropdown(null);
+            button?.focus();
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [openDropdown, isDrawer]);
+
     const navItems: { key: DropdownKey; label: string; groups: NavGroup[] }[] = [
         { key: 'services', label: 'Services', groups: serviceGroups },
         { key: 'locations', label: 'Locations', groups: locationGroups },
@@ -184,11 +211,21 @@ const Navbar = ({ transparent = false, menuOpen, onToggleMenu, onCloseMenu }: Na
                             onPointerLeave={(e) => {
                                 if (e.pointerType === 'mouse' && !isDrawer) setOpenDropdown((cur) => (cur === key ? null : cur));
                             }}
+                            // Keyboard: tabbing out of a desktop dropdown closes it.
+                            onBlur={(e) => {
+                                if (isDrawer) return;
+                                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                                    setOpenDropdown((cur) => (cur === key ? null : cur));
+                                }
+                            }}
                         >
                             <button
-                                className={styles.link}
+                                id={`nav-btn-${key}`}
+                                type="button"
+                                className={`${styles.link} ${groups.some((g) => g.items.some((i) => i.href === pathname)) ? styles.linkCurrent : ''}`}
                                 onClick={(e) => toggle(key, e.currentTarget)}
                                 aria-expanded={openDropdown === key}
+                                aria-controls={`nav-menu-${key}`}
                             >
                                 {label}
                                 <ChevronDownIcon
@@ -196,7 +233,7 @@ const Navbar = ({ transparent = false, menuOpen, onToggleMenu, onCloseMenu }: Na
                                     size={14}
                                 />
                             </button>
-                            <DropdownPanel groups={groups} open={openDropdown === key} onLinkClick={close} />
+                            <DropdownPanel id={`nav-menu-${key}`} groups={groups} open={openDropdown === key} pathname={pathname} onLinkClick={close} />
                         </div>
                     ))}
 
@@ -214,18 +251,27 @@ const Navbar = ({ transparent = false, menuOpen, onToggleMenu, onCloseMenu }: Na
 
                 {/* ---- RIGHT GROUP — hamburger (mobile) + actions (language switcher + CTAs), anchored top-right ---- */}
                 <div className={styles.rightGroup}>
+                    {/* Order (30 Nov 2026): WhatsApp icon, Book Now, language. */}
                     <div className={styles.navActions}>
-                        <IntentLink href={arabicPathFor(pathname)} className={styles.langSwitcher} lang="ar">
-                            <GlobeIcon size={14} />
-                            العربية
-                        </IntentLink>
-                        <a data-wa-cta="navbar" href={pageWhatsAppMessage(pathname) ? waLink(pageWhatsAppMessage(pathname)!) : WHATSAPP_URL} className={styles.ctaWhatsapp} target="_blank" rel="noopener noreferrer" onClick={close}>
-                            <WhatsAppIcon size={16} />
-                            <span className={styles.ctaWhatsappLabel}>WhatsApp</span>
+                        <a
+                            data-wa-cta="navbar"
+                            href={pageWhatsAppMessage(pathname) ? waLink(pageWhatsAppMessage(pathname)!) : WHATSAPP_URL}
+                            className={styles.waButton}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={close}
+                            aria-label="Chat on WhatsApp"
+                        >
+                            <span className={styles.waRing} aria-hidden="true" />
+                            <WhatsAppIcon size={20} />
                         </a>
                         <Link href="/book-online" className={styles.cta} onClick={close}>
                             Book Now
                         </Link>
+                        <IntentLink href={arabicPathFor(pathname)} className={styles.langSwitcher} lang="ar">
+                            <GlobeIcon size={14} />
+                            العربية
+                        </IntentLink>
                     </div>
 
                     {/* ---- HAMBURGER — mobile toggle ---- */}

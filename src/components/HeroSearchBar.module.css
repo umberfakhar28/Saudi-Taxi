@@ -1,7 +1,7 @@
-/* Homepage booking form (redesign 30 Nov 2026). Sits on the navy hero.
-   Desktop: one white capsule. Tablet: the capsule wraps to two rows.
-   Phones: a stacked rounded card. Logical properties throughout, so RTL
-   mirrors for free (the tab indicator's translateX is flipped in JS). */
+/* Homepage booking form (30 Nov 2026 + follow-up). The tabs sit on the
+   navy hero, the gold-outlined card on the hero's bottom edge (Hero.tsx
+   pulls the whole form up by --hero-pull), and everything below the card
+   on white. Logical properties throughout, so Arabic mirrors for free. */
 
 .wrap {
     position: relative;
@@ -24,23 +24,16 @@
     border: 0;
 }
 
-/* Mirror arrows in Arabic. */
 :global([dir="rtl"]) .flipRtl {
     transform: scaleX(-1);
 }
 
-/* ---- Tabs row: tabs at the start, the hero's trust chip at the end ---- */
-.tabRow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-4);
-}
-
+/* ---- Tabs (on navy) ---- */
 .tablist {
     position: relative;
     display: inline-flex;
+    align-self: flex-start;
+    height: 50px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: var(--radius-full);
@@ -48,7 +41,6 @@
     gap: 2px;
 }
 
-/* Flat gold active pill (one visible at a time). */
 .tabIndicator {
     position: absolute;
     inset-block: 4px;
@@ -67,15 +59,14 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    min-height: 40px;
-    padding: 8px 18px;
+    padding: 0 18px;
     background: none;
     border: none;
     border-radius: var(--radius-full);
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 700;
-    color: var(--on-dark-muted, rgba(245, 242, 234, 0.78));
+    color: var(--on-dark-muted, #B6C2CE);
     white-space: nowrap;
     cursor: pointer;
     transition: color var(--ease-fast);
@@ -86,7 +77,7 @@
 }
 
 .tab:hover {
-    color: var(--on-dark, #F5F2EA);
+    color: #F5F2EA;
 }
 
 .tabActive,
@@ -94,13 +85,21 @@
     color: var(--navy);
 }
 
-/* ---- The capsule ---- */
+.tab:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ---- The card ---- */
 .bar {
+    position: relative;
     display: flex;
     align-items: center;
-    background: var(--white, #fff);
+    min-height: 88px;
+    background: #fff;
+    border: 2px solid var(--gold);
     border-radius: var(--radius-full);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 18px 44px rgba(8, 24, 39, 0.22);
     padding: 8px;
     padding-inline-start: 12px;
 }
@@ -112,20 +111,30 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 6px var(--space-5);
+    padding: 8px var(--space-5);
     border-inline-end: 1px solid var(--line);
+    border-radius: 16px;
 }
 
-/* Departure holds a date and a time side by side, so it gets more room. */
+.field:has(+ .submit) {
+    border-inline-end: none;
+}
+
 @media (min-width: 1024px) {
     .bar > .field:nth-child(3) {
         flex-grow: 1.35;
     }
 }
 
-/* The field before the button has no divider. */
-.field:has(+ .submit) {
-    border-inline-end: none;
+/* A field that still needs filling: red outline inside the card. */
+.fieldInvalid {
+    box-shadow: inset 0 0 0 2px #D93025;
+    background: #FFF6F5;
+}
+
+.fieldInvalid .fieldLabel,
+.fieldInvalid label {
+    color: #B3261E;
 }
 
 .fieldLabel {
@@ -140,8 +149,17 @@
     white-space: nowrap;
 }
 
-/* One icon colour inside the capsule, including the shared autocomplete
-   and passenger controls. */
+.req {
+    color: #B3261E;
+}
+
+.optional {
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    opacity: 0.8;
+}
+
 .field svg {
     color: var(--gold);
     flex-shrink: 0;
@@ -171,10 +189,16 @@
     cursor: pointer;
 }
 
-.select::placeholder,
 .textInput::placeholder {
     color: var(--text-muted);
     font-weight: 500;
+}
+
+/* Empty date/time: the browser's placeholder (dd/mm/yyyy, --:--) in the
+   muted colour, never red; red only comes from the field outline. */
+.empty {
+    color: var(--text-muted) !important;
+    font-weight: 500 !important;
 }
 
 .backToListBtn {
@@ -196,7 +220,6 @@
     min-width: 210px;
 }
 
-/* Native date/time inputs need these floors or their value is clipped. */
 .dateInput {
     flex: 1.3 1 118px;
     min-width: 118px;
@@ -209,18 +232,54 @@
     cursor: pointer;
 }
 
-.dateInput[aria-invalid="true"],
-.timeInput[aria-invalid="true"],
-.select[aria-invalid="true"],
-.textInput[aria-invalid="true"] {
-    color: var(--error);
+/* Step 2 phone: country code + number. */
+.phoneRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.textInput[aria-invalid="true"]::placeholder {
-    color: var(--error);
+.dialWrap {
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: #F4F1EA;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--text-primary);
 }
 
-/* Gold round "Next" button at the end of the capsule. */
+/* Small chevron after the code. */
+.dialShown::after {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-inline-start: 6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.dial {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dialWrap:focus-within {
+    outline: 2px solid var(--teal, #2F6F73);
+    outline-offset: 2px;
+}
+
 .submit {
     flex-shrink: 0;
     display: inline-flex;
@@ -244,13 +303,17 @@
     transition: background var(--ease-base), transform var(--ease-base);
 }
 
-.submit:hover {
+.submit:hover:not(:disabled) {
     background: var(--gold-dark);
     transform: translateY(-1px);
 }
 
+.submit:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+
 .submit:focus-visible,
-.tab:focus-visible,
 .dateInput:focus-visible,
 .timeInput:focus-visible,
 .select:focus-visible,
@@ -259,20 +322,93 @@
     outline-offset: 2px;
 }
 
-.tab:focus-visible {
-    outline-color: var(--gold);
+/* ---- Success, in the same card ---- */
+.doneCard {
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-6);
+    border-radius: 28px;
 }
 
-/* ---- Step 2 header ---- */
+.doneIcon {
+    flex-shrink: 0;
+    color: #1E8E4E;
+}
+
+.doneBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.doneTitle {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.doneText {
+    margin: 2px 0 0;
+    color: var(--text-muted);
+}
+
+.doneRef {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+}
+
+.doneWa {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 48px;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-full);
+    background: #1E8E4E;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.doneWa:hover {
+    background: #17783F;
+}
+
+/* ---- Below the card (white background) ---- */
+.below {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.alert {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--space-2);
+    padding: 10px var(--space-4);
+    background: #FDECEA;
+    border: 1px solid rgba(179, 38, 30, 0.3);
+    border-radius: 12px;
+    color: #8C1D18;
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.alert svg {
+    flex-shrink: 0;
+}
+
 .stepHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-4);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: var(--radius-lg);
+    background: var(--ivory, #F5F2EA);
+    border-radius: 14px;
     padding: var(--space-3) var(--space-5);
 }
 
@@ -288,13 +424,13 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: var(--gold-300, #D8BE8F);
+    color: #8A6A33;
 }
 
 .stepSummary {
     font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--on-dark, #F5F2EA);
+    color: var(--text-primary);
     overflow-wrap: anywhere;
 }
 
@@ -302,13 +438,13 @@
     flex-shrink: 0;
     min-height: 40px;
     padding: 0 var(--space-4);
-    background: none;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: #fff;
+    border: 1px solid var(--line);
     border-radius: var(--radius-full);
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 700;
-    color: var(--on-dark, #F5F2EA);
+    color: var(--navy);
     cursor: pointer;
 }
 
@@ -316,7 +452,7 @@
     border-color: var(--gold);
 }
 
-/* ---- Return trip switch ---- */
+/* Return-trip switch */
 .returnRow {
     display: flex;
     align-items: center;
@@ -333,12 +469,10 @@
     min-height: 44px;
     font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--on-dark, #F5F2EA);
+    color: var(--text-primary);
     cursor: pointer;
 }
 
-/* The real checkbox sits on top of the drawn switch, invisible, so it
-   keeps its keyboard, screen-reader and click behaviour. */
 .switchInput {
     position: absolute;
     inset-inline-start: 0;
@@ -355,7 +489,7 @@
     width: 40px;
     height: 24px;
     border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.22);
+    background: #CFCBC2;
     transition: background var(--ease-fast);
 }
 
@@ -366,7 +500,7 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: var(--white, #fff);
+    background: #fff;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     transition: inset-inline-start var(--ease-fast);
 }
@@ -380,7 +514,7 @@
 }
 
 .switchInput:focus-visible + .switchTrack {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--teal, #2F6F73);
     outline-offset: 2px;
 }
 
@@ -394,15 +528,22 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    background: var(--white, #fff);
+    background: #fff;
+    border: 1px solid var(--line);
     border-radius: var(--radius-full);
-    padding: 6px 6px 6px var(--space-4);
+    padding-block: 6px;
     padding-inline: var(--space-4) var(--space-3);
     font-size: var(--text-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: var(--text-muted);
+}
+
+.returnFieldInvalid {
+    border-color: #D93025;
+    box-shadow: inset 0 0 0 1px #D93025;
+    color: #B3261E;
 }
 
 .returnField input {
@@ -415,35 +556,13 @@
     min-height: 32px;
 }
 
-.returnField input[aria-invalid="true"] {
-    color: var(--error);
-}
-
-/* ---- Validation ---- */
-.errorBox {
-    background: #FDECEA;
-    border: 1px solid rgba(179, 38, 30, 0.35);
-    border-radius: var(--radius-md);
-    padding: var(--space-3) var(--space-5);
-    color: #8C1D18;
-    font-size: var(--text-sm);
-}
-
-.errorBox p {
-    margin: 0;
-}
-
-.errorBox p + p {
-    margin-top: 4px;
-}
-
-/* ---- Trust row + WhatsApp quote link ---- */
+/* Trust row + compact WhatsApp link (dark text on white) */
 .trustRow {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
+    gap: var(--space-2) var(--space-6);
     padding-inline: var(--space-4);
 }
 
@@ -463,21 +582,20 @@
     gap: var(--space-2);
     font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--on-dark-muted, rgba(245, 242, 234, 0.78));
+    color: var(--text-primary);
 }
 
 .trustItem svg {
-    color: var(--gold);
+    color: var(--gold-dark, #A07D46);
     flex-shrink: 0;
 }
 
-/* Compact text link, WhatsApp green, not a big button. */
 .whatsappLink {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     min-height: 40px;
-    color: #3DDC84;
+    color: #12773C;
     font-weight: 700;
     font-size: var(--text-sm);
     text-decoration: none;
@@ -490,7 +608,7 @@
 }
 
 .whatsappLink:focus-visible {
-    outline: 2px solid #3DDC84;
+    outline: 2px solid #12773C;
     outline-offset: 2px;
     border-radius: 4px;
 }
@@ -499,7 +617,7 @@
 
 @media (max-width: 1279px) {
     .field {
-        padding: 6px var(--space-4);
+        padding: 8px var(--space-4);
     }
 
     .submit {
@@ -507,7 +625,7 @@
     }
 }
 
-/* 768–1023px: two rows, From | To, then Departure | Passengers | Next. */
+/* 768–1023px: two rows. */
 @media (max-width: 1023px) {
     .bar {
         flex-wrap: wrap;
@@ -518,7 +636,6 @@
     .bar > .field:nth-child(1),
     .bar > .field:nth-child(2) {
         flex: 1 1 45%;
-        border-bottom: 1px solid var(--line);
         padding-block: 10px;
     }
 
@@ -536,24 +653,33 @@
         flex: 1 1 160px;
         padding-block: 10px;
     }
+
+    .doneCard {
+        flex-wrap: wrap;
+    }
 }
 
-/* Phones: a stacked card, full-width fields and a full-width button. */
+/* Phones: a stacked card. */
 @media (max-width: 767px) {
+    .tablist {
+        align-self: stretch;
+    }
+
     .bar {
         flex-direction: column;
         align-items: stretch;
         border-radius: 20px;
-        padding: var(--space-2) var(--space-4) var(--space-4);
+        padding: var(--space-2) var(--space-3) var(--space-3);
     }
 
     .bar > .field,
     .bar > .field:nth-child(n) {
         flex: none;
         min-width: 0;
-        padding: 12px 0;
+        padding: 12px var(--space-2);
         border-inline-end: none;
         border-bottom: 1px solid var(--line);
+        border-radius: 12px;
     }
 
     .bar > .field:has(+ .submit) {
@@ -570,6 +696,16 @@
         min-width: 0;
     }
 
+    .doneCard {
+        align-items: flex-start;
+        padding: var(--space-5);
+    }
+
+    .doneWa {
+        width: 100%;
+        justify-content: center;
+    }
+
     .returnRow,
     .trustRow {
         padding-inline: var(--space-1);
@@ -578,20 +714,14 @@
     .trustRow {
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--space-2);
+        gap: var(--space-1);
     }
 }
 
-/* Narrow phones: the three tabs share the width. */
 @media (max-width: 520px) {
-    .tablist {
-        display: flex;
-        width: 100%;
-    }
-
     .tab {
         min-width: 0;
-        padding: 8px 6px;
+        padding: 0 6px;
         font-size: var(--text-xs);
     }
 }
@@ -603,7 +733,7 @@
 
     .tab {
         gap: 0;
-        padding: 8px 4px;
+        padding: 0 4px;
     }
 }
 

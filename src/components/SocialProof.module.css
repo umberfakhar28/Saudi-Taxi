@@ -1,125 +1,91 @@
-/* Light bar, matching the reference layout — was navy-800, changed on
-   request. Trustpilot's own brand green (#00B67A) is the one literal
-   colour in this file — an official third-party mark keeps its own colour
-   regardless of the page's palette. */
-.socialProof {
-    background: var(--ivory, #F5F2EA);
-    border-top: 1px solid var(--ivory-300, rgba(28, 37, 40, 0.08));
-    border-bottom: 1px solid var(--ivory-300, rgba(28, 37, 40, 0.08));
-    padding: 0.85rem 0;
+/* Homepage trust strip (30 Nov 2026 follow-up). Light grey band with
+   hairline borders. Trustpilot's brand green (#00B67A) is the one
+   third-party colour here: an official mark keeps its own colour. */
+
+.strip {
+    margin-top: var(--space-6);
+    background: #F6F7F9;
+    border-top: 1px solid #E6E8EC;
+    border-bottom: 1px solid #E6E8EC;
 }
 
-.container {
-    max-width: var(--container-width);
-    margin: 0 auto;
-    padding: 0 var(--spacing-md);
+.inner {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 24px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    min-height: 56px;
+    padding-block: var(--space-2);
 }
 
-/* ---- Left: free-cancellation link ---- */
-.trustNote {
+.cancel {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
+    gap: var(--space-2);
+    min-height: 40px;
+    font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--text, #1C2528);
-    white-space: nowrap;
+    color: var(--text-primary, #081827);
+    text-decoration: none;
+}
+
+.cancel svg {
     flex-shrink: 0;
-    padding: 0.5rem 0.6rem;
-    border-radius: var(--radius-sm);
-    transition: background 0.15s ease;
+    color: var(--text-primary, #081827);
 }
 
-.trustNote svg {
-    color: var(--text, #1C2528);
-    flex-shrink: 0;
+.cancel:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-.trustNote:hover {
-    background: rgba(28, 37, 40, 0.05);
-}
-
-/* ---- Divider ---- */
-.divider {
-    width: 1px;
-    height: 20px;
-    background: var(--ivory-300, rgba(28, 37, 40, 0.14));
-    flex-shrink: 0;
-}
-
-/* ---- Right: Trustpilot block ---- */
-.trustpilotBlock {
+.trustpilot {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.4rem 0.6rem;
-    border-radius: 8px;
-    flex-shrink: 0;
-    transition: background 0.15s ease;
+    gap: 6px;
+    min-height: 40px;
+    color: var(--text-muted, #5A6569);
+    font-size: var(--text-sm);
+    text-decoration: none;
 }
 
-.trustpilotBlock:hover {
-    background: rgba(28, 37, 40, 0.05);
+.trustpilot:hover .reviews {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-.trustpilotMark {
+.star {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 20px;
     height: 20px;
-    border-radius: 5px;
+    border-radius: 50%;
     background: #00B67A;
-    color: #FFFFFF;
+    color: #fff;
+}
+
+.wordmark {
+    font-weight: 700;
+    color: var(--text-primary, #081827);
+}
+
+.external {
     flex-shrink: 0;
 }
 
-.trustpilotWordmark {
-    font-size: 0.85rem;
-    font-weight: 800;
-    letter-spacing: 0.2px;
-    color: var(--text, #1C2528);
+.cancel:focus-visible,
+.trustpilot:focus-visible {
+    outline: 2px solid var(--teal, #2F6F73);
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
-.trustpilotLabel {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--text-muted, #5A6569);
-}
-
-.externalIcon {
-    color: var(--text-muted, #5A6569);
-    flex-shrink: 0;
-}
-
-@media (max-width: 768px) {
-    .container {
+@media (max-width: 640px) {
+    .inner {
         flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        gap: 0.5rem;
-    }
-
-    .divider {
-        display: none;
-    }
-
-    .trustNote {
-        white-space: normal;
-        justify-content: center;
-        padding: 0.65rem 0.75rem;
-        min-height: 44px;
-        width: 100%;
-    }
-
-    .trustpilotBlock {
-        justify-content: center;
-        width: 100%;
-        padding: 0.65rem 0.75rem;
-        min-height: 44px;
+        align-items: flex-start;
+        gap: 0;
     }
 }

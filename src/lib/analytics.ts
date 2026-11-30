@@ -373,6 +373,8 @@ export interface LeadOptions {
   vehicle?: string;
   /** Quoted price in SAR, when the form knew one. */
   value?: number;
+  /** Overrides form_location, e.g. "homepage_hero" for the homepage booking form. */
+  location?: string;
 }
 
 const sentLeads = new Set<string>();
@@ -392,7 +394,7 @@ export function trackLead(o: LeadOptions): void {
   const hasValue = typeof o.value === "number" && Number.isFinite(o.value) && o.value > 0;
   gaEvent(LEAD_EVENT, {
     form_type: o.formType,
-    form_location: o.formType === "contact" ? "contact" : o.pagePath,
+    form_location: o.location ?? (o.formType === "contact" ? "contact" : o.pagePath),
     form_detail: o.detail,
     route: o.route,
     vehicle: o.vehicle,

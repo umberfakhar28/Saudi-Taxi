@@ -33,3 +33,14 @@ export const BOOKING_SERVICES: readonly BookingService[] = [
 
 /** Set of valid `service_type` values, for validation on either side. */
 export const SERVICE_IDS: ReadonlySet<string> = new Set(BOOKING_SERVICES.map((s) => s.id));
+
+/**
+ * The homepage form's Day Trips (src/lib/tourData.ts slugs) mapped onto the
+ * booking service ids above. Shared by /book-online and the homepage form,
+ * which since 30 Nov 2026 also saves bookings itself.
+ */
+export const DAYTRIP_SERVICE_ID: Record<string, string> = {
+    "jeddah-city-tour": "jeddah-tour",
+    "alula-tour": "alula-tour",
+    "taif-ziyarat-tour": "ziyarat",
+};

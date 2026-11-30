@@ -1,29 +1,19 @@
-/*
-  FLIGHT DISRUPTION NOTICE: a slim bar inside the navy homepage hero,
-  under the booking form (redesign 30 Nov 2026). Flat colours only.
-*/
+/* Riyadh flight notice (30 Nov 2026 follow-up): soft cream box on white,
+   1px gold-tint border, 16px radius, gold plane, gold text link. */
 
 .banner {
     display: flex;
     align-items: center;
     gap: var(--space-4);
-    padding: var(--space-3) var(--space-5);
-    background: rgba(245, 242, 234, 0.06);
-    border: 1px solid rgba(245, 242, 234, 0.14);
-    border-inline-start: 3px solid var(--gold, #B8945B);
-    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-6);
+    background: #FBF6EC;
+    border: 1px solid rgba(184, 148, 91, 0.35);
+    border-radius: 16px;
 }
 
-.iconWrap {
+.icon {
     flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(184, 148, 91, 0.16);
-    color: var(--gold, #B8945B);
+    color: #B7791F;
 }
 
 .copy {
@@ -32,11 +22,10 @@
     margin: 0;
     font-size: var(--text-sm);
     line-height: 1.55;
-    color: var(--text-on-dark-muted, #B6C2CE);
+    color: var(--text-primary, #081827);
 }
 
 .lead {
-    color: var(--text-on-dark, #F5F2EA);
     font-weight: 700;
 }
 
@@ -44,49 +33,51 @@
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 6px;
     min-height: 40px;
-    padding: 0 var(--space-4);
-    border: 1px solid var(--gold, #B8945B);
-    border-radius: var(--radius-full);
-    color: var(--gold-300, #D8BE8E);
+    color: #8A5A12;
     font-size: var(--text-sm);
     font-weight: 700;
     white-space: nowrap;
     text-decoration: none;
-    transition: background var(--ease-fast), color var(--ease-fast);
 }
 
-.cta:hover,
-.cta:focus-visible {
-    background: var(--gold, #B8945B);
-    color: var(--navy, #081827);
+.cta:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .cta:focus-visible {
     outline: 2px solid var(--gold, #B8945B);
     outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.arrow {
+    transition: transform var(--ease-fast);
+}
+
+.cta:hover .arrow {
+    transform: translateX(3px);
 }
 
 :global([dir="rtl"]) .arrow {
     transform: scaleX(-1);
 }
 
-/* Phones: the button drops under the text, full width. */
 @media (max-width: 640px) {
     .banner {
         flex-wrap: wrap;
         align-items: flex-start;
-        row-gap: var(--space-3);
+        row-gap: var(--space-2);
         padding: var(--space-4);
     }
 
     .copy {
-        flex: 1 1 calc(100% - 36px - var(--space-4));
+        flex: 1 1 calc(100% - 22px - var(--space-4));
     }
 
     .cta {
-        flex: 1 0 100%;
-        justify-content: center;
+        margin-inline-start: calc(22px + var(--space-4));
     }
 }

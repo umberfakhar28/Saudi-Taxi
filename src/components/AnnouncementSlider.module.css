@@ -1,11 +1,10 @@
 /*
-  ANNOUNCEMENT BAR — topmost fixed strip. Height is driven by
-  --announce-height (globals.css), which TopBar/Navbar also read to
-  offset themselves, so it must stay a single fixed-height line at every
-  breakpoint: long copy truncates rather than wraps.
+  TOP BAR (30 Nov 2026): announcement + email + trust badges in one slim,
+  fixed, single-tone strip. Height is --announce-height (globals.css), which
+  the Navbar reads, so it stays one line at every width.
 */
 
-.sliderContainer {
+.bar {
     position: fixed;
     top: 0;
     left: 0;
@@ -13,33 +12,66 @@
     height: var(--announce-height);
     z-index: 1002;
     overflow: hidden;
-    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 50%, var(--navy) 100%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
+    /* One tone, a shade darker than the navy header. */
+    background: #050F1A;
 }
 
-.messageWrapper {
-    position: relative;
-    flex: 1;
-    height: 100%;
+.inner {
     max-width: var(--container-width);
+    height: 100%;
     margin: 0 auto;
     padding: 0 var(--space-6);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+.item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(245, 242, 234, 0.78);
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.item svg {
+    flex-shrink: 0;
+    color: var(--gold);
+}
+
+a.item:hover {
+    color: #F5F2EA;
+}
+
+.badges {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+}
+
+/* ---- Rotating announcement ---- */
+.messageWrapper {
+    position: relative;
+    height: 100%;
+    min-width: 0;
 }
 
 .message {
     position: absolute;
-    inset: 0 var(--space-6);
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
     opacity: 0;
     transform: translateY(40%);
-    font-size: var(--text-xs);
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     color: var(--gold);
     text-decoration: none;
     white-space: nowrap;
@@ -85,55 +117,45 @@
     transform: translateX(3px);
 }
 
-.dots {
-    position: absolute;
-    right: var(--space-6);
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    gap: 5px;
-}
-
-.dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
-    transition: background 0.3s ease, width 0.3s ease;
-}
-
-.dotActive {
-    width: 14px;
-    border-radius: 3px;
-    background: var(--gold);
-}
-
 @media (prefers-reduced-motion: reduce) {
     .message,
-    .dot {
+    .arrow {
         transition: none;
     }
 }
 
-/* Dots would collide with long copy on mid-size screens */
-@media (max-width: 1100px) {
-    .dots {
+/* Not enough room for both sides and the full message: badges go first. */
+@media (max-width: 1199px) {
+    .badges {
         display: none;
+    }
+
+    .inner {
+        grid-template-columns: auto minmax(0, 1fr);
     }
 }
 
-/* Phones: swap to the short copy so it fits on one line */
-@media (max-width: 640px) {
-    .messageWrapper {
+/* Tablets and phones: only the announcement. */
+@media (max-width: 900px) {
+    .email {
+        display: none;
+    }
+
+    .inner {
+        grid-template-columns: minmax(0, 1fr);
         padding: 0 var(--space-3);
     }
+}
+
+@media (max-width: 640px) {
     .message {
-        inset: 0 var(--space-3);
         font-size: 0.72rem;
     }
+
     .full {
         display: none;
     }
+
     .short {
         display: block;
     }

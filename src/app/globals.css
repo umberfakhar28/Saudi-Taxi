@@ -189,8 +189,10 @@
 
   /* ===== LAYOUT ===== */
   --container-width: 1200px;
-  --nav-height: 80px;
-  --topbar-height: 38px;
+  --nav-height: 72px;      /* was 80px; lowered in the 30 Nov 2026 header redesign */
+  /* The separate info bar (email · 24/7 · licensed) was merged into the
+     announcement bar on 30 Nov 2026, so it takes no height of its own. */
+  --topbar-height: 0px;
   --announce-height: 0px;   /* switched on by body:has([data-announcement-bar]) below */
   --bottom-nav-height: 60px;
   --section-pad: var(--space-20);
@@ -282,20 +284,13 @@ body {
    PublicLayout only on the pages that actually render the bar) and to the
    same max-width the bar itself uses, so desktop/tablet and /admin, /ar
    are unaffected. */
-/* AnnouncementSlider sits above the fixed TopBar + Navbar. Page heroes
-   already pad for that TopBar + Navbar stack, so the body is pushed down
-   by exactly the extra announcement strip. On phones the TopBar is hidden
-   (TopBar.module.css) and the announcement takes its slot, so the total
-   header height is unchanged there and no extra padding is needed. */
+/* The announcement bar (AnnouncementSlider, which since 30 Nov 2026 also
+   carries the email and the two trust badges) sits above the fixed
+   Navbar. It takes the slot the old separate top bar had, so page heroes,
+   which pad for a top bar + navbar stack with fixed values, need no extra
+   body padding for it. The navbar reads --announce-height to sit below it. */
 body:has([data-announcement-bar]) {
   --announce-height: 38px;
-  padding-top: var(--announce-height);
-}
-@media (max-width: 640px) {
-  body:has([data-announcement-bar]) {
-    --topbar-height: 0px;
-    padding-top: 0;
-  }
 }
 
 @media (max-width: 900px) {
@@ -1727,8 +1722,10 @@ ul { list-style: none; }
     grid-template-columns: 1fr;
   }
 
+  /* Clears the fixed header (top bar + navbar) with room to spare; 7rem
+     used to leave the heading tucked under it on phones. */
   .page-hero {
-    padding: 7rem 0 3.5rem;
+    padding: calc(var(--announce-height) + var(--topbar-height) + var(--nav-height) + var(--space-8)) 0 3.5rem;
   }
 
   .page-hero h1 { font-size: var(--text-4xl); }

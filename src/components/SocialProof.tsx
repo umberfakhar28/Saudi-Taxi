@@ -1,43 +1,56 @@
-import styles from './SocialProof.module.css';
-import { CheckCircleIcon, StarIcon, ExternalLinkIcon } from './Icons';
-// The Trustpilot badge is switched off for now; see SHOW_TRUSTPILOT_ON_SITE.
+import Link from '@/components/IntentLink';
+import { ExternalLink, ShieldCheck, Star } from 'lucide-react';
 import { TRUSTPILOT_URL, SHOW_TRUSTPILOT_ON_SITE } from '@/lib/trustpilot';
+import styles from './SocialProof.module.css';
 
-const SocialProof = () => {
+const TEXT = {
+    en: {
+        cancel: 'Free cancellation up to 24 hours before pickup',
+        reviews: 'Verified reviews',
+        reviewsLabel: 'Read our verified reviews on Trustpilot (opens in a new tab)',
+    },
+    ar: {
+        cancel: 'إلغاء مجاني حتى 24 ساعة قبل موعد الاستلام',
+        reviews: 'تقييمات موثّقة',
+        reviewsLabel: 'اقرأ تقييماتنا الموثّقة على Trustpilot (تفتح في نافذة جديدة)',
+    },
+};
+
+/**
+ * Homepage trust strip (30 Nov 2026 follow-up): a thin full-width light
+ * band under the booking form. Left: free cancellation (policy confirmed by
+ * the owner, /terms-conditions §2). Right: the Trustpilot link, which shows
+ * only while SHOW_TRUSTPILOT_ON_SITE is on (off since 30 Nov 2026 at the
+ * owner's request). No rating or review count is shown: none is pulled live
+ * from Trustpilot.
+ */
+export default function SocialProof({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
+    const t = TEXT[locale];
     return (
-        <div className={styles.socialProof}>
-            <div className={styles.container}>
-                <a
-                    href="/terms-conditions"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.trustNote}
-                >
-                    <CheckCircleIcon size={17} />
-                    Free cancellation up to 24 hours before pickup
-                </a>
+        <div className={styles.strip}>
+            <div className={`container ${styles.inner}`}>
+                <Link href="/terms-conditions" className={styles.cancel}>
+                    <ShieldCheck size={17} strokeWidth={2} aria-hidden="true" />
+                    {t.cancel}
+                </Link>
 
-                {SHOW_TRUSTPILOT_ON_SITE && (<>
-                <span className={styles.divider} aria-hidden="true" />
-
-                <a
-                    href={TRUSTPILOT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Read our reviews on Trustpilot (opens in a new tab)"
-                    className={styles.trustpilotBlock}
-                >
-                    <span className={styles.trustpilotMark}>
-                        <StarIcon size={12} />
-                    </span>
-                    <span className={styles.trustpilotWordmark}>Trustpilot</span>
-                    <span className={styles.trustpilotLabel}>Verified reviews</span>
-                    <ExternalLinkIcon size={13} className={styles.externalIcon} />
-                </a>
-                </>)}
+                {SHOW_TRUSTPILOT_ON_SITE && (
+                    <a
+                        href={TRUSTPILOT_URL}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label={t.reviewsLabel}
+                        className={styles.trustpilot}
+                    >
+                        <span className={styles.star} aria-hidden="true">
+                            <Star size={12} strokeWidth={0} fill="currentColor" />
+                        </span>
+                        <span className={styles.wordmark}>Trustpilot</span>
+                        <span className={styles.reviews}>{t.reviews}</span>
+                        <ExternalLink size={13} strokeWidth={2} aria-hidden="true" className={styles.external} />
+                    </a>
+                )}
             </div>
         </div>
     );
-};
-
-export default SocialProof;
+}

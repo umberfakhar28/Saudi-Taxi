@@ -150,7 +150,17 @@ export default function SearchAutocomplete({ label, placeholder, value, onChange
                         onChange(e.target.value);
                         setOpen(true);
                     }}
-                    onFocus={() => setOpen(true)}
+                    // A form moving focus here after a failed submit marks
+                    // the input data-quiet-focus: the cursor lands in the
+                    // field without the list covering the error message.
+                    onFocus={(e) => {
+                        if (e.currentTarget.dataset.quietFocus) {
+                            delete e.currentTarget.dataset.quietFocus;
+                            return;
+                        }
+                        setOpen(true);
+                    }}
+                    onClick={() => setOpen(true)}
                     onBlur={() => setTimeout(() => setOpen(false), 120)}
                     onKeyDown={onKeyDown}
                 />

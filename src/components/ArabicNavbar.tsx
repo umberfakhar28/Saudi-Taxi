@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import IntentLink from './IntentLink';
 import { usePathname } from 'next/navigation';
-import { MenuIcon, XIcon } from './Icons';
+import { MenuIcon, XIcon, WhatsAppIcon, GlobeIcon } from './Icons';
 import Logo from './Logo';
 import { englishPathFor } from '@/lib/bilingualPages';
 import styles from './Navbar.module.css';
@@ -52,22 +52,29 @@ const ArabicNavbar = () => {
                         </IntentLink>
                     ))}
 
-                    {/* Language switcher */}
-                    <IntentLink href={englishPathFor(pathname)} className={styles.link} onClick={close} lang="en">
-                        English
-                    </IntentLink>
-
                     {/* This said "احجز الآن" ("Book Now") and opened WhatsApp, so the
                         Arabic navbar had no route to the booking form at all, while
                         the English one has both. WhatsApp keeps its own button
                         beside this, matching the English navbar, and is also still
                         on the floating action and the mobile bottom nav. */}
-                    <a data-wa-cta="navbar" href={WHATSAPP_URL} className={styles.ctaWhatsapp} target="_blank" rel="noopener noreferrer" onClick={close}>
-                        واتساب
+                    {/* Same order as the English header (30 Nov 2026): WhatsApp
+                        icon, Book Now, then the language pill. The Arabic site
+                        has no bottom bar, so WhatsApp stays in the drawer too. */}
+                    <a data-wa-cta="navbar" href={WHATSAPP_URL} className={styles.waButton} target="_blank" rel="noopener noreferrer" onClick={close} aria-label="تواصل معنا عبر واتساب">
+                        <span className={styles.waRing} aria-hidden="true" />
+                        <WhatsAppIcon size={20} />
                     </a>
                     <Link href="/ar/book-online" className={styles.cta} onClick={close}>
                         احجز الآن
                     </Link>
+                    <IntentLink href={englishPathFor(pathname)} className={styles.langSwitcher} onClick={close} lang="en">
+                        <GlobeIcon size={14} />
+                        English
+                    </IntentLink>
+                    <IntentLink href={englishPathFor(pathname)} className={`${styles.link} ${styles.mobileLangItem}`} onClick={close} lang="en">
+                        <GlobeIcon size={14} />
+                        English
+                    </IntentLink>
                 </div>
             </div>
         </nav>
