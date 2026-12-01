@@ -487,6 +487,49 @@
     line-height: 1.8;
 }
 
+/* ---- Vehicle details (one card per model, grouped by category) ---- */
+.detailGroup {
+    margin-bottom: var(--space-10);
+}
+
+.detailGroupTitle {
+    font-size: var(--text-xl);
+    color: var(--text-main);
+    margin-bottom: var(--space-4);
+}
+
+.detailGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-5);
+}
+
+.detailCard {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5) var(--space-6);
+}
+
+.detailName {
+    font-size: var(--text-base);
+    color: var(--text-main);
+    margin-bottom: var(--space-1);
+}
+
+.detailSpecs {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: var(--space-3);
+}
+
+.detailNote {
+    font-size: var(--text-sm);
+    color: var(--text-body);
+    line-height: 1.7;
+}
+
 /* ---- Why Reserve in Advance (closing benefits + CTA) ---- */
 .benefitsSection {
     background: var(--navy);

@@ -68,5 +68,6 @@ export function distanceMetadata(d: DistanceRouteData) {
     path: `/distance/${d.slug}`,
     ogImage: `/images/distance/${d.destination.toLowerCase().replace(/ /g, "-")}.webp`,
     ogImageAlt: `${d.origin} to ${d.destination} by road`,
+    noindex: d.noindex,
   });
 }

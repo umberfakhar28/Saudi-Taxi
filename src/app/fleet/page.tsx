@@ -13,8 +13,9 @@ import {
 import { FLEET_CATEGORY_GUIDE, FLEET_VEHICLES, vehiclesFor } from "@/lib/fleetVehicles";
 
 export const metadata = generatePageMetadata({
-    title: "Our Fleet",
-    description: "Explore Gulf Trip Service's fleet in Saudi Arabia — executive sedans, luxury SUVs, passenger vans, minibuses and touring coaches. Clean, well-maintained vehicles matched to your group size.",
+    title: "Our Fleet: Sedans, SUVs, Vans & Minibuses in Saudi Arabia",
+    brandSuffix: false,
+    description: "17 vehicles with a driver, from a Toyota Camry to a 22-seat Toyota Coaster. Seats, luggage space and the trips each one suits, for transfers across Saudi Arabia.",
     path: "/fleet",
     keywords: [
         "taxi fleet Saudi Arabia",
@@ -162,7 +163,7 @@ export default function FleetPage() {
                         Our Fleet
                     </span>
                     <h1 className={styles.heroTitle}>
-                        Premium Vehicles for <em>Every Journey</em>
+                        Our Fleet: Sedans, SUVs, Vans and <em>Minibuses with a Driver</em>
                     </h1>
                     <p className={styles.heroSubtitle}>
                         From executive sedans to full-size touring coaches — a fleet of clean, well-maintained
@@ -420,6 +421,49 @@ export default function FleetPage() {
                             details.
                         </p>
                     </div>
+                </div>
+            </section>
+
+            {/* 5b — Vehicle details, one entry per model, grouped by the
+                same categories as §4. GSC Part 2 (Dec 2026): the page had
+                specs only as table cells; this gives each model a line on
+                who it suits and how it compares with its neighbours. */}
+            <section className="section-lg">
+                <div className="container">
+                    <div className="section-header centered">
+                        <span className="section-eyebrow">Vehicle Details</span>
+                        <h2 className="section-title">Every Vehicle in the Fleet</h2>
+                        <p className="section-subtitle">
+                            Seats and luggage are the most we put in each vehicle, with every passenger belted in.
+                            If your group sits on a limit, choose the next size up.
+                        </p>
+                    </div>
+
+                    {FLEET_CATEGORY_GUIDE.map((cat) => (
+                        <div key={cat.id} className={styles.detailGroup}>
+                            <h3 className={styles.detailGroupTitle}>{cat.title}</h3>
+                            <div className={styles.detailGrid}>
+                                {vehiclesFor(cat.vehicleSlugs).map((v) => (
+                                    <article key={v.slug} className={styles.detailCard}>
+                                        <h4 className={styles.detailName}>{v.name}</h4>
+                                        <p className={styles.detailSpecs}>
+                                            {v.type} · {v.passengers} passengers
+                                            {v.luggage === undefined ? "" : ` · ${v.luggage} large bags`} · {v.comfort}
+                                        </p>
+                                        <p className={styles.detailNote}>{v.note}</p>
+                                    </article>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+
+                    <p className={styles.compareIntro} style={{ marginTop: 'var(--space-10)', marginBottom: 0 }}>
+                        Every booking includes a licensed driver, the fare is fixed per vehicle rather than per person, and
+                        the vehicle is reserved for your party alone. For groups larger than one coach, or a mix of cars
+                        for a <Link href="/wedding-transportation" style={{ color: 'var(--teal)', fontWeight: 600 }}>wedding</Link> or
+                        a <Link href="/corporate-transportation-services" style={{ color: 'var(--teal)', fontWeight: 600 }}>corporate event</Link>, message
+                        us with the head count and we will plan the vehicles.
+                    </p>
                 </div>
             </section>
 

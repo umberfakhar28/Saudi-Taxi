@@ -211,7 +211,7 @@ export default function GuidePage({ data }: { data: GuideData }) {
             {data.sections.map((s, i) => (
               <div key={i}>
                 <h2 style={{ color: "var(--text-main)", fontSize: "var(--text-2xl)", marginBottom: "var(--space-4)", borderLeft: "3px solid var(--accent)", paddingLeft: "var(--space-5)" }}>{s.heading}</h2>
-                <p style={{ color: "var(--text-body)", lineHeight: 1.85 }}>{data.article ? renderInline(s.content) : s.content}</p>
+                <p style={{ color: "var(--text-body)", lineHeight: 1.85 }}>{renderInline(s.content)}</p>
                 {s.list && s.list.length > 0 && <GuideList items={s.list} />}
                 {s.table && <GuideTable table={s.table} />}
                 {s.image && (

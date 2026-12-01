@@ -1,3 +1,4 @@
+import Link from "@/components/IntentLink";
 import { generatePageMetadata } from "@/lib/seo";
 import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { homeFaqsAr, faqForSchema } from "@/lib/homeFaqs";
@@ -71,7 +72,7 @@ export default function ArabicHome() {
         <div className="container">
           <div className={ar.header}>
             <h2 className={ar.heading}>خدمات التاكسي والسائق الخاص في السعودية</h2>
-            <p className={ar.intro}>من الاستقبال في المطار إلى رحلات العمرة وعبور الحدود، بسعر ثابت وسائق مرخّص.</p>
+            <p className={ar.intro}>من الاستقبال في المطار إلى رحلات العمرة وعبور الحدود، مثل <Link href="/ar/dammam-to-bahrain-taxi-service" style={{ color: "var(--accent)", fontWeight: 600 }}>تاكسي الدمام إلى البحرين</Link> و<Link href="/ar/riyadh-to-kuwait-taxi-service" style={{ color: "var(--accent)", fontWeight: 600 }}>تاكسي الرياض إلى الكويت</Link>، بسعر ثابت وسائق مرخّص.</p>
           </div>
           <ul className={ar.serviceGrid}>
             {services.map((s) => (

@@ -112,7 +112,8 @@ export default function ArabicBorderCrossing() {
                 السفر براً عبر حدود السعودية — سواء للعمرة أو زيارة العائلة أو العمل أو السياحة — يتطلب تخطيطاً دقيقاً وشريك نقل موثوق.
               </p>
               <p style={{ color: "var(--text-body)", lineHeight: 1.8, marginBottom: "var(--space-8)" }}>
-                سائقونا لديهم خبرة في جميع المعابر الحدودية السعودية الرئيسية: جسر البحرين، الحدود الأردنية، الإمارات وقطر.
+                سائقونا لديهم خبرة في جميع المعابر الحدودية السعودية الرئيسية: جسر الملك فهد إلى البحرين (انظر <Link href="/ar/dammam-to-bahrain-taxi-service" style={{ color: "var(--accent)", fontWeight: 600 }}>تاكسي من الدمام إلى البحرين</Link>)،
+                ومنفذ الخفجي إلى الكويت (انظر <Link href="/ar/riyadh-to-kuwait-taxi-service" style={{ color: "var(--accent)", fontWeight: 600 }}>تاكسي من الرياض إلى الكويت</Link>)، والحدود الأردنية والإمارات وقطر.
                 ننسّق أوقات الاستلام، ونفهم إجراءات الحدود، ونضمن رحلة سلسة من الباب إلى الباب.
               </p>
               <div style={{ display: "flex", gap: "var(--space-4)", flexWrap: "wrap" }}>

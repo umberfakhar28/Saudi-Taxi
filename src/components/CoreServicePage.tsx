@@ -6,6 +6,7 @@ import { WhatsAppIcon, CheckCircleIcon, MapPinIcon } from "@/components/Icons";
 import { waLink } from "@/lib/contact";
 import { FLEET_TIERS } from "@/lib/fleetConfig";
 import QuickBookForm from "@/components/QuickBookForm";
+import { renderInline } from "@/components/RoutePage";
 import styles from "./CoreServicePage.module.css";
 
 /** Maps this page's slug onto the matching Book Online Step-1 service id
@@ -174,7 +175,7 @@ export default function CoreServicePage({ data }: { data: ServiceData }) {
                 <span className="section-eyebrow">Overview</span>
                 <h2 className="section-title">{data.overviewTitle}</h2>
                 {data.overviewParagraphs.map((p, i) => (
-                  <p key={i} style={{ color: "var(--text-body)", lineHeight: 1.8, marginBottom: "var(--space-6)" }}>{p}</p>
+                  <p key={i} style={{ color: "var(--text-body)", lineHeight: 1.8, marginBottom: "var(--space-6)" }}>{renderInline(p)}</p>
                 ))}
                 {(primaryCity || primaryAirport || primaryRoute) && (
                   <p style={{ color: "var(--text-body)", lineHeight: 1.8, marginBottom: "var(--space-6)" }}>

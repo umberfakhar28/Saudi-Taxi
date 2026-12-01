@@ -106,9 +106,9 @@ export const corporateTransportation: ServiceData = {
   intro: "Premium business travel solutions across Saudi Arabia — professional, punctual, and tailored to your company's needs.",
   overviewTitle: "Professional Business Travel Solutions",
   overviewParagraphs: [
-    "Gulf Trip Service provides corporate transportation designed around the standards modern business travel needs — punctuality, professionalism, and reliability, whether that's a single executive pickup or coordinated transport for an entire event.",
+    "[Gulf Trip Service](/about-us) provides corporate transportation designed around the standards modern business travel needs — punctuality, professionalism, and reliability, whether that's a single executive pickup or coordinated transport for an entire event.",
     "From individual executive transfers in premium sedans to group transport for large events, we manage the logistics so your team can focus on the business itself.",
-    "The same coordinated approach carries over to our other group and event work, from wedding transportation to educational tour transport for schools and universities.",
+    "The same coordinated approach carries over to our other group and event work, from [wedding transportation](/wedding-transportation) to educational tour transport for schools and universities.",
   ],
   quickFacts: [
     { label: "Service Type", value: "Executive & group corporate" },
@@ -511,7 +511,7 @@ export const weddingTransportation: ServiceData = {
   intro: "Elegant and reliable transport for your special day. From luxury bridal cars to guest shuttles, we handle the logistics with care.",
   overviewTitle: "Luxury Transport for Unforgettable Weddings",
   overviewParagraphs: [
-    "Every detail matters on your wedding day. Gulf Trip Service provides premium wedding transportation that combines elegance with reliability, so you and your guests arrive in comfort and on time.",
+    "Every detail matters on your wedding day. [Gulf Trip Service](/about-us) provides premium wedding transportation that combines elegance with reliability, so you and your guests arrive in comfort and on time.",
     "Our fleet of premium sedans and SUVs suits bridal parties, while vans and buses move larger groups of guests between hotels and venues.",
     "The same coordinated large-group planning carries over to corporate transportation and school transport, so if your event needs regular group logistics beyond the wedding day itself, we already have the fleet for it.",
   ],
@@ -577,9 +577,9 @@ export const schoolBusesServices: ServiceData = {
   intro: "Safe, reliable student transportation across Saudi Arabia — prioritizing safety, punctuality, and comfort.",
   overviewTitle: "Our Commitment to Student Safety",
   overviewParagraphs: [
-    "Gulf Trip Service provides school bus services that parents and educational institutions can trust. Student transportation is a serious responsibility, and we hold our dedicated school fleet to high safety standards.",
+    "[Gulf Trip Service](/about-us) provides school bus services that parents and educational institutions can trust. Student transportation is a serious responsibility, and we hold our dedicated school fleet to high safety standards.",
     "Every vehicle in our school fleet undergoes regular inspections and is operated by experienced, background-checked drivers specifically briefed for student transport.",
-    "For one-off trips beyond the daily school run, the same vetted drivers and fleet cover educational tour transport, and the same reliability standard applies across our other group services, including wedding transportation.",
+    "For one-off trips beyond the daily school run, the same vetted drivers and fleet cover educational tour transport, and the same reliability standard applies across our other group services, including [wedding transportation](/wedding-transportation).",
   ],
   quickFacts: [
     { label: "Service Type", value: "Daily student transport" },

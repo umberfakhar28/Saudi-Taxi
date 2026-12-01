@@ -110,7 +110,7 @@ const data: GuideData = {
     },
     {
       heading: "Crossing a Border on the Way",
-      content: "Many long journeys in the Gulf cross an international border — into Bahrain over the King Fahd Causeway, or into Qatar, Kuwait, the UAE or Jordan by land. Border processing adds time, and each crossing has its own rhythm. Your driver stays with you through it: the vehicle, its documents and the queueing are handled for you, and the journey continues to your destination address on the other side.",
+      content: "Many long journeys in the Gulf cross an international border — into Bahrain over the King Fahd Causeway, or into Qatar, Kuwait, the UAE or [Jordan](/saudi-arabia-to-jordan-land-transfer) by land. Border processing adds time, and each crossing has its own rhythm. Your driver stays with you through it: the vehicle, its documents and the queueing are handled for you, and the journey continues to your destination address on the other side.",
       list: [
         "Passports valid for at least six months are the usual requirement — confirm yours before travel",
         "GCC nationals generally cross with a national ID; other nationalities need the correct visa, eVisa or Iqama",

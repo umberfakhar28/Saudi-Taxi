@@ -168,7 +168,8 @@ export function buildSitemapEntries(): SitemapEntry[] {
   // Distance/travel-time guides — one entry per distanceRouteData.ts record,
   // same auto-derived pattern as destinationPages/hotelPages below so a new
   // route added there is sitemapped automatically.
-  const distancePages: SitemapEntry[] = allDistanceRoutes.map((r) => ({
+  // Pairs marked noindex (the three Abha pages) are left out.
+  const distancePages: SitemapEntry[] = allDistanceRoutes.filter((r) => !r.noindex).map((r) => ({
     url: `${BASE_URL}/distance/${r.slug}`,
     lastModified: lastMod(`/distance/${r.slug}`),
     changeFrequency: "monthly" as const,

@@ -33,6 +33,10 @@ export interface DistanceBorder {
 
 export interface DistanceRouteData {
   slug: string;
+  /** noindex,follow and left out of the sitemap. Owner decision after the Search Console review, Dec 2026:
+   *  the three Abha pairs are kept for visitors but not offered to search;
+   *  the pages stay up and their links are still followed. */
+  noindex?: true;
   origin: string;
   destination: string;
   region: DistanceRegion;
@@ -1018,7 +1022,7 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   },
 
   "abha-to-riyadh": {
-    slug: "abha-to-riyadh", origin: "Abha", destination: "Riyadh", region: "saudi",
+    slug: "abha-to-riyadh", noindex: true, origin: "Abha", destination: "Riyadh", region: "saudi",
     breadcrumbLabel: "Abha to Riyadh",
     title: "Abha to Riyadh Distance by Road: 950 km, 11–12 hrs",
     meta: "Abha to Riyadh is about 950 km by road via Khamis Mushait and Bisha, 11–12 hours of driving. Same distance Riyadh to Abha. Private car on request.",
@@ -1058,7 +1062,7 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   },
 
   "abha-to-jeddah": {
-    slug: "abha-to-jeddah", origin: "Abha", destination: "Jeddah", region: "saudi",
+    slug: "abha-to-jeddah", noindex: true, origin: "Abha", destination: "Jeddah", region: "saudi",
     breadcrumbLabel: "Abha to Jeddah",
     title: "Abha to Jeddah Distance by Road: 690 km, 7.5–8.5 hrs",
     meta: "Abha to Jeddah is about 690 km by road along the Red Sea coast, 7.5–8.5 hours of driving. Same distance Jeddah to Abha. Private car with driver on request.",
@@ -1099,7 +1103,7 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   },
 
   "abha-to-madinah": {
-    slug: "abha-to-madinah", origin: "Abha", destination: "Madinah", region: "saudi",
+    slug: "abha-to-madinah", noindex: true, origin: "Abha", destination: "Madinah", region: "saudi",
     breadcrumbLabel: "Abha to Madinah",
     title: "Abha to Madinah Distance by Road: 1,080 km, 12–13 hrs",
     meta: "Abha to Madinah is about 1,080 km by road via the Red Sea coast and Jeddah, 12–13 hours of driving. Same distance Madinah to Abha. Private car on request.",

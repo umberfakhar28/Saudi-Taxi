@@ -16,6 +16,7 @@ import {
   PlaneIcon, ChevronRightIcon, WhatsAppIcon, CheckCircleIcon, PackageIcon,
   TimerIcon, ClockIcon, MapPinIcon, HotelIcon, BriefcaseIcon, MoonIcon, CompassIcon,
 } from "@/components/Icons";
+import { renderInline } from "@/components/RoutePage";
 import styles from "./AirportPage.module.css";
 
 /** Use-case chips computed from data already on every airport (routes,
@@ -420,7 +421,7 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
                 <div key={d.name} className="card">
                   <div className="card-icon"><MapPinIcon size={22} /></div>
                   <h3 style={{ fontSize: "var(--text-base)" }}>{d.name}</h3>
-                  <p style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)", lineHeight: 1.7 }}>{d.note}</p>
+                  <p style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)", lineHeight: 1.7 }}>{renderInline(d.note)}</p>
                 </div>
               ))}
             </div>

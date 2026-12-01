@@ -674,7 +674,7 @@ export const AIRPORTS: AirportPageInfo[] = [
     pageHref: "/tabuk-airport-taxi-service",
     localDistances: [
       { place: "Tabuk Castle and city centre", km: "9 km", time: "10–15 min", replaces: "tuu-city" },
-      { place: "Halat Ammar border (Jordan)", km: "111 km", time: "80–100 min" },
+      { place: "Halat Ammar border (Jordan)", km: "111 km", time: "80–100 min", href: "/saudi-arabia-to-jordan-land-transfer" },
       { place: "Wadi Disah", km: "124 km", time: "2.5–3 hrs", replaces: "tuu-wadidisah" },
       { place: "Sharma (NEOM)", km: "181 km", time: "~3 hrs", href: "/services/neom", replaces: "tuu-neom" },
       { place: "Duba", km: "201 km", time: "2.5–3 hrs" },
@@ -695,7 +695,7 @@ export const AIRPORTS: AirportPageInfo[] = [
     dropOffs: [
       { name: "NEOM sites", note: "Site entry passes checkpoints. The driver takes you as far as your clearance allows." },
       { name: "Wadi Disah", note: "Drop-off at the valley entrance or your camp. The valley tracks are unpaved: an SUV is the better choice." },
-      { name: "Halat Ammar border", note: "For a car all the way into Jordan, see our Saudi Arabia to Jordan land transfer." },
+      { name: "Halat Ammar border", note: "For a car all the way into Jordan, see our [Saudi Arabia to Jordan land transfer](/saudi-arabia-to-jordan-land-transfer)." },
       { name: "Tabuk city hotels", note: "Door-to-door, 10–15 minutes from arrivals." },
     ],
     trafficNote: "Times are for normal traffic. Long desert and coastal drives include rest stops.",
