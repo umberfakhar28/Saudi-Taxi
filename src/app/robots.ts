@@ -12,11 +12,11 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // /book-online itself stays crawlable. Its prefilled-trip versions
-        // (/book-online?from=…&to=…) all canonicalise to it and only wasted
-        // crawl budget (Search Console, Dec 2026); the links to them are
-        // rel="nofollow" too (components/IntentLink.tsx).
-        disallow: ["/admin/", "/api/", "/book-online?", "/ar/book-online?"],
+        // /book-online?… URLs are NOT disallowed (owner decision, Dec 2026):
+        // Google must be able to read their canonical to /book-online. They
+        // are kept out of the crawl by rel="nofollow" on every internal link
+        // (components/IntentLink.tsx) and are not in the sitemap.
+        disallow: ["/admin/", "/api/"],
       },
     ],
     sitemap: "https://gulftripservice.com/sitemap.xml",

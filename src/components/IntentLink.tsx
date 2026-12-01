@@ -36,7 +36,8 @@ type Props = Omit<ComponentProps<typeof Link>, 'href' | 'prefetch'> & { href: st
  *  for visitors, not for search: each is a separate URL that only
  *  canonicalises back to /book-online, and Google was spending crawl on
  *  hundreds of them (Search Console, Dec 2026: "Alternate page with proper
- *  canonical tag"). They get rel="nofollow"; robots.txt disallows them too. */
+ *  canonical tag"). They get rel="nofollow" and stay out of the sitemap; they are not
+ *  blocked in robots.txt, so Google can still read their canonical. */
 const BOOKING_QUERY = /^\/(ar\/)?book-online\?/;
 
 export function bookingRel(href: string, rel?: string): string | undefined {
