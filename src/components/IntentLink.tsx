@@ -32,7 +32,21 @@ const warmed = new Set<string>();
 
 type Props = Omit<ComponentProps<typeof Link>, 'href' | 'prefetch'> & { href: string };
 
-export default function IntentLink({ href, onMouseEnter, onFocus, onTouchStart, ...rest }: Props) {
+/** Booking links that carry a prefilled trip (/book-online?from=…&to=…) are
+ *  for visitors, not for search: each is a separate URL that only
+ *  canonicalises back to /book-online, and Google was spending crawl on
+ *  hundreds of them (Search Console, Dec 2026: "Alternate page with proper
+ *  canonical tag"). They get rel="nofollow" and stay out of the sitemap; they are not
+ *  blocked in robots.txt, so Google can still read their canonical. */
+const BOOKING_QUERY = /^\/(ar\/)?book-online\?/;
+
+export function bookingRel(href: string, rel?: string): string | undefined {
+    if (!BOOKING_QUERY.test(href)) return rel;
+    if (!rel) return 'nofollow';
+    return /\bnofollow\b/.test(rel) ? rel : `${rel} nofollow`;
+}
+
+export default function IntentLink({ href, rel, onMouseEnter, onFocus, onTouchStart, ...rest }: Props) {
     const router = useRouter();
 
     const warm = () => {
@@ -52,6 +66,7 @@ export default function IntentLink({ href, onMouseEnter, onFocus, onTouchStart, 
         <Link
             {...rest}
             href={href}
+            rel={bookingRel(href, rel)}
             prefetch={false}
             onMouseEnter={(e: MouseEvent<HTMLAnchorElement>) => { warm(); onMouseEnter?.(e); }}
             onFocus={(e: FocusEvent<HTMLAnchorElement>) => { warm(); onFocus?.(e); }}

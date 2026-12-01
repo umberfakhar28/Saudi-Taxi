@@ -12,6 +12,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        // /book-online?… URLs are NOT disallowed (owner decision, Dec 2026):
+        // Google must be able to read their canonical to /book-online. They
+        // are kept out of the crawl by rel="nofollow" on every internal link
+        // (components/IntentLink.tsx) and are not in the sitemap.
         disallow: ["/admin/", "/api/"],
       },
     ],

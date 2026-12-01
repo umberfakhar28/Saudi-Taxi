@@ -4,6 +4,7 @@ import path from "path";
 import { DESTINATION_DETAILS } from "./destinationData";
 import { allHotels } from "./hotelData";
 import { allDistanceRoutes } from "./distanceRouteData";
+import committedDates from "./sitemapDates.json";
 
 export const BASE_URL = "https://gulftripservice.com";
 
@@ -32,17 +33,39 @@ export interface SitemapEntry {
  * statically), where `.git` is guaranteed to be present — not at request
  * time in a deployed serverless function, where it usually isn't.
  */
+/*
+ * Vercel builds from a SHALLOW clone. There, `git log -1 -- file` for a page
+ * that last changed before the clone's cut-off returns the oldest commit the
+ * clone has, not the real one: in Dec 2026, 176 of 185 URLs went out with the
+ * same <lastmod> (20 Nov). When the commit git reports is one of those
+ * cut-off ("shallow") commits, the date is replaced by the real one from
+ * sitemapDates.json, written from full history by `npm run seo:dates`.
+ */
+const GIT = (args: string[]) => execFileSync("git", args, { cwd: process.cwd(), encoding: "utf8" }).trim();
+const SHALLOW_COMMITS: Set<string> = (() => {
+  try {
+    if (GIT(["rev-parse", "--is-shallow-repository"]) !== "true") return new Set<string>();
+    const shallowFile = path.join(GIT(["rev-parse", "--git-dir"]), "shallow");
+    return new Set(fs.readFileSync(path.resolve(process.cwd(), shallowFile), "utf8").split("\n").filter(Boolean));
+  } catch {
+    return new Set<string>();
+  }
+})();
+const COMMITTED_DATES = committedDates as Record<string, string>;
+
 function lastMod(routePath: string): Date {
   const relFile = path.join("src", "app", routePath, "page.tsx").replace(/\\/g, "/");
   try {
-    const iso = execFileSync("git", ["log", "-1", "--format=%cI", "--", relFile], {
-      cwd: process.cwd(),
-      encoding: "utf8",
-    }).trim();
-    if (iso) return new Date(iso);
+    const [hash, iso] = GIT(["log", "-1", "--format=%H %cI", "--", relFile]).split(" ");
+    if (iso) {
+      // History cut off at this commit: the page may be older than it says.
+      if (SHALLOW_COMMITS.has(hash) && COMMITTED_DATES[routePath]) return new Date(COMMITTED_DATES[routePath]);
+      return new Date(iso);
+    }
   } catch {
     // git not available (or file has no commit history yet) — fall through
   }
+  if (COMMITTED_DATES[routePath]) return new Date(COMMITTED_DATES[routePath]);
   try {
     return fs.statSync(path.join(process.cwd(), "src", "app", routePath, "page.tsx")).mtime;
   } catch {
@@ -119,12 +142,9 @@ export function buildSitemapEntries(): SitemapEntry[] {
       changeFrequency: "yearly",
       priority: 0.3,
     },
-    {
-      url: `${BASE_URL}/book-online`,
-      lastModified: lastMod("/book-online"),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
+    // /book-online is not listed (Search Console, Dec 2026): it stays
+    // indexable and linked everywhere, but it is a form, not content, and
+    // its prefilled ?from=&to= versions only canonicalise back to it.
     {
       url: `${BASE_URL}/locations`,
       lastModified: lastMod("/locations"),
@@ -263,7 +283,6 @@ export function buildSitemapEntries(): SitemapEntry[] {
     { slug: "/ar/dammam-airport-to-bahrain-taxi-service", enSlug: "/dammam-airport-to-bahrain-taxi-service", priority: 0.75 },
     { slug: "/ar/dammam-airport-to-qatar-taxi-service", enSlug: "/dammam-airport-to-qatar-taxi-service", priority: 0.75 },
     { slug: "/ar/contact-us", enSlug: "/contact-us", priority: 0.7 },
-    { slug: "/ar/book-online", enSlug: "/book-online", priority: 0.9 },
     { slug: "/ar/bahrain-to-dammam-taxi-service", enSlug: "/bahrain-to-dammam-taxi-service", priority: 0.8 },
     { slug: "/ar/riyadh-to-qatar-taxi-service", enSlug: "/riyadh-to-qatar-taxi-service", priority: 0.8 },
     { slug: "/ar/qatar-to-riyadh-taxi-service", enSlug: "/qatar-to-riyadh-taxi-service", priority: 0.8 },
