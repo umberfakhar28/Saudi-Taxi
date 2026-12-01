@@ -22,7 +22,7 @@ export const yanbu: CityData = {
   whyVisit: "Yanbu is a dual-purpose city — a major petrochemical and industrial hub on the Red Sea coast, and an emerging leisure destination known for its pristine coral reefs, historic old town, and proximity to Madinah. Its deep-water port is one of the largest in the region.",
   challenge: "Yanbu has limited public transport options, and the distances between the industrial zone, the old town, the Royal Commission residential areas, and the airport make a reliable taxi service essential for both business and leisure visitors.",
   benefit: "We serve both Yanbu's corporate community and its growing leisure tourism sector — from Aramco contractor transfers to Red Sea dive site drop-offs and same-day Madinah connections.",
-  airport: { name: "Yanbu Airport", code: "YNB", distance: "10 km from city centre" },
+  airport: { name: "Yanbu Airport", code: "YNB", distance: "about 15 km from the seafront" },
   popularRoutes: [
     { from: "Yanbu Airport (YNB)", to: "Yanbu city / Industrial City", time: "15–20 min" },
     { from: "Yanbu", to: "Madinah", time: "~2.5 hrs" },
@@ -51,7 +51,7 @@ export const yanbu: CityData = {
     { name: "Yanbu waterfront hotels", note: "Corniche-adjacent stays convenient for both business and leisure visitors." },
     { name: "Royal Commission guesthouses", note: "Short-stay accommodation used mainly by contractors and corporate visitors." },
   ],
-  airportNote: "Yanbu Airport sits about 10km from the city — one of the shorter airport transfers on this list, typically 15–20 minutes to the old town or Industrial City.",
+  airportNote: "Yanbu Airport sits about 15 km by road from the seafront — one of the shorter airport transfers on this list, typically 20–25 minutes to the old town and 30–40 minutes to the Industrial City.",
   businessTravel: {
     intro: "Yanbu runs on two overlapping economies, and the petrochemical side brings a steady flow of corporate and contractor travel alongside the city's growing dive-tourism season.",
     areas: [
@@ -92,7 +92,7 @@ export const alula: CityData = {
   whyVisit: "AlUla is Saudi Arabia's cultural crown jewel — home to Hegra (Madain Saleh), the first Saudi UNESCO World Heritage Site, ancient Nabataean tombs, dramatic Elephant Rock, and the extraordinary Ashar Arts District. It is one of the most hyped travel destinations in the world.",
   challenge: "AlUla is vast. Distances between the airport, the Old Town, Hegra, Elephant Rock, Maraya Concert Hall, and Sharaan Nature Reserve can exceed 100km. Most sites require a private vehicle and often a guide-accompanied tour.",
   benefit: "We provide AlUla's most essential service — airport pickups from AlUla Regional Airport, resort-to-site daily transfers, and full-day itinerary drives that let you experience every rock formation, ancient carving, and sunset perfectly timed.",
-  airport: { name: "AlUla Regional Airport", code: "ULH", distance: "18 km from Old Town" },
+  airport: { name: "AlUla Regional Airport", code: "ULH", distance: "about 35 km from Old Town" },
   popularRoutes: [
     { from: "AlUla Airport (ULH)", to: "AlUla Old Town / Banyan Tree", time: "20–25 min" },
     { from: "AlUla", to: "Hegra (Madain Saleh)", time: "~25 min" },
@@ -120,7 +120,7 @@ export const alula: CityData = {
     { name: "Old Town resort area", note: "AlUla's main concentration of resort and boutique hotel stays." },
     { name: "Ashar Valley", note: "Newer accommodation closer to the Arts District and evening event venues." },
   ],
-  airportNote: "AlUla Regional Airport sits about 18km from Old Town — a straightforward 20–25 minute transfer, though most visitors also need a driver for the much longer distances between sites once they arrive.",
+  airportNote: "AlUla Regional Airport sits about 35 km by road from Old Town — a 40–50 minute transfer, though most visitors also need a driver for the much longer distances between sites once they arrive.",
   practicalInfo: [
     { title: "Event season", note: "Roughly October through March, when temperatures are comfortable and most festivals and concerts take place — hotels, drivers and tour slots are all busiest then." },
     { title: "Site distances", note: "Distances between the airport, Old Town, Hegra, Elephant Rock and Sharaan Nature Reserve can exceed 100km — a single driver for your full stay is far more practical than separate bookings." },
@@ -424,7 +424,7 @@ export const khamisMushait: CityData = {
   whyVisit: "Khamis Mushait is Abha's larger, adjacent twin city in the Asir highlands — home to the historic Souq Al-Khamis (Friday Market) the city is named after, an Ottoman-era fort, and a long-standing role as a regional aviation and military hub. It shares Abha's cooler mountain climate and makes a practical base for exploring the wider Asir region.",
   challenge: "Khamis Mushait doesn't have its own airport — Abha International Airport, about 25 km away, is the connection point for almost every visitor, so a reliable transfer between the two cities is the first thing most trips need.",
   benefit: "We run this Abha Airport to Khamis Mushait transfer as a core, regular route, alongside local city transfers and connections on to Abha itself and the Al Souda resort area.",
-  airport: { name: "Abha International Airport", code: "AHB", distance: "~25 km from Khamis Mushait" },
+  airport: { name: "Abha International Airport", code: "AHB", distance: "~20 km from Khamis Mushait" },
   popularRoutes: [
     { from: "Abha Airport (AHB)", to: "Khamis Mushait", time: "~25–30 min" },
     { from: "Khamis Mushait", to: "Abha city centre", time: "~20–25 min" },
@@ -452,7 +452,7 @@ export const khamisMushait: CityData = {
   hotelZones: [
     { name: "Khamis Mushait city-centre hotels", note: "A practical, often less crowded base for exploring the wider Asir region." },
   ],
-  airportNote: "Khamis Mushait has no airport of its own — Abha International Airport, about 25km away, is the connection point for almost every visitor.",
+  airportNote: "Khamis Mushait has no airport of its own — Abha International Airport, about 20 km away, is the connection point for almost every visitor.",
   practicalInfo: [
     { title: "Shared Asir climate", note: "Khamis Mushait shares Abha's cooler highland climate, with the same seasonal pattern of summer tourism demand." },
     { title: "Overflow accommodation", note: "During the regional Asir summer festival period, nearby Abha and Al Souda draw overflow visitors into Khamis Mushait's hotels as well." },

@@ -100,10 +100,10 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
   // 8 rather than 7 so an airport with several tagged questions of its own
   // (Jeddah, Riyadh) still shows a useful spread of the generic ones too,
   // instead of airport-specific entries pushing them all out.
-  // Generic questions only fill up to seven, with at least two, so an
+  // Generic questions only fill up to six, with at least two, so an
   // airport with its own questions is not padded with the same answers
   // every other airport page shows (GSC Part 2, duplicate-content pass).
-  const faqs = [...specificFaqs, ...genericFaqs.slice(0, Math.max(2, 7 - specificFaqs.length))];
+  const faqs = [...specificFaqs, ...genericFaqs.slice(0, Math.max(2, 6 - specificFaqs.length))];
   const hiddenRoutes = new Set((data.localDistances ?? []).map((l) => l.replaces).filter(Boolean));
   const intercity = routes.filter((r) => !hiddenRoutes.has(r.id));
 

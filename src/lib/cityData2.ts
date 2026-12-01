@@ -18,7 +18,7 @@ export const khobar: CityData = {
   whyVisit: "Al Khobar is the Eastern Province's commercial and leisure hub — home to the famous Khobar Corniche, upscale shopping malls, and proximity to Saudi Aramco's Dhahran headquarters. It's a key destination for business travelers and Gulf tourists alike.",
   challenge: "Al Khobar's rapid growth means traffic between the city centre, Corniche, and the airport can be unpredictable. Visitors often need reliable point-to-point transfers without the complexity of metered taxis.",
   benefit: "Our fixed-rate transfers connect Khobar to King Fahd International Airport, neighboring Dammam and Dhahran, and corporate venues — with executive vehicles suitable for business clients.",
-  airport: { name: "King Fahd International Airport", code: "DMM", distance: "25 km from Khobar city centre" },
+  airport: { name: "King Fahd International Airport", code: "DMM", distance: "about 65 km from Khobar by road" },
   popularRoutes: [
     { from: "Khobar", to: "DMM Airport", time: "25–35 min" },
     { from: "Khobar", to: "Dammam / Dhahran", time: "15–25 min" },
@@ -50,7 +50,7 @@ export const khobar: CityData = {
     { name: "Corniche hotel strip", note: "Waterfront hotels popular with leisure visitors and Gulf tourists." },
     { name: "Half Moon Bay Road", note: "Resort-style stays along the coast south of the city centre." },
   ],
-  airportNote: "King Fahd International Airport sits about 25km from Khobar — the same airport used by neighbouring Dammam and Dhahran, so the transfer time is broadly similar from any of the three cities.",
+  airportNote: "King Fahd International Airport sits about 65 km by road from the Khobar Corniche, 45–60 minutes — the same airport used by Dammam and Dhahran, which are a little closer at 45–50 km.",
   businessTravel: {
     intro: "Al Khobar is the Eastern Province's commercial and leisure hub, and a regular base for business travelers whose meetings span Khobar, Dhahran and Dammam in the same trip.",
     areas: [
@@ -167,7 +167,7 @@ export const taif: CityData = {
   whyVisit: "Taif, the 'City of Roses,' sits 1,800m above sea level in the Hejaz mountains. Known for its fragrant rose farms (producing most of the world's rose water and oud oil), honey markets, and cool summer climate — it's one of Saudi Arabia's most beloved domestic tourism destinations.",
   challenge: "Taif is 85km from Makkah via mountain roads and is frequently visited as a day trip. Its spread-out layout — from Al-Hada cable car to Shubra Palace to the rose farms — requires a vehicle for the full experience.",
   benefit: "We provide the ideal Taif experience: full-day tour transfers, Makkah–Taif direct routes, and airport pickups — with drivers who know every rose farm, honey vendor, and scenic overlook.",
-  airport: { name: "Taif Regional Airport", code: "TIF", distance: "30 km from city centre" },
+  airport: { name: "Taif Regional Airport", code: "TIF", distance: "about 34 km from the historic centre" },
   popularRoutes: [
     { from: "Taif Airport (TIF)", to: "Taif city / Al-Hada", time: "30–40 min" },
     { from: "Taif", to: "Makkah", time: "~1.5 hrs" },
@@ -197,7 +197,7 @@ export const taif: CityData = {
     { name: "Taif city-centre hotels", note: "The most convenient base for the Souq and Shubra Palace." },
     { name: "Al-Hada resort-area hotels", note: "Mountain-view stays popular with summer visitors escaping the coastal heat." },
   ],
-  airportNote: "Taif Regional Airport sits about 30km from the city, along the mountain road down toward Makkah — allow extra time if you're continuing on to Makkah the same day.",
+  airportNote: "Taif Regional Airport sits north-east of the city, about 34 km by road from the historic centre — allow extra time if you're continuing on to Makkah the same day.",
   practicalInfo: [
     { title: "Rose season", note: "Roughly March into early April — the fields are in bloom and rose-water souks are busiest, so book ahead if visiting specifically for the harvest." },
     { title: "Summer cooling effect", note: "Taif's elevation keeps it noticeably cooler than Makkah or Jeddah, drawing a steady wave of domestic visitors from June through August." },

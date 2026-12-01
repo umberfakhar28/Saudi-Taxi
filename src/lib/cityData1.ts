@@ -360,7 +360,7 @@ export const dammam: CityData = {
   whyVisit: "Dammam is the capital of the Eastern Province and the hub of Saudi Arabia's oil industry. Home to Saudi Aramco's global headquarters, King Fahd Causeway to Bahrain, and a rapidly developing tourism sector along the Arabian Gulf.",
   challenge: "The tri-city Eastern Province (Dammam, Khobar, Dhahran) is highly car-dependent, and the distances between business districts, the airport, and border crossings can make logistics complicated for visiting executives.",
   benefit: "We provide seamless corporate transfers between Dammam, Khobar, Dhahran, Jubail, and the King Fahd Causeway — with executive vehicles and professional drivers who understand the business travel needs of the region.",
-  airport: { name: "King Fahd International Airport", code: "DMM", distance: "35 km from Dammam city centre" },
+  airport: { name: "King Fahd International Airport", code: "DMM", distance: "about 45 km from Dammam city centre" },
   popularRoutes: [
     { from: "Dammam Airport (DMM)", to: "Khobar / Dhahran", time: "30–40 min" },
     { from: "Dammam Airport", to: "Riyadh", time: "~4 hrs", href: "/dammam-airport-to-riyadh-taxi-service" },

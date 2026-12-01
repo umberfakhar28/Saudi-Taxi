@@ -47,9 +47,9 @@ const data: GuideData = {
         headers: ["Airport", "Code", "Distance to City Centre"],
         rows: [
           ["Abha International Airport", "AHB", "22 km"],
-          ["Taif Regional Airport", "TIF", "30 km"],
+          ["Taif Regional Airport", "TIF", "34 km"],
           ["Tabuk Regional Airport", "TUU", "8 km"],
-          ["Yanbu Airport", "YNB", "10 km"],
+          ["Yanbu Airport", "YNB", "15 km"],
         ],
       },
     },

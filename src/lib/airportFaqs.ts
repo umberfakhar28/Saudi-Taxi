@@ -103,6 +103,86 @@ export const AIRPORT_FAQS: { q: string; a: string; airports?: Array<"JED" | "MED
     airports: ["RUH"],
   },
   {
+    q: "How far is Dammam Airport from Khobar, Dhahran and Dammam?",
+    a: "By road: about 46 km to the Dammam Corniche (35–45 minutes), 51 km to Dhahran and KFUPM (35–50 minutes), and 67 km to the Khobar Corniche (45–60 minutes). The airport is well outside all three cities, so every transfer is a proper drive.",
+    airports: ["DMM"],
+  },
+  {
+    q: "Can you take me from Dammam Airport to Jubail?",
+    a: "Yes. Jubail Industrial City is about 105 km north of the airport, 75–90 minutes. Give us the company, plant or compound name, as many sites are gated.",
+    airports: ["DMM"],
+  },
+  {
+    q: "Can you drop me inside the Aramco compound in Dhahran?",
+    a: "The driver goes to the gate. Cars need a pass to enter, so if your host has arranged one for the vehicle, send the details and we drive you to the door; otherwise drop-off is at the gate.",
+    airports: ["DMM"],
+  },
+  {
+    q: "How long is the drive from Taif Airport to Makkah?",
+    a: "About 110 km, usually 1.5–2 hours, plus time for a Miqat stop if you are going for Umrah. The airport is north-east of Taif, so the As-Sail road past the Miqat is often the more direct way down.",
+    airports: ["TIF"],
+  },
+  {
+    q: "Where is the Miqat between Taif and Makkah?",
+    a: "Qarn al-Manazil: the main Miqat mosque is at As-Sail al-Kabir, about 28 km from Taif Airport, and there is a second at Wadi Muhram on the Al-Hada road. The driver stops at either while you change into Ihram and pray.",
+    airports: ["TIF"],
+  },
+  {
+    q: "How far is Taif Airport from Al Hada and Al Shafa?",
+    a: "Al Hada is about 49 km by road (45–60 minutes) and Al Shafa about 64 km (65–80 minutes). Both are on the far side of the city from the airport, up the mountain roads.",
+    airports: ["TIF"],
+  },
+  {
+    q: "How far is Tabuk Airport from Wadi Disah?",
+    a: "About 124 km by road, 2.5–3 hours. The last part into the valley is unpaved, so we send an SUV, and the driver drops you at the valley entrance or your camp.",
+    airports: ["TUU"],
+  },
+  {
+    q: "Can you take me from Tabuk Airport to the Jordan border?",
+    a: "Yes. The Halat Ammar land border is about 111 km north of the airport, 80–100 minutes. For a car all the way into Jordan, see our Saudi Arabia to Jordan land transfer.",
+    airports: ["TUU"],
+  },
+  {
+    q: "How long is the drive from Tabuk to AlUla?",
+    a: "About 455 km, 6–6.5 hours with a rest stop. It is a full travel day, so most people leave in the morning.",
+    airports: ["TUU"],
+  },
+  {
+    q: "How far is Yanbu Airport from Yanbu Industrial City?",
+    a: "About 31 km by road, 30–40 minutes. Give us the plant or compound name: many sites are gated and the driver drops you at the gate unless your host has a pass for the car.",
+    airports: ["YNB"],
+  },
+  {
+    q: "Can you drive me from Yanbu Airport to Madinah?",
+    a: "Yes. The Prophet's Mosque is about 250 km from the airport, about three hours, straight to your hotel.",
+    airports: ["YNB"],
+  },
+  {
+    q: "How far is AlUla Airport from the Old Town and Hegra?",
+    a: "Further than most visitors expect: about 35 km by road to the Old Town (40–50 minutes) and 58 km to Hegra (60–75 minutes). Plan your first evening and any tour times around that.",
+    airports: ["ULH"],
+  },
+  {
+    q: "Can you drive me from AlUla to Madinah?",
+    a: "Yes. It is about 320 km from AlUla Airport to the Prophet's Mosque, around five hours with a rest stop.",
+    airports: ["ULH"],
+  },
+  {
+    q: "Can I visit the rose farms from Taif Airport?",
+    a: "Yes. The farms are around Al Hada and Al Shafa, about 49–64 km from the airport. The harvest runs around March and April, and roses are picked early in the morning, so most farm visits start early.",
+    airports: ["TIF"],
+  },
+  {
+    q: "How far is Yanbu Airport from the old town and the seafront hotels?",
+    a: "About 15 km by road to the seafront hotels and the commercial port, and 18 km to the historic quarter: 15–25 minutes.",
+    airports: ["YNB"],
+  },
+  {
+    q: "Can I book a driver for the whole day in AlUla?",
+    a: "Yes. The sites are 35–60 km from the airport and spread along the valley, so a day with one driver is often simpler than separate rides. See our AlUla tour for full-day bookings.",
+    airports: ["ULH"],
+  },
+  {
     q: "What happens if my flight is delayed, or lands at 3am?",
     a: "We track every flight in real time. If your flight is delayed, your pickup time adjusts automatically at no extra cost — you don't need to contact us. We operate 24/7, so a 3am landing is treated exactly the same as a midday one; your driver will be waiting regardless of the hour.",
   },

@@ -27,7 +27,7 @@ export const AIRPORT_ROUTES: AirportRoute[] = [
 
   // Dammam — King Fahd International (DMM)
   { id: "dmm-bahrain", airportCode: "DMM", from: "Dammam Airport (DMM)", to: "Bahrain (King Fahd Causeway)", time: "~1.5–2.5 hrs", distance: "~100 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/dammam-airport-to-bahrain-taxi-service" },
-  { id: "dmm-khobar", airportCode: "DMM", from: "Dammam Airport (DMM)", to: "Khobar / Dhahran", time: "~30–40 min", distance: "~30 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/dammam-airport-taxi-service" },
+  { id: "dmm-khobar", airportCode: "DMM", from: "Dammam Airport (DMM)", to: "Khobar / Dhahran", time: "35–60 min", distance: "~50–67 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/dammam-airport-taxi-service" },
   { id: "dmm-riyadh", airportCode: "DMM", from: "Dammam Airport (DMM)", to: "Riyadh", time: "~3.5–4.5 hrs", distance: "~400 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/dammam-airport-to-riyadh-taxi-service" },
   { id: "dmm-qatar", airportCode: "DMM", from: "Dammam Airport (DMM)", to: "Qatar (Salwa Border)", time: "~2.5-3 hrs", distance: "~230 km", vehicles: ["sedan", "suv", "van"], href: "/dammam-airport-to-qatar-taxi-service" },
 
@@ -42,30 +42,31 @@ export const AIRPORT_ROUTES: AirportRoute[] = [
   { id: "ruh-dubai", airportCode: "RUH", from: "Riyadh Airport (RUH)", to: "Dubai", time: "11–12.5 hrs", distance: "~1,000 km", vehicles: ["suv", "van", "luxury"], href: "/riyadh-to-dubai-taxi-service" },
 
   // Abha — Abha International Airport (AHB)
-  { id: "ahb-city", airportCode: "AHB", from: "Abha Airport (AHB)", to: "Abha City Centre", time: "~25-35 min", distance: "~20 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/abha" },
-  { id: "ahb-khamis", airportCode: "AHB", from: "Abha Airport (AHB)", to: "Khamis Mushait", time: "~25-30 min", distance: "~25 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/khamis-mushait" },
-  { id: "ahb-souda", airportCode: "AHB", from: "Abha Airport (AHB)", to: "Al Souda", time: "~45 min", distance: "~35 km", vehicles: ["sedan", "suv", "van"] },
+  { id: "ahb-city", airportCode: "AHB", from: "Abha Airport (AHB)", to: "Abha City Centre", time: "20–30 min", distance: "~22 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/abha" },
+  { id: "ahb-khamis", airportCode: "AHB", from: "Abha Airport (AHB)", to: "Khamis Mushait", time: "20–30 min", distance: "~20 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/khamis-mushait" },
+  { id: "ahb-souda", airportCode: "AHB", from: "Abha Airport (AHB)", to: "Al Souda", time: "40–50 min", distance: "~41 km", vehicles: ["sedan", "suv", "van"] },
 
   // Taif — Taif Regional Airport (TIF)
-  { id: "tif-makkah", airportCode: "TIF", from: "Taif Airport (TIF)", to: "Makkah Hotels", time: "~1.5 hrs", distance: "~90 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/makkah" },
-  { id: "tif-city", airportCode: "TIF", from: "Taif Airport (TIF)", to: "Taif City Centre", time: "~20 min", distance: "~20 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/taif" },
-  { id: "tif-alshafa", airportCode: "TIF", from: "Taif Airport (TIF)", to: "Al Shafa / Al Hada", time: "~45 min", distance: "~35 km", vehicles: ["sedan", "suv", "van"] },
+  { id: "tif-makkah", airportCode: "TIF", from: "Taif Airport (TIF)", to: "Makkah Hotels", time: "1.5–2 hrs", distance: "~110 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/makkah" },
+  { id: "tif-city", airportCode: "TIF", from: "Taif Airport (TIF)", to: "Taif City Centre", time: "35–45 min", distance: "~34 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/taif" },
+  { id: "tif-alshafa", airportCode: "TIF", from: "Taif Airport (TIF)", to: "Al Shafa / Al Hada", time: "45–80 min", distance: "~49–64 km", vehicles: ["sedan", "suv", "van"] },
 
   // Tabuk — Tabuk Regional Airport (TUU) — W7 P1
-  { id: "tuu-city", airportCode: "TUU", from: "Tabuk Airport (TUU)", to: "Tabuk City", time: "~15–20 min", distance: "~8 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/tabuk" },
+  { id: "tuu-city", airportCode: "TUU", from: "Tabuk Airport (TUU)", to: "Tabuk City", time: "10–15 min", distance: "~9 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/tabuk" },
   { id: "tuu-neom", airportCode: "TUU", from: "Tabuk Airport (TUU)", to: "NEOM / Haql", time: "~2.5 hrs", distance: "~230 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/neom" },
-  { id: "tuu-wadidisah", airportCode: "TUU", from: "Tabuk Airport (TUU)", to: "Wadi Disah Canyon", time: "~2 hrs", distance: "~90 km", vehicles: ["suv", "van"] },
-  { id: "tuu-alula", airportCode: "TUU", from: "Tabuk Airport (TUU)", to: "AlUla", time: "~4 hrs", distance: "~360 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/alula" },
+  { id: "tuu-wadidisah", airportCode: "TUU", from: "Tabuk Airport (TUU)", to: "Wadi Disah Canyon", time: "2.5–3 hrs", distance: "~124 km", vehicles: ["suv", "van"] },
+  { id: "tuu-alula", airportCode: "TUU", from: "Tabuk Airport (TUU)", to: "AlUla", time: "6–6.5 hrs", distance: "~455 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/alula" },
 
   // Yanbu — Yanbu Airport (YNB) — W7 P1
-  { id: "ynb-city", airportCode: "YNB", from: "Yanbu Airport (YNB)", to: "Yanbu City / Industrial City", time: "~15–20 min", distance: "~10 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/yanbu" },
-  { id: "ynb-madinah", airportCode: "YNB", from: "Yanbu Airport (YNB)", to: "Madinah", time: "~2.5 hrs", distance: "~230 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/madinah" },
+  { id: "ynb-city", airportCode: "YNB", from: "Yanbu Airport (YNB)", to: "Yanbu City", time: "20–25 min", distance: "~18 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/yanbu" },
+  { id: "ynb-madinah", airportCode: "YNB", from: "Yanbu Airport (YNB)", to: "Madinah", time: "~3 hrs", distance: "~250 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/madinah" },
+  { id: "ynb-industrial", airportCode: "YNB", from: "Yanbu Airport (YNB)", to: "Yanbu Industrial City", time: "30–40 min", distance: "~31 km", vehicles: ["sedan", "suv", "van", "luxury"] },
   { id: "ynb-jeddah", airportCode: "YNB", from: "Yanbu Airport (YNB)", to: "Jeddah", time: "~4 hrs", distance: "~340 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/jeddah" },
 
   // AlUla — AlUla Regional Airport (ULH) — W7 P1
-  { id: "ulh-city", airportCode: "ULH", from: "AlUla Airport (ULH)", to: "AlUla Old Town / Banyan Tree", time: "~20–25 min", distance: "~18 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/alula" },
-  { id: "ulh-hegra", airportCode: "ULH", from: "AlUla Airport (ULH)", to: "Hegra (Madain Saleh)", time: "~25 min", distance: "~20 km", vehicles: ["sedan", "suv", "van", "luxury"] },
-  { id: "ulh-tabuk", airportCode: "ULH", from: "AlUla Airport (ULH)", to: "Tabuk", time: "~4 hrs", distance: "~360 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/tabuk" },
+  { id: "ulh-city", airportCode: "ULH", from: "AlUla Airport (ULH)", to: "AlUla Old Town", time: "40–50 min", distance: "~35 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/alula" },
+  { id: "ulh-hegra", airportCode: "ULH", from: "AlUla Airport (ULH)", to: "Hegra (Madain Saleh)", time: "60–75 min", distance: "~58 km", vehicles: ["sedan", "suv", "van", "luxury"] },
+  { id: "ulh-tabuk", airportCode: "ULH", from: "AlUla Airport (ULH)", to: "Tabuk", time: "6–6.5 hrs", distance: "~460 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/tabuk" },
 ];
 
 /** One meeting-point/terminal entry for the airport page's terminal guide (§7). */
@@ -346,6 +347,37 @@ export const AIRPORTS: AirportPageInfo[] = [
     heroImage: "/images/airport-terminal.jpg",
     intro: "The Eastern Province gateway — the starting point for our GCC cross-border transfers to Bahrain, Qatar, and Khafji, plus Riyadh and local Khobar/Dhahran routes.",
     pageHref: "/dammam-airport-taxi-service",
+    localDistances: [
+      { place: "Qatif", km: "36 km", time: "30–40 min" },
+      { place: "Dammam railway station", km: "41 km", time: "30–40 min" },
+      { place: "Ras Tanura", km: "45 km", time: "40–50 min" },
+      { place: "Dammam Corniche", km: "46 km", time: "35–45 min" },
+      { place: "Ithra, Dhahran", km: "46 km", time: "35–45 min" },
+      { place: "Dhahran (KFUPM)", km: "51 km", time: "35–50 min" },
+      { place: "King Fahd Causeway (Saudi side)", km: "62 km", time: "45–60 min" },
+      { place: "Half Moon Bay", km: "63 km", time: "50–60 min" },
+      { place: "Khobar Corniche", km: "67 km", time: "45–60 min", replaces: "dmm-khobar" },
+      { place: "Jubail Industrial City", km: "105 km", time: "75–90 min" },
+    ],
+    arrivalGuide: [
+      "King Fahd International is one of the largest airports in the world by land area, and it sits well outside the cities it serves: about 46 km by road to the Dammam Corniche, 51 km to Dhahran and 67 km to the Khobar Corniche. Every transfer from here is a real drive, which is why a fixed price and a driver already waiting at arrivals matter more than at most airports.",
+      "Dammam, Dhahran and Khobar run together along the coast. Qatif and Dammam are the closest, Dhahran with Aramco, KFUPM and Ithra sits in the middle, and Khobar's corniche and the King Fahd Causeway are the furthest, 45–60 minutes away.",
+      "Many passengers here are going on to Bahrain over the King Fahd Causeway, about 100 km in all, or to Qatar through the Salwa border. You can land at DMM and cross the same day without stopping in the city.",
+      "Dammam railway station, for trains to Riyadh, is about 41 km from the airport. Jubail's industrial city is about 105 km north, 75–90 minutes.",
+    ],
+    arrivalSteps: [
+      { label: "Send your flight and plan", text: "Tell us if you are going on to Bahrain or Qatar the same day, so the border crossing is planned into the trip." },
+      { label: "Passport control and bags", text: "We follow the flight; the 60 free minutes start when you land." },
+      { label: "Name board at arrivals", text: "Your driver waits at the arrivals exit with a name board and loads the bags." },
+      { label: "A long drive in", text: "Allow 35–60 minutes to Dammam, Dhahran or Khobar, and 75–90 minutes to Jubail." },
+    ],
+    dropOffs: [
+      { name: "Aramco and Dhahran compounds", note: "Residential and office areas have gated entry. The driver drops you at the gate unless your host has arranged a pass for the car." },
+      { name: "King Fahd Causeway", note: "On a Bahrain booking the car crosses with you to your address in Bahrain. Drop-off at the causeway itself only makes sense if your own transport waits on the other side." },
+      { name: "Khobar Corniche and hotels", note: "Door-to-door drop-off at the hotel entrance." },
+      { name: "Dammam railway station", note: "Drop-off at the station entrance for trains to Riyadh. Arrive in good time before your train." },
+    ],
+    trafficNote: "Times are for normal traffic. The Dammam–Khobar roads are busiest at weekday rush hours, and the causeway queues on Thursday evenings, weekends and public holidays.",
     relatedLinks: [
       { href: "/dammam-airport-to-bahrain-taxi-service", label: "Dammam Airport → Bahrain" },
       { href: "/dammam-airport-to-qatar-taxi-service", label: "Dammam Airport → Qatar" },
@@ -361,13 +393,13 @@ export const AIRPORTS: AirportPageInfo[] = [
     relatedDestinationSlugs: ["manama", "doha"],
     hotelZones: [
       { name: "Dammam Corniche hotels", note: "Waterfront hotels convenient for both leisure visitors and a short airport transfer." },
-      { name: "Khobar business hotel corridor", note: "The Eastern Province's densest concentration of business-traveler hotels, about 30 minutes from the airport." },
+      { name: "Khobar business hotel corridor", note: "The Eastern Province's densest concentration of business-traveler hotels, about 45–60 minutes from the airport." },
     ],
     businessInfo: {
       intro: "King Fahd International is one of the largest airports in the world by land area, and a large share of arrivals here are Aramco-affiliated executives and Eastern Province business travelers moving on to Dhahran, Khobar, or the King Fahd Causeway for cross-border meetings.",
       areas: [
         { name: "Dhahran (Aramco / KFUPM)", note: "The corporate and academic core of the Eastern Province, a regular airport transfer destination." },
-        { name: "Khobar business district", note: "Prince Turki Street's office towers, roughly 30 minutes from the airport." },
+        { name: "Khobar business district", note: "Prince Turki Street's office towers, roughly 45–60 minutes from the airport." },
         { name: "King Fahd Causeway", note: "The gateway for business trips across the border into Bahrain." },
       ],
     },
@@ -513,6 +545,34 @@ export const AIRPORTS: AirportPageInfo[] = [
     heroImage: "/images/airport-terminal.jpg",
     intro: "The gateway to Asir Province's mountain scenery and cool highland climate. The airport sits between Abha and Khamis Mushait, so both cities are a short drive from arrivals, with Al Souda's highland resorts a little further up the mountain. Longer journeys start here too: north to Riyadh, Jeddah and Madinah, and across the south to Jazan, Najran, Bisha and Al Baha.",
     pageHref: "/abha-airport-taxi-service",
+    localDistances: [
+      { place: "Khamis Mushait", km: "20 km", time: "20–30 min", replaces: "ahb-khamis" },
+      { place: "Green Mountain (Jabal Akhdar)", km: "21 km", time: "20–30 min" },
+      { place: "Al-Muftaha and Art Street, Abha", km: "22 km", time: "20–30 min", replaces: "ahb-city" },
+      { place: "King Khalid University", km: "23 km", time: "20–30 min" },
+      { place: "Abha Dam lake", km: "24 km", time: "20–30 min" },
+      { place: "Al Soudah", km: "41 km", time: "40–50 min", replaces: "ahb-souda" },
+      { place: "Habala", km: "44 km", time: "40–50 min" },
+      { place: "Rijal Almaa", km: "72 km", time: "65–80 min" },
+    ],
+    arrivalGuide: [
+      "Abha International sits on the plateau between Abha and Khamis Mushait, about 20 km from the centre of each, so both cities are 20–30 minutes away and the airport serves them equally.",
+      "Most visitors come for the mountains. Al Soudah, the highest part of the Asir, is about 41 km from the airport, Habala about 44 km, and the stone village of Rijal Almaa about 72 km, down the escarpment to the west. These are winding mountain roads, so allow more time than the distance suggests.",
+      "Abha is about 2,200 m above sea level and much cooler than the coast. In June to August the city fills with visitors escaping the heat, so book your pickup early; in winter, expect mist on the higher roads.",
+    ],
+    arrivalSteps: [
+      { label: "One terminal", text: "Abha has a single passenger terminal, so your flight number is all we need." },
+      { label: "Bags, and a jacket", text: "Collect your bags. Evenings up here can be cool even in summer." },
+      { label: "Name board at the exit", text: "Your driver waits at the one arrivals exit with a name board." },
+      { label: "City or mountains", text: "Abha and Khamis are 20–30 minutes away; Al Soudah and Habala about 45 minutes." },
+    ],
+    dropOffs: [
+      { name: "Al Soudah", note: "Drop-off at your resort or the park. The road climbs steadily and can be misty in winter." },
+      { name: "Habala", note: "Drop-off at the park entrance above the village." },
+      { name: "Rijal Almaa", note: "Drop-off at the village car park. The descent from the plateau is steep, with many bends." },
+      { name: "Al-Muftaha and Art Street", note: "Central Abha: drop-off on the street next to the village." },
+    ],
+    trafficNote: "Times are for normal traffic. Mountain roads are slower in fog and on summer weekends.",
     relatedLinks: [
       { href: "/services/abha", label: "Abha Taxi Service" },
       { href: "/services/khamis-mushait", label: "Khamis Mushait Taxi Service" },
@@ -546,10 +606,38 @@ export const AIRPORTS: AirportPageInfo[] = [
     city: "Taif",
     isMajorHub: false,
     // Flagged for a fact-check pass — moderate rather than high confidence.
-    distanceFromCity: "around 25 km south of central Taif",
+    distanceFromCity: "north-east of Taif, about 34 km by road from the historic centre",
     heroImage: "/images/airport-terminal.jpg",
     intro: "A mountain-route gateway serving Taif and the scenic drive up from Makkah — a popular summer escape from the Red Sea coast heat.",
     pageHref: "/taif-airport-taxi-service",
+    localDistances: [
+      { place: "Miqat Qarn al-Manazil (As-Sail al-Kabir)", km: "28 km", time: "25–35 min" },
+      { place: "Shubra Palace (historic centre)", km: "34 km", time: "35–45 min", replaces: "tif-city" },
+      { place: "Abdullah ibn Abbas Mosque", km: "36 km", time: "35–45 min" },
+      { place: "Ar-Rudaf Park", km: "43 km", time: "45–55 min" },
+      { place: "Miqat Wadi Muhram (Al-Hada road)", km: "43 km", time: "45–55 min" },
+      { place: "Al Hada", km: "49 km", time: "45–60 min", replaces: "tif-alshafa" },
+      { place: "Al Shafa", km: "64 km", time: "65–80 min" },
+    ],
+    arrivalGuide: [
+      "Taif's airport is north-east of the city, about 34 km by road from the historic centre around Shubra Palace and the Abdullah ibn Abbas Mosque. The mountain resorts of Al Hada and Al Shafa are on the far side of the city, 45–80 minutes from arrivals.",
+      "Pilgrims going on from Taif to Makkah enter Ihram at the Miqat of Qarn al-Manazil: at As-Sail al-Kabir, about 28 km from the airport, or at Wadi Muhram on the Al-Hada road. The driver stops at either while you change and pray.",
+      "There are two roads down to Makkah: the As-Sail road past the main Miqat, about 110 km from the airport, and the steep Al-Hada road with its hairpin bends. Tell us if you prefer one; otherwise the driver takes the better road on the day.",
+      "Taif is busiest in summer, when families come up from Jeddah and Makkah for the cooler air, and in the rose season around March and April.",
+    ],
+    arrivalSteps: [
+      { label: "One terminal", text: "Send your flight number; there is one arrivals exit." },
+      { label: "Passport control and bags", text: "We follow the flight; the 60 free minutes start when you land." },
+      { label: "Name board at the exit", text: "Your driver waits at arrivals with a name board." },
+      { label: "Miqat, Makkah or the city", text: "Tell us at booking if you need a Miqat stop on the way to Makkah." },
+    ],
+    dropOffs: [
+      { name: "Miqat mosques", note: "Both Miqat mosques have parking and places to change. The driver waits while you change into Ihram and pray." },
+      { name: "Historic centre", note: "Drop-off near Shubra Palace, the souq or the Abdullah ibn Abbas Mosque, at your hotel or the nearest street." },
+      { name: "Al Hada and Al Shafa", note: "Drop-off at your hotel, a viewpoint or a farm on the mountain roads." },
+      { name: "Rose farms", note: "In the season, around March and April, roses are picked early in the morning, so farm visits start early." },
+    ],
+    trafficNote: "Times are for normal traffic. The Al-Hada road is slower in heavy traffic or fog, and Taif is busiest on summer weekends.",
     relatedLinks: [
       { href: "/services/taif", label: "Taif Taxi Service" },
       { href: "/taif-ziyarat-taxi-service", label: "Taif Ziyarat Tour" },
@@ -584,6 +672,33 @@ export const AIRPORTS: AirportPageInfo[] = [
     heroImage: "/images/airport-terminal.jpg",
     intro: "Northwest Saudi Arabia's gateway — the closest airport for NEOM contractor logistics, Wadi Disah day trips, and the drive on to AlUla or the Aqaba border.",
     pageHref: "/tabuk-airport-taxi-service",
+    localDistances: [
+      { place: "Tabuk Castle and city centre", km: "9 km", time: "10–15 min", replaces: "tuu-city" },
+      { place: "Halat Ammar border (Jordan)", km: "111 km", time: "80–100 min" },
+      { place: "Wadi Disah", km: "124 km", time: "2.5–3 hrs", replaces: "tuu-wadidisah" },
+      { place: "Sharma (NEOM)", km: "181 km", time: "~3 hrs", href: "/services/neom", replaces: "tuu-neom" },
+      { place: "Duba", km: "201 km", time: "2.5–3 hrs" },
+      { place: "Haql", km: "233 km", time: "3–3.5 hrs" },
+    ],
+    arrivalGuide: [
+      "Tabuk's airport, officially Prince Sultan bin Abdulaziz Airport, is on the edge of the city: Tabuk Castle and the old centre are about 9 km away, 10–15 minutes.",
+      "Almost everything else is a long drive. NEOM's coastal sites at Sharma and Haql are 180–235 km away, about three hours, and Duba port is about 200 km. If you are going to a NEOM site, send the site name and your access details with the booking.",
+      "Wadi Disah, the sandstone canyon to the south, is about 124 km from the airport, 2.5–3 hours. The last stretch into the valley is unpaved, so book an SUV.",
+      "For Jordan, the Halat Ammar land border is about 111 km north of the airport.",
+    ],
+    arrivalSteps: [
+      { label: "Send flight and destination", text: "For NEOM or other site work, include the site name and your clearance details." },
+      { label: "Passport control and bags", text: "We follow the flight; the 60 free minutes start when you land." },
+      { label: "Name board at arrivals", text: "Your driver waits at the arrivals exit with a name board." },
+      { label: "Long drives, planned", text: "On three-hour runs to the coast, rest stops are planned in." },
+    ],
+    dropOffs: [
+      { name: "NEOM sites", note: "Site entry passes checkpoints. The driver takes you as far as your clearance allows." },
+      { name: "Wadi Disah", note: "Drop-off at the valley entrance or your camp. The valley tracks are unpaved: an SUV is the better choice." },
+      { name: "Halat Ammar border", note: "For a car all the way into Jordan, see our Saudi Arabia to Jordan land transfer." },
+      { name: "Tabuk city hotels", note: "Door-to-door, 10–15 minutes from arrivals." },
+    ],
+    trafficNote: "Times are for normal traffic. Long desert and coastal drives include rest stops.",
     relatedLinks: [
       { href: "/services/tabuk", label: "Tabuk Taxi Service" },
       { href: "/services/neom", label: "NEOM Transfers" },
@@ -618,10 +733,37 @@ export const AIRPORTS: AirportPageInfo[] = [
     fullName: "Yanbu Airport",
     city: "Yanbu",
     isMajorHub: false,
-    distanceFromCity: "10 km from Yanbu city centre",
+    distanceFromCity: "north of Yanbu, about 15 km by road from the seafront",
     heroImage: "/images/airport-terminal.jpg",
     intro: "Serving Yanbu's dual economy — petrochemical industry and contractor travel on weekdays, Red Sea dive tourism the rest of the year, plus a short run on to Madinah.",
     pageHref: "/yanbu-airport-taxi-service",
+    localDistances: [
+      { place: "Yanbu commercial port", km: "14 km", time: "15–20 min" },
+      { place: "Seafront hotels, Yanbu Al-Bahr", km: "15 km", time: "15–25 min" },
+      { place: "Historic Yanbu (Al-Balad)", km: "18 km", time: "20–25 min", replaces: "ynb-city" },
+      { place: "Yanbu Industrial City", km: "31 km", time: "30–40 min" },
+      { place: "Yanbu Al-Nakhl", km: "49 km", time: "45–55 min" },
+      { place: "Umluj", km: "145 km", time: "about 2 hrs" },
+    ],
+    arrivalGuide: [
+      "Yanbu's airport, officially Prince Abdul Mohsin bin Abdulaziz Airport, is north of the town: the commercial port and seafront hotels are about 15 km away, the historic quarter about 18 km.",
+      "Yanbu is really two towns. Yanbu Al-Bahr is the old port and seafront; Yanbu Industrial City, run by the Royal Commission, lies about 31 km from the airport along the coast to the south-east, with its own plants, compounds and hotels.",
+      "Divers come for the Red Sea reefs, mostly from October to April, and dive centres along the coast can be reached directly from arrivals.",
+      "Madinah is about 250 km inland, about three hours, and Umluj's coast about 145 km to the north.",
+    ],
+    arrivalSteps: [
+      { label: "Send your flight and address", text: "For the Industrial City, give the plant or compound name as well as the area." },
+      { label: "Passport control and bags", text: "We follow the flight; the 60 free minutes start when you land." },
+      { label: "Name board at arrivals", text: "Your driver waits at the arrivals exit with a name board." },
+      { label: "Town, plant or dive centre", text: "15–25 minutes to Yanbu Al-Bahr, 30–40 minutes to the Industrial City." },
+    ],
+    dropOffs: [
+      { name: "Industrial City plants and compounds", note: "Gated: the driver drops you at the gate unless your host has arranged a pass for the car." },
+      { name: "Historic Yanbu", note: "The old quarter's lanes are narrow; drop-off at the nearest street to your address." },
+      { name: "Seafront hotels", note: "Door-to-door drop-off at the hotel entrance." },
+      { name: "Dive centres", note: "Drop-off at the centre with your kit; send the centre's name when you book." },
+    ],
+    trafficNote: "Times are for normal traffic. Shift changes at the Industrial City make the coast road busier early morning and late afternoon.",
     relatedLinks: [
       { href: "/services/yanbu", label: "Yanbu Taxi Service" },
       { href: "/services/madinah", label: "Madinah Taxi Service" },
@@ -647,7 +789,7 @@ export const AIRPORTS: AirportPageInfo[] = [
       ],
     },
     practicalInfo: [
-      { title: "Short airport transfer", note: "At 10km from the city, this is one of the shorter airport transfers on this list — typically 15–20 minutes." },
+      { title: "Short airport transfer", note: "At about 15 km from the seafront hotels, this is one of the shorter airport transfers on this list — typically 15–25 minutes." },
       { title: "Dive season", note: "Roughly October through April is when Red Sea diving conditions are calmest and demand for dive-site drop-offs peaks." },
     ],
     reviews: [],
@@ -658,10 +800,37 @@ export const AIRPORTS: AirportPageInfo[] = [
     fullName: "AlUla Regional Airport",
     city: "AlUla",
     isMajorHub: false,
-    distanceFromCity: "18 km from AlUla Old Town",
+    distanceFromCity: "south-east of the valley, about 35 km by road from AlUla Old Town",
     heroImage: "/images/airport-terminal.jpg",
     intro: "The arrivals point for Saudi Arabia's flagship heritage destination — resort and Old Town pickups timed around Hegra visits and AlUla's seasonal cultural events.",
     pageHref: "/alula-airport-taxi-service",
+    localDistances: [
+      { place: "AlUla Old Town", km: "35 km", time: "40–50 min", replaces: "ulh-city" },
+      { place: "Dadan", km: "36 km", time: "40–50 min" },
+      { place: "Winter Park", km: "39 km", time: "40–50 min" },
+      { place: "Elephant Rock", km: "48 km", time: "50–60 min" },
+      { place: "Maraya", km: "49 km", time: "50–60 min" },
+      { place: "Hegra", km: "58 km", time: "60–75 min", replaces: "ulh-hegra" },
+    ],
+    arrivalGuide: [
+      "AlUla International Airport is south-east of the valley, about 35 km by road from the Old Town: allow 40–50 minutes. It is further out than many visitors expect, so plan dinner reservations and tour times around it.",
+      "The sites are spread along the valley to the north: Dadan and the Old Town first, then Elephant Rock and Maraya at around 48 km, and Hegra about 58 km from the airport, an hour's drive.",
+      "Hegra visits need a ticket and a licensed guide, booked separately from your transport. Your driver gets you to the meeting point in time.",
+      "Resorts are spread across the valley, and some are reached by private roads. Send the resort's name, not just \"AlUla\".",
+    ],
+    arrivalSteps: [
+      { label: "Send flight and resort", text: "AlUla's resorts are spread across the valley, so send the resort name." },
+      { label: "Collect your bags", text: "We follow the flight; the 60 free minutes start when you land." },
+      { label: "Name board at arrivals", text: "Your driver waits at the arrivals exit with a name board." },
+      { label: "Into the valley", text: "40–50 minutes to the Old Town, about an hour to Hegra." },
+    ],
+    dropOffs: [
+      { name: "AlUla Old Town", note: "Drop-off at the Old Town car park; the old lanes are walked." },
+      { name: "Hegra", note: "Drop-off at your tour's meeting point at the time on your ticket." },
+      { name: "Maraya and event venues", note: "On event nights, drop-off is at the venue's set-down area." },
+      { name: "Resorts", note: "Door-to-door at your resort's reception." },
+    ],
+    trafficNote: "Times are for normal traffic. On event nights in the October to March season, roads near the venues are slower.",
     relatedLinks: [
       { href: "/services/alula", label: "AlUla Taxi Service" },
       { href: "/services/tabuk", label: "Tabuk Taxi Service" },
@@ -676,7 +845,7 @@ export const AIRPORTS: AirportPageInfo[] = [
       { href: "/reliable-alula-tour-taxi-service-in-saudi-arabia", label: "AlUla Tour" },
     ],
     hotelZones: [
-      { name: "Old Town resort area", note: "AlUla's main concentration of resort and boutique hotel stays, a short transfer from the airport." },
+      { name: "Old Town resort area", note: "AlUla's main concentration of resort and boutique hotel stays, about 40–50 minutes from the airport." },
       { name: "Ashar Valley", note: "Newer accommodation closer to the Arts District and evening event venues." },
     ],
     practicalInfo: [
