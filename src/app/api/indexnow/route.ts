@@ -20,7 +20,6 @@ const ALL_URLS = [
   `${BASE_URL}/prices`,
   `${BASE_URL}/privacy-policy`,
   `${BASE_URL}/book-online`,
-  `${BASE_URL}/quote`,
   // Airport transfers
   `${BASE_URL}/airport-transfers`,
   `${BASE_URL}/jeddah-airport-taxi-service`,

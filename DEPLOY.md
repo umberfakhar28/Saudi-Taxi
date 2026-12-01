@@ -94,3 +94,10 @@ npx vercel@latest rm <deployment-url> --safe --yes
 `supabase/sql/*.sql` files never run themselves. They are run by hand in
 Supabase → SQL Editor. See `CONFIG.md`. A deploy that needs a new column must
 have its migration run **before** the push.
+
+## Sitemap dates
+
+Vercel builds from a shallow git clone, so the sitemap cannot read every
+page's real last-change date from git there. After changing pages, run
+`npm run seo:dates` and commit `src/lib/sitemapDates.json` with them; the
+sitemap uses it when the clone's history is cut off.
