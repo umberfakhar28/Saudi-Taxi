@@ -47,6 +47,11 @@ const IMAGES: Partial<Record<string, string>> = {
   "qatar-to-dammam-taxi-service": R + "qatar-to-dammam-route.webp",
   "dammam-airport-to-qatar-taxi-service": R + "dammam-airport-to-qatar-route.webp",
   "riyadh-to-dubai-taxi-service": R + "riyadh-to-dubai-route.webp",
+  "dammam-to-abu-dhabi-taxi-service": R + "dammam-to-abu-dhabi-route.webp",
+  "dammam-to-dubai-taxi-service": R + "dammam-to-dubai-route.webp",
+  "dammam-airport-to-bahrain-taxi-service": R + "dammam-airport-to-bahrain-route.webp",
+  "khafji-to-kuwait-taxi-service": R + "khafji-to-kuwait-route.webp",
+  "riyadh-to-kuwait-taxi-service": R + "riyadh-to-kuwait-route.webp",
 };
 
 /** Arabic alt text for the cards that have a photo (owner-supplied). */
@@ -59,6 +64,10 @@ const ALT_AR: Partial<Record<string, string>> = {
   "dammam-airport-to-qatar-taxi-service": "سائق يحمّل الأمتعة في مطار الدمام لرحلة إلى قطر",
   "dammam-to-abu-dhabi-taxi-service": "طريق صحراوي من الدمام إلى أبوظبي",
   "riyadh-to-dubai-taxi-service": "أفق دبي عند الغروب، نهاية الرحلة من الرياض إلى دبي",
+  "dammam-to-dubai-taxi-service": "مرسى دبي عند الغروب، نهاية الرحلة من الدمام إلى دبي",
+  "dammam-airport-to-bahrain-taxi-service": "سائق يحمّل الأمتعة عند صالة الوصول في مطار الدمام لرحلة إلى البحرين",
+  "khafji-to-kuwait-taxi-service": "سيارة خاصة تقترب من المنفذ الحدودي البري بين السعودية والكويت",
+  "riyadh-to-kuwait-taxi-service": "أبراج الكويت وأفق المدينة عند الغروب، نهاية الرحلة من الرياض إلى الكويت",
 };
 
 /** Suggested alt text for each card's photo. */
@@ -72,14 +81,14 @@ const ALT: Record<string, string> = {
   "dammam-to-abu-dhabi-taxi-service": "Desert road from Dammam to Abu Dhabi",
   "riyadh-to-dubai-taxi-service": "Dubai skyline at dusk, end of the Riyadh to Dubai drive",
   "bahrain-to-riyadh-taxi-service": "Riyadh skyline, end of a Bahrain to Riyadh taxi",
-  "dammam-airport-to-bahrain-taxi-service": "Dammam airport arrivals, start of a taxi to Bahrain",
+  "dammam-airport-to-bahrain-taxi-service": "Driver loading luggage at Dammam Airport arrivals for a trip to Bahrain",
   "dammam-to-bahrain-taxi-service": "King Fahd Causeway between Dammam and Bahrain",
   "bahrain-to-jubail-taxi-service": "Jubail waterfront, end of a Bahrain to Jubail taxi",
   "jubail-to-bahrain-taxi-service": "Bahrain World Trade Center, end of a Jubail to Bahrain taxi",
-  "dammam-to-dubai-taxi-service": "Dubai Marina, end of a Dammam to Dubai taxi",
-  "riyadh-to-kuwait-taxi-service": "Kuwait Towers, end of a Riyadh to Kuwait taxi",
+  "dammam-to-dubai-taxi-service": "Dubai Marina at dusk, end of the Dammam to Dubai drive",
+  "riyadh-to-kuwait-taxi-service": "Kuwait Towers and the city skyline at dusk, end of the Riyadh to Kuwait trip",
   "kuwait-to-riyadh-taxi-service": "Riyadh skyline, end of a Kuwait to Riyadh taxi",
-  "khafji-to-kuwait-taxi-service": "Kuwait City skyline, end of a Khafji to Kuwait taxi",
+  "khafji-to-kuwait-taxi-service": "Private car approaching the land border checkpoint between Saudi Arabia and Kuwait",
   "jeddah-to-makkah-taxi-service": "Masjid al-Haram in Makkah, end of a Jeddah to Makkah taxi",
   "makkah-to-madinah-taxi-service": "Prophet's Mosque in Madinah, end of a Makkah to Madinah taxi",
   "madinah-to-makkah-taxi-service": "Clock Tower in Makkah, end of a Madinah to Makkah taxi",

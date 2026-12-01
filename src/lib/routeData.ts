@@ -1314,7 +1314,8 @@ export const dammamToAbuDhabi: RouteData = {
   // Map routing (OSRM), Nov 2026: 706 km, about 6.9 h driving via Al Batha. Was ~700 km.
   distance: "~700 km",
   travelTime: "8 – 9.5 hours (incl. border)",
-  heroImage: "/images/chauffeur.jpg",
+  heroImage: "/images/routes/uae/dammam-to-abu-dhabi-hero.webp",
+  heroImageAlt: "Private car at the Louvre Abu Dhabi, end of the Dammam to Abu Dhabi transfer",
   overviewTitle: "Direct Overland Transfer from Dammam to Abu Dhabi",
   overviewParagraphs: [
     "This is a genuine long-haul overland journey — about 700 km — and is best suited to travelers who specifically want a private, direct drive rather than flying: groups moving together, those with significant luggage, or travelers who prefer to avoid airport-to-airport connections on both ends.",
@@ -1386,7 +1387,8 @@ export const dammamToDubai: RouteData = {
   // Map routing (OSRM), Nov 2026: 803 km, about 7.8 h driving via Al Batha. Was ~800 km.
   distance: "~800 km",
   travelTime: "9 – 10.5 hours (incl. border)",
-  heroImage: "/images/chauffeur.jpg",
+  heroImage: "/images/routes/uae/dammam-to-dubai-hero.webp",
+  heroImageAlt: "Private car with driver at Dubai Mall, end of the Dammam to Dubai transfer",
   overviewTitle: "Direct Overland Transfer from Dammam to Dubai",
   overviewParagraphs: [
     "This is a genuine long-haul overland journey — about 800 km — and is best suited to travelers who specifically want a private, direct drive rather than flying: groups moving together, those with significant luggage, or travelers who prefer to avoid airport-to-airport connections on both ends.",
@@ -1458,7 +1460,8 @@ export const dubaiToDammam: RouteData = {
   // Map routing (OSRM), Nov 2026: 803 km, about 7.8 h driving via Al Batha. Was ~800 km.
   distance: "~800 km",
   travelTime: "9 – 10.5 hours (incl. border)",
-  heroImage: "/images/chauffeur.jpg",
+  heroImage: "/images/routes/uae/dubai-to-dammam-hero.webp",
+  heroImageAlt: "Private car at Dubai Marina at dusk, start of the Dubai to Dammam trip",
   overviewTitle: "Direct Overland Transfer from Dubai to Dammam",
   overviewParagraphs: [
     "This is a genuine long-haul overland journey — about 800 km — and is best suited to travelers who specifically want a private, direct drive rather than flying: groups moving together, those with significant luggage, or travelers who prefer to avoid airport-to-airport connections on both ends.",
@@ -1614,7 +1617,20 @@ export const bahrainToRiyadh: RouteData = {
  * refurbishment) left out. Names and areas only; no photos, prices,
  * ratings or partnership claims.
  */
-const R2D_HERO = `${R2B_IMAGES}/gmc-yukon-riyadh-to-bahrain`;
+// Owner photos (Dec 2026), WebP in /public/images/routes/riyadh-to-dubai.
+const R2D_IMG = "/images/routes/riyadh-to-dubai";
+const R2D_HERO = `${R2D_IMG}/riyadh-to-dubai-hero`;
+/** A hotel card with the owner's photo (1200×800 + 600 for srcset). */
+const hotelPhoto = (file: string, name: string, area: string, city: string) => ({
+  src: `${R2D_IMG}/${file}.webp`,
+  srcSet: [
+    { src: `${R2D_IMG}/${file}-600.webp`, width: 600 },
+    { src: `${R2D_IMG}/${file}.webp`, width: 1200 },
+  ],
+  alt: `${name}, ${area}, ${city}: Riyadh to ${city} taxi drop-off`,
+  width: 1200,
+  height: 800,
+});
 const hotelSlot = (name: string, area: string, city: string) => ({
   todo: "1200×800 photo of the hotel (owner to supply)",
   alt: `${name}, ${area}, ${city}: Riyadh to ${city} taxi drop-off`,
@@ -1712,8 +1728,6 @@ export const riyadhToDubai: RouteData = {
       ],
       priceBadge: "Starting from 3,000 SAR",
       bookOnlineHref: "/book-online?mode=transfers&from=Riyadh&to=Dubai",
-      // Until the owner's cover photo arrives: the GMC Yukon photo from the
-      // Riyadh to Bahrain fleet set.
       image: {
         src: `${R2D_HERO}.webp`,
         srcSet: [
@@ -1722,7 +1736,7 @@ export const riyadhToDubai: RouteData = {
         ],
         width: 800,
         height: 640,
-        alt: "GMC Yukon, private car with driver from Riyadh to Dubai",
+        alt: "Private SUV in Dubai with the Burj Khalifa skyline, end of the Riyadh to Dubai drive",
         title: "Riyadh to Dubai Taxi – GMC Yukon – Gulf Trip Service",
       },
     },
@@ -1781,8 +1795,12 @@ export const riyadhToDubai: RouteData = {
         { icon: "home", title: "Drop-off in Dubai", body: "Downtown, Dubai Marina, Business Bay, Palm Jumeirah, or DXB and DWC airports." },
       ],
       image: {
-        todo: "1600×900 photo: SUV on the E11 or the desert highway towards Dubai (owner to supply)",
-        alt: "Private car on the highway from Riyadh to Dubai",
+        src: `${R2D_IMG}/riyadh-to-dubai-highway.webp`,
+        srcSet: [
+          { src: `${R2D_IMG}/riyadh-to-dubai-highway-800.webp`, width: 800 },
+          { src: `${R2D_IMG}/riyadh-to-dubai-highway.webp`, width: 1600 },
+        ],
+        alt: "Private car on the highway into Dubai at sunset, towards the Burj Khalifa",
         width: 1600,
         height: 900,
       },
@@ -1832,7 +1850,7 @@ export const riyadhToDubai: RouteData = {
           id: "dubai", label: "Top Hotels in Dubai", city: "Dubai",
           hotels: [
             { name: "Atlantis The Palm", area: "Palm Jumeirah", type: "Family resort", image: hotelSlot("Atlantis The Palm", "Palm Jumeirah", "Dubai") },
-            { name: "Atlantis The Royal", area: "Palm Jumeirah", type: "Luxury", image: hotelSlot("Atlantis The Royal", "Palm Jumeirah", "Dubai") },
+            { name: "Atlantis The Royal", area: "Palm Jumeirah", type: "Luxury", image: hotelPhoto("hotel-atlantis-the-royal", "Atlantis The Royal", "Palm Jumeirah", "Dubai") },
             { name: "Address Downtown", area: "Downtown Dubai", type: "Luxury", image: hotelSlot("Address Downtown", "Downtown Dubai", "Dubai") },
             { name: "JW Marriott Marquis Dubai", area: "Business Bay", type: "Business", image: hotelSlot("JW Marriott Marquis Dubai", "Business Bay", "Dubai") },
             { name: "Jumeirah Beach Hotel", area: "Umm Suqeim", type: "Family beach", image: hotelSlot("Jumeirah Beach Hotel", "Umm Suqeim", "Dubai") },
@@ -1852,7 +1870,7 @@ export const riyadhToDubai: RouteData = {
         {
           id: "abu-dhabi", label: "Top Hotels in Abu Dhabi", city: "Abu Dhabi",
           hotels: [
-            { name: "Emirates Palace Mandarin Oriental", area: "Corniche West", type: "Luxury", image: hotelSlot("Emirates Palace Mandarin Oriental", "Corniche West", "Abu Dhabi") },
+            { name: "Emirates Palace Mandarin Oriental", area: "Corniche West", type: "Luxury", image: hotelPhoto("hotel-emirates-palace", "Emirates Palace Mandarin Oriental", "Corniche West", "Abu Dhabi") },
             { name: "Jumeirah at Etihad Towers", area: "Corniche", type: "Luxury", image: hotelSlot("Jumeirah at Etihad Towers", "Corniche", "Abu Dhabi") },
             { name: "Shangri-La Qaryat Al Beri", area: "Khor Al Maqta", type: "Resort", image: hotelSlot("Shangri-La Qaryat Al Beri", "Khor Al Maqta", "Abu Dhabi") },
             { name: "W Abu Dhabi Yas Island", area: "Yas Island", type: "Lifestyle", image: hotelSlot("W Abu Dhabi Yas Island", "Yas Island", "Abu Dhabi") },
@@ -1979,7 +1997,8 @@ export const dubaiToRiyadh: RouteData = {
   // Map routing (OSRM), Nov 2026: 996 km, about 10.4 h driving via Route 10 and Al Batha. Was ~1,000 km.
   distance: "~1,000 km",
   travelTime: "11 – 12.5 hours (incl. border)",
-  heroImage: "/images/chauffeur.jpg",
+  heroImage: "/images/routes/uae/dubai-to-riyadh-hero.webp",
+  heroImageAlt: "Private SUV by the Burj Al Arab in Dubai, start of the Dubai to Riyadh trip",
   overviewTitle: "Direct Overland Transfer from Dubai to Riyadh",
   overviewParagraphs: [
     "This is a genuine long-haul overland journey — about 1,000 km — and is best suited to travelers who specifically want a private, direct drive rather than flying: groups moving together, those with significant luggage, or travelers who prefer to avoid airport-to-airport connections on both ends.",
@@ -3259,7 +3278,8 @@ export const abuDhabiToDammam: RouteData = {
   // Map routing (OSRM), Nov 2026: 706 km, about 6.9 h driving via Al Batha. Was ~700 km.
   distance: "~700 km",
   travelTime: "8 – 9.5 hours (incl. border)",
-  heroImage: "/images/chauffeur.jpg",
+  heroImage: "/images/routes/uae/abu-dhabi-to-dammam-hero.webp",
+  heroImageAlt: "Private car at Ferrari World on Yas Island, Abu Dhabi, start of the Abu Dhabi to Dammam trip",
   overviewTitle: "Direct Overland Transfer from Abu Dhabi to Dammam",
   overviewParagraphs: [
     "This is a genuine long-haul overland journey — about 700 km — best suited to travelers who specifically want a private, direct drive rather than flying: groups moving together, those with significant luggage, or travelers avoiding airport-to-airport connections on both ends.",
