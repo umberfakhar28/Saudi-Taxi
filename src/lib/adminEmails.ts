@@ -10,6 +10,7 @@ import { serviceLabel } from '@/lib/serviceLabels';
 import { TRUSTPILOT_REVIEW_URL } from '@/lib/trustpilot';
 import { buildInvoiceDocument, type InvoiceRecord } from '@/lib/invoiceDocument';
 import { quoteRef } from '@/lib/quotes';
+import { returnLine, returnWhen, isReturnTrip, type ReturnTrip } from '@/lib/returnTrip';
 import {
     emailBadge, emailButton, emailMuted, emailPanel, emailPara, emailShell, emailTitle, escapeHtml, noteBlock, row,
     rowsTable, whatsappStrip,
@@ -51,6 +52,7 @@ export function quoteWhatsAppMessage(q: Rec): string {
         'Hi, about the quote you sent me:',
         route && `Route: ${route}`,
         when && `Date: ${when}`,
+        returnLine(q as ReturnTrip),
         str(q.vehicle_type) && `Vehicle: ${str(q.vehicle_type)}`,
         Number(q.passengers_count) > 0 && `Passengers: ${Number(q.passengers_count)}`,
         Number(amount) > 0 && `Price: ${formatMoney(Number(amount), str(q.currency) || null)}`,
@@ -73,6 +75,7 @@ export function quoteEmail(q: Rec): { subject: string; html: string } {
                 row('Distance', q.distance_km ? `${q.distance_km} km` : ''),
                 row('Date', displayDate(str(q.travel_date) || null, 'TBD')),
                 row('Time', displayTime(str(q.travel_time) || null, 'TBD')),
+                isReturnTrip(q as ReturnTrip) ? row('Return', returnWhen(q as ReturnTrip)) : '',
             ].join(''))}
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;"><tr><td align="center" bgcolor="#081827" style="background:#081827;border-radius:10px;padding:18px;">
                 <p style="color:#F5F2EA;margin:0;font-size:12px;font-weight:800;letter-spacing:0.12em;">QUOTED PRICE</p>

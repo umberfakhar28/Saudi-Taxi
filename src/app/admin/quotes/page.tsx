@@ -13,6 +13,8 @@ import { useAdminAuth } from '@/components/admin/AdminAuthProvider';
 import { useFeedback } from '@/components/admin/AdminFeedback';
 import Tooltip from '@/components/admin/Tooltip';
 import { stampWhatsAppShared } from '@/components/admin/WhatsAppSharedTag';
+import ReturnTripFields from '@/components/admin/ReturnTripFields';
+import { returnTripColumns, returnWhen, isReturnTrip } from '@/lib/returnTrip';
 
 /**
  * The complete quote lifecycle, matching the quotes_status_check constraint
@@ -177,6 +179,7 @@ export default function QuotesPage() {
             distance_km: parseFloat(editModal.distance_km) || null,
             travel_date: editModal.travel_date || null,
             travel_time: toStorableTime(editModal.travel_time),
+            ...returnTripColumns(editModal, 'trip_type' in editModal),
             passengers_count: parseInt(editModal.passengers_count) || 1,
             // One price. Any legacy override is folded into total_amount so the
             // quote carries a single figure from here on.
@@ -220,6 +223,9 @@ export default function QuotesPage() {
                 dropoff_location: q.dropoff_location,
                 travel_date: q.travel_date,
                 travel_time: q.travel_time,
+                trip_type: q.trip_type ?? null,
+                return_date: q.return_date ?? null,
+                return_time: q.return_time ?? null,
                 service_type: q.vehicle_type ? `${q.vehicle_type} transfer` : 'Private transfer',
                 // The quotation can carry the same trip facts the invoice does.
                 vehicle_type: q.vehicle_type,
@@ -560,6 +566,13 @@ export default function QuotesPage() {
                                     {CURRENCY_CODES.map(c => <option key={c} value={c}>{c}</option>)}
                                 </select>
                             </div>
+                            <ReturnTripFields
+                                value={editModal}
+                                onChange={(k, v) => setEditModal({ ...editModal, [k]: v })}
+                                minDate={editModal.travel_date}
+                                labelStyle={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--adm-muted)', display: 'block', marginBottom: 4 }}
+                                inputStyle={{ width: '100%', boxSizing: 'border-box' }}
+                            />
                             <div>
                                 <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--adm-muted)', display: 'block', marginBottom: 4 }}>Status</label>
                                 <select
@@ -632,6 +645,7 @@ export default function QuotesPage() {
                             <Row label="Distance">{viewModal.distance_km} km</Row>
                             <Row label="Travel Date">{displayDate(viewModal.travel_date, 'TBD')}</Row>
                             <Row label="Travel Time">{displayTime(viewModal.travel_time)}</Row>
+                            <Row label="Trip Type">{isReturnTrip(viewModal) ? `Return · ${returnWhen(viewModal)}` : 'One-way'}</Row>
                             <Row label="Passengers">{viewModal.passengers_count || '—'}</Row>
                             <Row label="Calculated Price">{formatMoney(quoteTotal(viewModal), viewModal.currency)}</Row>
                             <Row label="Created">{createdAt(viewModal.created_at)}</Row>

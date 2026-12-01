@@ -16,6 +16,8 @@ import InvoiceForm, { invoiceFormFromBooking, invoiceFormToRow, type InvoiceForm
 import { buildInvoiceDocument } from '@/lib/invoiceDocument';
 import InvoiceDocumentView from '@/components/admin/InvoiceDocumentView';
 import PasteBookingBox from '@/components/admin/PasteBookingBox';
+import ReturnTripFields from '@/components/admin/ReturnTripFields';
+import { returnTripColumns, returnWhen, isReturnTrip } from '@/lib/returnTrip';
 import WhatsAppSharedTag, { stampWhatsAppShared, whatsAppSharedAt } from '@/components/admin/WhatsAppSharedTag';
 import { downloadInvoicePdf } from '@/lib/invoicePng';
 import { invoicePdfAttachment, type PdfAttachment } from '@/lib/invoiceAttachment';
@@ -40,6 +42,9 @@ interface BookingRow {
     dropoff_location?: string | null;
     travel_date?: string | null;
     travel_time?: string | null;
+    trip_type?: string | null;
+    return_date?: string | null;
+    return_time?: string | null;
     passengers_count?: number | string | null;
     car_type?: string | null;
     special_notes?: string | null;
@@ -93,7 +98,7 @@ function BookingsPageInner() {
     // them) and fields auto-fill wrote (highlighted until edited).
     const [nbTouched, setNbTouched] = useState<Set<string>>(new Set());
     const [nbFilled, setNbFilled] = useState<Set<string>>(new Set());
-    const [newBooking, setNewBooking] = useState<any>({ customer_name:'', customer_phone:'', customer_email:'', service_type:'', pickup_location:'', dropoff_location:'', travel_date:'', travel_time:'', passengers_count:1, quote_amount:'', special_notes:'', car_type:'', status:'pending', currency:'SAR' });
+    const [newBooking, setNewBooking] = useState<any>({ customer_name:'', customer_phone:'', customer_email:'', service_type:'', pickup_location:'', dropoff_location:'', travel_date:'', travel_time:'', trip_type:'one-way', return_date:'', return_time:'', passengers_count:1, quote_amount:'', special_notes:'', car_type:'', status:'pending', currency:'SAR' });
     const [notes, setNotes] = useState('');
     const [savingEdit, setSavingEdit] = useState(false);
     const [busyId, setBusyId] = useState<string | null>(null);
@@ -324,6 +329,7 @@ function BookingsPageInner() {
             dropoff_location: b.dropoff_location,
             travel_date: b.travel_date || null,
             travel_time: toStorableTime(b.travel_time),
+            ...returnTripColumns(b, false),
             passengers_count: Number(b.passengers_count) || 1,
             vehicle_type: b.car_type || null,
             total_amount: price,
@@ -493,7 +499,7 @@ function BookingsPageInner() {
     };
 
     const duplicateTrip = async (b: any) => {
-        const { error } = await supabase.from('bookings').insert({ customer_name: b.customer_name, customer_email: emailOrNull(b.customer_email), customer_phone: b.customer_phone, customer_id: b.customer_id, service_type: b.service_type, pickup_location: b.pickup_location, dropoff_location: b.dropoff_location, pickup_location_type: b.pickup_location_type, dropoff_location_type: b.dropoff_location_type, travel_date: b.travel_date, travel_time: b.travel_time, passengers_count: b.passengers_count, special_notes: b.special_notes, status: 'pending', quote_amount: b.quote_amount, currency: toCurrencyCode(b.currency), car_type: b.car_type, vehicle_slug: b.vehicle_slug });
+        const { error } = await supabase.from('bookings').insert({ customer_name: b.customer_name, customer_email: emailOrNull(b.customer_email), customer_phone: b.customer_phone, customer_id: b.customer_id, service_type: b.service_type, pickup_location: b.pickup_location, dropoff_location: b.dropoff_location, pickup_location_type: b.pickup_location_type, dropoff_location_type: b.dropoff_location_type, travel_date: b.travel_date, travel_time: b.travel_time, ...returnTripColumns(b, false), passengers_count: b.passengers_count, special_notes: b.special_notes, status: 'pending', quote_amount: b.quote_amount, currency: toCurrencyCode(b.currency), car_type: b.car_type, vehicle_slug: b.vehicle_slug });
         if (error) { showToast('error', 'Failed to duplicate trip: ' + error.message); return; }
         logActivity('booking', null, 'duplicated', `Trip duplicated for ${b.customer_name}`);
         showToast('success', 'Trip duplicated.'); setOpenDropdown(null); fetchBookings();
@@ -691,6 +697,7 @@ function BookingsPageInner() {
             dropoff_location: editModal.dropoff_location,
             travel_date: editModal.travel_date,
             travel_time: storableTime,
+            ...returnTripColumns(editModal, 'trip_type' in editModal),
             passengers_count: parseInt(editModal.passengers_count) || 1,
             quote_amount: parseFloat(editModal.quote_amount) || null,
             currency: toCurrencyCode(editModal.currency),
@@ -747,8 +754,12 @@ function BookingsPageInner() {
         const custJson = await custRes.json();
         if (!custRes.ok) { showToast('error', 'Error saving customer: ' + custJson.error); return; }
 
+        // The return columns go through returnTripColumns, so a one-way
+        // booking saves even before migration 013 has run.
+        const { trip_type, return_date, return_time, ...newBookingRest } = newBooking;
         const { error } = await supabase.from('bookings').insert({
-            ...newBooking,
+            ...newBookingRest,
+            ...returnTripColumns({ trip_type, return_date, return_time }, false),
             customer_email: emailOrNull(newBooking.customer_email),
             customer_id: custJson.customerId,
             passengers_count: parseInt(newBooking.passengers_count) || 1,
@@ -760,7 +771,7 @@ function BookingsPageInner() {
             setNewBookingModal(false);
             setNbTouched(new Set());
             setNbFilled(new Set());
-            setNewBooking({ customer_name:'', customer_phone:'', customer_email:'', service_type:'', pickup_location:'', dropoff_location:'', travel_date:'', travel_time:'', passengers_count:1, quote_amount:'', special_notes:'', car_type:'', status:'pending', currency:'SAR' });
+            setNewBooking({ customer_name:'', customer_phone:'', customer_email:'', service_type:'', pickup_location:'', dropoff_location:'', travel_date:'', travel_time:'', trip_type:'one-way', return_date:'', return_time:'', passengers_count:1, quote_amount:'', special_notes:'', car_type:'', status:'pending', currency:'SAR' });
             logActivity('booking', null, 'created', `Booking created for ${newBooking.customer_name} (admin panel)`);
             fetchBookings();
             showToast('success', 'Booking created.');
@@ -919,6 +930,10 @@ function BookingsPageInner() {
                                         <div><div style={{ fontSize: '0.7rem', color: 'var(--adm-faint)' }}>Time</div><div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{displayTime(viewModal.travel_time, 'TBD')}</div></div>
                                         <div><div style={{ fontSize: '0.7rem', color: 'var(--adm-faint)' }}>Pax</div><div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{viewModal.passengers_count}</div></div>
                                     </div>
+                                    <div style={{ marginTop: 10, fontSize: '0.85rem' }}>
+                                        <span style={{ fontSize: '0.7rem', color: 'var(--adm-faint)' }}>Trip type </span>
+                                        <span style={{ fontWeight: 600 }}>{isReturnTrip(viewModal) ? `Return · ${returnWhen(viewModal)}` : 'One-way'}</span>
+                                    </div>
                                 </div>
                             </div>
                             
@@ -1003,6 +1018,15 @@ function BookingsPageInner() {
                                     {CURRENCY_CODES.map(c => <option key={c} value={c}>{c}</option>)}
                                 </select>
                             </div>
+
+                            <ReturnTripFields
+                                value={editModal}
+                                onChange={(k, v) => setEditModal({ ...editModal, [k]: v })}
+                                minDate={editModal.travel_date}
+                                disabled={!allowed('bookings.edit')}
+                                labelStyle={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--adm-muted)', display: 'block', marginBottom: 4 }}
+                                inputStyle={{ width: '100%', boxSizing: 'border-box' }}
+                            />
 
                             {/* Status was previously only reachable through the row Actions
                                 menu, which was itself unusable. */}
@@ -1233,6 +1257,7 @@ function BookingsPageInner() {
                                 <td>
                                     <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--adm-text)' }}>{displayDate(b.travel_date)}</div>
                                     <div style={{ fontSize: '0.75rem', color: 'var(--adm-faint)', marginTop: 2 }}>{displayTime(b.travel_time)}</div>
+                                    {isReturnTrip(b) && <div style={{ fontSize: '0.7rem', color: 'var(--adm-navy)', fontWeight: 700, marginTop: 4 }}>↩ Return {returnWhen(b)}</div>}
                                     <div style={{ fontSize: '0.7rem', color: 'var(--adm-info)', fontWeight: 600, marginTop: 4 }}>{serviceLabel(b.service_type)}</div>
                                 </td>
                                 <td>
@@ -1476,6 +1501,7 @@ function BookingsPageInner() {
                                     <div style={{ fontSize: '0.78rem', color: 'var(--adm-muted)', marginTop: 2 }}>
                                         {quoteModal.pickup_location} → {quoteModal.dropoff_location}
                                         {quoteModal.travel_date ? ` · ${displayDate(quoteModal.travel_date)}` : ''}
+                                        {isReturnTrip(quoteModal) ? ` · Return ${returnWhen(quoteModal)}` : ''}
                                     </div>
                                     {existing && (
                                         <div style={{ fontSize: '0.72rem', color: 'var(--adm-faint)', marginTop: 4 }}>
@@ -1739,6 +1765,13 @@ function BookingsPageInner() {
                                         {CURRENCY_CODES.map(c => <option key={c} value={c}>{c}</option>)}
                                     </select>
                                 </div>
+                                <ReturnTripFields
+                                    value={newBooking}
+                                    onChange={(k, v) => editNewBooking(k, v)}
+                                    minDate={newBooking.travel_date}
+                                    labelStyle={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--adm-text)', display: 'block', marginBottom: 5 }}
+                                    inputStyle={{ width: '100%', boxSizing: 'border-box', padding: '0.65rem 1rem' }}
+                                />
                                 <div>
                                     <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--adm-text)', display: 'block', marginBottom: 5 }}>Status</label>
                                     <select value={newBooking.status} onChange={e => setNewBooking({ ...newBooking, status: e.target.value })} className="admin-search-input" style={{ width: '100%', boxSizing: 'border-box', padding: '0.65rem 1rem' }}>

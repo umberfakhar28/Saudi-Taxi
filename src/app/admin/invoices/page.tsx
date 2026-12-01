@@ -128,6 +128,7 @@ function InvoicesPageInner() {
                             >
                                 <td>
                                     <div style={{ fontWeight: 700, color: 'var(--adm-ink)' }}>{inv.invoice_number}</div>
+                                    {inv.trip_type === 'return' && <div style={{ fontSize: '0.7rem', color: 'var(--adm-navy)', fontWeight: 700, marginTop: 2 }}>↩ Return trip</div>}
                                 </td>
                                 <td>
                                     <div style={{ fontWeight: 600, color: 'var(--adm-ink)' }}>{inv.customer_name}</div>

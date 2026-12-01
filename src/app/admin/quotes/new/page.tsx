@@ -9,6 +9,8 @@ import { displayDate, displayTime, toStorableTime, toTimeInputValue } from '@/li
 import { useFeedback } from '@/components/admin/AdminFeedback';
 import { useAdminAuth } from '@/components/admin/AdminAuthProvider';
 import { QUOTE_CUSTOMER_NOTE } from '@/lib/contact';
+import ReturnTripFields from '@/components/admin/ReturnTripFields';
+import { returnTripColumns } from '@/lib/returnTrip';
 
 const VEHICLES = ['Sedan', 'SUV', 'Luxury', 'Van', 'Minibus'];
 
@@ -49,6 +51,7 @@ function NewQuoteInner() {
         pickup_location: '', dropoff_location: '',
         distance_km: '', vehicle_type: 'Sedan',
         travel_date: '', travel_time: '', passengers_count: '1',
+        trip_type: 'one-way', return_date: '', return_time: '',
         price: '', currency: 'SAR',
         notes: '', admin_note: '',
     });
@@ -82,6 +85,9 @@ function NewQuoteInner() {
                     dropoff_location: data.dropoff_location ?? '',
                     travel_date: data.travel_date ?? '',
                     travel_time: toTimeInputValue(data.travel_time),
+                    trip_type: data.trip_type === 'return' ? 'return' : 'one-way',
+                    return_date: data.return_date ?? '',
+                    return_time: toTimeInputValue(data.return_time),
                     passengers_count: String(data.passengers_count ?? 1),
                     vehicle_type: matchVehicle(data.car_type),
                     currency: toCurrencyCode(data.currency),
@@ -141,6 +147,7 @@ function NewQuoteInner() {
             distance_km: parseFloat(form.distance_km) || null,
             vehicle_type: form.vehicle_type, travel_date: form.travel_date || null,
             travel_time: toStorableTime(form.travel_time),
+            ...returnTripColumns(form, false),
             passengers_count: parseInt(form.passengers_count) || 1,
             total_amount: hasPrice ? price : 0,
             admin_override_amount: null,
@@ -275,6 +282,14 @@ function NewQuoteInner() {
                             <label style={LABEL}>Travel Time</label>
                             <input type="time" value={form.travel_time} onChange={e => set('travel_time', e.target.value)} className="admin-filter-select" style={{ width: '100%' }} />
                         </div>
+                        <ReturnTripFields
+                            value={form}
+                            onChange={(k, v) => set(k, v)}
+                            minDate={form.travel_date}
+                            className="admin-filter-select"
+                            labelStyle={LABEL}
+                            inputStyle={{ width: '100%' }}
+                        />
                         <div>
                             <label style={LABEL}>Passengers</label>
                             <input type="number" min="1" value={form.passengers_count} onChange={e => set('passengers_count', e.target.value)} {...input} />

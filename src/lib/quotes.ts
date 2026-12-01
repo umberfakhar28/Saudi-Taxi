@@ -1,5 +1,6 @@
 import { displayDate, displayTime } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
+import { returnLine } from '@/lib/returnTrip';
 
 /**
  * Quote helpers shared by the Quotes page and the Bookings page, which can
@@ -38,6 +39,9 @@ export interface QuoteRecord {
     vehicle_type?: string | null;
     travel_date?: string | null;
     travel_time?: string | null;
+    trip_type?: string | null;
+    return_date?: string | null;
+    return_time?: string | null;
     currency?: string | null;
     admin_note?: string | null;
     notes?: string | null;
@@ -55,6 +59,7 @@ export function quoteSummary(q: QuoteRecord): string {
         q.dropoff_location ? `To: ${q.dropoff_location}` : '',
         q.vehicle_type ? `Vehicle: ${q.vehicle_type}` : '',
         q.travel_date ? `Date: ${displayDate(q.travel_date)}${q.travel_time ? ` at ${displayTime(q.travel_time)}` : ''}` : '',
+        returnLine(q),
         `Price: ${formatMoney(quoteTotal(q), q.currency)}`,
         q.admin_note ? `\n${q.admin_note}` : '',
         q.notes ? `\nYour trip requirements: ${q.notes}` : '',
