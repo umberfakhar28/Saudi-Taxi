@@ -37,3 +37,6 @@ next-env.d.ts
 .vscode/
 .idea/
 .claude/
+
+# SEO audit output (regenerate with: npm run seo:audit)
+/seo-audit/
