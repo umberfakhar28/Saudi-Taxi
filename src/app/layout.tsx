@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import PublicLayout from "@/components/PublicLayout";
+import Footer from "@/components/Footer";
+import { headerNav } from "@/config/navigation";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import WhatsAppTracking from "@/components/WhatsAppTracking";
 import CookieBanner from "@/components/CookieBanner";
@@ -46,9 +48,13 @@ import "./globals.css";
  * calls are now the single source of both variables.
  */
 const inter = localFont({
-  src: './fonts/InterVariable.woff2',
-  // Inter's full wght axis, as Google also served it (100 900).
-  weight: '100 900',
+  // Latin subset of InterVariable (Dec 2026 performance pass: 345 KB → 77 KB):
+  // Basic Latin, Latin-1, Latin Extended-A, punctuation, currency, arrows and
+  // a few symbols; weights 300–800 (all the site uses); optical size fixed at
+  // 14, Inter's text default. Arabic was never in Inter (system font). The
+  // full file is in Desktop/gulftripservice-archive/fonts-original-2026-12-01.
+  src: './fonts/inter-latin.woff2',
+  weight: '300 800',
   style: 'normal',
   variable: '--font-body',
   display: 'swap',
@@ -57,11 +63,10 @@ const inter = localFont({
 })
 
 const plusJakartaSans = localFont({
-  src: './fonts/PlusJakartaSans-Variable.woff2',
-  // The font's real axis range. Google's build was asked for four discrete
-  // weights (400/500/600/700) that all resolved to this same variable file,
-  // which is what made this the font that tripped the Turbopack bug.
-  weight: '200 800',
+  // Latin subset, weights 400–800 (60 KB → 32 KB, Dec 2026).
+  src: './fonts/plus-jakarta-sans-latin.woff2',
+  // The subset keeps the axis from 400 to 800, the range headings use.
+  weight: '400 800',
   style: 'normal',
   variable: '--font-heading',
   display: 'swap',
@@ -143,7 +148,7 @@ export default function RootLayout({
         <GoogleAnalytics />
         <WhatsAppTracking />
         <CookieBanner />
-        <PublicLayout>
+        <PublicLayout nav={headerNav} footer={<Footer />}>
           {children}
         </PublicLayout>
 

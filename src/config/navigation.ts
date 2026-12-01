@@ -3,6 +3,7 @@ import { allRoutes } from "@/lib/routeData";
 import { AIRPORTS } from "@/lib/airportRoutesData";
 import { TOURS } from "@/lib/tourData";
 import { FEATURED_DESTINATIONS } from "@/lib/destinationData";
+import { SEARCH_CITIES, SEARCH_AIRPORTS } from "@/lib/searchPlaces";
 
 /**
  * Single source of truth for header nav curation (Execution Brief v3 W9).
@@ -143,3 +144,33 @@ export const companyGroups: NavGroup[] = [
 export const locationLinks: NavLink[] = allCities
   .filter((c) => c.priority === 1 && c.showInNav !== false)
   .map((c) => ({ href: `/services/${c.slug}`, label: c.city }));
+
+/** The four header dropdowns, built here on the server and handed to the
+ * client Navbar as props (app/layout.tsx → PublicLayout → Navbar), so the
+ * data files above never reach the browser bundle (Dec 2026 performance
+ * pass: they were ~100 KB gzipped of JS on every page). */
+export interface HeaderNav {
+  services: NavGroup[];
+  locations: NavGroup[];
+  border: NavGroup[];
+  company: NavGroup[];
+}
+
+export const headerNav: HeaderNav = {
+  services: serviceGroups,
+  locations: locationGroups,
+  border: crossBorderGroups,
+  company: companyGroups,
+};
+
+/* The search boxes' small place list (lib/searchPlaces.ts) must match the
+ * data. This file runs at build time for every page, so a city or airport
+ * added, renamed or removed in the data without updating searchPlaces.ts
+ * fails the build instead of quietly drifting. */
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+if (!same(SEARCH_CITIES, allCities.map((c) => ({ slug: c.slug, city: c.city, region: c.region })))) {
+  throw new Error("lib/searchPlaces.ts SEARCH_CITIES is out of step with allCities (lib/cityData3.ts). Update it.");
+}
+if (!same(SEARCH_AIRPORTS, AIRPORTS.map((a) => ({ code: a.code, name: a.name, fullName: a.fullName, city: a.city })))) {
+  throw new Error("lib/searchPlaces.ts SEARCH_AIRPORTS is out of step with AIRPORTS (lib/airportRoutesData.ts). Update it.");
+}

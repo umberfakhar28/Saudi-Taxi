@@ -47,10 +47,19 @@ export default function AnnouncementSlider() {
     useEffect(() => {
         if (isPaused) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const interval = setInterval(() => {
-            setCurrentIndex((prev) => (prev + 1) % MESSAGES.length);
-        }, 4500);
-        return () => clearInterval(interval);
+        // Hold the first message (it's in the HTML) for 5 s before rotating:
+        // a bar that changes while the page is still loading pushes up Speed
+        // Index (Dec 2026 performance pass).
+        let interval: ReturnType<typeof setInterval> | undefined;
+        const start = setTimeout(() => {
+            interval = setInterval(() => {
+                setCurrentIndex((prev) => (prev + 1) % MESSAGES.length);
+            }, 4500);
+        }, 5000);
+        return () => {
+            clearTimeout(start);
+            if (interval) clearInterval(interval);
+        };
     }, [isPaused]);
 
     return (

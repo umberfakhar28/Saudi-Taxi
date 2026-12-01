@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+// Prefetch on hover/tap, not on sight (these links are on every page).
+import Link from './IntentLink';
 import IntentLink from './IntentLink';
 import { usePathname } from 'next/navigation';
 import { MenuIcon, XIcon, ChevronDownIcon, GlobeIcon, WhatsAppIcon } from './Icons';
@@ -9,7 +10,7 @@ import Logo from './Logo';
 import { arabicPathFor } from '@/lib/bilingualPages';
 import { WHATSAPP_URL, waLink, pageWhatsAppMessage } from '@/lib/contact';
 import { scrollToTopIfOn } from '@/lib/scrollToTop';
-import { serviceGroups, locationGroups, crossBorderGroups, companyGroups, type NavGroup } from '@/config/navigation';
+import type { HeaderNav, NavGroup } from '@/config/navigation';
 import styles from './Navbar.module.css';
 
 /*
@@ -60,6 +61,8 @@ const DropdownPanel = ({ id, groups, open, pathname, onLinkClick }: { id: string
 );
 
 interface NavbarProps {
+    /** Dropdown data, built on the server (config/navigation.ts headerNav). */
+    nav: HeaderNav;
     transparent?: boolean;
     // Drawer open state now lives in PublicLayout so the mobile bottom
     // nav's "Menu" button can drive the exact same drawer as the
@@ -69,7 +72,7 @@ interface NavbarProps {
     onCloseMenu: () => void;
 }
 
-const Navbar = ({ transparent = false, menuOpen, onToggleMenu, onCloseMenu }: NavbarProps) => {
+const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu }: NavbarProps) => {
     const pathname = usePathname();
     const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
 
@@ -170,10 +173,10 @@ const Navbar = ({ transparent = false, menuOpen, onToggleMenu, onCloseMenu }: Na
     }, [openDropdown, isDrawer]);
 
     const navItems: { key: DropdownKey; label: string; groups: NavGroup[] }[] = [
-        { key: 'services', label: 'Services', groups: serviceGroups },
-        { key: 'locations', label: 'Locations', groups: locationGroups },
-        { key: 'border', label: 'Cross Border', groups: crossBorderGroups },
-        { key: 'company', label: 'Company', groups: companyGroups },
+        { key: 'services', label: 'Services', groups: nav.services },
+        { key: 'locations', label: 'Locations', groups: nav.locations },
+        { key: 'border', label: 'Cross Border', groups: nav.border },
+        { key: 'company', label: 'Company', groups: nav.company },
     ];
 
     return (

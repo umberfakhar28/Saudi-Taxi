@@ -719,18 +719,20 @@ export default function HeroSearchBar({ locale = 'en' }: { locale?: Locale }) {
                     </a>
                 </div>
             ) : (
-                <form
-                    ref={formRef}
-                    data-track-form="booking"
-                    id={`${tabsId}-panel`}
-                    role="tabpanel"
-                    aria-labelledby={`${tabsId}-tab-${mode}`}
-                    onSubmit={handleSubmit}
-                    className={`${styles.bar} ${step === 2 ? styles.barDetails : ''}`}
-                    noValidate
-                >
-                    {step === 1 ? tripFields : detailFields}
-                </form>
+                // The tab panel is a wrapper, not the <form> itself: a form may
+                // not take role="tabpanel" (axe aria-allowed-role; agents and
+                // assistive tech must see a real form).
+                <div id={`${tabsId}-panel`} role="tabpanel" aria-labelledby={`${tabsId}-tab-${mode}`}>
+                    <form
+                        ref={formRef}
+                        data-track-form="booking"
+                        onSubmit={handleSubmit}
+                        className={`${styles.bar} ${step === 2 ? styles.barDetails : ''}`}
+                        noValidate
+                    >
+                        {step === 1 ? tripFields : detailFields}
+                    </form>
+                </div>
             )}
 
             {/* Below the card, on white */}

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+// Prefetch on hover/tap, not on sight (these links are on every page).
+import Link from './IntentLink';
 import IntentLink from './IntentLink';
 import { usePathname } from 'next/navigation';
 import { MenuIcon, XIcon, WhatsAppIcon, GlobeIcon } from './Icons';

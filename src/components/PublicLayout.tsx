@@ -4,11 +4,17 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import AnnouncementSlider from './AnnouncementSlider';
 import Navbar from './Navbar';
-import Footer from './Footer';
+import type { HeaderNav } from '@/config/navigation';
 import FloatingWhatsApp from './FloatingWhatsApp';
 import MobileBottomNav from './MobileBottomNav';
 
-export default function PublicLayout({ children }: { children: React.ReactNode }) {
+/**
+ * The English site chrome. The menu data (nav) and the Footer come in as
+ * props from app/layout.tsx, a server component: imported here, they would
+ * be bundled into the browser JS of every page together with the data files
+ * they are built from (Dec 2026 performance pass).
+ */
+export default function PublicLayout({ children, nav, footer }: { children: React.ReactNode; nav: HeaderNav; footer: React.ReactNode }) {
     const pathname = usePathname();
     const isAdmin = pathname.startsWith('/admin');
     // /ar routes render their own ArabicNavbar/ArabicFooter (see src/app/ar/layout.tsx)
@@ -16,21 +22,11 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
     // layout mounts its own <FloatingWhatsApp /> too (§3 of the Homepage
     // Hero + Multi-Mode Search addendum calls for it site-wide).
     const isArabic = pathname.startsWith('/ar');
-    const isHome = pathname === '/';
-
-    // Homepage-only: the header floats transparently over the hero photo
-    // until the user scrolls past it, then solidifies like every other
-    // page's header. Scroll tracking only runs on "/" — elsewhere the
-    // header is unconditionally solid, unchanged from before.
-    const [scrolledPastHero, setScrolledPastHero] = useState(false);
-
-    useEffect(() => {
-        if (!isHome) return;
-        const onScroll = () => setScrolledPastHero(window.scrollY > 80);
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, [isHome]);
+    // The homepage header used to float see-through over the hero photo
+    // until scrolled. The redesigned hero is plain navy, so a see-through
+    // navy header looked the same as a solid one, cost a scroll listener and
+    // re-renders, and failed contrast checks (axe could not resolve the
+    // background). Dec 2026: the header is solid on every page.
 
     // Lifted up (rather than kept local to Navbar) so the mobile bottom
     // nav's "Menu" button can open/close the exact same drawer as the
@@ -60,14 +56,12 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
     if (isAdmin) return <>{children}</>;
     if (isArabic) return <>{children}</>;
 
-    const transparentHeader = isHome && !scrolledPastHero;
-
     return (
         <>
             <AnnouncementSlider />
-            <Navbar transparent={transparentHeader} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((v) => !v)} onCloseMenu={closeMenu} />
+            <Navbar nav={nav} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((v) => !v)} onCloseMenu={closeMenu} />
             {children}
-            <Footer />
+            {footer}
             <FloatingWhatsApp />
             <MobileBottomNav menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((v) => !v)} />
         </>

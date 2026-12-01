@@ -1,6 +1,7 @@
 'use client';
 
-import Link from 'next/link';
+// Prefetch on hover/tap, not on sight (these links are on every page).
+import Link from './IntentLink';
 import { usePathname } from 'next/navigation';
 import { scrollToTopIfOn } from '@/lib/scrollToTop';
 

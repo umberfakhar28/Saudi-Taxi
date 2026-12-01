@@ -97,8 +97,12 @@ export default function Logo({
             whiteSpace: "nowrap",
           }}
         >
+          {/* Each word is its own flex item with a trailing space: a space
+             at the end of a flex item is not drawn, so the mark still reads
+             "GulfTripService", but its text is "Gulf Trip Service", which
+             matches the links' aria-label (axe label-content-name-mismatch). */}
           <span style={{ color: isWhite ? IVORY : NAVY, fontWeight: 800, fontSize: size * 0.5 }}>
-            Gulf
+            {"Gulf "}
           </span>
           {/* Gold, not teal — a static brand wordmark isn't interactive
              text. Only ever rendered in the "white" (on-navy) variant in
@@ -106,7 +110,10 @@ export default function Logo({
              "color" variant keeps the safer navy instead of risking gold
              on an unknown light background. */}
           <span style={{ color: isWhite ? GOLD : NAVY, fontWeight: 700, fontSize: size * 0.5 }}>
-            TripService
+            {"Trip "}
+          </span>
+          <span style={{ color: isWhite ? GOLD : NAVY, fontWeight: 700, fontSize: size * 0.5 }}>
+            Service
           </span>
         </span>
       )}

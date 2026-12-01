@@ -5,6 +5,10 @@
   Phones: each column is an accordion (<details>, see FooterClient.tsx).
 */
 .footer {
+    /* Skip layout and paint until the footer nears the screen (Dec 2026
+       performance pass). Links stay in the HTML. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
     background: var(--navy);
     color: var(--on-dark-muted);
     padding: 4rem 0 0;
@@ -121,6 +125,24 @@ a.footerLogoLink:focus-visible {
     grid-column: 1 / -1;
     justify-content: center;
     margin-top: 0.25rem;
+}
+
+/* Darker WhatsApp green: white on the brand #25D366 is 1.98:1, this is
+   5.6:1 (WCAG AA). Same green as the blog's WhatsApp buttons. Two classes so it beats the
+   global .btn-whatsapp, which loads later. */
+.bookCard .bookCardCta,
+.bookCard .bookCardCta:hover {
+    color: #fff;
+}
+
+.bookCard .bookCardCta {
+    background: #12773C;
+    box-shadow: none;
+}
+
+.bookCard .bookCardCta:hover {
+    background: #0E6332;
+    box-shadow: none;
 }
 
 /* ── Link columns ──────────────────────────────────────────────── */

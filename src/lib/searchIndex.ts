@@ -1,5 +1,4 @@
-import { allCities } from "@/lib/cityData3";
-import { AIRPORTS } from "@/lib/airportRoutesData";
+import { SEARCH_CITIES, SEARCH_AIRPORTS } from "@/lib/searchPlaces";
 
 /**
  * Combined searchable index for the homepage search bar's From/To
@@ -23,7 +22,7 @@ export interface SearchEntry {
 }
 
 export const SEARCH_INDEX: SearchEntry[] = [
-  ...allCities.map((c) => ({
+  ...SEARCH_CITIES.map((c) => ({
     id: `city-${c.slug}`,
     label: c.city,
     sublabel: c.region,
@@ -31,7 +30,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     value: c.city,
     searchTerms: [c.city, c.region],
   })),
-  ...AIRPORTS.map((a) => ({
+  ...SEARCH_AIRPORTS.map((a) => ({
     id: `airport-${a.code}`,
     label: `${a.name} (${a.code})`,
     sublabel: "Airport",

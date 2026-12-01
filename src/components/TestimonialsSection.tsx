@@ -40,6 +40,19 @@ export default function TestimonialsSection() {
   const [paused, setPaused] = useState(false);
   const reducedMotionRef = useRef(false);
   const touchStartX = useRef<number | null>(null);
+  // Autoplay only while the carousel is on screen (Dec 2026 performance
+  // pass): it used to tick, re-render and re-lay-out from page load, far
+  // below the fold. All slides stay in the HTML either way.
+  const sectionRef = useRef<HTMLElement>(null);
+  const [onScreen, setOnScreen] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { rootMargin: "100px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const count = testimonials.length;
 
   useEffect(() => {
@@ -58,12 +71,12 @@ export default function TestimonialsSection() {
   // countdown instead of the next auto-tick landing moments later — same
   // rhythm as the homepage hero's image slider.
   useEffect(() => {
-    if (paused || reducedMotionRef.current || count === 0) return undefined;
+    if (!onScreen || paused || reducedMotionRef.current || count === 0) return undefined;
     const id = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % count);
     }, AUTOPLAY_MS);
     return () => clearInterval(id);
-  }, [activeIndex, paused, count]);
+  }, [activeIndex, paused, count, onScreen]);
 
   function onTouchStart(e: React.TouchEvent) {
     touchStartX.current = e.touches[0].clientX;
@@ -96,7 +109,7 @@ export default function TestimonialsSection() {
   if (count === 0) return null;
 
   return (
-    <section className={styles.section}>
+    <section ref={sectionRef} className={styles.section}>
       <div className="container">
         {/* Section header */}
         <div className="section-header centered">

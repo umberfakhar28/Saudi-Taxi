@@ -24,11 +24,10 @@ export default function TrendingDestinations() {
                 </div>
 
                 <div className={styles.grid}>
-                    {FEATURED_DESTINATIONS.map((destination, i) => (
+                    {FEATURED_DESTINATIONS.map((destination) => (
                         <DestinationCard
                             key={destination.slug}
                             destination={destination}
-                            priority={i === 0}
                             sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
                         />
                     ))}
