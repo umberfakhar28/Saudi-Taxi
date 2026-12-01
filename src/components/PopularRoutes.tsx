@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "@/components/IntentLink";
 import { ArrowRight } from "lucide-react";
 import Tabs from "./Tabs";
@@ -69,7 +68,20 @@ export default function PopularRoutes({ locale = "en" }: { locale?: "en" | "ar" 
                   <Link href={c.href} className={styles.card} data-route-card={c.name}>
                     <span className={styles.media}>
                       {c.image ? (
-                        <Image src={c.image} alt={c.alt} fill sizes="(max-width: 640px) 78vw, (max-width: 1024px) 45vw, 280px" className={styles.img} />
+                        // Pre-sized WebP (800 and 400 wide), not next/image: no
+                        // per-request resizing. Below the fold, so lazy.
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={c.image}
+                          srcSet={`${c.image.replace(/\.webp$/, "-400.webp")} 400w, ${c.image} 800w`}
+                          sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 25vw"
+                          width={800}
+                          height={600}
+                          alt={c.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className={styles.img}
+                        />
                       ) : (
                         <span className={styles.placeholder} aria-hidden="true" />
                       )}

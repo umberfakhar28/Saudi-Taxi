@@ -129,12 +129,19 @@
 }
 
 .img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     transition: transform 0.4s ease;
 }
 
-.card:hover .img {
-    transform: scale(1.04);
+/* Zoom only where there is a real hover (mouse), not on a phone tap. */
+@media (hover: hover) {
+    .card:hover .img {
+        transform: scale(1.04);
+    }
 }
 
 /* Until the owner's photos arrive: navy, faint gold dots, a route icon. */
@@ -235,7 +242,7 @@
     }
 
     .item {
-        flex: 0 0 78%;
+        flex: 0 0 80%;
         scroll-snap-align: start;
     }
 }

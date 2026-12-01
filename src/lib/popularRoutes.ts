@@ -35,8 +35,31 @@ export interface PopularRouteTab {
   cards: PopularRouteCard[];
 }
 
-/** Photos, once the owner sends them: slug -> /public path. */
-const IMAGES: Partial<Record<string, string>> = {};
+/** Card photos (Dec 2026): 800×600 WebP in /public/images/home/routes, with a
+ *  400×300 copy at the same name + "-400" for srcset. A route keeps the same
+ *  photo in every tab. Cards without one show the styled placeholder. */
+const R = "/images/home/routes/";
+const IMAGES: Partial<Record<string, string>> = {
+  "riyadh-to-qatar-taxi-service": R + "riyadh-to-qatar-route.webp",
+  "bahrain-to-dammam-taxi-service": R + "bahrain-to-dammam-route.webp",
+  "qatar-to-riyadh-taxi-service": R + "qatar-to-riyadh-route.webp",
+  "riyadh-to-bahrain-taxi-service": R + "riyadh-to-bahrain-route.webp",
+  "qatar-to-dammam-taxi-service": R + "qatar-to-dammam-route.webp",
+  "dammam-airport-to-qatar-taxi-service": R + "dammam-airport-to-qatar-route.webp",
+  "riyadh-to-dubai-taxi-service": R + "riyadh-to-dubai-route.webp",
+};
+
+/** Arabic alt text for the cards that have a photo (owner-supplied). */
+const ALT_AR: Partial<Record<string, string>> = {
+  "riyadh-to-qatar-taxi-service": "Private car on the desert highway from Riyadh to Qatar",
+  "bahrain-to-dammam-taxi-service": "King Fahd Causeway between Bahrain and Dammam",
+  "qatar-to-riyadh-taxi-service": "Car arriving in Riyadh at dusk from Qatar",
+  "riyadh-to-bahrain-taxi-service": "Bab Al Bahrain in Manama, end of the Riyadh to Bahrain trip",
+  "qatar-to-dammam-taxi-service": "Dammam corniche with palm trees and the Gulf sea",
+  "dammam-airport-to-qatar-taxi-service": "Chauffeur loading luggage at Dammam Airport for a trip to Qatar",
+  "dammam-to-abu-dhabi-taxi-service": "Desert road from Dammam to Abu Dhabi",
+  "riyadh-to-dubai-taxi-service": "Dubai skyline at dusk, end of the Riyadh to Dubai drive",
+};
 
 /** Suggested alt text for each card's photo. */
 const ALT: Record<string, string> = {
@@ -262,7 +285,7 @@ function cardAr(slug: string): PopularRouteCard {
     meta: ar ? `${shortTimeAr(ar.travelTime)} · ${shortDistanceAr(ar.distance)}` : metaArFromEnglish(slug),
     price: fare ? `يبدأ من ${fare.ar}` : null,
     image: IMAGES[slug],
-    alt: `تاكسي ${name}`,
+    alt: ALT_AR[slug] ?? `تاكسي ${name}`,
   };
 }
 
