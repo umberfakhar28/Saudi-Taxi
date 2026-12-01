@@ -20,10 +20,10 @@ export const AIRPORT_ROUTES: AirportRoute[] = [
   { id: "jed-taif", airportCode: "JED", from: "Jeddah Airport (JED)", to: "Taif", time: "~2.5-3 hrs", distance: "~180 km", vehicles: ["sedan", "suv", "van"], href: "/taif-airport-taxi-service" },
 
   // Madinah — Prince Mohammad Bin Abdulaziz (MED)
-  { id: "med-madinah", airportCode: "MED", from: "Madinah Airport (MED)", to: "Madinah Hotels", time: "~20 min", distance: "~15 km", vehicles: ["sedan", "suv", "van", "luxury"] },
-  // No dedicated Madinah Airport -> Makkah route page exists yet — links to
-  // the Makkah city hub instead.
-  { id: "med-makkah", airportCode: "MED", from: "Madinah Airport (MED)", to: "Makkah Hotels", time: "~4.5 hrs", distance: "~450 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/makkah" },
+  // Haram: 17.8 km by road (OSRM, 1 Dec 2026); it used to say ~15 km.
+  { id: "med-madinah", airportCode: "MED", from: "Madinah Airport (MED)", to: "Madinah Hotels", time: "20–30 min", distance: "~18 km", vehicles: ["sedan", "suv", "van", "luxury"] },
+  { id: "med-makkah", airportCode: "MED", from: "Madinah Airport (MED)", to: "Makkah Hotels", time: "4–5 hrs", distance: "~450 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/madinah-to-makkah-taxi-service" },
+  { id: "med-jed", airportCode: "MED", from: "Madinah Airport (MED)", to: "Jeddah Airport (KAIA)", time: "~4.5 hrs", distance: "~420 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/madinah-to-jeddah-airport-taxi-service" },
 
   // Dammam — King Fahd International (DMM)
   { id: "dmm-bahrain", airportCode: "DMM", from: "Dammam Airport (DMM)", to: "Bahrain (King Fahd Causeway)", time: "~1.5–2.5 hrs", distance: "~100 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/dammam-airport-to-bahrain-taxi-service" },
@@ -35,6 +35,11 @@ export const AIRPORT_ROUTES: AirportRoute[] = [
   { id: "ruh-city", airportCode: "RUH", from: "Riyadh Airport (RUH)", to: "Riyadh City Hotels", time: "~35–50 min", distance: "~35 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/riyadh" },
   { id: "ruh-makkah", airportCode: "RUH", from: "Riyadh Airport (RUH)", to: "Makkah Hotels", time: "~9–10 hrs", distance: "~870 km", vehicles: ["suv", "van", "luxury"], href: "/riyadh-to-makkah-taxi-service" },
   { id: "ruh-dammam", airportCode: "RUH", from: "Riyadh Airport (RUH)", to: "Dammam", time: "~3.5-4.5 hrs", distance: "~400 km", vehicles: ["sedan", "suv", "van"], href: "/riyadh-to-dammam-airport-taxi-service" },
+  // Cross-border: the Riyadh route pages' own figures (from the city).
+  { id: "ruh-bahrain", airportCode: "RUH", from: "Riyadh Airport (RUH)", to: "Bahrain", time: "4.5–5.5 hrs", distance: "~470 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/riyadh-to-bahrain-taxi-service" },
+  { id: "ruh-qatar", airportCode: "RUH", from: "Riyadh Airport (RUH)", to: "Qatar (Doha)", time: "6.5–7.5 hrs", distance: "~580 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/riyadh-to-qatar-taxi-service" },
+  { id: "ruh-kuwait", airportCode: "RUH", from: "Riyadh Airport (RUH)", to: "Kuwait", time: "~7 h 40 min + border", distance: "~648 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/riyadh-to-kuwait-taxi-service" },
+  { id: "ruh-dubai", airportCode: "RUH", from: "Riyadh Airport (RUH)", to: "Dubai", time: "11–12.5 hrs", distance: "~1,000 km", vehicles: ["suv", "van", "luxury"], href: "/riyadh-to-dubai-taxi-service" },
 
   // Abha — Abha International Airport (AHB)
   { id: "ahb-city", airportCode: "AHB", from: "Abha Airport (AHB)", to: "Abha City Centre", time: "~25-35 min", distance: "~20 km", vehicles: ["sedan", "suv", "van", "luxury"], href: "/services/abha" },
@@ -138,6 +143,22 @@ export interface AirportPageInfo {
    * that destination (currently DMM → Bahrain/Qatar via the causeway and
    * Salwa border). */
   relatedDestinationSlugs?: string[];
+
+  // --- GSC Part 2 (Dec 2026): unique, airport-specific content. The nine
+  // airport pages shared 41–57% of their text (5-word shingles), mostly
+  // template copy. Each field below replaces a generic block when set. ---
+  /** Measured road distances to local landmarks (OSRM, 1 Dec 2026; times are
+   * the free-flow figure rounded up to a range). Shown above the intercity
+   * rows of AIRPORT_ROUTES in one table. `replaces` hides that route row. */
+  localDistances?: { place: string; km: string; time: string; href?: string; replaces?: string }[];
+  /** Paragraphs about arriving at this airport; replaces the generic text. */
+  arrivalGuide?: string[];
+  /** This airport's own arrival walkthrough; replaces the generic 4 steps. */
+  arrivalSteps?: { label: string; text: string }[];
+  /** Drop-off rules at the main destinations from this airport. */
+  dropOffs?: { name: string; note: string }[];
+  /** Replaces the generic traffic footnote under the distance table. */
+  trafficNote?: string;
 }
 
 export const AIRPORTS: AirportPageInfo[] = [
@@ -152,6 +173,34 @@ export const AIRPORTS: AirportPageInfo[] = [
     heroImage: "/images/airport-terminal.jpg",
     intro: "Saudi Arabia's main gateway for Umrah pilgrims and international arrivals, with meet-and-greet pickup from all three terminals.",
     pageHref: "/jeddah-airport-taxi-service",
+    localDistances: [
+      { place: "Haramain railway station (airport)", km: "3 km", time: "~10 min" },
+      { place: "Mall of Arabia", km: "11 km", time: "15–25 min" },
+      { place: "Red Sea Mall and North Corniche", km: "20 km", time: "25–35 min" },
+      { place: "Obhur", km: "25 km", time: "30–40 min" },
+      { place: "Al-Balad (historic Jeddah)", km: "25 km", time: "30–45 min" },
+      { place: "Central Corniche (King Fahd's Fountain)", km: "27 km", time: "35–50 min" },
+      { place: "King Abdullah Economic City (KAEC)", km: "100 km", time: "75–90 min" },
+    ],
+    arrivalGuide: [
+      "King Abdulaziz International is three separate arrival points: Terminal 1, the new Terminal 4, and the halls of the Hajj and Umrah Terminal. They are a drive apart, not a walk, so the terminal printed on your ticket matters more here than at any other Saudi airport. Send it with your flight number.",
+      "Most passengers do not stop in Jeddah at all and continue straight to Makkah, about 80 km away. If you are flying in for Umrah, your flight crosses the Miqat before landing, so pilgrims normally enter Ihram before or during the flight; the driver can still stop for prayer on the way.",
+      "Jeddah itself runs along the coast. From Terminal 1, the hotels in the north (Obhur, the North Corniche) are 20–30 minutes away, while Al-Balad and the central Corniche are 30–45 minutes south through city traffic.",
+      "The Haramain High Speed Railway has its own airport station, about 3 km by road from Terminal 1. The train suits light travellers; with heavy bags, children or a group, a car goes door to door with no transfer at either end.",
+    ],
+    arrivalSteps: [
+      { label: "Check your terminal", text: "Your ticket shows Terminal 1, Terminal 4 or a Hajj and Umrah hall code such as B3. Send it with your flight number." },
+      { label: "Passport control", text: "At peak Umrah times passport control and baggage claim can take a while. We follow the flight, and the 60 free minutes start when you land." },
+      { label: "Meet at your terminal", text: "Your driver waits at your terminal's arrivals exit with a name board. In the Hajj and Umrah halls, keep your phone on for a WhatsApp message." },
+      { label: "Makkah or the city", text: "Straight on to your Makkah hotel, or into Jeddah: the north is closest, Al-Balad and the old Corniche are further south." },
+    ],
+    dropOffs: [
+      { name: "Makkah hotels near the Haram", note: "Traffic around the Haram is controlled. On busy days the driver stops at the nearest permitted point and helps with the bags." },
+      { name: "Al-Balad", note: "The historic lanes are narrow and partly pedestrian. Drop-off is at the edge of the district, as close to your hotel as cars may go." },
+      { name: "Corniche and Obhur hotels", note: "Waterfront hotels have their own entrances. Drop-off is at the door." },
+      { name: "Haramain station at the airport", note: "A short hop from the terminals for travellers taking the train on to Makkah or Madinah." },
+    ],
+    trafficNote: "Times are for normal traffic. Jeddah's evening rush and the road to Makkah are slowest in Ramadan and the weeks around Hajj.",
     relatedLinks: [
       { href: "/umrah-transport-package", label: "Umrah Transport Package" },
       { href: "/jeddah-city-tour-services-in-saudi-arabia", label: "Jeddah City Tour" },
@@ -223,10 +272,38 @@ export const AIRPORTS: AirportPageInfo[] = [
     fullName: "Prince Mohammad Bin Abdulaziz International Airport",
     city: "Madinah",
     isMajorHub: true,
-    distanceFromCity: "15 km north of Madinah city centre",
+    distanceFromCity: "about 18 km by road from the Prophet's Mosque",
     heroImage: "/images/airport-terminal.jpg",
     intro: "The closest airport to the Prophet's Mosque, minutes from Madinah's hotel district — ideal for Umrah and Ziyarat arrivals.",
     pageHref: "/madina-airport-taxi-service",
+    localDistances: [
+      { place: "Prophet's Mosque (central hotel belt)", km: "18 km", time: "20–30 min", replaces: "med-madinah" },
+      { place: "Mount Uhud and Sayyid al-Shuhada Mosque", km: "14 km", time: "15–25 min" },
+      { place: "Haramain railway station (Madinah)", km: "15 km", time: "25–30 min" },
+      { place: "Masjid al-Qiblatayn", km: "18 km", time: "20–30 min" },
+      { place: "Seven Mosques (Masjid al-Fath)", km: "18 km", time: "20–30 min" },
+      { place: "Quba Mosque", km: "25 km", time: "25–35 min" },
+      { place: "Miqat at Dhul Hulaifa (Abyar Ali)", km: "29 km", time: "30–40 min" },
+    ],
+    arrivalGuide: [
+      "Prince Mohammad Bin Abdulaziz International is the airport for the Prophet's Mosque: about 18 km by road, usually 20–30 minutes to the central hotels. Most passengers here are on Umrah or Ziyarat, often in family groups with several large bags, so send the number of bags with the number of passengers and we match the vehicle to both.",
+      "The streets closest to the mosque are a restricted zone. Your driver goes to your hotel entrance where traffic allows it; where it does not, the driver stops at the nearest permitted point and agrees the spot with you on WhatsApp before you arrive.",
+      "Many travellers start their trip here and finish in Makkah. On that drive, pilgrims enter Ihram at the Miqat of Dhul Hulaifa (Abyar Ali) on the south-west edge of the city, about 29 km from the airport; tell us and the driver waits there while you change and pray.",
+      "The Haramain High Speed Railway station is about 15 km from the airport by road. If you are combining the train with a car, we cover the airport, the station and your hotel in any order.",
+    ],
+    arrivalSteps: [
+      { label: "Send your flight number", text: "Your flight number tells the driver when you land, and the pickup moves with any delay." },
+      { label: "Passport control and bags", text: "Clear passport control and collect your bags. We follow the flight, and the 60 minutes of free waiting start when you land." },
+      { label: "Name board at the exit", text: "Your driver waits at the arrivals exit with a name board and helps load the bags." },
+      { label: "Hotel or Ziyarat first", text: "Go straight to your hotel, or stop at Uhud on the way: it sits near the airport road and adds little time." },
+    ],
+    dropOffs: [
+      { name: "Hotels around the Prophet's Mosque", note: "Inside the restricted streets the driver stops at the nearest permitted point, agreed with you on WhatsApp, and helps you with the bags." },
+      { name: "Quba Mosque", note: "South of the Haram, about 25 km from the airport. Easiest as a separate Ziyarat once you have checked in." },
+      { name: "Haramain railway station", note: "Drop-off at the station entrance for trains to Makkah and Jeddah. Arrive in good time before your train." },
+      { name: "Miqat at Dhul Hulaifa", note: "On the way to Makkah: the driver parks and waits while you change into Ihram and pray, then continues south." },
+    ],
+    trafficNote: "Times are for normal traffic. Around the Haram, allow extra time at prayer times, on Fridays, in Ramadan and in the busiest Umrah weeks.",
     relatedLinks: [
       { href: "/umrah-transport-package", label: "Umrah Transport Package" },
       { href: "/madina-airport-taxi-service", label: "Madinah Airport Taxi Service" },
@@ -251,7 +328,7 @@ export const AIRPORTS: AirportPageInfo[] = [
       ],
     },
     practicalInfo: [
-      { title: "Shortest holy-site transfer", note: "At 15km from the Haram, this is one of the shortest airport-to-holy-site transfers of any Saudi city — typically 20–30 minutes." },
+      { title: "Shortest holy-site transfer", note: "At about 18 km by road from the Haram, this is one of the shortest airport-to-holy-site transfers of any Saudi city — typically 20–30 minutes." },
       { title: "Restricted-zone pickup", note: "Vehicles can't enter the area immediately around the Prophet's Mosque — your driver waits at the nearest designated point." },
     ],
     reviews: [],
@@ -310,6 +387,34 @@ export const AIRPORTS: AirportPageInfo[] = [
     heroImage: "/images/airport-terminal.jpg",
     intro: "The capital's main airport, serving government, business, and leisure travelers across Riyadh and long-distance transfers to the Holy Cities.",
     pageHref: "/riyadh-airport-taxi-service",
+    localDistances: [
+      { place: "Riyadh Front", km: "22 km", time: "25–35 min" },
+      { place: "Riyadh North railway station", km: "26 km", time: "30–40 min" },
+      { place: "King Abdullah Financial District (KAFD)", km: "30 km", time: "30–45 min" },
+      { place: "Riyadh Park and Boulevard City", km: "32 km", time: "30–45 min" },
+      { place: "Olaya (Kingdom Centre)", km: "37 km", time: "35–50 min", replaces: "ruh-city" },
+      { place: "Diriyah (At-Turaif)", km: "38 km", time: "35–50 min" },
+      { place: "Diplomatic Quarter", km: "45 km", time: "40–55 min" },
+    ],
+    arrivalGuide: [
+      "King Khalid International sits about 35 km north of central Riyadh. The city's business addresses line up along King Fahd Road and Olaya, so the drive to KAFD or Olaya is one straight run south: 30–45 minutes outside the rush hours, longer between 7 and 9 am and 4 and 7 pm on weekdays.",
+      "The airport has five passenger terminals, and airlines have changed terminals more than once. Your flight number tells us which one you land at, so the driver is outside the right building.",
+      "Most of our Riyadh Airport bookings are business arrivals: a meeting in KAFD, an appointment in the Diplomatic Quarter, or a hotel in Olaya. The Riyadh Metro also serves the airport; a car is the simpler choice with luggage, for Diriyah or the Diplomatic Quarter, or late at night.",
+      "Riyadh is also where our long cross-border drives start. You can land at RUH and continue by car the same day to Bahrain, Qatar, Kuwait or the UAE.",
+    ],
+    arrivalSteps: [
+      { label: "Send your flight number", text: "With five terminals, the flight number is how the driver knows which building to wait at." },
+      { label: "Passport control and bags", text: "We follow the flight. The 60 free minutes start when you land, not at the scheduled time." },
+      { label: "Meet outside the terminal", text: "Your driver meets you outside the terminal or in the airport parking area, with a name board. For company bookings it can show your company's name." },
+      { label: "Straight to the meeting", text: "Hotel, office or a multi-stop day: tell us the stops in advance and the driver plans the order." },
+    ],
+    dropOffs: [
+      { name: "KAFD", note: "The district has its own internal roads. Drop-off is at your building's entrance where cars are allowed, or the nearest permitted point." },
+      { name: "Diplomatic Quarter", note: "Entry passes a security checkpoint. Carry your passport or ID, and give us the embassy or address when you book." },
+      { name: "Diriyah", note: "Drop-off at the visitor entrance for At-Turaif and Bujairi, or at your hotel in Diriyah." },
+      { name: "Boulevard City and event venues", note: "On Riyadh Season event nights, roads near the venues close or slow down. The driver uses the drop-off area closest to your gate." },
+    ],
+    trafficNote: "Times are for normal traffic. Weekday rush hours and Riyadh Season event nights (roughly October to March) add time.",
     relatedLinks: [
       // Previously contained a self-link to /riyadh-airport-taxi-service —
       // removed; replaced with links that actually take the reader somewhere.

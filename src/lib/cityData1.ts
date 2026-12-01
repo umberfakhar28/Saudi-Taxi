@@ -299,7 +299,7 @@ export const madinah: CityData = {
     { q: "How do I book a Rawdah visit, and can you help with transport for it?", a: "Rawdah access is booked through the Nusuk app — you reserve your own time slot there. We handle the transport side: getting you to the Prophet's Mosque in good time for your slot, with early-morning pickups (after Fajr) recommended since those times are least crowded." },
     { q: "How many days should I plan to stay in Madinah?", a: "Most Umrah pilgrims stay 2–4 days — enough time for daily prayers at the Prophet's Mosque, a Rawdah visit, a Ziyarat tour, and some rest before continuing on." },
     { q: "Can you help coordinate pickup around my Rawdah slot?", a: "Yes — tell us your Nusuk app time slot and we plan pickup around it, with early-morning (post-Fajr) slots recommended since they're the least crowded." },
-    { q: "Is Madinah's airport close to the Haram?", a: "Yes — Prince Mohammad Bin Abdulaziz Airport is about 15km away, one of the shortest airport-to-holy-site transfers of any Saudi city, typically 20–30 minutes." },
+    { q: "Is Madinah's airport close to the Haram?", a: "Yes — Prince Mohammad Bin Abdulaziz Airport is about 18 km away by road, one of the shortest airport-to-holy-site transfers of any Saudi city, typically 20–30 minutes." },
   ],
   reviews: [],
   heroImage: "/hero-slider/saudi-airport-transfer-service.webp",
@@ -322,7 +322,7 @@ export const madinah: CityData = {
     { name: "Anbar district", note: "Mid-range hotels a short walk further out from the mosque." },
     { name: "Airport-corridor hotels", note: "Useful for pilgrims with very late arrivals or early departures." },
   ],
-  airportNote: "Prince Mohammad Bin Abdulaziz Airport sits about 15km from the Haram — one of the shortest airport-to-holy-site transfers of any Saudi city, typically 20–30 minutes.",
+  airportNote: "Prince Mohammad Bin Abdulaziz Airport sits about 18 km by road from the Haram — one of the shortest airport-to-holy-site transfers of any Saudi city, typically 20–30 minutes.",
   religiousTravel: {
     intro: "Madinah revolves around the Prophet's Mosque, and nearly every transfer we run here connects a hotel, the Haram's restricted zone, or a Ziyarat site. Drivers are trained on where to wait without congesting the restricted area, and can help time your Rawdah visit around your Nusuk app slot.",
     links: [

@@ -100,7 +100,12 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
   // 8 rather than 7 so an airport with several tagged questions of its own
   // (Jeddah, Riyadh) still shows a useful spread of the generic ones too,
   // instead of airport-specific entries pushing them all out.
-  const faqs = [...specificFaqs, ...genericFaqs].slice(0, 8);
+  // Generic questions only fill up to seven, with at least two, so an
+  // airport with its own questions is not padded with the same answers
+  // every other airport page shows (GSC Part 2, duplicate-content pass).
+  const faqs = [...specificFaqs, ...genericFaqs.slice(0, Math.max(2, 7 - specificFaqs.length))];
+  const hiddenRoutes = new Set((data.localDistances ?? []).map((l) => l.replaces).filter(Boolean));
+  const intercity = routes.filter((r) => !hiddenRoutes.has(r.id));
 
   const whatsappHref = waLink(`Hi, I'd like to book a ${data.name} (${data.code}) transfer.`);
 
@@ -213,62 +218,15 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
         </div>
       </section>
 
-      {/* §2 — Other airports we cover */}
-      <section className="section-lg">
-        <div className="container">
-          <div className="section-header centered">
-            <span className="section-eyebrow">Airport Transfers</span>
-            <h2 className="section-title">Other Airports We Cover</h2>
-          </div>
-          <div className="grid-3">
-            {otherAirports.map((a) => {
-              const aRoutes = AIRPORT_ROUTES.filter((r) => r.airportCode === a.code).slice(0, 3);
-              return (
-                <div key={a.code} className="card" style={{ display: "flex", flexDirection: "column" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                    <div className="card-icon"><PlaneIcon size={24} /></div>
-                    {a.isMajorHub && <span className="badge badge-gold">Major Hub</span>}
-                  </div>
-                  <h3>
-                    <Link href={a.pageHref} style={{ color: "var(--text-main)" }}>{a.fullName} ({a.code})</Link>
-                  </h3>
-                  <p style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)" }}>{a.city}</p>
-                  <p style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)", flexGrow: 1 }}>
-                    {a.intro} See our <Link href={a.pageHref} style={{ color: "var(--accent)", fontWeight: 600 }}>{a.name.toLowerCase()} terminal guide</Link> for pickup details.
-                  </p>
-                  {aRoutes.length > 0 && (
-                    <ul style={{ listStyle: "none", padding: 0, margin: "0.5rem 0", display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-                      {aRoutes.map((r) => (
-                        <li key={r.id} style={{ fontSize: "var(--text-xs)", color: "var(--text-muted)" }}>
-                          {r.href ? (
-                            <Link href={r.href} style={{ color: "var(--text-muted)" }}>{a.name} → {r.to} ({r.distance})</Link>
-                          ) : (
-                            <>{a.name} → {r.to} ({r.distance})</>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <a
-                    href={waLink(`Hi, I'd like to book a ${a.name} (${a.code}) transfer.`)}
-                    data-wa-cta="airport-card"
-                    target="_blank" rel="noopener noreferrer"
-                    className="btn btn-whatsapp btn-sm"
-                    style={{ marginTop: "auto", width: "100%" }}
-                  >
-                    <WhatsAppIcon size={14} /> WhatsApp Booking
-                  </a>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* §3 — Arrivals */}
       <section className="section-lg" style={{ background: "var(--bg-subtle)" }}>
         <div className="container" style={{ maxWidth: 760, margin: "0 auto" }}>
           <h2 className="section-title">Arrivals at {data.fullName}</h2>
+          {data.arrivalGuide ? (
+            data.arrivalGuide.map((para, i) => (
+              <p key={i} style={{ lineHeight: 1.8, color: "var(--text-body)" }}>{para}</p>
+            ))
+          ) : (<>
           <p style={{ lineHeight: 1.8, color: "var(--text-body)" }}>
             {data.fullName} sits {data.distanceFromCity}
             {data.annualPassengers ? `, handling ${data.annualPassengers}` : ""}
@@ -281,12 +239,17 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
               <>, or our <Link href={data.guidePageHref} style={{ color: "var(--accent)", fontWeight: 600 }}>{data.fullName} guide</Link> for terminal maps and facilities</>
             )}.
           </p>
+          </>)}
+          {data.arrivalGuide && data.guidePageHref && (
+            <p style={{ lineHeight: 1.8, color: "var(--text-body)" }}>
+              Terminal maps and facilities: <Link href={data.guidePageHref} style={{ color: "var(--accent)", fontWeight: 600 }}>{data.fullName} guide</Link>.
+            </p>
+          )}
           <ul style={{ listStyle: "none", padding: 0, margin: "1.5rem 0 0", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
             {[
               `Meet & Greet at ${data.terminals && data.terminals.length > 1 ? `all ${data.terminals.length} terminals` : "arrivals"}`,
               `${AIRPORT_WAIT_TIMES.airportFreeWaitMinutes} minutes of complimentary wait time built in`,
               "Real-time flight tracking for delays",
-              "Fleet of Sedans, SUVs and Vans with luggage room to match",
             ].map((item) => (
               <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "0.6rem" }}>
                 <CheckCircleIcon size={18} style={{ color: "var(--success)", flexShrink: 0, marginTop: 2 }} /> {item}
@@ -304,30 +267,43 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
       </section>
 
       {/* §4 — Estimated Travel Times */}
-      {routes.length > 0 && (
+      {(intercity.length > 0 || data.localDistances) && (
         <section className="section-lg">
-          <div className="container" style={{ maxWidth: 700, margin: "0 auto", textAlign: "center" }}>
-            <h2 className="section-title" style={{ textAlign: "center" }}>Estimated Travel Times from {data.name}</h2>
+          <div className="container" style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
+            <h2 className="section-title" style={{ textAlign: "center" }}>
+              {data.localDistances ? `Distances and Drive Times from ${data.name}` : `Estimated Travel Times from ${data.name}`}
+            </h2>
             <table className="price-table" style={{ marginTop: "var(--space-8)" }}>
               <thead>
                 <tr>
                   <th style={{ textAlign: "left" }}>Destination</th>
+                  {data.localDistances && <th className="center">By road</th>}
                   <th className="center">Duration</th>
                 </tr>
               </thead>
               <tbody>
-                {routes.map((r) => (
+                {(data.localDistances ?? []).map((l) => (
+                  <tr key={l.place}>
+                    <td style={{ textAlign: "left" }}>
+                      {l.href ? <Link href={l.href} style={{ color: "var(--accent)", fontWeight: 600 }}>{l.place}</Link> : l.place}
+                    </td>
+                    <td className="center">{l.km}</td>
+                    <td className="center" style={{ fontWeight: 700 }}>{l.time}</td>
+                  </tr>
+                ))}
+                {intercity.map((r) => (
                   <tr key={r.id}>
                     <td style={{ textAlign: "left" }}>
                       {r.href ? <Link href={r.href} style={{ color: "var(--accent)", fontWeight: 600 }}>{r.to}</Link> : r.to}
                     </td>
+                    {data.localDistances && <td className="center">{r.distance}</td>}
                     <td className="center" style={{ fontWeight: 700 }}>{r.time}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <p style={{ marginTop: "var(--space-4)", fontSize: "var(--text-sm)", color: "var(--text-muted)" }}>
-              Times assume normal traffic. Allow extra during Ramadan evenings and the weeks around Hajj, when routes to Makkah and Madinah see the heaviest congestion.
+              {data.trafficNote ?? "Times assume normal traffic. Allow extra during Ramadan evenings and the weeks around Hajj, when routes to Makkah and Madinah see the heaviest congestion."}
             </p>
             <a data-wa-cta="travel-times" href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp" style={{ marginTop: "var(--space-6)" }}>
               <WhatsAppIcon size={16} /> Get an Exact Pickup Time
@@ -341,15 +317,15 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
         <div className="container">
           <div className="section-header centered">
             <span className="section-eyebrow">Meet & Greet</span>
-            <h2 className="section-title">Meet & Greet, Step by Step</h2>
+            <h2 className="section-title">{data.arrivalSteps ? `Arriving at ${data.name}, Step by Step` : "Meet & Greet, Step by Step"}</h2>
           </div>
           <div className="grid-4">
-            {[
-              { n: "1", label: "Arrival", text: "Clear immigration and customs, then collect your luggage from baggage claim." },
-              { n: "2", label: "Find your driver", text: "Exit to the arrival hall and look for the name board with your name." },
-              { n: "3", label: "Verify your booking", text: "Your driver confirms your destination and booking reference." },
-              { n: "4", label: "Transfer begins", text: "Your driver assists with luggage and walks you to the vehicle." },
-            ].map((step) => (
+            {(data.arrivalSteps ?? [
+              { label: "Arrival", text: "Clear immigration and customs, then collect your luggage from baggage claim." },
+              { label: "Find your driver", text: "Exit to the arrival hall and look for the name board with your name." },
+              { label: "Verify your booking", text: "Your driver confirms your destination and booking reference." },
+              { label: "Transfer begins", text: "Your driver assists with luggage and walks you to the vehicle." },
+            ]).map((step, i) => ({ ...step, n: String(i + 1) })).map((step) => (
               <div key={step.n} style={{ textAlign: "center" }}>
                 <div style={{
                   width: 56, height: 56, borderRadius: "50%", background: "var(--white)", color: "var(--navy)",
@@ -376,10 +352,7 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
           <TimerIcon size={32} style={{ color: "var(--navy)", marginBottom: "var(--space-4)" }} />
           <h2 className="section-title" style={{ textAlign: "center" }}>Flight-Delay Policy</h2>
           <p style={{ color: "var(--text-body)", lineHeight: 1.8 }}>
-            We track your flight number from departure, not just scheduled landing time, so a delayed flight doesn&apos;t leave your driver waiting at the wrong time — or you waiting for a driver who thinks you&apos;ve already landed.
-          </p>
-          <p style={{ color: "var(--text-body)", lineHeight: 1.8 }}>
-            {AIRPORT_WAIT_TIMES.airportFreeWaitMinutes} minutes of waiting time after your actual landing is included at no extra charge. If your flight is delayed well beyond that, message us and we&apos;ll adjust the pickup — no penalty for circumstances outside your control.
+            We follow your flight number, so the pickup moves with a delay. {AIRPORT_WAIT_TIMES.airportFreeWaitMinutes} minutes of waiting after the actual landing are free.
           </p>
           <a data-wa-cta="flight-delay" href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp" style={{ marginTop: "var(--space-6)" }}>
             <WhatsAppIcon size={16} /> Message Us About a Delayed Flight
@@ -434,6 +407,26 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
           )}
         </div>
       </section>
+
+      {data.dropOffs && data.dropOffs.length > 0 && (
+        <section className="section-lg">
+          <div className="container">
+            <div className="section-header centered">
+              <span className="section-eyebrow">Drop-off</span>
+              <h2 className="section-title">Where We Drop You Off from {data.name}</h2>
+            </div>
+            <div className="grid-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+              {data.dropOffs.map((d) => (
+                <div key={d.name} className="card">
+                  <div className="card-icon"><MapPinIcon size={22} /></div>
+                  <h3 style={{ fontSize: "var(--text-base)" }}>{d.name}</h3>
+                  <p style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)", lineHeight: 1.7 }}>{d.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Hotel Transfer Zones — district-level, not named-property
           partnership claims that can't be verified. */}
@@ -584,7 +577,6 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
                   <p style={{ color: "var(--navy)", fontWeight: 700, fontSize: "var(--text-sm)", marginBottom: "var(--space-2)" }}>
                     Up to {tier.maxPassengers} passengers · {tier.maxLuggage} bags
                   </p>
-                  <p style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)" }}>{tier.description}</p>
                 </div>
               </div>
             ))}
@@ -668,15 +660,15 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
             </div>
             <div>
               <div className="card-icon" style={{ marginBottom: "var(--space-4)" }}><PackageIcon size={22} /></div>
-              <h3>Recommended Fleet</h3>
+              <h3>Other Airports We Cover</h3>
               <ul style={{ listStyle: "none", padding: 0, margin: "0.75rem 0 1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-                {FLEET_TIERS.filter((v) => v.id !== "luxury").map((v) => (
-                  <li key={v.id}>
-                    <Link href="/fleet" style={{ color: "var(--text-body)" }}>{v.models} <span style={{ color: "var(--text-muted)" }}>({v.name})</span></Link>
+                {otherAirports.map((a) => (
+                  <li key={a.code}>
+                    <Link href={a.pageHref} style={{ color: "var(--text-body)" }}>{a.name} ({a.code})</Link>
                   </li>
                 ))}
               </ul>
-              <Link href="/fleet" style={{ color: "var(--accent)", fontWeight: 700, fontSize: "var(--text-base)" }}>Explore the fleet →</Link>
+              <Link href="/airport-transfers" style={{ color: "var(--accent)", fontWeight: 700, fontSize: "var(--text-base)" }}>All airport transfers →</Link>
             </div>
             <div>
               <div className="card-icon" style={{ marginBottom: "var(--space-4)" }}><ClockIcon size={22} /></div>

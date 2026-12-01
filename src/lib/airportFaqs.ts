@@ -32,7 +32,7 @@ export const AIRPORT_FAQS: { q: string; a: string; airports?: Array<"JED" | "MED
   },
   {
     q: "How do I get from Madinah Airport to the Prophet's Mosque?",
-    a: "Prince Mohammad Bin Abdulaziz International sits about 15 km from the Haram area — one of the shortest airport-to-holy-site transfers in the Kingdom, typically 20–30 minutes. A pre-booked transfer means a driver waiting at arrivals; note that vehicles can't enter the restricted zone immediately around the Prophet's Mosque, so your driver stops at the nearest designated point and coordinates the exact spot with you.",
+    a: "Prince Mohammad Bin Abdulaziz International is about 18 km by road from the Haram area — one of the shortest airport-to-holy-site transfers in the Kingdom, typically 20–30 minutes. A pre-booked transfer means a driver waiting at arrivals; note that vehicles can't enter the restricted zone immediately around the Prophet's Mosque, so your driver stops at the nearest designated point and coordinates the exact spot with you.",
     airports: ["MED"],
   },
   {
@@ -54,6 +54,53 @@ export const AIRPORT_FAQS: { q: string; a: string; airports?: Array<"JED" | "MED
     q: "How early should I leave my Madinah hotel for my flight?",
     a: "The drive is usually 20–30 minutes, but allow extra time for the restricted streets around the Haram, and add the check-in time your airline advises. Leave more margin during Ramadan and the busiest Umrah weeks.",
     airports: ["MED"],
+  },
+  // ── GSC Part 2 (Dec 2026): more airport-specific questions, so these pages
+  // show fewer of the generic answers every airport page repeats. ──
+  {
+    q: "Can we stop at Mount Uhud or Quba Mosque on the way from Madinah Airport?",
+    a: "Uhud, yes: Sayyid al-Shuhada Mosque is about 14 km from the airport and close to the road into the city, so a stop adds little time. Quba is south of the Haram, about 25 km from the airport, so most guests visit it on a separate Ziyarat after checking in.",
+    airports: ["MED"],
+  },
+  {
+    q: "I land in Madinah and go on to Makkah for Umrah. Can the driver stop at the Miqat?",
+    a: "Yes. The Miqat for travellers from Madinah is Dhul Hulaifa (Abyar Ali), on the south-west edge of the city, about 29 km from the airport. The driver waits while you change into Ihram and pray, then continues to Makkah: about 450 km, 4–5 hours in total.",
+    airports: ["MED"],
+  },
+  {
+    q: "Can you take me between Madinah Airport and the Haramain train station?",
+    a: "Yes. The station is about 15 km from the airport by road, roughly 25–30 minutes. We also run station-to-hotel transfers for travellers arriving by train from Makkah or Jeddah.",
+    airports: ["MED"],
+  },
+  {
+    q: "How far is Jeddah Airport from Al-Balad, the Corniche and Obhur?",
+    a: "From Terminal 1 by road: Obhur and the North Corniche are 20–25 km (25–40 minutes), Al-Balad about 25 km (30–45 minutes), and the central Corniche at King Fahd's Fountain about 27 km (35–50 minutes). Evening traffic adds time.",
+    airports: ["JED"],
+  },
+  {
+    q: "Do I need to be in Ihram before I land at Jeddah for Umrah?",
+    a: "Flights to Jeddah cross the Miqat before landing, so pilgrims arriving for Umrah normally enter Ihram before or during the flight; many airlines announce it on board. Your driver then takes you straight to your Makkah hotel, about 80 km away.",
+    airports: ["JED"],
+  },
+  {
+    q: "Train or car from Jeddah Airport to Makkah?",
+    a: "The Haramain train has a station at the airport and suits light travellers. A car is simpler with heavy bags, children or a group: no transfer to the station, no transfer from Makkah station to the hotel, and the driver goes door to door at any hour.",
+    airports: ["JED"],
+  },
+  {
+    q: "How long is the drive from Riyadh Airport to KAFD or Olaya?",
+    a: "KAFD is about 30 km by road and Olaya (Kingdom Centre) about 37 km. Outside the rush hours both take 30–50 minutes; between 7 and 9 am and 4 and 7 pm on weekdays, allow more.",
+    airports: ["RUH"],
+  },
+  {
+    q: "Can you take me from Riyadh Airport to the Diplomatic Quarter?",
+    a: "Yes. It is about 45 km by road, 40–55 minutes. Entry passes a security checkpoint, so carry your passport or ID, and give us the embassy or full address when you book.",
+    airports: ["RUH"],
+  },
+  {
+    q: "Can I go straight from Riyadh Airport to Bahrain, Qatar or Kuwait by car?",
+    a: "Yes. We pick you up at your terminal and drive on to the border the same day: about 470 km to Bahrain, 580 km to Doha and 648 km to Kuwait. Bring your passport and visa for the destination; the car's registration, insurance and border paperwork are on our side.",
+    airports: ["RUH"],
   },
   {
     q: "What happens if my flight is delayed, or lands at 3am?",

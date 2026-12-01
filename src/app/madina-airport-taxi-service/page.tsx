@@ -14,7 +14,7 @@ export const metadata = generatePageMetadata({
     // "Transfer" — the phrasing that consistently outranks taxi-phrased
     // variants in Search Console for this site's airport pages.
     title: "Madinah Airport Transfer & Taxi (MED) | 24/7",
-    description: "Private Madinah airport transfer from Prince Mohammad Bin Abdulaziz International (MED) — 15 km to the Prophet's Mosque hotel district, meet & greet, flight tracking, plus Makkah and Yanbu routes.",
+    description: "Private Madinah airport transfer from Prince Mohammad Bin Abdulaziz International (MED) — about 18 km by road to the Prophet's Mosque hotels, meet & greet, flight tracking, plus Makkah and Yanbu routes.",
     path: "/madina-airport-taxi-service",
     keywords: ["Madinah airport transfer", "Madinah airport taxi", "airport transfer Madinah", "Prince Mohammad Airport taxi", "MED airport taxi"],
 });
