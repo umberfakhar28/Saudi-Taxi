@@ -51,6 +51,18 @@ const IMAGES: Partial<Record<string, string>> = {
 
 /** Arabic alt text for the cards that have a photo (owner-supplied). */
 const ALT_AR: Partial<Record<string, string>> = {
+  "riyadh-to-qatar-taxi-service": "سيارة خاصة على الطريق الصحراوي من الرياض إلى قطر",
+  "bahrain-to-dammam-taxi-service": "جسر الملك فهد بين البحرين والدمام",
+  "qatar-to-riyadh-taxi-service": "سيارة تصل إلى الرياض عند الغروب قادمة من قطر",
+  "riyadh-to-bahrain-taxi-service": "باب البحرين في المنامة، نهاية الرحلة من الرياض إلى البحرين",
+  "qatar-to-dammam-taxi-service": "كورنيش الدمام مع أشجار النخيل والخليج",
+  "dammam-airport-to-qatar-taxi-service": "سائق يحمّل الأمتعة في مطار الدمام لرحلة إلى قطر",
+  "dammam-to-abu-dhabi-taxi-service": "طريق صحراوي من الدمام إلى أبوظبي",
+  "riyadh-to-dubai-taxi-service": "أفق دبي عند الغروب، نهاية الرحلة من الرياض إلى دبي",
+};
+
+/** Suggested alt text for each card's photo. */
+const ALT: Record<string, string> = {
   "riyadh-to-qatar-taxi-service": "Private car on the desert highway from Riyadh to Qatar",
   "bahrain-to-dammam-taxi-service": "King Fahd Causeway between Bahrain and Dammam",
   "qatar-to-riyadh-taxi-service": "Car arriving in Riyadh at dusk from Qatar",
@@ -59,18 +71,6 @@ const ALT_AR: Partial<Record<string, string>> = {
   "dammam-airport-to-qatar-taxi-service": "Chauffeur loading luggage at Dammam Airport for a trip to Qatar",
   "dammam-to-abu-dhabi-taxi-service": "Desert road from Dammam to Abu Dhabi",
   "riyadh-to-dubai-taxi-service": "Dubai skyline at dusk, end of the Riyadh to Dubai drive",
-};
-
-/** Suggested alt text for each card's photo. */
-const ALT: Record<string, string> = {
-  "riyadh-to-qatar-taxi-service": "Doha skyline at dusk, end of a private Riyadh to Qatar taxi",
-  "bahrain-to-dammam-taxi-service": "King Fahd Causeway from Bahrain to Dammam",
-  "qatar-to-riyadh-taxi-service": "Riyadh skyline with Kingdom Centre, end of a Qatar to Riyadh taxi",
-  "riyadh-to-bahrain-taxi-service": "Manama skyline, end of a private Riyadh to Bahrain taxi",
-  "qatar-to-dammam-taxi-service": "Dammam Corniche, end of a Qatar to Dammam taxi",
-  "dammam-airport-to-qatar-taxi-service": "King Fahd International Airport Dammam, start of a taxi to Qatar",
-  "dammam-to-abu-dhabi-taxi-service": "Sheikh Zayed Grand Mosque, Abu Dhabi, end of a taxi from Dammam",
-  "riyadh-to-dubai-taxi-service": "Dubai skyline with Burj Khalifa, end of a Riyadh to Dubai taxi",
   "bahrain-to-riyadh-taxi-service": "Riyadh skyline, end of a Bahrain to Riyadh taxi",
   "dammam-airport-to-bahrain-taxi-service": "Dammam airport arrivals, start of a taxi to Bahrain",
   "dammam-to-bahrain-taxi-service": "King Fahd Causeway between Dammam and Bahrain",
