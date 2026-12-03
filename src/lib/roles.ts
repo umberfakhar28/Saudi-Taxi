@@ -51,6 +51,9 @@ export type Permission =
     | 'customers.edit'
     | 'customers.delete'
     | 'comms.send'
+    | 'fleet.view'
+    | 'fleet.edit'
+    | 'fleet.delete'
     | 'users.manage';
 
 /** Everything a Supervisor can do: look, and nothing else. */
@@ -60,6 +63,7 @@ const VIEW_ONLY: Permission[] = [
     'quotes.view',
     'invoices.view',
     'customers.view',
+    'fleet.view',
 ];
 
 /** Manager = every operational action that is not a deletion and not user admin. */
@@ -75,6 +79,7 @@ const MANAGER: Permission[] = [
     'invoices.edit',
     'customers.edit',
     'comms.send',
+    'fleet.edit',
 ];
 
 /** Admin = Manager + destructive actions + user management. */
@@ -84,6 +89,7 @@ const ADMIN: Permission[] = [
     'quotes.delete',
     'invoices.delete',
     'customers.delete',
+    'fleet.delete',
     'users.manage',
 ];
 
