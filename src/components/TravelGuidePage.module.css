@@ -596,12 +596,72 @@
 
 /* ── Sidebar ────────────────────────────────────────────────────── */
 
+/* The sidebar runs the full height of the article (align-self: stretch) so
+   that .sideSticky, its last child, can stay on screen to the end. */
 .sidebar {
-    position: sticky;
-    top: 180px;
+    align-self: stretch;
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
+}
+
+/* Below the fixed header (announcement bar + navbar). */
+.sideSticky {
+    position: sticky;
+    top: calc(var(--announce-height) + var(--topbar-height) + var(--nav-height) + var(--space-5));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.sideToc {
+    padding: var(--space-5);
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-border);
+    border-radius: 18px;
+    max-height: calc(100vh - (var(--announce-height) + var(--topbar-height) + var(--nav-height)) - 160px);
+    overflow-y: auto;
+}
+
+.sideTocList {
+    margin: 0;
+    padding-inline-start: var(--space-5);
+    line-height: 1.8;
+    font-size: var(--text-sm);
+}
+
+.sideTocList a {
+    color: var(--ap-link);
+    text-decoration: none;
+}
+
+.sideTocList a:hover {
+    text-decoration: underline;
+}
+
+.sideMini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+}
+
+.sideMiniQuote,
+.sideMiniWa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    padding: 0 var(--space-3);
+    white-space: nowrap;
+}
+
+.sideMini svg {
+    flex-shrink: 0;
 }
 
 .sideCard {
@@ -822,8 +882,10 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .sidebar {
-        position: static;
+    /* Below the article on tablets and phones: no sticky panel (the
+       contents list is already at the top of the article). */
+    .sideSticky {
+        display: none;
     }
 
     .places {

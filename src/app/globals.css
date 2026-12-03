@@ -275,7 +275,14 @@ body {
   background-color: var(--bg-secondary);
   color: var(--text-secondary);
   line-height: 1.7;
-  overflow-x: hidden;
+  /* clip, not hidden (Dec 2026). With html already overflow-x: hidden,
+     `hidden` here turned body into its own scroll container (overflow-y
+     computes to auto), and body never scrolls, so every position: sticky
+     element on the site (blog sidebars, contents lists) scrolled away
+     instead of sticking. `clip` cuts off sideways overflow the same way
+     without creating a scroll container. Browsers without `clip` ignore
+     the line; html's overflow-x: hidden still stops sideways scrolling. */
+  overflow-x: clip;
 }
 
 /* Reserves room for the fixed mobile bottom nav so the last section of

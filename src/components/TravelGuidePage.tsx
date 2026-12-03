@@ -271,7 +271,7 @@ function TravelBlock({ b, d }: { b: ArticleBlock; d: ArticleData }) {
   }
 }
 
-function Sidebar({ d, recent }: { d: ArticleData; recent: ArticleSummary[] }) {
+function Sidebar({ d, recent, toc }: { d: ArticleData; recent: ArticleSummary[]; toc: React.ReactNode }) {
   const t = d.travel!;
   return (
     <aside className={s.sidebar} aria-label="Book a ride and more guides">
@@ -339,6 +339,25 @@ function Sidebar({ d, recent }: { d: ArticleData; recent: ArticleSummary[] }) {
             <li key={k}><Link href={`/blog?topic=${k}`} className={s.tag}>{TOPICS[k].label}</Link></li>
           ))}
         </ul>
+      </div>
+
+      {/* Stays on screen for the rest of the article (desktop), so the right
+          column is never empty once the boxes above have scrolled away. The
+          whole sidebar used to be sticky, but at ~1,400 px it is taller than
+          a laptop screen, so it could not stay in view. */}
+      <div className={s.sideSticky}>
+        <nav className={s.sideToc} aria-label="On this page, sidebar">
+          <p className={s.sideHeading}>On this page</p>
+          <ol className={s.sideTocList}>{toc}</ol>
+        </nav>
+        <div className={s.sideMini}>
+          <Link href={d.cta.bookHref} className={`btn btn-primary ${s.sideMiniQuote}`} data-wa-cta="blog-sidebar">
+            Get a quote <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <a href={waLink(d.cta.waMessage)} className={`btn btn-whatsapp ${s.sideMiniWa}`} target="_blank" rel="noopener noreferrer" data-wa-cta="blog-sidebar">
+            <WhatsAppIcon size={16} /> WhatsApp
+          </a>
+        </div>
       </div>
     </aside>
   );
@@ -529,7 +548,7 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
               </footer>
             </article>
 
-            <Sidebar d={d} recent={recent} />
+            <Sidebar d={d} recent={recent} toc={toc} />
           </div>
         </div>
 

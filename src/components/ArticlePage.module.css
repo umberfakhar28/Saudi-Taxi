@@ -370,9 +370,10 @@
 
 .tocAside {
     position: sticky;
-    top: 110px;
+    /* Below the fixed header (announcement bar + navbar), with a small gap. */
+    top: calc(var(--announce-height) + var(--topbar-height) + var(--nav-height) + var(--space-5));
     align-self: start;
-    max-height: calc(100vh - 140px);
+    max-height: calc(100vh - (var(--announce-height) + var(--topbar-height) + var(--nav-height)) - 60px);
     overflow-y: auto;
     padding: var(--space-5);
     border: 1px solid var(--ap-border);

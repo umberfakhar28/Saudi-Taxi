@@ -708,7 +708,8 @@ a.inlineLink {
     overflow: hidden;
     box-shadow: var(--shadow-lg);
     position: sticky;
-    top: calc(var(--nav-height, 72px) + var(--space-6));
+    /* Below the whole fixed header, announcement bar included. */
+    top: calc(var(--announce-height, 0px) + var(--topbar-height, 0px) + var(--nav-height, 72px) + var(--space-6));
 }
 
 /* ── Causeway crossing ──────────────────────────────────────────── */
