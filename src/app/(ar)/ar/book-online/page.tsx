@@ -2,7 +2,7 @@ import Link from "@/components/IntentLink";
 import { Suspense } from "react";
 import { generatePageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
-import BookOnlineClient from "@/app/book-online/BookOnlineClient";
+import BookOnlineClient from "@/app/(site)/book-online/BookOnlineClient";
 
 /**
  * The Arabic booking page runs the same component, the same validation and

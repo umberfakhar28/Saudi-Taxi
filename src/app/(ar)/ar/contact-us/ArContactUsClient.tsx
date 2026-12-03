@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "@/components/IntentLink";
 import { MessageIcon, MailIcon, MapPinIcon, ClockIcon, GlobeIcon, CalendarIcon, ChevronRightIcon } from "@/components/Icons";
-import styles from "@/app/contact-us/contact.module.css";
+import styles from "@/app/(site)/contact-us/contact.module.css";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
 import { getSpamPass, submissionHeaders, honeypotFieldProps } from "@/lib/antiSpamClient";

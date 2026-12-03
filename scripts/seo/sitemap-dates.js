@@ -37,7 +37,9 @@ function walk(dir) {
     } else if (name === "page.tsx") {
       const rel = path.relative(ROOT, full).replace(/\\/g, "/");
       const route = "/" + path.relative(APP, dir).replace(/\\/g, "/").replace(/\(.*?\)\/?/g, "");
-      const iso = execFileSync("git", ["log", "-1", "--format=%cI", "--", rel], { cwd: ROOT, encoding: "utf8" }).trim();
+      // --follow --diff-filter=r: a commit that only moved the file (the
+      // route-group move, Dec 2026) is not a content change.
+      const iso = execFileSync("git", ["log", "-1", "--follow", "--diff-filter=r", "--format=%cI", "--", rel], { cwd: ROOT, encoding: "utf8" }).trim();
       if (iso) dates[route === "/." || route === "/" ? "" : route] = iso;
     }
   }

@@ -53,10 +53,20 @@ const SHALLOW_COMMITS: Set<string> = (() => {
 })();
 const COMMITTED_DATES = committedDates as Record<string, string>;
 
+/** Pages live in route groups since Dec 2026: src/app/(site)/… for English
+ *  and src/app/(ar)/ar/… for Arabic. The groups are not part of the URL. */
+const ROUTE_GROUPS = ["(site)", "(ar)"];
+function pageFile(routePath: string): string {
+  const candidates = ROUTE_GROUPS.map((g) => path.join("src", "app", g, routePath, "page.tsx").replace(/\\/g, "/"));
+  return candidates.find((f) => fs.existsSync(path.join(process.cwd(), f))) ?? candidates[0];
+}
+
 function lastMod(routePath: string): Date {
-  const relFile = path.join("src", "app", routePath, "page.tsx").replace(/\\/g, "/");
+  const relFile = pageFile(routePath);
   try {
-    const [hash, iso] = GIT(["log", "-1", "--format=%H %cI", "--", relFile]).split(" ");
+    // --follow --diff-filter=r: skip commits that only moved the file (the
+    // route-group move, Dec 2026) and keep following it to its old path.
+    const [hash, iso] = GIT(["log", "-1", "--follow", "--diff-filter=r", "--format=%H %cI", "--", relFile]).split(" ");
     if (iso) {
       // History cut off at this commit: the page may be older than it says.
       if (SHALLOW_COMMITS.has(hash) && COMMITTED_DATES[routePath]) return new Date(COMMITTED_DATES[routePath]);
@@ -67,7 +77,7 @@ function lastMod(routePath: string): Date {
   }
   if (COMMITTED_DATES[routePath]) return new Date(COMMITTED_DATES[routePath]);
   try {
-    return fs.statSync(path.join(process.cwd(), "src", "app", routePath, "page.tsx")).mtime;
+    return fs.statSync(path.join(process.cwd(), relFile)).mtime;
   } catch {
     return new Date("2026-01-01");
   }

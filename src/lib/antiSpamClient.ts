@@ -57,7 +57,9 @@ export const honeypotFieldProps = {
     'aria-hidden': true,
     style: {
         position: 'absolute' as const,
-        left: '-9999px',
+        // inline-start, not left: on an RTL page (/ar, <html dir="rtl">) a
+        // field pushed past the left edge makes the page scroll sideways.
+        insetInlineStart: '-9999px',
         width: 1,
         height: 1,
         opacity: 0,

@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // src/app/global-not-found.tsx: the 404 for unknown URLs now that the site
+  // has two root layouts ((site) and (ar)).
+  experimental: { globalNotFound: true },
   images: {
     // Optimised images are kept for 31 days instead of the 4-hour default, so
     // the same photo is not re-encoded (an image transformation, and CPU)

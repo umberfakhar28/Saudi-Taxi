@@ -17,7 +17,7 @@ import MobileBottomNav from './MobileBottomNav';
 export default function PublicLayout({ children, nav, footer }: { children: React.ReactNode; nav: HeaderNav; footer: React.ReactNode }) {
     const pathname = usePathname();
     const isAdmin = pathname.startsWith('/admin');
-    // /ar routes render their own ArabicNavbar/ArabicFooter (see src/app/ar/layout.tsx)
+    // /ar routes render their own ArabicNavbar/ArabicFooter (see src/app/(ar)/ar/layout.tsx)
     // wrapped in a dir="rtl" container — skip the English chrome here. That
     // layout mounts its own <FloatingWhatsApp /> too (§3 of the Homepage
     // Hero + Multi-Mode Search addendum calls for it site-wide).

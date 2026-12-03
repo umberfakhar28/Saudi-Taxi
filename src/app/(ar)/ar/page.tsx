@@ -7,7 +7,7 @@ import Hero from "@/components/Hero";
 import PopularRoutes from "@/components/PopularRoutes";
 import FAQSection from "@/components/FAQSection";
 import { BookingSteps, CrossBorderSection } from "@/components/HomeSections";
-import styles from "../page.module.css";
+import styles from "../../(site)/page.module.css";
 import ar from "./home.module.css";
 
 export const metadata = generatePageMetadata({
