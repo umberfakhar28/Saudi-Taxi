@@ -313,7 +313,7 @@ export default function FleetLibrary({ routeOptions, cities }: { routeOptions: R
                 <div className="admin-table-wrap">
                     <table className="admin-table fleet-table">
                         <thead>
-                            <tr><th>Vehicle</th><th>Seats</th><th>Base</th><th>Routes</th><th>Driver</th><th>Driver cost</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr>
+                            <tr><th>Vehicle</th><th>Base</th><th>Routes</th><th>Driver &amp; cost</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr>
                         </thead>
                         <tbody>
                             {rows.map((v) => (
@@ -326,14 +326,12 @@ export default function FleetLibrary({ routeOptions, cities }: { routeOptions: R
                                                     ? <img src={covers[v.cover_media_id]} alt="" loading="lazy" />
                                                     : <Car size={16} />}
                                             </span>
-                                            <span><strong>{vehicleTitle(v)}</strong><small>{v.vehicle_type}{v.year ? ` · ${v.year}` : ''}{v.plate_number ? ` · ${v.plate_number}` : ''}</small></span>
+                                            <span><strong>{vehicleTitle(v)}</strong><small>{v.vehicle_type} · {v.seats} seats{v.year ? ` · ${v.year}` : ''}{v.plate_number ? ` · ${v.plate_number}` : ''}</small></span>
                                         </button>
                                     </td>
-                                    <td>{v.seats}</td>
-                                    <td>{v.city ? <>{v.city}{v.area && <small className="fleet-muted"> · {v.area}</small>}</> : <span className="fleet-muted">—</span>}</td>
+                                    <td className="fleet-table-base">{v.city ? <>{v.city}{v.area && <small className="fleet-muted">{v.area}</small>}</> : <span className="fleet-muted">—</span>}</td>
                                     <td>{routeChips(v, 2)}</td>
-                                    <td>{v.driver_name || <span className="fleet-muted">—</span>}</td>
-                                    <td>{formatCost(v) || <span className="fleet-muted">—</span>}</td>
+                                    <td className="fleet-table-driver">{v.driver_name || <span className="fleet-muted">No driver</span>}<small>{formatCost(v) || 'No cost set'}</small></td>
                                     <td>{statusControl(v)}</td>
                                     <td>{rowActions(v)}</td>
                                 </tr>

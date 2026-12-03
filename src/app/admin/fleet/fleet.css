@@ -1,6 +1,10 @@
 /* Admin → Fleet & Drivers (private library). Uses the portal's --adm-* tokens. */
 
 .fleet-page { min-width: 0; }
+/* .admin-main is a flex child without min-width: 0, so a wide table would
+   widen the whole page instead of scrolling inside .admin-table-wrap.
+   Scoped to this page so the other admin pages are untouched. */
+.admin-main:has(.fleet-page) { min-width: 0; }
 .fleet-titlebar { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
 .fleet-titlebar-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .fleet-muted { color: var(--adm-faint); }
@@ -54,8 +58,9 @@
 /* ── Cards ── */
 .fleet-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
 .fleet-card { background: var(--adm-card); border: 1px solid var(--adm-line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-.fleet-card-media { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; background: var(--adm-surface); border: 0; padding: 0; cursor: pointer; }
-.fleet-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fleet-card-media { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--adm-surface); border: 0; padding: 0; cursor: pointer; flex-shrink: 0; }
+/* Absolutely placed so a tall photo cannot stretch the 16:10 frame. */
+.fleet-card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .fleet-card-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--adm-line-strong); }
 .fleet-card-badge { position: absolute; top: 0.6rem; left: 0.6rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
 .fleet-card-body { padding: 0.85rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
@@ -69,7 +74,13 @@
 .fleet-actions { display: flex; gap: 0.3rem; }
 
 /* ── Table ── */
-.fleet-table td { vertical-align: middle; }
+.fleet-table th, .fleet-table td { padding: 0.7rem 0.9rem; vertical-align: middle; }
+.fleet-table-driver { white-space: nowrap; }
+.fleet-table-driver small { display: block; font-size: 0.74rem; color: var(--adm-muted); }
+.fleet-table-vehicle strong { white-space: nowrap; }
+.fleet-table-base { white-space: nowrap; }
+.fleet-table-base small { display: block; font-size: 0.74rem; }
+.fleet-table .fleet-chips { min-width: 180px; }
 .fleet-table-vehicle { display: flex; align-items: center; gap: 0.65rem; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; }
 .fleet-table-vehicle strong { display: block; color: var(--adm-ink); }
 .fleet-table-vehicle small { display: block; color: var(--adm-faint); font-size: 0.74rem; }
@@ -101,6 +112,8 @@
 .fleet-field > span:first-child { font-size: 0.76rem; font-weight: 700; color: var(--adm-text); }
 .fleet-field em { font-style: normal; font-weight: 600; color: var(--adm-gold-ink); font-size: 0.68rem; margin-left: 0.3rem; }
 .fleet-field .admin-search-input, .fleet-field .admin-filter-select { width: 100%; padding-left: 0.75rem; }
+/* Side-by-side controls (amount + unit, route picker + Add): the select keeps its natural width. */
+.fleet-field .fleet-inline > .admin-filter-select:last-child { width: auto; flex: 0 0 auto; }
 .fleet-span2 { grid-column: 1 / -1; }
 .fleet-help { font-size: 0.74rem; color: var(--adm-muted); }
 .fleet-checks { display: flex; gap: 0.9rem; flex-wrap: wrap; font-size: 0.85rem; padding: 0.2rem 0; }
@@ -150,11 +163,14 @@
 .fleet-qbar > span { display: block; height: 100%; background: var(--adm-gold); transition: width 0.15s; }
 .fleet-qrow.is-done .fleet-qbar > span { background: var(--adm-success); }
 .fleet-qrow.is-error .fleet-qbar > span { background: var(--adm-danger); }
-.fleet-qrow.is-converting .fleet-qbar > span { width: 100% !important; background: repeating-linear-gradient(45deg, var(--adm-line-strong) 0 6px, var(--adm-tint) 6px 12px); animation: fleet-stripe 0.8s linear infinite; background-size: 17px 17px; }
+/* Converting: stripes on the track itself, so the bar does not animate down from full width when the upload starts. */
+.fleet-qrow.is-converting .fleet-qbar { background: repeating-linear-gradient(45deg, var(--adm-line-strong) 0 6px, var(--adm-tint) 6px 12px); background-size: 17px 17px; animation: fleet-stripe 0.8s linear infinite; }
 @keyframes fleet-stripe { to { background-position: 17px 0; } }
 .fleet-qstate { color: var(--adm-muted); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fleet-err-text { color: var(--adm-danger-ink); }
 .fleet-qact { display: flex; justify-content: flex-end; }
+/* A failed file shows its full reason on its own line. */
+.fleet-qrow.is-error .fleet-qstate { grid-column: 2 / -1; grid-row: 2; white-space: normal; }
 .fleet-qact .admin-icon-btn { width: 26px; height: 26px; }
 
 .fleet-media-head { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--adm-muted); margin: 0.9rem 0 0.5rem; }
@@ -191,7 +207,10 @@
     .fleet-stat-wide { grid-column: span 2; }
 }
 @media (max-width: 720px) {
-    .fleet-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fleet-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+    .fleet-stat { padding: 0.6rem 0.55rem; }
+    .fleet-stat-n { font-size: 1.15rem; }
+    .fleet-stat-l { font-size: 0.66rem; letter-spacing: 0; text-transform: none; }
     .fleet-stat-wide { grid-column: 1 / -1; }
     .fleet-viewtoggle { margin-left: 0; }
     .fleet-filters .admin-filter-select { flex: 1 1 45%; }
