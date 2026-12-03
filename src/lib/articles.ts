@@ -162,6 +162,9 @@ export const ARTICLES: ArticleSummary[] = [
     excerpt: "How transport works around the Hajj days, and what pilgrims arrange themselves." },
 
   // Car with driver
+  { path: "/blog/getting-around-riyadh", kind: "blog", topic: "driver", featured: true, updated: "2026-12-03", tag: "Riyadh Guide", minutes: 4,
+    title: "Getting around Riyadh: metro, apps or a driver?",
+    excerpt: "Metro, buses, ride-hailing, taxis, rental and a car with a driver compared, with drive times and rush hours." },
   { path: "/guides/rent-a-car-vs-private-driver", kind: "guide", topic: "driver", featured: true, updated: "2026-11-20", cover: CHAUFFEUR_LUGGAGE,
     title: "Rent a car, take a taxi, or book a car with driver?",
     excerpt: "Self-drive rental, taxi and ride-hailing, and a car with a driver compared, with hourly and daily options." },
@@ -179,6 +182,16 @@ export const ARTICLES: ArticleSummary[] = [
     excerpt: "Getting around safely and respecting local customs." },
 
   // Riyadh, Jeddah & beyond
+  // Riyadh blogs (3 Dec 2026)
+  { path: "/blog/riyadh-metro-guide", kind: "blog", topic: "destinations", featured: true, updated: "2026-12-03", tag: "Riyadh Guide", minutes: 4,
+    title: "Riyadh Metro guide: lines, fares and the airport",
+    excerpt: "The 6 lines, the 4 SAR two-hour ticket and Darb card, the Yellow Line to the airport, and where a car is easier." },
+  { path: "/blog/where-to-stay-in-riyadh", kind: "blog", topic: "destinations", featured: true, updated: "2026-12-03", tag: "Riyadh Guide", minutes: 4,
+    title: "Where to stay in Riyadh: best areas",
+    excerpt: "Olaya, KAFD, Diriyah, North Riyadh, old Riyadh and the Diplomatic Quarter, with drive times to the airport." },
+  { path: "/blog/best-time-to-visit-riyadh", kind: "blog", topic: "destinations", updated: "2026-12-03", tag: "Riyadh Guide", minutes: 4,
+    title: "Best time to visit Riyadh",
+    excerpt: "Weather month by month, Riyadh Season, Ramadan and holidays, and what to pack." },
   { path: "/guides/red-sea-coast-travel", kind: "guide", topic: "destinations", featured: true, updated: "2026-11-20",
     title: "Travelling Saudi Arabia's Red Sea coast",
     excerpt: "Yanbu, Umluj, Al Wajh and the Red Sea Project: airports, the coast road, and luxury trips via AlUla." },
@@ -229,6 +242,19 @@ export const GUIDE_BACKLINKS: Record<string, string[]> = {
   ],
   "/blog/upcoming-events-in-saudi-arabia": [
     "/services/riyadh", "/services/khobar", "/bahrain-to-riyadh-taxi-service",
+  ],
+  // Riyadh blogs (3 Dec 2026)
+  "/blog/riyadh-metro-guide": [
+    "/riyadh-airport-taxi-service", "/services/riyadh",
+  ],
+  "/blog/getting-around-riyadh": [
+    "/services/riyadh", "/private-taxi", "/riyadh-airport-taxi-service",
+  ],
+  "/blog/where-to-stay-in-riyadh": [
+    "/hotel-transfers", "/riyadh-airport-taxi-service", "/services/riyadh",
+  ],
+  "/blog/best-time-to-visit-riyadh": [
+    "/services/riyadh",
   ],
 };
 

@@ -69,6 +69,11 @@ const ALL_URLS = [
   // Blog batch 2: event guides, and the pages that now link to them (Dec 2026).
   `${BASE_URL}/blog/upcoming-events-in-uae`,
   `${BASE_URL}/blog/upcoming-events-in-saudi-arabia`,
+  // Riyadh blogs (3 Dec 2026).
+  `${BASE_URL}/blog/riyadh-metro-guide`,
+  `${BASE_URL}/blog/getting-around-riyadh`,
+  `${BASE_URL}/blog/where-to-stay-in-riyadh`,
+  `${BASE_URL}/blog/best-time-to-visit-riyadh`,
   `${BASE_URL}/riyadh-to-dubai-taxi-service`,
   `${BASE_URL}/dammam-to-abu-dhabi-taxi-service`,
   `${BASE_URL}/services/riyadh`,

@@ -412,6 +412,11 @@ export function buildSitemapEntries(): SitemapEntry[] {
     // Blog batch 2, event guides (Dec 2026): evergreen URLs, refreshed each season.
     "upcoming-events-in-uae",
     "upcoming-events-in-saudi-arabia",
+    // Riyadh blogs (3 Dec 2026).
+    "riyadh-metro-guide",
+    "getting-around-riyadh",
+    "where-to-stay-in-riyadh",
+    "best-time-to-visit-riyadh",
   ];
   const blogPages: SitemapEntry[] = blogSlugs.map((slug) => ({
     url: `${BASE_URL}/blog/${slug}`,
