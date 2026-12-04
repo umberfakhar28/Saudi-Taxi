@@ -97,6 +97,8 @@ const Footer = () => {
                     </Column>
 
                     <Column title="Cross-Border Routes">
+                        {/* The site's best-earning page; until Dec 2026 it was in neither the header nor the footer. */}
+                        <li className={styles.listItem}><Link href="/riyadh-to-qatar-taxi-service" className={styles.link}>Riyadh → Doha</Link></li>
                         <li className={styles.listItem}><Link href="/dammam-to-bahrain-taxi-service" className={styles.link}>Dammam → Bahrain</Link></li>
                         <li className={styles.listItem}><Link href="/dammam-airport-to-bahrain-taxi-service" className={styles.link}>Dammam Airport → Bahrain</Link></li>
                         <li className={styles.listItem}><Link href="/dammam-airport-to-qatar-taxi-service" className={styles.link}>Dammam Airport → Qatar</Link></li>

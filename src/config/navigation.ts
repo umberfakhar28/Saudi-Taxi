@@ -94,9 +94,23 @@ export const locationGroups: NavGroup[] = [
   },
 ];
 
+/** The routes in the Cross Border menu's "Popular Routes" column, by the
+ * clicks they earn in Search Console (Dec 2026). This was the first five
+ * priority-1 cross-border routes in allRoutes order, which left out
+ * Riyadh → Qatar, the site's best-earning page: it sits near the end of
+ * that list, so it was linked from 21 pages while its neighbours were on
+ * every page. Names still come from the route data. */
+const NAV_BORDER_ROUTES = [
+  "riyadh-to-qatar-taxi-service",
+  "riyadh-to-bahrain-taxi-service",
+  "qatar-to-riyadh-taxi-service",
+  "bahrain-to-dammam-taxi-service",
+  "dammam-airport-to-bahrain-taxi-service",
+  "dammam-airport-to-qatar-taxi-service",
+];
+
 /** Cross Border dropdown — 2 columns: the 4 country hub pages, and the
- * highest-priority specific GCC routes (derived from allRoutes, so a new
- * GCC reciprocal shows up automatically). */
+ * popular GCC routes above. */
 export const crossBorderGroups: NavGroup[] = [
   {
     label: "By Country",
@@ -111,10 +125,11 @@ export const crossBorderGroups: NavGroup[] = [
   {
     label: "Popular Routes",
     items: [
-      ...allRoutes
-        .filter((r) => r.isCrossBorder && r.priority === 1 && r.showInNav !== false)
-        .slice(0, 5)
-        .map((r) => ({ href: `/${r.slug}`, label: `${r.origin} → ${r.destination}` })),
+      ...NAV_BORDER_ROUTES.map((slug) => {
+        const r = allRoutes.find((x) => x.slug === slug);
+        if (!r) throw new Error(`navigation: no route data for ${slug}`);
+        return { href: `/${r.slug}`, label: `${r.origin} → ${r.destination}` };
+      }),
       { href: "/routes", label: "View All Routes" },
       { href: "/distance", label: "Distance & Travel Time Guides" },
     ],

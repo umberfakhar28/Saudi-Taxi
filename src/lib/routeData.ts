@@ -325,8 +325,20 @@ export const bahrainToDammam: RouteData = {
   destination: "Dammam",
   isCrossBorder: true,
   borderCrossingName: "King Fahd Causeway",
+  // Starting from 500 SAR per car, sedan, one way: the same fare as the
+  // Dammam → Bahrain direction (owner confirmed for this direction, 4 Dec 2026).
+  pricing: {
+    currency: "SAR",
+    amount: 500,
+    basis: "starting",
+    direction: "one-way",
+    vehicleSlugs: ["toyota-camry"],
+    includes: CROSS_BORDER_INCLUSIONS,
+    excludes: CROSS_BORDER_EXCLUSIONS,
+    confirmedOn: "4 December 2026",
+  },
   eyebrow: "Border Crossing Transfer",
-  h1: "Bahrain to Dammam — Private Car & Chauffeur Transfer",
+  h1: "Bahrain to Dammam Taxi — Private Car over King Fahd Causeway",
   intro: "Private door-to-door transfer from Bahrain across the King Fahd Causeway into Dammam, Saudi Arabia — one vehicle and a licensed driver from your Bahrain address through the crossing to the Eastern Province.",
   breadcrumbLabel: "Bahrain → Dammam",
   distance: "~65 km",
@@ -476,7 +488,7 @@ export const qatarToRiyadh: RouteData = {
   isCrossBorder: true,
   borderCrossingName: "Salwa / Abu Samra Border",
   eyebrow: "Long-Distance Border Transfer",
-  h1: "Qatar to Riyadh — Private Taxi & Cross-Border Transfer",
+  h1: "Doha to Riyadh Taxi — Private Car from Qatar to Riyadh",
   intro: "Private door-to-door transfer from Doha, Qatar, to Riyadh, Saudi Arabia's capital, via the Salwa (Abu Samra) land border. One vehicle for the entire journey — no layovers, no changing rides, direct to your Riyadh destination.",
   breadcrumbLabel: "Qatar → Riyadh",
   distance: "~580 km",
@@ -1244,7 +1256,7 @@ export const qatarToDammam: RouteData = {
   isCrossBorder: true,
   borderCrossingName: "Salwa / Abu Samra Border",
   eyebrow: "Border Crossing Transfer",
-  h1: "Qatar to Dammam Private Taxi & Border Transfer — 24/7",
+  h1: "Doha to Dammam Taxi — Qatar to Dammam Private Car, 24/7",
   intro: "Direct door-to-door transfer from Doha, Qatar, to Dammam and the Eastern Province via the Salwa (Abu Samra) border crossing. One vehicle, one driver, all the way to your Dammam-area destination.",
   breadcrumbLabel: "Qatar → Dammam",
   // Map routing (OSRM), Nov 2026: 327 km, about 3.9 h driving. Was ~440 km.
@@ -1308,7 +1320,7 @@ export const dammamToAbuDhabi: RouteData = {
   isCrossBorder: true,
   borderCrossingName: "Al Batha / Ghuwaifat Border",
   eyebrow: "Long-Distance Border Transfer",
-  h1: "Dammam to Abu Dhabi — Executive Car Transfer Service",
+  h1: "Dammam to Abu Dhabi Taxi — Private Car via Al Batha Border",
   intro: "Private long-distance overland transfer from Dammam to Abu Dhabi via the Al Batha (Ghuwaifat) border crossing into the UAE. A single executive vehicle for the full journey — a private, direct alternative to flying for groups and travelers with luggage.",
   breadcrumbLabel: "Dammam → Abu Dhabi",
   // Map routing (OSRM), Nov 2026: 706 km, about 6.9 h driving via Al Batha. Was ~700 km.
@@ -2606,12 +2618,12 @@ export const riyadhToQatar: RouteData = {
   isCrossBorder: true,
   borderCrossingName: "Salwa / Abu Samra Border",
   eyebrow: "Long-Distance Border Transfer",
-  // H1 and the page title are deliberately unchanged (November 2026
-  // expansion). This is the site's best page: "riyadh to doha taxi" and
-  // "taxi from riyadh to doha" already rank around position 3, so the
-  // expansion adds the content searchers ask for without touching the
-  // signals that put it there. See docs/seo/seo-audit-2026-11-09.md.
-  h1: "Riyadh to Qatar — Private Taxi & Cross-Border Transfer",
+  // The page title is deliberately unchanged (owner's call, 4 Dec 2026:
+  // keep the proven title). The H1 gains "Doha" (Dec 2026 GSC recovery):
+  // searchers say "riyadh to doha taxi" more often than "qatar", and that
+  // query slipped from position 4 to 15 over November while Doha was in
+  // neither the title nor the H1. Every word of the old H1 is kept.
+  h1: "Riyadh to Doha, Qatar — Private Taxi & Cross-Border Transfer",
   intro: "Our Riyadh to Doha taxi is a private car that takes you from your door in Riyadh to your address in Doha in one vehicle, with the same driver all the way. The road distance is about 580 km and the trip takes 6.5–7.5 hours, including the Salwa (Saudi) and Abu Samra (Qatar) border posts and a rest stop near Al-Ahsa. Fares are per vehicle, not per person: 1,700 SAR one way in an executive sedan, or 3,000 SAR in a GMC Yukon. Groups can ask for a van price on WhatsApp.",
   breadcrumbLabel: "Riyadh → Qatar",
   distance: "~580 km",

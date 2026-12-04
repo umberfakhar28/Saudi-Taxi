@@ -8,8 +8,9 @@ import { CheckCircleIcon, MapPinIcon, ClockIcon, MessageIcon, ArrowRightIcon, Pl
 import { waLink } from "@/lib/contact";
 
 export const metadata = generatePageMetadata({
-  title: "Alternative Airports Near Riyadh | Transfers",
-  description: "Flying into Dammam, Bahrain, Doha or Dubai instead of Riyadh? Road distances, driving times and border notes for each, plus private transfers either way.",
+  title: "Riyadh Flight Cancelled? Fly from Dammam, Bahrain or Doha",
+  brandSuffix: false,
+  description: "Drive from Riyadh to Dammam, Bahrain, Doha or Dubai airport instead: distance, drive time and border notes for each. Private car, fare per car. WhatsApp.",
   path: "/riyadh-alternative-airports",
 });
 

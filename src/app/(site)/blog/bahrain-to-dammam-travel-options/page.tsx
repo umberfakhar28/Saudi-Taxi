@@ -3,9 +3,9 @@ import ArticlePage from "@/components/ArticlePage";
 import { COVERS, type ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Bahrain to Dammam: Taxi, Uber, Bus or Private Car?",
+  title: "Bahrain to Dammam by Road: Uber, Taxi, Bus or Private Car?",
   brandSuffix: false,
-  description: "Can Uber or Careem cross the causeway? Taxi, bus, self-drive and private car between Bahrain and Dammam compared, plus Dammam station to Janabiya.",
+  description: "Bahrain to Dammam is ~65 km over King Fahd Causeway. Which options cross the border, Dammam station to Janabiya, and private cars from 500 SAR per car.",
   path: "/blog/bahrain-to-dammam-travel-options",
   ogImage: "/images/routes/dammam-to-bahrain/dammam-to-bahrain-taxi-king-fahd-causeway-og.jpg",
   ogImageAlt: "Private car on the King Fahd Causeway between Saudi Arabia and Bahrain",

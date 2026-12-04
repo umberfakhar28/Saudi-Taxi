@@ -31,6 +31,8 @@ export const khobar: CityData = {
     { q: "Can I book a transfer from Khobar to Jubail?", a: "Yes, Khobar to Jubail Industrial City is a regular route — approximately 1 hour drive." },
     { q: "Do you have female-friendly vehicle options?", a: "Yes — all our vehicles are private and driven by vetted, licensed drivers. Female passengers travel in comfort and privacy." },
     { q: "Can you take me across the King Fahd Causeway to Bahrain?", a: "Yes — Khobar sits closest to the causeway of any Eastern Province city, making it the natural starting point for a Bahrain crossing." },
+    // Dec 2026 GSC recovery: "khobar to bahrain airport" is a top query for this page.
+    { q: "Can you drive me from Khobar to Bahrain International Airport?", a: "Yes. The same car and driver take you from your Khobar address over the King Fahd Causeway to Bahrain International Airport (BAH) in Muharraq. Allow extra time for passport checks on the causeway, especially on Thursday and Friday evenings. Send us your flight time on WhatsApp and we will plan the pickup around it." },
     { q: "Is Khobar busier than Dammam?", a: "Its Corniche and retail district (including Al Rashid Mall) tend to be livelier and more built-up than Dammam's equivalent areas, especially in the evenings." },
     { q: "Is weekend traffic to Bahrain really that noticeable?", a: "Yes — Thursday and Friday evenings see a real surge toward the causeway as residents head over for the weekend. Booking outside that window avoids the queue entirely." },
     { q: "How humid is Khobar in summer?", a: "Very — like the rest of the Eastern Province coast, humidity peaks from June through September, making evenings notably more pleasant than midday for the Corniche." },
@@ -81,7 +83,7 @@ export const jubail: CityData = {
   priority: 2,
   nearbyCities: [{ city: "Khobar", slug: "khobar" }, { city: "Dammam", slug: "dammam" }],
   city: "Jubail",
-  h1: "Executive Car Service & Car Transfer in Jubail & Nearby Areas",
+  h1: "Jubail Taxi Service — Airport, Bahrain & Intercity Transfers",
   region: "Eastern Province",
   intro: "Reliable taxi services in Jubail and Jubail Industrial City — corporate transfers, airport connections, and intercity routes for the Eastern Province's industrial capital.",
   whyVisit: "Jubail Industrial City is one of the world's largest industrial complexes, hosting major petrochemical companies, SABIC facilities, and hundreds of international contractors. It draws thousands of business travelers from around the globe each year.",

@@ -8,8 +8,9 @@ export const metadata = generatePageMetadata({
   // striking distance of page one). Description rewritten to surface the
   // concrete journey facts (65 km, 1–2 hrs, causeway) that make the
   // snippet more useful than a generic reliability claim.
-  title: "Bahrain to Dammam Taxi & Private Transfer | 24/7 Service",
-  description: "Bahrain to Dammam taxi and private transfer across the King Fahd Causeway — about 65 km, 1–2 hours door to door. One vehicle, licensed drivers, 24/7.",
+  title: "Bahrain to Dammam Taxi from 500 SAR | Door to Door 24/7",
+  brandSuffix: false,
+  description: "Taxi from Bahrain to Dammam, Khobar or Dammam Airport over King Fahd Causeway: ~65 km, 1–2 hrs. From 500 SAR per car, not per person. Book on WhatsApp.",
   path: "/bahrain-to-dammam-taxi-service",
   hreflangPath: "/bahrain-to-dammam-taxi-service",
   keywords: ["Bahrain to Dammam taxi", "taxi Bahrain to Dammam", "Bahrain to Saudi Arabia taxi", "King Fahd Causeway transfer", "Manama to Dammam taxi"],

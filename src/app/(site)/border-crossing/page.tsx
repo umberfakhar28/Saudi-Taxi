@@ -10,8 +10,9 @@ import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
 import { FLEET_TIERS } from "@/lib/fleetConfig";
 
 export const metadata = generatePageMetadata({
-    title: "Saudi Arabia Border Crossing Taxi Service",
-    description: "Private cross-border transfers from Saudi Arabia to Bahrain, the UAE, Qatar, Kuwait and Oman — one car and one licensed driver the whole way, 24/7.",
+    title: "Cross-Border Taxi: Saudi to Bahrain, Qatar, UAE & Kuwait",
+    brandSuffix: false,
+    description: "Private car across GCC borders: Riyadh or Dammam to Bahrain, Doha, Dubai and Kuwait. Same car and driver door to door, fare per car. Book on WhatsApp.",
     path: "/border-crossing",
     keywords: ["border crossing taxi Saudi Arabia", "Saudi border transfer", "cross border taxi", "Saudi Arabia to GCC taxi", "private cross-border transfer"],
     hreflangPath: "/border-crossing",
@@ -122,7 +123,7 @@ export default function BorderCrossing() {
         <main>
             {/* Hero */}
             <section className="page-hero">
-                <h1>Border Crossing Taxi & Chauffeur Service — Trusted Local Drivers</h1>
+                <h1>Cross-Border Taxi from Saudi Arabia — Bahrain, Qatar, UAE & Kuwait</h1>
                 {/* Intro moved below the form (booking-flow brief §1). */}
                 <div className="breadcrumb">
                     <Link href="/">Home</Link> / <span>Border Crossing</span>

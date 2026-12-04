@@ -2,9 +2,9 @@ import { generatePageMetadata } from "@/lib/seo";
 import GuidePage, { type GuideData } from "@/components/GuidePage";
 
 export const metadata = generatePageMetadata({
-  title: "Saudi Arabia to Kuwait by Road: Routes, Borders & Time",
+  title: "Saudi Arabia to Kuwait by Road: Distance, Border & Time",
   brandSuffix: false,
-  description: "How to travel from Saudi Arabia to Kuwait by road: distances from Riyadh, Dammam and Khafji, the Al Khafji–Al Nuwaiseeb border, documents and travel time.",
+  description: "Riyadh, Dammam or Khafji to Kuwait by road: distances, the Al Khafji–Al Nuwaiseeb border, documents and drive time. Private car from Riyadh 230 KWD.",
   path: "/guides/saudi-arabia-to-kuwait-by-road",
   ogImage: "/images/routes/riyadh-to-kuwait/riyadh-to-kuwait-taxi-by-road-og.jpg",
   ogImageAlt: "Private car on the road from Saudi Arabia to Kuwait City",

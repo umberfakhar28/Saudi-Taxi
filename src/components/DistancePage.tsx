@@ -83,7 +83,9 @@ export default function DistancePage({ data }: { data: DistanceRouteData }) {
   const bookHref = data.routeForward ? `${data.routeForward.href}#booking` : bookOnlineFallback(A, B);
   const reverseHref = data.routeReverse?.href ?? bookOnlineFallback(B, A);
 
-  const answer = `The road distance from ${A} to ${B} is about **${data.km.toLocaleString("en-US")} km**, around **${data.drive}** by car${data.border ? `, plus border time at the ${data.border.name}` : ""}.`;
+  // Some drive values already say "about 4.5 hours"; "around about" read badly.
+  const drive = /^about /.test(data.drive) ? `about **${data.drive.slice(6)}**` : `around **${data.drive}**`;
+  const answer = `The road distance from ${A} to ${B} is about **${data.km.toLocaleString("en-US")} km**, ${drive} by car${data.border ? `, plus border time at the ${data.border.name}` : ""}.`;
 
   const faqs = [...data.faqs, ...(data.arabic?.faqs ?? [])].map((x) => ({ q: f(x.q), a: f(x.a) }));
   const schemas = [

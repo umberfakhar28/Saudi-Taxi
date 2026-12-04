@@ -3,8 +3,9 @@ import RoutePage from "@/components/RoutePage";
 import { qatarToRiyadh } from "@/lib/routeData";
 
 export const metadata = generatePageMetadata({
-  title: "Qatar → Riyadh Private Transfer & Chauffeur | Gulf Trip",
-  description: "Reliable Qatar to Riyadh taxi & private transfer. Cross-border paperwork handled, licensed drivers, 24/7 service. Book your ride on WhatsApp.",
+  title: "Doha to Riyadh Taxi from 1,700 SAR | Qatar to Riyadh Car",
+  brandSuffix: false,
+  description: "Private taxi from Doha to Riyadh via the Abu Samra–Salwa border: ~580 km, 6.5–7.5 hrs. Fixed fare per car, same driver door to door. Book on WhatsApp.",
   path: "/qatar-to-riyadh-taxi-service",
   // Added once /ar/qatar-to-riyadh-taxi-service existed. Before that the
   // Arabic twin was a 404 that Google had nonetheless indexed, and declaring

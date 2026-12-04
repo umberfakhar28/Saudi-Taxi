@@ -5,7 +5,7 @@ import type { ArticleData } from "@/lib/articles";
 export const metadata = generatePageMetadata({
   title: "Best Family Destinations in Saudi Arabia: Where to Go First",
   brandSuffix: false,
-  description: "Where to take the family in Saudi Arabia: the best first trip, travelling with grandparents, beach resorts, a 5-day itinerary and getting between cities.",
+  description: "Best first family trip: Jeddah or Riyadh, plus Abha or Taif in summer and AlUla for kids 8+. Grandparents, beaches, a 5-day plan, one car between cities.",
   path: "/blog/family-saudi-destinations",
 });
 

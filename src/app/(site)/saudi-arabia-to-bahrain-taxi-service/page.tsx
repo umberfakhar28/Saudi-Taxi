@@ -3,8 +3,9 @@ import BorderPage from "@/components/BorderPage";
 import { saudiToBahrain } from "@/lib/borderData";
 
 export const metadata = generatePageMetadata({
-  title: "Saudi Arabia to Bahrain Taxi | Causeway Transfer 24/7",
-  description: "Private taxi from anywhere in Saudi Arabia to Bahrain via King Fahd Causeway. Licensed drivers, door-to-door, 24/7. Book your transfer on WhatsApp.",
+  title: "Saudi Arabia to Bahrain Taxi: Causeway Car from 500 SAR",
+  brandSuffix: false,
+  description: "Private car over King Fahd Causeway: Dammam to Bahrain from 500 SAR, Riyadh from 1,250 SAR. Same driver door to door, fare per car. Book on WhatsApp.",
   path: "/saudi-arabia-to-bahrain-taxi-service",
   keywords: ["Saudi to Bahrain taxi", "King Fahd Causeway transfer", "Bahrain border taxi", "Saudi to Bahrain car"],
 });
