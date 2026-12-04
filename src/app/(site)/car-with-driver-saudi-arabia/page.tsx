@@ -245,9 +245,15 @@ export default function CarWithDriverPage() {
           </div>
         </section>
 
-        {/* Navy, as in the homepage hero: HeroSearchBar's tab strip is
-            styled for a dark background (light text, translucent track). */}
-        <section id="booking" className={s.formSection} style={{ background: "var(--navy)" }}>
+        {/* As on the homepage hero: HeroSearchBar's tab strip is styled for
+            navy and its trust row for a light surface, so the navy band
+            stops partway down the white card (top padding + 50px tabs +
+            ~60px into the card). */}
+        <section
+          id="booking"
+          className={s.formSection}
+          style={{ background: "linear-gradient(var(--navy) 0 calc(var(--space-10) + 110px), var(--rl-surface) 0)" }}
+        >
           <div className="container">
             <h2 className="sr-only">Book a car with driver</h2>
             <HeroSearchBar defaultMode="hourly" />
