@@ -85,8 +85,8 @@ export const RD_VEHICLES: RdVehicle[] = [
     amount: 2500,
     seats: { en: "Up to 5 passengers", ar: "حتى 5 ركاب" },
     bags: 4,
-    // Photo to come from the owner (4 Dec 2026); a placeholder until then.
-    image: null,
+    // Owner's photo (4 Dec 2026), plate hidden.
+    image: `${IMG}/chevrolet-tahoe-riyadh-to-doha`,
     alt: { en: "Chevrolet Tahoe 2024 for a private Riyadh to Doha taxi", ar: "شيفروليه تاهو 2024 لرحلة خاصة من الرياض إلى الدوحة" },
   },
   {
