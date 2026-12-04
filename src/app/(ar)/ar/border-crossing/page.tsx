@@ -27,6 +27,8 @@ const borders = [
     note: "المعبر البري الرئيسي مع قطر، تم تطويره بشكل كبير لاستيعاب حركة المرور العالية.",
     highlights: ["دخول ببطاقة حياة أو تأشيرة", "معالجة سريعة للإجراءات", "طريق مباشر إلى الدوحة", "مفتوح على مدار الساعة"],
     href: "/ar/dammam-airport-to-qatar-taxi-service",
+    // The main Qatar route page (Riyadh to Doha redesign, Dec 2026).
+    extra: { href: "/ar/riyadh-to-qatar-taxi-service", label: "تاكسي من الرياض إلى الدوحة" },
   },
   {
     name: "معبر الحديثة (الأردن)",
@@ -180,7 +182,12 @@ export default function ArabicBorderCrossing() {
                     </li>
                   ))}
                 </ul>
-                <Link href={border.href} className="btn btn-outline-gold btn-sm" style={{ alignSelf: "flex-start" }}>مزيد من التفاصيل</Link>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", alignItems: "center" }}>
+                  <Link href={border.href} className="btn btn-outline-gold btn-sm">مزيد من التفاصيل</Link>
+                  {"extra" in border && border.extra && (
+                    <Link href={border.extra.href} className="btn btn-outline-gold btn-sm">{border.extra.label}</Link>
+                  )}
+                </div>
               </div>
             ))}
           </div>

@@ -1,0 +1,1068 @@
+/* Riyadh → Doha money page (Dec 2026). Flat colours only (site rule: no
+   gradients); logical properties throughout so the Arabic page mirrors. */
+
+.page {
+    --rd-wa: #12773C;          /* WhatsApp green that passes contrast with white */
+    --rd-wa-hover: #0E5F30;
+    --rd-sea: #D7E7EA;
+    --rd-land: #EFE8D8;
+    background: var(--bg-base);
+}
+
+.page :global(.container) {
+    position: relative;
+}
+
+.narrow {
+    max-width: 860px;
+}
+
+/* ── Hero ───────────────────────────────────────────────────── */
+
+.hero {
+    background: var(--navy);
+    color: var(--on-dark);
+    padding: calc(var(--announce-height, 0px) + var(--topbar-height, 0px) + var(--nav-height) + var(--space-8)) 0 120px;
+}
+
+.crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--on-dark-muted);
+    margin-bottom: var(--space-4);
+}
+
+.crumbs a {
+    color: var(--on-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 var(--space-3);
+}
+
+.h1 {
+    color: var(--on-dark);
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.9rem);
+    line-height: 1.15;
+    max-width: 24ch;
+    margin: 0 0 var(--space-4);
+}
+
+.sub {
+    color: var(--on-dark-muted);
+    font-size: var(--text-lg);
+    max-width: 62ch;
+    margin: 0 0 var(--space-6);
+}
+
+.heroRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-full, 999px);
+    background: rgba(245, 242, 234, 0.06);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--on-dark);
+}
+
+.chip svg {
+    color: var(--gold);
+}
+
+.priceBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 10px 18px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: var(--text-lg);
+}
+
+/* The form sits on the hero's bottom edge, as on the homepage. */
+.bookStage {
+    margin-top: -88px;
+    padding-bottom: var(--space-4);
+    scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+
+/* ── Sections ───────────────────────────────────────────────── */
+
+.section {
+    padding: var(--space-16) 0;
+}
+
+.tint {
+    background: var(--bg-warm);
+}
+
+.h2 {
+    font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.1rem);
+    margin: 0 0 var(--space-3);
+}
+
+.sectionIntro {
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+    max-width: 70ch;
+    margin: 0 0 var(--space-8);
+}
+
+.lead {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--text-body);
+    margin: 0 0 var(--space-4);
+}
+
+.lead a,
+.note a,
+.cardText a,
+.payNote a,
+.returnStrip a,
+.tip a,
+.routeTotal a {
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.note {
+    color: var(--text-muted);
+    margin: var(--space-4) 0 0;
+    line-height: 1.6;
+}
+
+/* ── Steps ──────────────────────────────────────────────────── */
+
+.stepsWrap {
+    position: relative;
+    margin-bottom: var(--space-8);
+}
+
+.stepsLine {
+    position: absolute;
+    inset-inline-start: 21px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    overflow: hidden;
+}
+
+.stepsDots {
+    position: absolute;
+    inset: -12px 0 0 0;
+    background: repeating-linear-gradient(to bottom, var(--gold) 0 6px, transparent 6px 12px);
+    animation: dotsY 1s linear infinite;
+    /* Moves only while on screen (InView sets data-inview). */
+    animation-play-state: paused;
+}
+
+.stepsWrap[data-inview] .stepsDots {
+    animation-play-state: running;
+}
+
+@keyframes dotsY {
+    to { transform: translateY(12px); }
+}
+
+@keyframes dotsX {
+    to { transform: translateX(12px); }
+}
+
+@keyframes dotsXrtl {
+    to { transform: translateX(-12px); }
+}
+
+.steps {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+}
+
+.step {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+}
+
+.stepIcon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    box-shadow: 0 0 0 4px var(--bg-warm);
+}
+
+.stepBody {
+    min-width: 0;
+}
+
+.stepName {
+    font-size: var(--text-lg);
+    margin: 2px 0 2px;
+}
+
+.stepLeg {
+    display: inline-block;
+    margin: 0 0 4px;
+    padding: 2px 10px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stepText {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+    .stepsLine {
+        inset-inline: 10%;
+        top: 21px;
+        bottom: auto;
+        width: auto;
+        height: 2px;
+    }
+
+    .stepsDots {
+        inset: 0 0 0 -12px;
+        background: repeating-linear-gradient(to right, var(--gold) 0 6px, transparent 6px 12px);
+        animation-name: dotsX;
+    }
+
+    :global([dir="rtl"]) .stepsDots {
+        inset: 0 -12px 0 0;
+        animation-name: dotsXrtl;
+    }
+
+    .steps {
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--space-4);
+    }
+
+    .step {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* ── Map ────────────────────────────────────────────────────── */
+
+.mapWrap {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--rd-land);
+    aspect-ratio: 1000 / 440;
+}
+
+.map {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.mapLand { fill: var(--rd-land); }
+.mapSea { fill: var(--rd-sea); }
+
+.mapSeaLabel {
+    fill: #4C6B72;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.mapCountry {
+    fill: #8C8474;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.mapCountrySmall {
+    fill: #8C8474;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.mapRouteBase {
+    fill: none;
+    stroke: #C9BFA8;
+    stroke-width: 4;
+    stroke-dasharray: 2 10;
+    stroke-linecap: round;
+}
+
+.mapRoute {
+    fill: none;
+    stroke: var(--navy);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.mapStop {
+    opacity: 0.4;
+    transition: opacity 0.35s ease;
+}
+
+.mapStopLit {
+    opacity: 1;
+}
+
+.mapStopHalo {
+    fill: var(--gold);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.mapStopLit .mapStopHalo {
+    opacity: 0.35;
+}
+
+.mapStopDot {
+    fill: var(--navy);
+    stroke: var(--white);
+    stroke-width: 3;
+}
+
+.mapStopLabel {
+    fill: var(--text-primary);
+    font-size: 30px;
+    font-weight: 800;
+    paint-order: stroke;
+    stroke: var(--rd-land);
+    stroke-width: 6px;
+    stroke-linejoin: round;
+}
+
+.mapCar { fill: var(--gold); stroke: var(--navy); stroke-width: 3; }
+.mapCarIcon { fill: var(--navy); }
+
+.mapCarRing {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ring 1.6s ease-out infinite;
+    animation-play-state: paused;
+}
+
+.mapWrap[data-inview] .mapCarRing {
+    animation-play-state: running;
+}
+
+@keyframes ring {
+    from { transform: scale(0.8); opacity: 0.9; }
+    to { transform: scale(1.8); opacity: 0; }
+}
+
+.routeTotal {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-5) 0 0;
+    font-size: var(--text-lg);
+}
+
+.routeTotal svg {
+    color: var(--gold-dark);
+    flex: none;
+}
+
+/* ── Vehicles ───────────────────────────────────────────────── */
+
+.catGrid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .catGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.catCard {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.catHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    background: var(--navy);
+}
+
+.catTitle {
+    color: var(--on-dark);
+    font-size: var(--text-lg);
+    margin: 0;
+}
+
+.catTag {
+    padding: 3px 10px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--gold);
+    color: var(--navy);
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 800;
+}
+
+.vehicleList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.vehicle {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    grid-template-areas: "thumb info" "actions actions";
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-4) var(--space-5);
+}
+
+.vehicle + .vehicle {
+    border-top: 1px solid var(--line);
+}
+
+.thumb {
+    grid-area: thumb;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-warm);
+}
+
+.thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbEmpty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 100%;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.vehicleInfo {
+    grid-area: info;
+    min-width: 0;
+}
+
+.vehicleName {
+    font-size: var(--text-base);
+    margin: 0 0 4px;
+}
+
+.specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0 0 6px;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.specs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.price {
+    margin: 0;
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+}
+
+.vehicleActions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+}
+
+.waBtn,
+.waBtnLg {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 9px 16px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--rd-wa);
+    color: var(--white);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.waBtn:hover,
+.waBtnLg:hover {
+    background: var(--rd-wa-hover);
+}
+
+.waBtnLg {
+    padding: 12px 22px;
+    font-size: var(--text-base);
+    margin: var(--space-2) 0 var(--space-5);
+}
+
+.selectLink,
+.waText,
+.guideLink {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.waText {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--rd-wa);
+}
+
+.priceNotes {
+    list-style: none;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.priceNotes li {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+}
+
+.priceNotes svg {
+    flex: none;
+    margin-top: 3px;
+}
+
+/* ── Included / payment ─────────────────────────────────────── */
+
+.iconGrid {
+    list-style: none;
+    margin: var(--space-6) 0 var(--space-8);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--space-4);
+}
+
+.iconItem {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    padding: var(--space-4);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+
+.iconBadge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brass-veil);
+    color: var(--navy);
+}
+
+.iconTitle {
+    font-size: var(--text-base);
+    margin: 0 0 2px;
+}
+
+.iconText {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.payGrid {
+    display: grid;
+    gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+    .payGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.payCard {
+    padding: var(--space-5);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+}
+
+.payTitle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-lg);
+    margin: 0 0 var(--space-3);
+}
+
+.payList {
+    margin: 0 0 var(--space-3);
+    padding-inline-start: 1.2em;
+    display: grid;
+    gap: 4px;
+}
+
+.payNote {
+    margin: 0;
+    color: var(--text-body);
+    line-height: 1.6;
+}
+
+/* ── Places & hotels ────────────────────────────────────────── */
+
+.cardGrid,
+.hotelGrid,
+.infoGrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+}
+
+.cardGrid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.hotelGrid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.infoGrid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.placeCard,
+.hotelCard,
+.infoCard {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.slot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 7;
+    background: var(--brass-veil);
+    color: var(--gold-dark);
+}
+
+.slotSmall {
+    display: grid;
+    place-items: center;
+    height: 56px;
+    background: var(--brass-veil);
+    color: var(--gold-dark);
+}
+
+.cardBody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-4);
+}
+
+.cardArea {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 0 4px;
+    color: var(--text-muted);
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+}
+
+.cardTitle {
+    font-size: var(--text-base);
+    margin: 0 0 6px;
+}
+
+.cardText {
+    margin: 0 0 var(--space-3);
+    color: var(--text-body);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+}
+
+.bestFor {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.bestFor span {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.cardActions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+}
+
+.rideBtn {
+    display: inline-flex;
+    padding: 7px 14px;
+    border-radius: 12px;
+    text-align: start;
+    background: var(--navy);
+    color: var(--on-dark);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rideBtn:hover {
+    background: var(--navy-light);
+}
+
+.tip {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin: var(--space-6) 0 0;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--bg-warm);
+    border: 1px solid var(--line);
+}
+
+.tip svg {
+    flex: none;
+    margin-top: 3px;
+}
+
+/* ── Visa / exit ────────────────────────────────────────────── */
+
+.infoCard {
+    padding: var(--space-5);
+}
+
+.infoTitle {
+    font-size: var(--text-base);
+    margin: 0 0 var(--space-2);
+}
+
+.sources {
+    margin-top: var(--space-6);
+}
+
+.sourcesTitle {
+    font-size: var(--text-base);
+    margin: 0 0 var(--space-2);
+}
+
+.sourceList {
+    list-style: none;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+}
+
+.sourceList li {
+    display: flex;
+    flex-direction: column;
+}
+
+.sourceLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sourceNote {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    margin: 0;
+}
+
+.disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin: var(--space-6) 0 0;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid #E3C58A;
+    background: #FFF8E8;
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+}
+
+.disclaimer svg {
+    flex: none;
+    color: var(--warning);
+    margin-top: 1px;
+}
+
+/* ── FAQ ────────────────────────────────────────────────────── */
+
+.faqGrid {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-6) 0 0;
+}
+
+@media (min-width: 900px) {
+    .faqGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.faqItem {
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+}
+
+.faqQ {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.faqA {
+    margin: 0;
+    color: var(--text-body);
+    line-height: 1.55;
+}
+
+/* ── Return / related / final ───────────────────────────────── */
+
+.returnStrip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-10);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--gold);
+}
+
+.returnTitle {
+    font-size: var(--text-xl);
+    margin: 0;
+}
+
+.returnStrip p {
+    margin: 0;
+}
+
+.relatedGrid {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-3);
+}
+
+.relatedLink {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.relatedLink:hover {
+    border-color: var(--gold);
+}
+
+.relatedLink svg {
+    color: var(--gold-dark);
+}
+
+.finalCta {
+    padding: var(--space-16) 0;
+    background: var(--navy);
+    text-align: center;
+}
+
+.finalTitle {
+    color: var(--on-dark);
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem);
+    margin: 0 0 var(--space-3);
+}
+
+.finalText {
+    color: var(--on-dark-muted);
+    margin: 0 auto var(--space-6);
+    max-width: 52ch;
+    font-size: var(--text-lg);
+}
+
+.finalActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+}
+
+.finalBook,
+.finalWa {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 13px 26px;
+    border-radius: var(--radius-full, 999px);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.finalBook {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.finalWa {
+    background: var(--rd-wa);
+    color: var(--white);
+}
+
+/* ── Motion ─────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .stepsDots,
+    .mapCarRing {
+        animation: none;
+    }
+
+    .mapStop,
+    .mapStopHalo {
+        transition: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero {
+        padding-bottom: 104px;
+    }
+
+    .section {
+        padding: var(--space-12) 0;
+    }
+
+    .vehicle {
+        grid-template-columns: 96px 1fr;
+        padding: var(--space-4);
+    }
+
+    .slot {
+        aspect-ratio: 16 / 5;
+    }
+}

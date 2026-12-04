@@ -24,7 +24,7 @@ export const metadata = generatePageMetadata({
  * /riyadh-to-qatar-taxi-service (booking), /distance/doha-to-riyadh.
  *
  * Figures: route pages (Riyadh ~580 km, 6.5–7.5 hrs with the border, from
- * 1,700 SAR; Dammam Airport ~350 km; Qatar → Dammam ~330 km). Inside Doha,
+ * 1,500 SAR; Dammam Airport ~350 km; Qatar → Dammam ~330 km). Inside Doha,
  * OSRM from Souq Waqif (30 Nov 2026): Katara ~12 min, The Pearl ~15 min,
  * Lusail ~22 min. Museum days: Qatar Museums (MIA closed Wednesday, NMoQ
  * closed Tuesday; some NMoQ galleries under maintenance to Dec 2026).
@@ -55,7 +55,7 @@ const data: ArticleData = {
   },
   cta: {
     heading: "Book a private car from Riyadh to Doha",
-    body: "Door to door across the Salwa–Abu Samra border, with one driver all the way, from 1,700 SAR per car.",
+    body: "Door to door across the Salwa–Abu Samra border, with one driver all the way, from 1,500 SAR per car.",
     waMessage: "Hi, I'd like a private car from Riyadh to Doha.",
     bookHref: "/book-online?service=private-taxi&from=Riyadh&to=Doha",
     route: "Riyadh-Doha",
@@ -67,8 +67,8 @@ const data: ArticleData = {
       title: "Planning a trip to Doha?",
       body: "A private car from Riyadh or Dammam to your Doha hotel, and back, at a fixed fare.",
       routes: [
-        { href: "/riyadh-to-qatar-taxi-service", title: "Riyadh → Doha", line: "~580 km · 6.5–7.5 hrs · from 1,700 SAR", icon: "car" },
-        { href: "/qatar-to-riyadh-taxi-service", title: "Doha → Riyadh", line: "The trip home · from 1,700 SAR", icon: "car" },
+        { href: "/riyadh-to-qatar-taxi-service", title: "Riyadh → Doha", line: "~580 km · 6.5–7.5 hrs · from 1,500 SAR", icon: "car" },
+        { href: "/qatar-to-riyadh-taxi-service", title: "Doha → Riyadh", line: "The trip home · from 1,500 SAR", icon: "car" },
         { href: "/dammam-airport-to-qatar-taxi-service", title: "Dammam Airport → Doha", line: "~350 km · 4.5–5.5 hrs · private car", icon: "plane" },
         { href: "/qatar-to-dammam-taxi-service", title: "Doha → Dammam", line: "~330 km · 4.5–5.5 hrs · private car", icon: "car" },
         { href: "/destinations/doha", title: "Doha destination guide", line: "Districts, hotels and transfers", icon: "map" },
@@ -223,9 +223,9 @@ const data: ArticleData = {
           type: "table",
           head: ["From", "Distance", "Time", "Private car"],
           rows: [
-            ["Riyadh", "~580 km", "6.5–7.5 hrs", "[From 1,700 SAR](/riyadh-to-qatar-taxi-service)"],
+            ["Riyadh", "~580 km", "6.5–7.5 hrs", "[From 1,500 SAR](/riyadh-to-qatar-taxi-service)"],
             ["Dammam Airport (DMM)", "~350 km", "4.5–5.5 hrs", "[Get a quote](/dammam-airport-to-qatar-taxi-service)"],
-            ["Doha → Riyadh", "~580 km", "6.5–7.5 hrs", "[From 1,700 SAR](/qatar-to-riyadh-taxi-service)"],
+            ["Doha → Riyadh", "~580 km", "6.5–7.5 hrs", "[From 1,500 SAR](/qatar-to-riyadh-taxi-service)"],
             ["Doha → Dammam", "~330 km", "4.5–5.5 hrs", "[Get a quote](/qatar-to-dammam-taxi-service)"],
           ],
           note: "Times include both border posts on a normal day. Fares are per car, one way. More on the city in our [Doha destination guide](/destinations/doha).",
@@ -256,12 +256,12 @@ const data: ArticleData = {
     { q: "Which border do you cross from Riyadh to Doha?", a: "**Salwa** on the Saudi side and **Abu Samra** on the Qatari side." },
     { q: "When is the best time to visit Doha?", a: "**November to March**, when evenings outdoors are pleasant." },
     { q: "How many days do you need in Doha?", a: "**Two to three days** covers the souq, the museums, the Corniche and Lusail." },
-    { q: "Can I take a taxi from Riyadh to Doha?", a: "**Yes**, a private car goes door to door, from **1,700 SAR** per car." },
+    { q: "Can I take a taxi from Riyadh to Doha?", a: "**Yes**, our [Riyadh to Doha taxi](/riyadh-to-qatar-taxi-service) goes door to door, from **1,500 SAR** per car." },
     { q: "Which Doha museums close which day?", a: "The **Museum of Islamic Art on Wednesdays**, the **National Museum on Tuesdays**." },
   ],
   routes: [
-    { href: "/riyadh-to-qatar-taxi-service", title: "Riyadh → Doha", body: "~580 km · 6.5–7.5 hrs · from 1,700 SAR", icon: "car" },
-    { href: "/qatar-to-riyadh-taxi-service", title: "Doha → Riyadh", body: "The trip home · from 1,700 SAR", icon: "car" },
+    { href: "/riyadh-to-qatar-taxi-service", title: "Riyadh → Doha", body: "~580 km · 6.5–7.5 hrs · from 1,500 SAR", icon: "car" },
+    { href: "/qatar-to-riyadh-taxi-service", title: "Doha → Riyadh", body: "The trip home · from 1,500 SAR", icon: "car" },
     { href: "/dammam-airport-to-qatar-taxi-service", title: "Dammam Airport → Doha", body: "~350 km · 4.5–5.5 hrs · private car", icon: "plane" },
     { href: "/qatar-to-dammam-taxi-service", title: "Doha → Dammam", body: "~330 km · 4.5–5.5 hrs · door to door", icon: "car" },
   ],

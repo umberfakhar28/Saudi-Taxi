@@ -3,7 +3,7 @@ import RoutePage from "@/components/RoutePage";
 import { qatarToRiyadh } from "@/lib/routeData";
 
 export const metadata = generatePageMetadata({
-  title: "Doha to Riyadh Taxi from 1,700 SAR | Qatar to Riyadh Car",
+  title: "Doha to Riyadh Taxi from 1,500 SAR | Qatar to Riyadh Car",
   brandSuffix: false,
   description: "Private taxi from Doha to Riyadh via the Abu Samra–Salwa border: ~580 km, 6.5–7.5 hrs. Fixed fare per car, same driver door to door. Book on WhatsApp.",
   path: "/qatar-to-riyadh-taxi-service",

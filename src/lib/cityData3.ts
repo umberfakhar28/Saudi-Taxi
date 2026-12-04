@@ -308,6 +308,8 @@ export const alAhsa: CityData = {
     { from: "Al-Ahsa", to: "Dammam", time: "~1 hr" },
     { from: "Al-Ahsa", to: "Riyadh", time: "~2.5 hrs" },
     { from: "Al-Ahsa", to: "Salwa / Qatar border", time: "~2 hrs" },
+    // Riyadh to Doha runs through Al-Ahsa (our rest stop): link the route page.
+    { from: "Riyadh", to: "Doha, via Al-Ahsa", time: "6.5–7.5 hrs", href: "/riyadh-to-qatar-taxi-service" },
   ],
   pickupPoints: ["Hofuf city centre", "Qaisariah Souq", "Al-Ahsa Oasis entrances", "Al-Qarah Mountain", "King Fahd International Airport (via Dammam)"],
   faqs: [

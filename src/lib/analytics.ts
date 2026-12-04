@@ -154,6 +154,8 @@ const BUTTON_LOCATIONS: Record<string, string> = {
   "distance-booking-box": "distance_box",
   // Car with driver page: the hire-option cards (Dec 2026).
   "hire-option": "hire_option",
+  "place-card": "place_card",
+  "exit-reentry": "exit_reentry",
   // Blog and guide posts (ArticlePage, Nov 2026).
   "blog-hero": "hero",
   "blog-inline": "blog_inline",
@@ -339,7 +341,7 @@ let startedOnPath = "";
  * Once per form per page view: moving between fields, or a second form of
  * the same kind on the page, is not a second start.
  */
-export function trackFormStart(formType: LeadFormType, pagePath: string): void {
+export function trackFormStart(formType: LeadFormType, pagePath: string, location?: string): void {
   if (pagePath !== startedOnPath) {
     startedForms.clear();
     startedOnPath = pagePath;
@@ -348,7 +350,9 @@ export function trackFormStart(formType: LeadFormType, pagePath: string): void {
   startedForms.add(formType);
   gaEvent(FORM_START_EVENT, {
     form_type: formType,
-    form_location: formType === "contact" ? "contact" : pagePath,
+    // A form can name its own place (data-form-location), e.g. the Riyadh to
+    // Doha page's booking bar, so form_start and generate_lead match.
+    form_location: location || (formType === "contact" ? "contact" : pagePath),
     page_path: pagePath,
     site_language: pageLanguage(pagePath),
   });

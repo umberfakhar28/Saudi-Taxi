@@ -1,16 +1,18 @@
-import RoutePage from "@/components/RoutePage";
-import { riyadhToQatarAr } from "@/lib/ar/routeDataAr";
+import RiyadhDohaPage from "@/components/RiyadhDohaPage";
 import { generatePageMetadata } from "@/lib/seo";
 
+// Arabic twin of the Riyadh to Doha page (redesign, 4 Dec 2026): the same
+// sections, prices and facts, in Arabic (lib/riyadhDohaCopy.ts). Links go to
+// Arabic pages that exist; the English-only guides are left out.
 export const metadata = generatePageMetadata({
-    title: "سيارة خاصة من الرياض إلى الدوحة | عبر منفذ سلوى",
-    // Title kept (this page is holding up); the meta now carries the fare,
-    // distance and time, matching the Arabic homepage card (Dec 2026).
-    description: "سيارة خاصة من الرياض إلى الدوحة عبر منفذ سلوى: نحو 580 كم و6.5–7.5 ساعات. السعر للسيارة لا للراكب، من 1,700 ريال. احجز عبر واتساب.",
+    title: "تاكسي من الرياض إلى الدوحة من 1,500 ريال | سيارة مع سائق",
+    brandSuffix: false,
+    description: "احجز تاكسي خاص من الرياض إلى الدوحة أونلاين: سيارة مع سائق من الباب إلى الباب عبر منفذ سلوى. من 1,500 ريال للسيارة، على مدار الساعة.",
     path: "/ar/riyadh-to-qatar-taxi-service",
     hreflangPath: "/riyadh-to-qatar-taxi-service",
+    ogImage: "/og/riyadh-to-qatar-taxi.webp",
 });
 
 export default function Page() {
-    return <RoutePage data={riyadhToQatarAr} locale="ar" />;
+    return <RiyadhDohaPage lang="ar" />;
 }

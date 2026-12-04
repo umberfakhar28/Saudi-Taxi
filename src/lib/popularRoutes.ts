@@ -23,7 +23,7 @@ export interface PopularRouteCard {
   name: string;
   /** "6.5–7.5 hrs · ~580 km" */
   meta: string;
-  /** "From 1,700 SAR", or null for "Get a quote". */
+  /** "From 1,500 SAR", or null for "Get a quote". */
   price: string | null;
   image?: string;
   alt: string;

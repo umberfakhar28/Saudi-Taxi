@@ -47,6 +47,14 @@ import styles from './HeroSearchBar.module.css';
  * both ends were picked from the site's own list.
  *
  * locale="ar": Arabic text, right-to-left tab indicator, Arabic emails.
+ *
+ * Route pages (Riyadh to Doha, Dec 2026) pass extra, optional props:
+ * fixedMode (no tabs: the page books one kind of trip), initialFrom /
+ * initialTo, vehicles (adds a Vehicle field after Passengers), formLocation
+ * (GA4 form_location) and listenForFill: links anywhere on the page with
+ * data-booking-fill and data-fill-to / data-fill-vehicle fill those fields
+ * and keep their own href="#..." to scroll here. Without these props the
+ * form is exactly the homepage one.
  */
 
 type Mode = 'transfers' | 'hourly' | 'daytrips';
@@ -54,6 +62,8 @@ type Locale = 'en' | 'ar';
 type Step = 1 | 2 | 'done';
 /** Why a field is marked: missing, or filled but not usable. */
 type FieldError = 'required' | 'invalid' | 'past';
+/** A vehicle the route page offers: value = slug, label as shown. */
+export type BookingVehicle = { value: string; label: string };
 
 const ICON = { size: 16, strokeWidth: 2, 'aria-hidden': true } as const;
 
@@ -95,6 +105,7 @@ const TEXT = {
         typeDestination: 'Type your destination', backToList: '← Choose from list instead',
         departure: 'Departure', departureDate: 'Departure date', departureTime: 'Departure time',
         next: 'Next', send: 'Send request', sending: 'Sending…',
+        vehicle: 'Vehicle', anyVehicle: 'Any vehicle',
         name: 'Name', namePh: 'Your full name',
         phone: 'Phone', phonePh: '5X XXX XXXX', dialLabel: 'Country code',
         email: 'Email', emailPh: 'you@example.com',
@@ -127,6 +138,7 @@ const TEXT = {
         typeDestination: 'اكتب وجهتك', backToList: '→ الاختيار من القائمة',
         departure: 'الانطلاق', departureDate: 'تاريخ الانطلاق', departureTime: 'وقت الانطلاق',
         next: 'التالي', send: 'إرسال الطلب', sending: 'جارٍ الإرسال…',
+        vehicle: 'السيارة', anyVehicle: 'أي سيارة',
         name: 'الاسم', namePh: 'الاسم الكامل',
         phone: 'الهاتف', phonePh: '5X XXX XXXX', dialLabel: 'رمز الدولة',
         email: 'البريد الإلكتروني', emailPh: 'you@example.com',
@@ -179,16 +191,36 @@ const Req = () => <span className={styles.req} aria-hidden="true"> *</span>;
 /** `defaultMode`: the tab shown before the visitor picks one (the car with
  *  driver page opens on Hourly Drive). A ?mode= in the address still wins.
  *  Submission is the same whichever tab started selected. */
-export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers' }: { locale?: Locale; defaultMode?: Mode }) {
+export default function HeroSearchBar({
+    locale = 'en',
+    defaultMode = 'transfers',
+    fixedMode,
+    initialFrom = '',
+    initialTo = '',
+    vehicles,
+    formLocation = 'homepage_hero',
+    listenForFill = false,
+}: {
+    locale?: Locale;
+    defaultMode?: Mode;
+    fixedMode?: Mode;
+    initialFrom?: string;
+    initialTo?: string;
+    vehicles?: BookingVehicle[];
+    formLocation?: string;
+    listenForFill?: boolean;
+}) {
     const t = TEXT[locale];
     const isRtl = locale === 'ar';
     const router = useRouter();
     const urlMode = useUrlMode();
     const [picked, setPicked] = useState<Mode | null>(null);
-    const mode: Mode = picked ?? urlMode ?? defaultMode;
+    const mode: Mode = fixedMode ?? picked ?? urlMode ?? defaultMode;
 
-    const [from, setFrom] = useState('');
-    const [to, setTo] = useState('');
+    const [from, setFrom] = useState(initialFrom);
+    const [to, setTo] = useState(initialTo);
+    const [vehicle, setVehicle] = useState('');
+    const vehicleLabel = vehicles?.find((v) => v.value === vehicle)?.label ?? '';
     const [duration, setDuration] = useState(HOURLY_DURATIONS[1].value);
     const [dayTrip, setDayTrip] = useState(TOURS[0]?.slug ?? '');
     const [dayTripCustom, setDayTripCustom] = useState('');
@@ -218,6 +250,25 @@ export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers'
     const focusFirstError = useRef(false);
     const tabsId = useId();
     const indicatorTransform = `translateX(${MODE_INDEX[mode] * 100 * (isRtl ? -1 : 1)}%)`;
+
+    // Route pages: "Select this vehicle" / "Ride to ..." links fill the form.
+    // The link keeps its own href="#..." so the browser does the scrolling.
+    useEffect(() => {
+        if (!listenForFill) return;
+        const onClick = (e: MouseEvent) => {
+            const el = (e.target as Element | null)?.closest?.<HTMLElement>('[data-booking-fill]');
+            if (!el) return;
+            const { fillTo, fillVehicle } = el.dataset;
+            if (fillTo !== undefined) setTo(fillTo);
+            if (fillVehicle !== undefined) setVehicle(fillVehicle);
+            setErrors({});
+            setSubmitError(null);
+            setStep((s) => (s === 'done' ? s : 1));
+            requestAnimationFrame(() => document.getElementById(`${tabsId}-date`)?.focus({ preventScroll: true }));
+        };
+        document.addEventListener('click', onClick);
+        return () => document.removeEventListener('click', onClick);
+    }, [listenForFill, tabsId]);
 
     // After a failed Next/Send, put the cursor in the first marked field.
     useEffect(() => {
@@ -363,8 +414,8 @@ export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers'
                     travel_time: time,
                     passengers_count: passengers,
                     special_notes: storedNotes,
-                    car_type: null,
-                    vehicle_slug: null,
+                    car_type: vehicleLabel || null,
+                    vehicle_slug: vehicle || null,
                     status: 'pending',
                     locale,
                 }),
@@ -379,7 +430,7 @@ export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers'
                 submitKey: String(id ?? Date.now()),
                 detail: serviceForBooking,
                 route: mode === 'transfers' ? routeLabel(from, to) : undefined,
-                location: 'homepage_hero',
+                location: formLocation,
             });
 
             setReference(bookingRef(id));
@@ -423,6 +474,7 @@ export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers'
         [from, destinationText].filter(Boolean).join(mode === 'hourly' ? ' · ' : ' → '),
         formatWhen(date, time),
         t.passengers(passengers),
+        vehicleLabel,
     ].filter(Boolean).join(' · ');
 
     // The WhatsApp link carries whatever has been entered so far.
@@ -438,7 +490,7 @@ export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers'
             luggage,
             name,
             email,
-            vehicle: '',
+            vehicle: vehicleLabel,
             notes: note,
         })
         : t.quickQuote;
@@ -580,6 +632,21 @@ export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers'
                 />
             </div>
 
+            {vehicles && mode === 'transfers' && (
+                <div className={`${styles.field} ${styles.fieldVehicle}`}>
+                    <label className={styles.fieldLabel} htmlFor={`${tabsId}-vehicle`}><Car {...ICON} />{t.vehicle}</label>
+                    <select
+                        id={`${tabsId}-vehicle`}
+                        className={styles.select}
+                        value={vehicle}
+                        onChange={(e) => setVehicle(e.target.value)}
+                    >
+                        <option value="">{t.anyVehicle}</option>
+                        {vehicles.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}
+                    </select>
+                </div>
+            )}
+
             <button type="submit" className={styles.submit}>
                 {t.next} <ArrowRight {...ICON} className={styles.flipRtl} />
             </button>
@@ -676,10 +743,13 @@ export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers'
         </>
     );
 
+    // With no tabs there is no tab panel either.
+    const panelRole = fixedMode ? {} : { role: 'tabpanel' as const, 'aria-labelledby': `${tabsId}-tab-${mode}` };
+
     return (
         <div className={styles.wrap}>
             {/* Tabs: on the navy hero */}
-            <div role="tablist" aria-label={t.tabsLabel} className={styles.tablist}>
+            {!fixedMode && <div role="tablist" aria-label={t.tabsLabel} className={styles.tablist}>
                 <span className={styles.tabIndicator} style={{ transform: indicatorTransform }} aria-hidden="true" />
                 {MODE_TABS.map((tab, idx) => (
                     <button
@@ -698,11 +768,11 @@ export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers'
                         {t.tabs[tab.key]}
                     </button>
                 ))}
-            </div>
+            </div>}
 
             {/* The card: on the hero's bottom edge */}
             {step === 'done' ? (
-                <div id={`${tabsId}-panel`} role="tabpanel" aria-labelledby={`${tabsId}-tab-${mode}`} className={`${styles.bar} ${styles.doneCard}`}>
+                <div id={`${tabsId}-panel`} {...panelRole} className={`${styles.bar} ${styles.doneCard}`}>
                     <CircleCheck size={36} strokeWidth={2} aria-hidden="true" className={styles.doneIcon} />
                     <div className={styles.doneBody} role="status">
                         <p className={styles.doneTitle}>{t.doneTitle}</p>
@@ -725,10 +795,12 @@ export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers'
                 // The tab panel is a wrapper, not the <form> itself: a form may
                 // not take role="tabpanel" (axe aria-allowed-role; agents and
                 // assistive tech must see a real form).
-                <div id={`${tabsId}-panel`} role="tabpanel" aria-labelledby={`${tabsId}-tab-${mode}`}>
+                <div id={`${tabsId}-panel`} {...panelRole}>
                     <form
                         ref={formRef}
                         data-track-form="booking"
+                        // Only pages that name their form (the homepage keeps reporting its path).
+                        data-form-location={formLocation !== 'homepage_hero' ? formLocation : undefined}
                         onSubmit={handleSubmit}
                         className={`${styles.bar} ${step === 2 ? styles.barDetails : ''}`}
                         noValidate

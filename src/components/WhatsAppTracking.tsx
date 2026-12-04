@@ -213,7 +213,7 @@ export default function WhatsAppTracking() {
       if (!FORM_TYPES.includes(type)) return;
       const path = pathRef.current || window.location.pathname;
       if (EXCLUDED_PATH.test(path)) return;
-      trackFormStart(type, path);
+      trackFormStart(type, path, form.getAttribute('data-form-location') || undefined);
     };
 
     // Capture phase: the event is seen on the way down, so a handler further

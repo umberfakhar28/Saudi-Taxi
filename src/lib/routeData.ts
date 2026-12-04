@@ -1,6 +1,7 @@
 import type { RouteData } from "@/components/RoutePage";
 import type { LandingVehicle } from "./routeLanding";
 import { KUWAIT_HOTELS } from "./kuwaitHotels";
+import { RD_VEHICLES } from "./riyadhDoha";
 import {
   CROSS_BORDER_EXCLUSIONS,
   CROSS_BORDER_INCLUSIONS,
@@ -23,16 +24,25 @@ const KUWAIT_RIYADH_PRICING: RoutePricing = {
 };
 
 /**
- * Riyadh <-> Doha fares, per vehicle, one way: sedan 1,700 SAR and GMC
- * Yukon 3,000 SAR (business, 10 Nov 2026); the same fares apply Doha to
- * Riyadh (owner, 20 Nov 2026). SUV and van are quoted on WhatsApp.
+ * Riyadh <-> Doha fares, per vehicle, one way, "starting from" (owner,
+ * 4 Dec 2026; same both ways): Ertiga / Veloz 1,500 SAR, Tahoe / Yukon
+ * 2,500 SAR, Urbania 4,500 SAR, Chery Tiggo on request. Built from
+ * RD_VEHICLES (lib/riyadhDoha.ts) so every page shows the same figures.
+ * Was sedan 1,700 / Yukon 3,000 SAR (10 Nov 2026).
  */
-const RIYADH_DOHA_FARE_ROWS = [
-  { vehicle: "Executive Sedan", passengers: "1–3", luggage: "2–3", amount: 1700 },
-  { vehicle: "SUV", passengers: "1–5", luggage: "4", amount: null },
-  { vehicle: "GMC Yukon", passengers: "1–6", luggage: "6", amount: 3000 },
-  { vehicle: "Van (Hiace class)", passengers: "6–10", luggage: "8+", amount: null },
-];
+const RIYADH_DOHA_FARE_ROWS = RD_VEHICLES.map((v) => ({
+  vehicle: v.name.en,
+  passengers: v.seats ? v.seats.en.replace(/ passengers$/, "") : "Ask us",
+  luggage: v.bags != null ? String(v.bags) : "Ask us",
+  amount: v.amount,
+}));
+
+/** Vehicle list for the Riyadh <-> Doha route entries (same list both ways). */
+const RIYADH_DOHA_VEHICLE_OPTIONS = RD_VEHICLES.map((v) => ({
+  name: v.name.en,
+  capacity: [v.seats?.en, v.bags != null ? `${v.bags} large bags` : null].filter(Boolean).join(" · ") || "Capacity on request",
+  note: v.amount != null ? `Starting from ${v.amount.toLocaleString("en-US")} SAR per car, one way.` : "Price on request: ask on WhatsApp.",
+}));
 
 /** The two vehicles confirmed for the Kuwait cross-border routes. */
 const KUWAIT_VEHICLE_SLUGS = ["toyota-land-cruiser-prado", "gmc-yukon"];
@@ -528,19 +538,15 @@ export const qatarToRiyadh: RouteData = {
     notes: [
       "Prices are per vehicle, not per person.",
       "The fare covers fuel, tolls, your driver for the whole journey, and the vehicle's border fees and insurance for the crossing.",
-      "Visas, meals, extra stops and extra waiting time are not included. SUV, van and round-trip fares are quoted on WhatsApp, and we confirm the final fare there before you book.",
+      "Visas, meals, extra stops and extra waiting time are not included. Prices may vary by date and availability. The Chery Tiggo and round trips are quoted on WhatsApp, and we confirm the final fare there before you book.",
     ],
     includedHeading: "What's Included in Your Doha to Riyadh Fare",
     includes: CROSS_BORDER_INCLUSIONS,
     excludes: CROSS_BORDER_EXCLUSIONS,
   },
-  vehicleOptions: [
-    { name: "Executive Sedan", capacity: "1–3 passengers", note: "Reclining seats and extra comfort for the 7-hour journey." },
-    { name: "SUV", capacity: "1–5 passengers", note: "Popular for families and business travelers with luggage." },
-    { name: "Van", capacity: "6–10 passengers", note: "For delegations or groups traveling together to Riyadh." },
-  ],
+  vehicleOptions: RIYADH_DOHA_VEHICLE_OPTIONS,
   faqs: [
-    { q: "How much is a taxi from Doha to Riyadh?", a: "From 1,700 SAR one way in an executive sedan, or 3,000 SAR in a GMC Yukon, per vehicle. SUV and van fares are quoted on WhatsApp." },
+    { q: "How much is a taxi from Doha to Riyadh?", a: "Starting from 1,500 SAR one way per vehicle in a Suzuki Ertiga or Toyota Veloz, 2,500 SAR in a Chevrolet Tahoe or GMC Yukon, and 4,500 SAR in a Force Urbania van. A Chery Tiggo is quoted on WhatsApp." },
     { q: "Is a single driver used for the entire Doha to Riyadh trip?", a: "Yes, one vehicle and driver cover the full route from Doha, through the Salwa border, to your final Riyadh destination — no vehicle changes required." },
     { q: "How long does the full journey take?", a: "Typically 6.5–7.5 hours including the border crossing and a scheduled rest stop, depending on traffic and border processing times." },
     { q: "Do I need a visa to enter Saudi Arabia from Qatar this way?", a: "Non-GCC nationals need a valid Saudi entry visa. GCC nationals can cross with just their national ID." },
@@ -2620,13 +2626,11 @@ export const riyadhToQatar: RouteData = {
   isCrossBorder: true,
   borderCrossingName: "Salwa / Abu Samra Border",
   eyebrow: "Long-Distance Border Transfer",
-  // The page title is deliberately unchanged (owner's call, 4 Dec 2026:
-  // keep the proven title). The H1 gains "Doha" (Dec 2026 GSC recovery):
-  // searchers say "riyadh to doha taxi" more often than "qatar", and that
-  // query slipped from position 4 to 15 over November while Doha was in
-  // neither the title nor the H1. Every word of the old H1 is kept.
-  h1: "Riyadh to Doha, Qatar — Private Taxi & Cross-Border Transfer",
-  intro: "Our Riyadh to Doha taxi is a private car that takes you from your door in Riyadh to your address in Doha in one vehicle, with the same driver all the way. The road distance is about 580 km and the trip takes 6.5–7.5 hours, including the Salwa (Saudi) and Abu Samra (Qatar) border posts and a rest stop near Al-Ahsa. Fares are per vehicle, not per person: 1,700 SAR one way in an executive sedan, or 3,000 SAR in a GMC Yukon. Groups can ask for a van price on WhatsApp.",
+  // H1, title and prices from the owner's Riyadh to Doha redesign brief
+  // (4 Dec 2026). The page renders RiyadhDohaPage; this entry still feeds
+  // the hubs, cards, sitemap and routeFare().
+  h1: "Riyadh to Doha Taxi: Book a Private Car with Driver Online, 24/7 Door to Door",
+  intro: "Our Riyadh to Doha taxi is a private car that takes you from your door in Riyadh to your address in Doha in one vehicle, with the same driver all the way. The road distance is about 580 km and the trip takes 6.5–7.5 hours, including the Salwa (Saudi) and Abu Samra (Qatar) border posts and a rest stop near Al-Ahsa. Fares are per car, not per person: starting from 1,500 SAR one way in a Suzuki Ertiga or Toyota Veloz, 2,500 SAR in a Chevrolet Tahoe or GMC Yukon, and 4,500 SAR in a Force Urbania van for groups.",
   breadcrumbLabel: "Riyadh → Qatar",
   distance: "~580 km",
   travelTime: "6.5 – 7.5 hours (incl. border)",
@@ -2673,10 +2677,8 @@ export const riyadhToQatar: RouteData = {
   ],
   pickupPoints: ["Riyadh hotels (Olaya, KAFD)", "King Khalid International Airport (RUH)", "Diriyah", "Riyadh homes and corporate offices"],
   dropoffInfo: "Drop-off anywhere in Doha: West Bay, The Pearl, Lusail, Al Wakrah, hotels, residential towers, offices, or Hamad International Airport (DOH) for onward flights.",
-  // Fares confirmed by the business on 10 November 2026: sedan 1,700 SAR and
-  // GMC Yukon 3,000 SAR, one way, per vehicle. SUV and van have no confirmed
-  // figure and are quoted on WhatsApp. Passenger and bag counts per tier are
-  // the business's own figures from the November brief.
+  // Fares: RIYADH_DOHA_FARE_ROWS (owner, 4 Dec 2026). The page itself is
+  // RiyadhDohaPage; this entry still feeds the hubs, cards and sitemap.
   fareTable: {
     heading: "Riyadh to Doha Taxi Price",
     intro: "One fixed fare per vehicle, whether you travel alone or fill every seat. Choose the vehicle that fits your group and your luggage.",
@@ -2687,7 +2689,7 @@ export const riyadhToQatar: RouteData = {
     notes: [
       "Prices are per vehicle, not per person.",
       "The fare covers fuel, tolls, your driver for the whole journey, and the vehicle's border fees and insurance for the crossing.",
-      "Visas, meals, extra stops and extra waiting time are not included. SUV, van and round-trip fares are quoted on WhatsApp, and we confirm the final fare there before you book.",
+      "Visas, meals, extra stops and extra waiting time are not included. Prices may vary by date and availability. The Chery Tiggo and round trips are quoted on WhatsApp, and we confirm the final fare there before you book.",
     ],
     includedHeading: "What's Included in Your Riyadh to Doha Fare",
     includes: CROSS_BORDER_INCLUSIONS,
@@ -2780,17 +2782,12 @@ export const riyadhToQatar: RouteData = {
       ],
     },
   ],
-  vehicleOptions: [
-    { name: "Executive Sedan", capacity: "1–3 passengers · 2–3 large bags", note: "A comfortable choice for one to three travellers with normal luggage. Reclining seats and a quiet cabin make the long drive easy, and at 1,700 SAR one way it is the lowest fare on this route. Well suited to business trips and couples." },
-    { name: "SUV", capacity: "1–5 passengers · 4 large bags", note: "More room for small families or colleagues travelling together. Higher seating and a bigger boot take four large suitcases, with space to stretch out between stops. Ask on WhatsApp for the SUV fare for your date." },
-    { name: "GMC Yukon", capacity: "1–6 passengers · 6 large bags", image: "/fleet/gmc-yukon-at4.avif", note: "Our premium SUV for this route. Three rows of seats fit up to six passengers with six large suitcases, and it rides smoothly on long highway stretches. A fixed 3,000 SAR one way for the whole vehicle." },
-    { name: "Van (Hiace class)", capacity: "6–10 passengers · 8+ large bags", note: "Built for groups, delegations and big families with plenty of luggage. One van replaces several cars and keeps everyone on the same schedule across the border. Van fares depend on group size and date, so ask on WhatsApp for a price." },
-  ],
+  vehicleOptions: RIYADH_DOHA_VEHICLE_OPTIONS,
   faqs: [
-    { q: "How much is a taxi from Riyadh to Doha?", a: "A private taxi from Riyadh to Doha costs 1,700 SAR one way in an executive sedan, or 3,000 SAR in a GMC Yukon. The fare is per vehicle and covers fuel, tolls, the driver and the vehicle's border fees. SUV and van prices, and round trips, are quoted on WhatsApp before you book." },
+    { q: "How much is a taxi from Riyadh to Doha?", a: "A private taxi from Riyadh to Doha starts from 1,500 SAR one way in a Suzuki Ertiga or Toyota Veloz, 2,500 SAR in a Chevrolet Tahoe or GMC Yukon, and 4,500 SAR in a Force Urbania van. The fare is per vehicle and covers fuel, tolls, the driver and the vehicle's border fees." },
     { q: "How far is Riyadh from Doha by road?", a: "Riyadh is about 580 km from Doha by road. The route runs east through Al-Ahsa to the Salwa border, enters Qatar at Abu Samra, and finishes with roughly an hour's drive into Doha. Most of the distance is on Saudi highway." },
     { q: "How long does Riyadh to Doha take by car?", a: "Expect 6.5–7.5 hours door to door. That is about 5 hours to the Salwa border including a rest stop, 30–60 minutes at the two border posts outside peak times, and about an hour from Abu Samra into Doha. Weekends, holidays and big events in Doha can add time at the border." },
-    { q: "Is the price per person or per car?", a: "Per car. One fare covers the whole vehicle, so six people in a GMC Yukon pay the same 3,000 SAR as one traveller would. The only extras are things you choose to add, such as extra stops or extra waiting time, and we confirm those before you book." },
+    { q: "Is the price per person or per car?", a: "Per car. One fare covers the whole vehicle, so six people in a GMC Yukon pay the same fare as one traveller would. The only extras are things you choose to add, such as extra stops or extra waiting time, and we confirm those before you book." },
     { q: "Is a single driver used for the entire Riyadh to Doha trip?", a: "Yes. One vehicle and one driver take you all the way from your pickup in Riyadh, through Salwa and Abu Samra, to your drop-off in Doha. You never change cars at the border, and your luggage stays in the same vehicle the whole way." },
     { q: "What documents do I need to cross from Saudi Arabia to Qatar by road?", a: "You need a passport valid for at least six months and a Qatar visa or entry permission that matches your nationality; GCC nationals can use their national ID. Saudi residents also need their Iqama and a valid exit/re-entry visa. Rules change, so check official Saudi and Qatari sources before you travel." },
     { q: "Do I need a Hayya Card for this route?", a: "Not a separate card. Hayya is Qatar's official online platform for visas and entry permits, and many visitors apply for their entry permission through it before travelling. GCC nationals usually cross on their national ID. Your driver cannot arrange visas, so make sure yours is in place before the day." },

@@ -745,3 +745,39 @@
         transition: none;
     }
 }
+
+/* Route pages: the optional Vehicle field (after Passengers). */
+@media (max-width: 1023px) {
+    .bar > .fieldVehicle {
+        flex: 1 1 180px;
+        padding-block: 10px;
+    }
+}
+
+/* Desktop capsule with the Vehicle field: six slots, so From / To (short
+   values on route pages) give way to Departure, which keeps date and time
+   on one line, and the long "Passengers & Luggage" label keeps its room. */
+@media (min-width: 1024px) {
+    .bar:has(> .fieldVehicle) > .field {
+        padding-inline: var(--space-4);
+    }
+
+    .bar:has(> .fieldVehicle) > .field:nth-child(1),
+    .bar:has(> .fieldVehicle) > .field:nth-child(2) {
+        flex-grow: 0.7;
+    }
+
+    .bar:has(> .fieldVehicle) > .field:nth-child(3) {
+        flex-grow: 1.4;
+        min-width: 250px;
+    }
+
+    .bar:has(> .fieldVehicle) > .field:nth-child(4) {
+        min-width: 190px;
+    }
+
+    .bar > .fieldVehicle {
+        flex: 0.9 1 0;
+        min-width: 140px;
+    }
+}

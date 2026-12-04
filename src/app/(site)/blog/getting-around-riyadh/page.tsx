@@ -23,7 +23,7 @@ export const metadata = generatePageMetadata({
  * (OSRM, 1 Dec 2026). Between districts: OSRM free-flow times (3 Dec 2026)
  * widened for normal traffic: Olaya–KAFD 10 km, Olaya–At-Turaif 19 km,
  * Olaya–Boulevard 14 km, Olaya–National Museum 9 km, Olaya–DQ 9 km.
- * Intercity fares: our route pages (Bahrain 1,250 SAR, Doha 1,700 SAR, Dubai
+ * Intercity fares: our route pages (Bahrain 1,250 SAR, Doha 1,500 SAR, Dubai
  * 3,000 SAR, Kuwait 230 KWD). No city or hourly prices are published, so
  * none are quoted. Rush hours as on our RUH page.
  */
@@ -160,7 +160,7 @@ const data: ArticleData = {
           head: ["Trip", "Distance", "Time", "Private car"],
           rows: [
             ["Riyadh → Bahrain", "~470 km", "4.5–5.5 hrs", "[From 1,250 SAR](/riyadh-to-bahrain-taxi-service)"],
-            ["Riyadh → Doha", "~580 km", "6.5–7.5 hrs", "[From 1,700 SAR](/riyadh-to-qatar-taxi-service)"],
+            ["Riyadh → Doha", "~580 km", "6.5–7.5 hrs", "[From 1,500 SAR](/riyadh-to-qatar-taxi-service)"],
             ["Riyadh → Kuwait", "~648 km", "About 7 h 40 min + border", "[From 230 KWD](/riyadh-to-kuwait-taxi-service)"],
             ["Riyadh → Dubai", "~1,000 km", "11–12.5 hrs", "[From 3,000 SAR](/riyadh-to-dubai-taxi-service)"],
             ["Riyadh → Makkah", "~870 km", "9–10 hrs with the Miqat stop", "[Get a quote](/riyadh-to-makkah-taxi-service)"],
