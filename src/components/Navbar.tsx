@@ -10,7 +10,7 @@ import Logo from './Logo';
 import { arabicPathFor } from '@/lib/bilingualPages';
 import { WHATSAPP_URL, waLink, pageWhatsAppMessage } from '@/lib/contact';
 import { scrollToTopIfOn } from '@/lib/scrollToTop';
-import { ArrowRight, LayoutGrid, Map as MapIcon, Plane, Route, Ruler } from 'lucide-react';
+import { ArrowRight, Car, LayoutGrid, Map as MapIcon, Plane, Route, Ruler } from 'lucide-react';
 import type { HeaderNav, NavGroup, NavHub, NavMenu } from '@/config/navigation';
 import styles from './Navbar.module.css';
 
@@ -38,6 +38,7 @@ const HUB_ICONS: Record<NavHub['icon'], typeof LayoutGrid> = {
     route: Route,
     ruler: Ruler,
     plane: Plane,
+    car: Car,
 };
 
 /** "View all" links: one highlighted style at the foot of every dropdown. */
