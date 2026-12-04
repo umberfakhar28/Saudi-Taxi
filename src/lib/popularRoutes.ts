@@ -4,7 +4,7 @@
  * Every card points at a route page that exists, and every figure on it
  * (route name, drive time, distance, starting fare) is read from that page's
  * own data, so the homepage can never quote something the route page does
- * not. A route with no confirmed fare says "Get a quote".
+ * not. A route with no confirmed fare offers a WhatsApp quote instead.
  *
  * "Popular" is the owner's list: top route pages by Search Console clicks,
  * November 2026.
@@ -16,6 +16,7 @@
 import { allRoutes } from "./routeData";
 import { routeFare } from "./distanceFare";
 import { AR_ROUTES, AR_PAGE_SLUGS, arEndpointName } from "./ar/routeDataAr";
+import { routeFromPath } from "./analytics";
 
 export interface PopularRouteCard {
   slug: string;
@@ -23,8 +24,15 @@ export interface PopularRouteCard {
   name: string;
   /** "6.5–7.5 hrs · ~580 km" */
   meta: string;
-  /** "From 1,500 SAR", or null for "Get a quote". */
+  /** "From 1,500 SAR", or null when the route has no confirmed fare. */
   price: string | null;
+  /** Pre-filled message for the card's WhatsApp button (Dec 2026): a
+   *  booking line when the card has a fare, a quote request with the
+   *  distance and time when it has none. Not yet URL-encoded. */
+  waMessage: string;
+  /** Route name for GA4 (whatsapp_click "route"): "Riyadh-Qatar", the same
+   *  form the route pages report, or the card name for airport pages. */
+  gaRoute: string;
   image?: string;
   alt: string;
 }
@@ -108,9 +116,11 @@ const AIRPORTS: Record<string, { name: string; meta: string }> = {
 };
 
 /** Cards whose drive time / distance read better hand-shortened. */
-const META_OVERRIDE: Record<string, string> = {
-  "khafji-to-kuwait-taxi-service": "2–3 hrs · ~125 km",
+const META_OVERRIDE: Record<string, { time: string; distance: string }> = {
+  "khafji-to-kuwait-taxi-service": { time: "2–3 hrs", distance: "~125 km" },
 };
+
+const gaRouteFor = (slug: string, fallback: string) => routeFromPath("/" + slug) ?? fallback;
 
 const TABS_EN: { id: string; label: string; slugs: string[] }[] = [
   {
@@ -196,17 +206,26 @@ function shortDistance(d: string): string {
 function card(slug: string): PopularRouteCard {
   const airport = AIRPORTS[slug];
   if (airport) {
-    return { slug, href: `/${slug}`, name: airport.name, meta: airport.meta, price: null, image: IMAGES[slug], alt: ALT[slug] ?? airport.name };
+    return {
+      slug, href: `/${slug}`, name: airport.name, meta: airport.meta, price: null,
+      waMessage: `Hi, I'd like a quote for ${airport.name}`,
+      gaRoute: airport.name,
+      image: IMAGES[slug], alt: ALT[slug] ?? airport.name,
+    };
   }
   const r = allRoutes.find((x) => x.slug === slug);
   if (!r) throw new Error(`popularRoutes: no route data for ${slug}`);
   const fare = routeFare(slug);
+  const name = `${r.origin} to ${r.destination}`;
+  const { time, distance } = META_OVERRIDE[slug] ?? { time: shortTime(r.travelTime), distance: shortDistance(r.distance) };
   return {
     slug,
     href: `/${slug}`,
-    name: `${r.origin} to ${r.destination}`,
-    meta: META_OVERRIDE[slug] ?? `${shortTime(r.travelTime)} · ${shortDistance(r.distance)}`,
+    name,
+    meta: `${time} · ${distance}`,
     price: fare ? `From ${fare.en}` : null,
+    waMessage: fare ? `Hi, I want to book ${name}` : `Hi, I'd like a quote for ${name} (${distance}, ${time})`,
+    gaRoute: gaRouteFor(slug, name),
     image: IMAGES[slug],
     alt: ALT[slug] ?? `${r.origin} to ${r.destination} taxi`,
   };
@@ -271,12 +290,12 @@ function shortDistanceAr(d: string): string {
 
 /** Arabic figures for a route with no Arabic RouteData (the two
  * hand-written Dammam Airport pages): converted from the English data. */
-function metaArFromEnglish(slug: string): string {
+function figuresArFromEnglish(slug: string): { time: string; distance: string } | null {
   const r = allRoutes.find((x) => x.slug === slug);
-  if (!r) return "";
+  if (!r) return null;
   const time = shortTime(r.travelTime).replace(/–/, " إلى ").replace(/\s*hrs$/, " ساعات");
   const km = shortDistance(r.distance).replace(/^~/, "").replace(/\s*km$/, "");
-  return `${time} · نحو ${km} كم`;
+  return { time, distance: `نحو ${km} كم` };
 }
 
 function cardAr(slug: string): PopularRouteCard {
@@ -287,12 +306,19 @@ function cardAr(slug: string): PopularRouteCard {
     ? `${ar.origin} إلى ${ar.destination}`
     : en ? `${arEndpointName(en.origin)} إلى ${arEndpointName(en.destination)}` : slug;
   const fare = routeFare(slug);
+  const fig = ar ? { time: shortTimeAr(ar.travelTime), distance: shortDistanceAr(ar.distance) } : figuresArFromEnglish(slug);
   return {
     slug,
     href: `/ar/${slug}`,
     name,
-    meta: ar ? `${shortTimeAr(ar.travelTime)} · ${shortDistanceAr(ar.distance)}` : metaArFromEnglish(slug),
+    meta: fig ? `${fig.time} · ${fig.distance}` : "",
     price: fare ? `يبدأ من ${fare.ar}` : null,
+    // Same wording as the Arabic route pages' own WhatsApp messages (lib/contact).
+    waMessage: fare
+      ? `السلام عليكم، أرغب في حجز تاكسي من ${name}`
+      : `السلام عليكم، أرغب في عرض سعر لتاكسي من ${name}${fig ? ` (${fig.distance}، ${fig.time})` : ""}`,
+    // Reported in English, like the Arabic route pages' own clicks.
+    gaRoute: gaRouteFor(slug, name),
     image: IMAGES[slug],
     alt: ALT_AR[slug] ?? `تاكسي ${name}`,
   };

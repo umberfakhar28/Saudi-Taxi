@@ -13,9 +13,10 @@ import { SEARCH_CITIES, SEARCH_AIRPORTS } from "@/lib/searchPlaces";
  * cityData/routeData/airportRoutesData, so a new W7 page becomes navigable
  * the moment it's added to one of those files — no second list to maintain.
  *
- * Each dropdown renders as a row of labeled columns (Navbar.tsx), so the
- * data here is grouped as `NavGroup[]` — one group per column — rather than
- * a flat link list.
+ * Each dropdown is grouped as `NavGroup[]`. Services, Locations and Cross
+ * Border show their groups as stacked categories with the links as chips;
+ * Company (one group) is a plain list (Navbar.tsx). "View all" links are
+ * kept out of the groups as `hubs` and styled apart (Dec 2026).
  *
  * `showInNav` on RouteData/CityData defaults to true when omitted (see the
  * field's doc comment in RoutePage.tsx/CityServicePage.tsx) — set it to
@@ -33,8 +34,20 @@ export interface NavGroup {
   items: NavLink[];
 }
 
+/** A "view all" hub link: shown apart from the lists, in one highlighted
+ *  style at the foot of its dropdown (Dec 2026 header revision). `icon`
+ *  names a Lucide icon that Navbar.tsx maps to a component. */
+export interface NavHub extends NavLink {
+  icon: "grid" | "map" | "route" | "ruler" | "plane";
+}
+
+/** One header dropdown: its category groups plus its hub links. */
+export interface NavMenu {
+  groups: NavGroup[];
+  hubs?: NavHub[];
+}
+
 const serviceLinks = [
-  { href: "/our-services", label: "All Services" },
   { href: "/hotel-transfers", label: "Hotel Transfers" },
   { href: "/private-taxi", label: "Private Taxi" },
   { href: "/car-with-driver-saudi-arabia", label: "Car with Driver" },
@@ -45,10 +58,7 @@ const serviceLinks = [
 
 const tourLinks: NavLink[] = TOURS.map((t) => ({ href: t.href, label: t.label }));
 
-const airportLinks: NavLink[] = [
-  ...AIRPORTS.map((a) => ({ href: a.pageHref, label: `${a.name} (${a.code})` })),
-  { href: "/airport-transfers", label: "All Airport Transfers" },
-];
+const airportLinks: NavLink[] = AIRPORTS.map((a) => ({ href: a.pageHref, label: `${a.name} (${a.code})` }));
 
 /** Services dropdown — 3 columns: transport services, airports, day tours. */
 export const serviceGroups: NavGroup[] = [
@@ -86,12 +96,9 @@ export const locationGroups: NavGroup[] = [
     // separate from the Saudi-only columns above. Riyadh already appears
     // under Major Cities, so it's excluded here to avoid a duplicate link.
     label: "Gulf Destinations",
-    items: [
-      ...FEATURED_DESTINATIONS
-        .filter((d) => d.country !== "saudi-arabia")
-        .map((d) => ({ href: d.href, label: d.name })),
-      { href: "/destinations", label: "All Popular Destinations" },
-    ],
+    items: FEATURED_DESTINATIONS
+      .filter((d) => d.country !== "saudi-arabia")
+      .map((d) => ({ href: d.href, label: d.name })),
   },
 ];
 
@@ -116,7 +123,6 @@ export const crossBorderGroups: NavGroup[] = [
   {
     label: "By Country",
     items: [
-      { href: "/border-crossing", label: "All Border Crossings" },
       { href: "/saudi-arabia-to-bahrain-taxi-service", label: "Saudi Arabia → Bahrain" },
       { href: "/saudi-arabia-to-qatar-taxi-service", label: "Saudi Arabia → Qatar" },
       { href: "/saudi-arabia-to-uae-taxi-service", label: "Saudi Arabia → UAE" },
@@ -125,15 +131,11 @@ export const crossBorderGroups: NavGroup[] = [
   },
   {
     label: "Popular Routes",
-    items: [
-      ...NAV_BORDER_ROUTES.map((slug) => {
-        const r = allRoutes.find((x) => x.slug === slug);
-        if (!r) throw new Error(`navigation: no route data for ${slug}`);
-        return { href: `/${r.slug}`, label: `${r.origin} → ${r.destination}` };
-      }),
-      { href: "/routes", label: "View All Routes" },
-      { href: "/distance", label: "Distance & Travel Time Guides" },
-    ],
+    items: NAV_BORDER_ROUTES.map((slug) => {
+      const r = allRoutes.find((x) => x.slug === slug);
+      if (!r) throw new Error(`navigation: no route data for ${slug}`);
+      return { href: `/${r.slug}`, label: `${r.origin} → ${r.destination}` };
+    }),
   },
 ];
 
@@ -166,17 +168,33 @@ export const locationLinks: NavLink[] = allCities
  * data files above never reach the browser bundle (Dec 2026 performance
  * pass: they were ~100 KB gzipped of JS on every page). */
 export interface HeaderNav {
-  services: NavGroup[];
-  locations: NavGroup[];
-  border: NavGroup[];
-  company: NavGroup[];
+  services: NavMenu;
+  locations: NavMenu;
+  border: NavMenu;
+  company: NavMenu;
 }
 
 export const headerNav: HeaderNav = {
-  services: serviceGroups,
-  locations: locationGroups,
-  border: crossBorderGroups,
-  company: companyGroups,
+  services: {
+    groups: serviceGroups,
+    hubs: [
+      { href: "/our-services", label: "All Services", icon: "grid" },
+      { href: "/airport-transfers", label: "All Airport Transfers", icon: "plane" },
+    ],
+  },
+  locations: {
+    groups: locationGroups,
+    hubs: [{ href: "/destinations", label: "All Popular Destinations", icon: "map" }],
+  },
+  border: {
+    groups: crossBorderGroups,
+    hubs: [
+      { href: "/routes", label: "View All Routes", icon: "route" },
+      { href: "/border-crossing", label: "All Border Crossings", icon: "grid" },
+      { href: "/distance", label: "Distance & Travel Time Guides", icon: "ruler" },
+    ],
+  },
+  company: { groups: companyGroups },
 };
 
 /* The search boxes' small place list (lib/searchPlaces.ts) must match the

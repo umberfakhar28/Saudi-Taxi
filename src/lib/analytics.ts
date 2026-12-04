@@ -172,6 +172,8 @@ const BUTTON_LOCATIONS: Record<string, string> = {
   "blog-sticky": "sticky",
   // Event guides (blog batch 2, Dec 2026).
   "event-card": "event_card",
+  // Homepage route cards' WhatsApp buttons (Dec 2026).
+  "route-card": "route_card",
   "footer-social": "footer",
   "footer-contact": "footer",
   "footer-card": "footer",

@@ -275,6 +275,187 @@
     outline-offset: 1px;
 }
 
+/* ---- Stacked categories + chips (Services, Locations, Cross Border) ----
+   Dec 2026 revision. Desktop: the categories form a column on the left and
+   the selected one's links sit beside it as wrapping pills. Each group
+   wrapper is display: contents, so its button and its chip box are direct
+   grid items: buttons fill column 1 row by row, every chip box occupies
+   column 2 across all rows, and only the selected box is displayed. */
+.stackMenu {
+    display: block;
+    width: min(92vw, 640px);
+    max-width: none;
+    padding: var(--space-5);
+}
+
+/* One fixed row per category plus a filler row that takes any extra height
+   from a tall chip box, so the category buttons never move: if they grew
+   with the chips, the row under a still mouse could change and the hover
+   would flip between two categories. */
+.stack {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-rows: repeat(var(--cats, 4), min-content) 1fr;
+    column-gap: var(--space-5);
+    row-gap: 2px;
+}
+
+.stackGroup {
+    display: contents;
+}
+
+.stackCat {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--ink, #1C2528);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+.stackCat:hover {
+    background: #F7F5F0;
+}
+
+.stackCat[aria-expanded="true"] {
+    background: rgba(184, 148, 91, 0.12);
+    color: #8A6A33;
+}
+
+.stackCat:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+/* Desktop: a chevron pointing at the chips, shown on the selected row. */
+.stackCatIcon {
+    flex-shrink: 0;
+    transform: rotate(-90deg);
+    opacity: 0;
+    transition: opacity 150ms ease;
+}
+
+.stackCat[aria-expanded="true"] .stackCatIcon {
+    opacity: 1;
+}
+
+.stackChips {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    padding-inline-start: var(--space-5);
+    border-inline-start: 1px solid #EEE9DF;
+    visibility: hidden;
+}
+
+/* All chip boxes share one cell and only the selected one is visible, so
+   the panel takes the height of its tallest category and does not jump
+   when the selection changes. Hidden boxes take no clicks or Tab stops. */
+.stackChipsOn {
+    visibility: visible;
+}
+
+.chipList {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: var(--space-2);
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid #E8E3D8;
+    border-radius: var(--radius-full);
+    background: #fff;
+    color: var(--ink, #1C2528);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.chip:hover,
+.chip:focus-visible {
+    background: rgba(184, 148, 91, 0.1);
+    border-color: rgba(184, 148, 91, 0.45);
+    color: #8A6A33;
+}
+
+.chip[aria-current="page"] {
+    border-color: var(--gold);
+    color: #8A6A33;
+    font-weight: 700;
+}
+
+.chip:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+/* ---- "View all" hub links: one highlighted style in every dropdown ----
+   Bold dark gold (#8A6A33 is 5:1 on white; the lighter #C49A5A would be
+   2.6:1), a Lucide icon before, an arrow after that slides on hover, a
+   light gold pill on hover, and a divider above. */
+.hubs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--space-2);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid #EEE9DF;
+}
+
+.hub {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    color: #8A6A33;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 150ms ease;
+}
+
+.hub svg {
+    flex-shrink: 0;
+}
+
+.hubArrow {
+    transition: transform 150ms ease;
+}
+
+.hub:hover,
+.hub:focus-visible,
+.hub[aria-current="page"] {
+    background: rgba(184, 148, 91, 0.1);
+}
+
+.hub:hover .hubArrow,
+.hub:focus-visible .hubArrow {
+    transform: translateX(3px);
+}
+
+.hub:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
 /* ---- Actions ---- */
 
 /* Round WhatsApp icon button with a soft pulse ring. */
@@ -428,9 +609,15 @@
     .dropdownMenu,
     .dropdownItem,
     .dropdownItem::after,
+    .stackCat,
+    .stackCatIcon,
+    .stackChips,
+    .chip,
+    .hub,
+    .hubArrow,
     .waButton,
     .cta {
-        transition: none;
+        transition: none !important;
     }
 }
 
@@ -457,6 +644,19 @@
 
     .container {
         gap: var(--space-4);
+    }
+}
+
+/* Narrow desktop row: the first dropdown's wide panel would overhang the
+   left edge if centred on its button; start it at the button instead. */
+@media (min-width: 961px) and (max-width: 1100px) {
+    .dropdownFirst .dropdownMenu {
+        left: 0;
+        transform: translateY(6px);
+    }
+
+    .dropdownFirst .dropdownMenuOpen {
+        transform: none;
     }
 }
 
@@ -618,6 +818,114 @@
 
     .mobileLangItem {
         justify-content: flex-start;
+    }
+
+    /* Stacked panels in the drawer: an accordion. Each category is a full
+       row with a chevron; its chips open below it with a height animation
+       (grid rows 0fr -> 1fr). Closed chips stay in the DOM, made
+       visibility: hidden so they are skipped by Tab and screen readers. */
+    .stackMenu {
+        width: 100%;
+        padding: var(--space-1) var(--space-3) var(--space-3);
+    }
+
+    .stackMenu.dropdownMenuOpen {
+        display: block;
+    }
+
+    .stack {
+        display: block;
+    }
+
+    .stackGroup {
+        display: block;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .stackCat {
+        padding: 12px 4px;
+        border-radius: 0;
+        color: var(--on-dark);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .stackCat:hover {
+        background: none;
+    }
+
+    .stackCat[aria-expanded="true"] {
+        background: none;
+        color: var(--gold);
+    }
+
+    .stackCatIcon {
+        opacity: 0.7;
+        transform: none;
+        transition: transform 250ms ease;
+    }
+
+    .stackCat[aria-expanded="true"] .stackCatIcon {
+        transform: rotate(180deg);
+    }
+
+    .stackChips,
+    .stackChipsOn {
+        display: grid;
+        grid-template-rows: 0fr;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        visibility: hidden;
+        transition: grid-template-rows 250ms ease, visibility 250ms;
+    }
+
+    .stackChipsOn {
+        grid-template-rows: 1fr;
+        visibility: visible;
+    }
+
+    .stackChipsClip {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .chipList {
+        padding: 2px 4px var(--space-4);
+    }
+
+    .chip {
+        min-height: 38px;
+        padding: 6px 14px;
+        border-color: rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--on-dark);
+        white-space: normal;
+    }
+
+    .chip:hover,
+    .chip:focus-visible,
+    .chip[aria-current="page"] {
+        background: rgba(184, 148, 91, 0.14);
+        border-color: rgba(184, 148, 91, 0.5);
+        color: var(--gold);
+    }
+
+    .hubs {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        margin-top: var(--space-2);
+        padding-top: var(--space-2);
+        border-top: 0;
+    }
+
+    .hub {
+        color: var(--gold);
+        padding-inline: 8px;
+        white-space: normal;
     }
 }
 

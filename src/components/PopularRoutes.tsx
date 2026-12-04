@@ -2,6 +2,7 @@ import Link from "@/components/IntentLink";
 import { ArrowRight } from "lucide-react";
 import Tabs from "./Tabs";
 import { POPULAR_ROUTE_TABS, POPULAR_ROUTE_TABS_AR } from "@/lib/popularRoutes";
+import { waLink } from "@/lib/contact";
 import styles from "./PopularRoutes.module.css";
 
 const TEXT = {
@@ -9,7 +10,8 @@ const TEXT = {
     heading: "Most Popular Private Transfer Routes",
     intro: "Fixed-fare private taxis between Saudi cities and across the borders to Bahrain, Qatar, the UAE and Kuwait. Tap a route for fares, travel time and booking.",
     tabsLabel: "Route groups",
-    quote: "Get a quote",
+    book: "Book on WhatsApp",
+    quote: "Get a quote on WhatsApp",
     all: "View all routes",
     allHref: "/routes",
   },
@@ -17,7 +19,8 @@ const TEXT = {
     heading: "أشهر رحلات النقل الخاص",
     intro: "تاكسي خاص بسعر ثابت بين المدن السعودية وعبر الحدود إلى البحرين وقطر والكويت. اختر الرحلة لمعرفة السعر ومدة الرحلة والحجز.",
     tabsLabel: "مجموعات الرحلات",
-    quote: "اطلب عرض سعر",
+    book: "احجز عبر واتساب",
+    quote: "اطلب السعر عبر واتساب",
     all: "كل رحلات عبور الحدود",
     allHref: "/ar/border-crossing",
   },
@@ -33,6 +36,12 @@ const TEXT = {
  * Layout: 4 per row on desktop, 2 on tablets, a sideways swipe row on
  * phones. Clicks are tracked as route_card_click (data-route-card, see
  * WhatsAppTracking).
+ *
+ * Card foot (Dec 2026): the fare as plain text, then a WhatsApp button —
+ * "Book on WhatsApp" with a booking message when the card has a fare, "Get
+ * a quote on WhatsApp" with the route's distance and time when it has none.
+ * The button is a sibling of the card link, never nested in it. Its clicks
+ * are whatsapp_click with button_location "route_card" and the route.
  *
  * The icons repeated on every card (placeholder, clock, arrow) are drawn in
  * CSS (mask images), not inline SVG: 33 cards x 3 icons would otherwise add
@@ -51,7 +60,7 @@ export default function PopularRoutes({ locale = "en" }: { locale?: "en" | "ar" 
             <p className={styles.intro}>{t.intro}</p>
           </div>
           <Link href={t.allHref} className={styles.allLink}>
-            {t.all} <ArrowRight size={16} strokeWidth={2} aria-hidden="true" className={styles.flip} />
+            {t.all} <ArrowRight size={17} strokeWidth={2.25} aria-hidden="true" className={styles.allArrow} />
           </Link>
         </div>
 
@@ -89,16 +98,32 @@ export default function PopularRoutes({ locale = "en" }: { locale?: "en" | "ar" 
                     <span className={styles.body}>
                       <span className={styles.name}>{c.name}</span>
                       <span className={styles.meta}>{c.meta}</span>
-                      <span className={styles.footer}>
-                        <span className={c.price ? styles.price : styles.quote}>{c.price ?? t.quote}</span>
-                      </span>
                     </span>
                   </Link>
+                  <div className={styles.footer}>
+                    {c.price && <span className={styles.price}>{c.price}</span>}
+                    <a
+                      href={waLink(c.waMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.wa}
+                      data-wa-cta="route-card"
+                      data-route={c.gaRoute}
+                      aria-label={`${c.price ? t.book : t.quote}: ${c.name}`}
+                    >
+                      {c.price ? t.book : t.quote}
+                    </a>
+                  </div>
                 </li>
               ))}
             </ul>
           ))}
         </Tabs>
+
+        {/* Phones: the same link again as a full-width button under the cards. */}
+        <Link href={t.allHref} className={styles.allLinkBottom}>
+          {t.all} <ArrowRight size={17} strokeWidth={2.25} aria-hidden="true" className={styles.allArrow} />
+        </Link>
       </div>
     </section>
   );

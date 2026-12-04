@@ -28,12 +28,13 @@ export const TRUSTPILOT_URL = TRUSTPILOT_REVIEW_URL;
 
 /**
  * Whether the public website shows the Trustpilot badge (homepage
- * SocialProof row). Switched off 30 Nov 2026 at the owner's request: a
- * temporary unlink from the site only. The Trustpilot profile, its reviews,
- * the completion-email review button, the WhatsApp review message and the
- * BCC invitations are all untouched. Set back to true to restore the badge.
+ * SocialProof row). Switched off 30 Nov 2026 at the owner's request (a
+ * temporary unlink from the site only) and back on 4 Dec 2026, again at
+ * the owner's request. The Trustpilot profile, its reviews, the
+ * completion-email review button, the WhatsApp review message and the BCC
+ * invitations were never touched either way.
  */
-export const SHOW_TRUSTPILOT_ON_SITE = false;
+export const SHOW_TRUSTPILOT_ON_SITE = true;
 
 /**
  * The BCC address, or null when it is unset or not a Trustpilot invite

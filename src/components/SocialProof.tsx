@@ -7,12 +7,14 @@ const TEXT = {
     en: {
         cancel: 'Free cancellation up to 24 hours before pickup',
         reviews: 'Verified reviews',
-        reviewsLabel: 'Read our verified reviews on Trustpilot (opens in a new tab)',
+        // Starts with the visible words, so voice control ("click Trustpilot
+        // verified reviews") matches it (WCAG 2.5.3 label in name).
+        reviewsLabel: 'Trustpilot verified reviews (opens in a new tab)',
     },
     ar: {
         cancel: 'إلغاء مجاني حتى 24 ساعة قبل موعد الاستلام',
         reviews: 'تقييمات موثّقة',
-        reviewsLabel: 'اقرأ تقييماتنا الموثّقة على Trustpilot (تفتح في نافذة جديدة)',
+        reviewsLabel: 'Trustpilot تقييمات موثّقة (تفتح في نافذة جديدة)',
     },
 };
 
@@ -20,7 +22,7 @@ const TEXT = {
  * Homepage trust strip (30 Nov 2026 follow-up): a thin full-width light
  * band under the booking form. Left: free cancellation (policy confirmed by
  * the owner, /terms-conditions §2). Right: the Trustpilot link, which shows
- * only while SHOW_TRUSTPILOT_ON_SITE is on (off since 30 Nov 2026 at the
+ * only while SHOW_TRUSTPILOT_ON_SITE is on (off 30 Nov – 4 Dec 2026 at the
  * owner's request). No rating or review count is shown: none is pulled live
  * from Trustpilot.
  */

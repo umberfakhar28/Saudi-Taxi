@@ -27,24 +27,65 @@
     line-height: 1.6;
 }
 
-.allLink {
+/* "View all routes" (Dec 2026): a gold-outlined pill that fills with gold
+   on hover while its arrow slides on. Text is the darker gold (#8A6A33,
+   5:1 on white); navy on the gold fill is 6:1. Sits level with the
+   heading on desktop; phones also get a full-width copy under the cards. */
+.allLink,
+.allLinkBottom {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: 46px;
+    padding: 0 var(--space-6);
+    border: 2px solid var(--gold, #B8945B);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: #8A6A33;
     font-weight: 700;
-    color: var(--teal, #2F6F73);
     text-decoration: none;
     white-space: nowrap;
+    transition: background var(--ease-fast), color var(--ease-fast);
 }
 
-.allLink:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.allLink {
+    align-self: flex-start;
 }
 
-:global([dir="rtl"]) .flip {
+.allLinkBottom {
+    display: none;
+}
+
+.allLink:hover,
+.allLinkBottom:hover {
+    background: var(--gold, #B8945B);
+    color: var(--navy, #081827);
+}
+
+.allLink:focus-visible,
+.allLinkBottom:focus-visible {
+    outline: 2px solid var(--gold, #B8945B);
+    outline-offset: 3px;
+}
+
+.allArrow {
+    flex-shrink: 0;
+    transition: transform var(--ease-fast);
+}
+
+.allLink:hover .allArrow,
+.allLinkBottom:hover .allArrow {
+    transform: translateX(4px);
+}
+
+:global([dir="rtl"]) .allArrow {
     transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .allLink:hover .allArrow,
+:global([dir="rtl"]) .allLinkBottom:hover .allArrow {
+    transform: scaleX(-1) translateX(4px);
 }
 
 /* ---- Filter pills ---- */
@@ -101,14 +142,19 @@
     list-style: none;
 }
 
+/* Each card: the link (photo, name, time) on top, then the foot with the
+   fare and the WhatsApp button pinned to the bottom, so the buttons line
+   up across a row whatever the name's length. */
 .item {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
 }
 
 .card {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    flex: 1;
     color: inherit;
     text-decoration: none;
     border-radius: 16px;
@@ -189,11 +235,10 @@
 
 .footer {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
     gap: var(--space-2);
-    margin-top: auto;
-    padding-top: var(--space-2);
+    padding: var(--space-3) var(--space-1) 0;
 }
 
 .price {
@@ -201,9 +246,36 @@
     color: var(--text-primary, #081827);
 }
 
-.quote {
+/* WhatsApp button: WhatsApp-green outline, a darker green text (#0B6B35,
+   6.6:1 on white; white on #25D366 would be under 2:1), filled with a light
+   green on hover. */
+.wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 42px;
+    padding: 0 var(--space-3);
+    border: 1.5px solid #25D366;
+    border-radius: 10px;
+    background: #fff;
+    color: #0B6B35;
+    font-size: var(--text-sm);
     font-weight: 700;
-    color: var(--teal, #2F6F73);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background var(--ease-fast), border-color var(--ease-fast);
+}
+
+.wa:hover {
+    background: rgba(37, 211, 102, 0.12);
+    border-color: #1DA851;
+}
+
+.wa:focus-visible {
+    outline: 2px solid #1DA851;
+    outline-offset: 2px;
 }
 
 
@@ -219,6 +291,12 @@
 @media (max-width: 640px) {
     .section {
         padding: var(--space-12) 0;
+    }
+
+    .allLinkBottom {
+        display: flex;
+        width: 100%;
+        margin-top: var(--space-5);
     }
 
     .heading {
@@ -256,7 +334,7 @@
 /* ---- Icons drawn in CSS (one mask image each, not one SVG per card) ---- */
 .placeholder::before,
 .meta::before,
-.footer::after {
+.wa::before {
     content: '';
     flex-shrink: 0;
     background-color: currentColor;
@@ -279,29 +357,19 @@
     background-color: var(--gold, #B8945B);
 }
 
-/* Lucide "arrow-right", mirrored in Arabic */
-.footer::after {
-    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
-    width: 16px;
-    height: 16px;
-    background-color: var(--gold, #B8945B);
-    transition: transform var(--ease-fast);
-}
-
-.card:hover .footer::after {
-    transform: translateX(3px);
-}
-
-:global([dir="rtl"]) .footer::after {
-    transform: scaleX(-1);
-}
-
-:global([dir="rtl"]) .card:hover .footer::after {
-    transform: scaleX(-1) translateX(3px);
+/* WhatsApp glyph, in WhatsApp green */
+.wa::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.005a9.83 9.83 0 01-5.008-1.371l-.359-.213-3.729.978.997-3.637-.234-.373a9.821 9.821 0 01-1.505-5.234c.001-5.437 4.428-9.863 9.868-9.863 2.636.001 5.113 1.028 6.976 2.892a9.796 9.796 0 012.888 6.981c-.002 5.438-4.428 9.864-9.889 9.864zm8.412-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.888 11.888 0 005.683 1.448h.005c6.554 0 11.89-5.336 11.893-11.893a11.821 11.821 0 00-3.481-8.413z'/%3E%3C/svg%3E");
+    width: 17px;
+    height: 17px;
+    background-color: #1DA851;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .footer::after {
+    .allLink,
+    .allLinkBottom,
+    .allArrow,
+    .wa {
         transition: none;
     }
 }

@@ -10,16 +10,19 @@ import Logo from './Logo';
 import { arabicPathFor } from '@/lib/bilingualPages';
 import { WHATSAPP_URL, waLink, pageWhatsAppMessage } from '@/lib/contact';
 import { scrollToTopIfOn } from '@/lib/scrollToTop';
-import type { HeaderNav, NavGroup } from '@/config/navigation';
+import { ArrowRight, LayoutGrid, Map as MapIcon, Plane, Route, Ruler } from 'lucide-react';
+import type { HeaderNav, NavGroup, NavHub, NavMenu } from '@/config/navigation';
 import styles from './Navbar.module.css';
 
 /*
   NAVBAR — 5 Design Principles:
   Balance:    Logo (left) | Services / Locations / Cross Border / Company (center) | WhatsApp icon + Book Now + language (right)
-  Alignment:  Column labels + links left-aligned within each column; columns sit side by side
-  Proximity:  Each dropdown groups its links into labeled columns (Services: transport/airports/tours;
-              Locations: major cities/Eastern & industrial/tourism; Cross Border: by country/popular routes)
-  Repetition: Identical column layout and link style across every dropdown
+  Alignment:  Services / Locations / Cross Border: categories stacked on the left, the selected
+              category's links as wrapping chips on the right (an accordion in the mobile drawer)
+  Proximity:  Each dropdown groups its links into categories (Services: transport/airports/tours;
+              Locations: major cities/Eastern & industrial/tourism/Gulf; Cross Border: by country/popular routes)
+  Repetition: Same category + chip layout in every multi-group dropdown, and one highlighted
+              "view all" hub style at the foot of each (Dec 2026)
   Contrast:   Light links on dark blue header bg; white dropdown panel; gold "Book Now" + green WhatsApp CTA
 
   Column data (serviceGroups/locationGroups/crossBorderGroups/companyGroups)
@@ -29,9 +32,124 @@ import styles from './Navbar.module.css';
 
 type DropdownKey = 'services' | 'locations' | 'border' | 'company';
 
+const HUB_ICONS: Record<NavHub['icon'], typeof LayoutGrid> = {
+    grid: LayoutGrid,
+    map: MapIcon,
+    route: Route,
+    ruler: Ruler,
+    plane: Plane,
+};
+
+/** "View all" links: one highlighted style at the foot of every dropdown. */
+const HubLinks = ({ hubs, pathname, onLinkClick }: { hubs: NavHub[]; pathname: string; onLinkClick: () => void }) => (
+    <div className={styles.hubs}>
+        {hubs.map((hub) => {
+            const Icon = HUB_ICONS[hub.icon];
+            return (
+                <IntentLink
+                    key={hub.href}
+                    href={hub.href}
+                    className={styles.hub}
+                    onClick={onLinkClick}
+                    aria-current={hub.href === pathname ? 'page' : undefined}
+                >
+                    <Icon size={16} strokeWidth={2} aria-hidden="true" />
+                    {hub.label}
+                    <ArrowRight size={15} strokeWidth={2.25} aria-hidden="true" className={styles.hubArrow} />
+                </IntentLink>
+            );
+        })}
+    </div>
+);
+
+/**
+ * Stacked categories with horizontal chips (Dec 2026), for the dropdowns
+ * with several groups. One DOM serves both layouts:
+ *  - desktop: categories in a column on the left, the selected one's chips
+ *    on the right (CSS grid; each group wrapper is display: contents);
+ *  - drawer: an accordion, the chips expanding under their category.
+ * Every group's links stay in the HTML; inactive ones are only hidden with
+ * CSS, so crawlers and no-JS visitors still get all of them.
+ */
+const StackedPanel = ({ id, menu, open, pathname, isDrawer, onLinkClick }: {
+    id: string; menu: NavMenu; open: boolean; pathname: string; isDrawer: boolean; onLinkClick: () => void;
+}) => {
+    // Start on the category holding the current page, else the first.
+    const [active, setActive] = useState<number | null>(() =>
+        Math.max(0, menu.groups.findIndex((g) => g.items.some((i) => i.href === pathname))),
+    );
+    // Desktop always shows one category; the drawer can have all closed.
+    const shown = isDrawer ? active : (active ?? 0);
+    const count = menu.groups.length;
+
+    const focusCat = (i: number) => {
+        const next = (i + count) % count;
+        document.getElementById(`${id}-cat-${next}`)?.focus();
+        if (!isDrawer) setActive(next);
+    };
+
+    return (
+        <div id={id} className={`${styles.dropdownMenu} ${styles.stackMenu} ${open ? styles.dropdownMenuOpen : ''}`}>
+            <div className={styles.stack} style={{ '--cats': count } as React.CSSProperties}>
+                {menu.groups.map((group, i) => {
+                    const on = shown === i;
+                    return (
+                        <div key={group.label} className={styles.stackGroup}>
+                            <button
+                                id={`${id}-cat-${i}`}
+                                type="button"
+                                className={styles.stackCat}
+                                aria-expanded={on}
+                                aria-controls={`${id}-chips-${i}`}
+                                onClick={() => setActive((cur) => (isDrawer && cur === i ? null : i))}
+                                onPointerEnter={(e) => {
+                                    if (e.pointerType === 'mouse' && !isDrawer) setActive(i);
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'ArrowDown') { e.preventDefault(); focusCat(i + 1); }
+                                    else if (e.key === 'ArrowUp') { e.preventDefault(); focusCat(i - 1); }
+                                    else if (e.key === 'Home') { e.preventDefault(); focusCat(0); }
+                                    else if (e.key === 'End') { e.preventDefault(); focusCat(count - 1); }
+                                }}
+                            >
+                                {group.label}
+                                <ChevronDownIcon size={14} className={styles.stackCatIcon} />
+                            </button>
+                            <div
+                                id={`${id}-chips-${i}`}
+                                role="group"
+                                aria-labelledby={`${id}-cat-${i}`}
+                                className={`${styles.stackChips} ${on ? styles.stackChipsOn : ''}`}
+                            >
+                                <div className={styles.stackChipsClip}>
+                                    <div className={styles.chipList}>
+                                        {group.items.map((item) => (
+                                            <IntentLink
+                                                key={item.href}
+                                                href={item.href}
+                                                className={styles.chip}
+                                                onClick={onLinkClick}
+                                                aria-current={item.href === pathname ? 'page' : undefined}
+                                            >
+                                                {item.label}
+                                            </IntentLink>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+            {menu.hubs && <HubLinks hubs={menu.hubs} pathname={pathname} onLinkClick={onLinkClick} />}
+        </div>
+    );
+};
+
 /** Columns in a mega-menu: at most 3; four groups sit two by two. */
 const columnsFor = (groups: NavGroup[]) => (groups.length === 4 ? 2 : Math.min(groups.length, 3));
 
+/** Plain list panel: the Company dropdown (a single group). */
 const DropdownPanel = ({ id, groups, open, pathname, onLinkClick }: { id: string; groups: NavGroup[]; open: boolean; pathname: string; onLinkClick: () => void }) => (
     <div
         id={id}
@@ -172,12 +290,14 @@ const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu 
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [openDropdown, isDrawer]);
 
-    const navItems: { key: DropdownKey; label: string; groups: NavGroup[] }[] = [
-        { key: 'services', label: 'Services', groups: nav.services },
-        { key: 'locations', label: 'Locations', groups: nav.locations },
-        { key: 'border', label: 'Cross Border', groups: nav.border },
-        { key: 'company', label: 'Company', groups: nav.company },
+    const navItems: { key: DropdownKey; label: string; menu: NavMenu }[] = [
+        { key: 'services', label: 'Services', menu: nav.services },
+        { key: 'locations', label: 'Locations', menu: nav.locations },
+        { key: 'border', label: 'Cross Border', menu: nav.border },
+        { key: 'company', label: 'Company', menu: nav.company },
     ];
+    const holdsCurrent = (menu: NavMenu) =>
+        menu.groups.some((g) => g.items.some((i) => i.href === pathname)) || !!menu.hubs?.some((h) => h.href === pathname);
 
     return (
         <nav className={`${styles.navbar} ${styles.navbarShifted} ${transparent ? styles.navbarTransparent : ''}`}>
@@ -199,10 +319,10 @@ const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu 
 
                 {/* ---- NAV LINKS (Balance: centered between logo and language/CTA actions) ---- */}
                 <div className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ''}`}>
-                    {navItems.map(({ key, label, groups }) => (
+                    {navItems.map(({ key, label, menu }) => (
                         <div
                             key={key}
-                            className={styles.dropdown}
+                            className={`${styles.dropdown} ${key === 'services' ? styles.dropdownFirst : ''}`}
                             // Hover opens a dropdown only for a real mouse on the
                             // desktop row. On a phone a tap fires mouseenter and
                             // then click, so the hover opened the section and the
@@ -225,7 +345,7 @@ const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu 
                             <button
                                 id={`nav-btn-${key}`}
                                 type="button"
-                                className={`${styles.link} ${groups.some((g) => g.items.some((i) => i.href === pathname)) ? styles.linkCurrent : ''}`}
+                                className={`${styles.link} ${holdsCurrent(menu) ? styles.linkCurrent : ''}`}
                                 onClick={(e) => toggle(key, e.currentTarget)}
                                 aria-expanded={openDropdown === key}
                                 aria-controls={`nav-menu-${key}`}
@@ -236,7 +356,11 @@ const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu 
                                     size={14}
                                 />
                             </button>
-                            <DropdownPanel id={`nav-menu-${key}`} groups={groups} open={openDropdown === key} pathname={pathname} onLinkClick={close} />
+                            {menu.groups.length > 1 ? (
+                                <StackedPanel id={`nav-menu-${key}`} menu={menu} open={openDropdown === key} pathname={pathname} isDrawer={isDrawer} onLinkClick={close} />
+                            ) : (
+                                <DropdownPanel id={`nav-menu-${key}`} groups={menu.groups} open={openDropdown === key} pathname={pathname} onLinkClick={close} />
+                            )}
                         </div>
                     ))}
 
