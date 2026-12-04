@@ -32,7 +32,7 @@ const data: ArticleData = {
   kind: "guide",
   topic: "destinations",
   h1: "Travelling Saudi Arabia's Red Sea Coast: Yanbu, Umluj, Al Wajh and the Red Sea Project",
-  lead: "Pick the **airport** first: **Jeddah (JED)** for the south, **Yanbu (YNB)** for the central coast, **Red Sea International (RSI)** for the Red Sea Project and Umluj. Then go by road: **Yanbu to Umluj** is about **150 km** (around 2 hours) and **Umluj to Al Wajh** about **170 km** (2 to 2.5 hours). Public transport is thin, so most visitors use a car with a driver.",
+  lead: "Pick the **airport** first: **Jeddah (JED)** for the south, **Yanbu (YNB)** for the central coast, **Red Sea International (RSI)** for the Red Sea Project and Umluj. Then go by road: **Yanbu to Umluj** is about **150 km** (around 2 hours) and **Umluj to Al Wajh** about **170 km** (2 to 2.5 hours). Public transport is thin, so most visitors use a [car with a driver](/car-with-driver-saudi-arabia).",
   description: "Saudi Arabia's Red Sea coast: which airport to fly into, Yanbu to Umluj and Al Wajh by road, the Red Sea Project, luxury trips via AlUla, and when to go.",
   published: "2026-10-14",
   updated: "2026-11-20",

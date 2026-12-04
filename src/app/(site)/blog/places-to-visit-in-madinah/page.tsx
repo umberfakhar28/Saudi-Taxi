@@ -47,7 +47,7 @@ const data: ArticleData = {
       { icon: "phone", label: "Rawdah", value: "Time slot via the Nusuk app" },
     ],
     points: [
-      "Quba, Qiblatayn, the Seven Mosques and Uhud are 4–11 km apart: **a car with a driver covers all four in about 3–4 hours**.",
+      "Quba, Qiblatayn, the Seven Mosques and Uhud are 4–11 km apart: a [car with a driver](/car-with-driver-saudi-arabia) covers **all four in about 3–4 hours**.",
       "The Rawdah needs a **Nusuk permit**; the standard booking is once every 365 days.",
       "Opening times and visiting rules change: **check on the day** at the mosque or in the app.",
     ],

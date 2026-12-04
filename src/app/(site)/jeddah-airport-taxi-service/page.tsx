@@ -7,10 +7,9 @@ import { AIRPORTS } from "@/lib/airportRoutesData";
 // why this isn't hand-authored per airport. Also absorbs the former
 // /jeddah-airport-taxi-guide (now 301'd here — see next.config.ts).
 export const metadata = generatePageMetadata({
-    // Title leads with "Jeddah Airport Transfer": it's both the highest-
-    // impression query for this page and its best-ranking variant in Search
-    // Console, while the taxi-phrased variants sit ~20 positions lower.
-    // "Taxi" is kept in the title so the existing term isn't dropped.
+    // Title leads with "Jeddah Airport Taxi" and names the two onward
+    // destinations most riders search for (Dec 2026 GSC recovery). The
+    // "transfer" phrasing stays in the H1 and body copy.
     title: "Jeddah Airport Taxi (JED) to Makkah, Madinah & City 24/7",
     brandSuffix: false,
     description: "Private taxi from Jeddah Airport: Terminal 1, Terminal 4 or the Hajj & Umrah Terminal to Makkah, Madinah or the city. Fixed fare per car. WhatsApp.",

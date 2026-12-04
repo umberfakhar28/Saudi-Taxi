@@ -75,7 +75,7 @@ export default function AboutUs() {
                         <div>
                             <h2>Our Story</h2>
                             <p style={{ color: 'var(--text-muted)', lineHeight: '1.8' }}>
-                                Gulf Trip Service began in Makkah in 2014 with a simple purpose: give pilgrims and travelers arriving in Saudi Arabia a transportation partner they could trust from the moment they landed. What started as a small fleet dedicated to Umrah transfers has grown into a private transportation network spanning Saudi Arabia&apos;s major cities, airports and holy sites.
+                                Gulf Trip Service began in Makkah in 2014 with a simple purpose: give pilgrims and travelers arriving in Saudi Arabia a transportation partner they could trust from the moment they landed. What started as a small fleet dedicated to <Link href="/airport-transfer-for-umrah">Umrah transfers</Link> has grown into a private transportation network spanning Saudi Arabia&apos;s major cities, airports and holy sites.
                             </p>
                             <p style={{ color: 'var(--text-muted)', lineHeight: '1.8' }}>
                                 That growth has taken us well beyond the Holy Cities. Today we run scheduled meet-and-greet pickups from airports across the Kingdom, intercity transfers connecting Riyadh, Jeddah, Dammam and beyond, and cross-border routes linking Saudi Arabia to the UAE, Qatar, Bahrain, Oman and Kuwait — alongside dedicated Ziyarat and city-tour services for travelers who want to see more of the region they&apos;ve come to visit.

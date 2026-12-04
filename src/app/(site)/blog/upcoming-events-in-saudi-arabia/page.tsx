@@ -221,7 +221,7 @@ const data: ArticleData = {
       toc: "Al Khobar",
       blocks: [
         { type: "events", group: "Al Khobar" },
-        { type: "p", text: "Need a [taxi service in Khobar](/services/khobar) for the evenings? A private driver saves you hunting for parking near busy venues." },
+        { type: "p", text: "Need a [taxi service in Khobar](/services/khobar) for the evenings? A [private driver](/car-with-driver-saudi-arabia) saves you hunting for parking near busy venues." },
       ],
     },
     {

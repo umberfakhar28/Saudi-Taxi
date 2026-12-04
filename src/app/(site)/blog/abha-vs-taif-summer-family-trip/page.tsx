@@ -45,7 +45,7 @@ const data: ArticleData = {
       "**Abha:** cooler, greener and more to do. Best for a 3- to 4-day stay with children of any age.",
       "**Taif:** closer and simpler. Best as a 1- or 2-day trip from Jeddah or Makkah, or with very young children.",
       "**From Qatar:** both are well over 1,300 km by road, so fly. Abha suits the longer stay that justifies the flight.",
-      "**Getting around:** in both cities the sights are 20 to 45 km apart on mountain roads, so a car with a driver for the day is the easy option.",
+      "**Getting around:** in both cities the sights are 20 to 45 km apart on mountain roads, so a [car with a driver for the day](/car-with-driver-saudi-arabia) is the easy option.",
     ],
   },
   cta: {

@@ -245,7 +245,9 @@ export default function CarWithDriverPage() {
           </div>
         </section>
 
-        <section id="booking" className={s.formSection}>
+        {/* Navy, as in the homepage hero: HeroSearchBar's tab strip is
+            styled for a dark background (light text, translucent track). */}
+        <section id="booking" className={s.formSection} style={{ background: "var(--navy)" }}>
           <div className="container">
             <h2 className="sr-only">Book a car with driver</h2>
             <HeroSearchBar defaultMode="hourly" />
