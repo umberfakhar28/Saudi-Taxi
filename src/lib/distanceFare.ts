@@ -71,9 +71,14 @@ function shortDrive(drive: string): string {
  * never disagree with the page. "+ Taxi Fare" only where the page shows a
  * confirmed fare; elsewhere "+ Taxi", so the result never promises a price
  * the page does not give.
+ *
+ * Titles over 60 characters drop "by Road" so Google doesn't cut off the
+ * km, time and fare at the end (Riyadh–Dubai, Bahrain–Riyadh and others).
  */
 export function distanceTitle(d: DistanceRouteData): string {
-  return `${d.origin} to ${d.destination} Distance by Road: ${d.km.toLocaleString("en-US")} km, ${shortDrive(d.drive)} + ${distanceFare(d) ? "Taxi Fare" : "Taxi"}`;
+  const tail = `${d.km.toLocaleString("en-US")} km, ${shortDrive(d.drive)} + ${distanceFare(d) ? "Taxi Fare" : "Taxi"}`;
+  const full = `${d.origin} to ${d.destination} Distance by Road: ${tail}`;
+  return full.length <= 60 ? full : `${d.origin} to ${d.destination} Distance: ${tail}`;
 }
 
 /** Page metadata for a distance page: the generated title and the
