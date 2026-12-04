@@ -115,6 +115,7 @@ export const dammamAirportToBahrain: RouteData = {
   relatedRoutes: [
     { href: "/dammam-to-bahrain-taxi-service", label: "Picking up in Dammam, Al Khobar or Dhahran instead? Dammam to Bahrain taxi" },
     { href: "/jubail-to-bahrain-taxi-service", label: "Jubail to Bahrain Taxi" },
+    { href: "/khobar-to-bahrain-taxi-service", label: "Taxi from Khobar to Bahrain" },
     { href: "/bahrain-to-dammam-taxi-service", label: "Bahrain to Dammam Taxi" },
     { href: "/saudi-arabia-to-bahrain-taxi-service", label: "Saudi Arabia to Bahrain Taxi" },
     { href: "/services/dammam", label: "Dammam Taxi Service" },
@@ -392,6 +393,7 @@ export const bahrainToDammam: RouteData = {
     { href: "/guides/bahrain-saudi-commuter-guide", label: "Commuting Between Bahrain & the Eastern Province" },
     { href: "/dammam-to-bahrain-taxi-service", label: "Dammam to Bahrain Taxi (return trip)" },
     { href: "/dammam-airport-to-bahrain-taxi-service", label: "Dammam Airport to Bahrain Taxi" },
+    { href: "/khobar-to-bahrain-taxi-service", label: "Khobar to Bahrain Taxi" },
     { href: "/saudi-arabia-to-bahrain-taxi-service", label: "Saudi Arabia to Bahrain Taxi" },
     { href: "/services/dammam", label: "Dammam Taxi Service" },
     { href: "/riyadh-to-bahrain-taxi-service", label: "Riyadh to Bahrain Taxi" },
@@ -3688,6 +3690,7 @@ export const jubailToBahrain: RouteData = {
       servicesHeading: "Related services",
       services: [
         { href: "/services/jubail", label: "Taxi service in Jubail" },
+        { href: "/khobar-to-bahrain-taxi-service", label: "Khobar to Bahrain taxi" },
         { href: "/border-crossing", label: "Saudi border crossings" },
       ],
     },
@@ -3743,7 +3746,7 @@ export const dammamToBahrain: RouteData = {
     { q: "How far is Khobar from Bahrain Airport?", a: "About **58 km**, roughly **50 minutes** of driving plus the causeway crossing." },
     { q: "Is the causeway toll included in the fare?", a: "**Yes.** The toll is part of your fare; your driver pays it at the plaza." },
     { q: "Do I need a visa for Bahrain?", a: "GCC citizens cross on their **ID**. Others need a **Bahrain eVisa** or visa on arrival, by nationality. Saudi residents also need an **exit/re-entry visa**." },
-    { q: "Can you pick me up in Al Khobar or Dhahran?", a: "**Yes**, from homes, hotels, compounds and offices across Dammam, Al Khobar and Dhahran. Your fare is confirmed on WhatsApp." },
+    { q: "Can you pick me up in Al Khobar or Dhahran?", a: "**Yes**, from homes, hotels, compounds and offices across Dammam, Al Khobar and Dhahran. Your fare is confirmed on WhatsApp. See also our [Khobar to Bahrain taxi](/khobar-to-bahrain-taxi-service)." },
     { q: "Is the King Fahd Causeway open 24 hours?", a: "**Yes.** We drive day and night, and late-night crossings are usually the quickest." },
     { q: "Can I book the way back from Bahrain?", a: "**Yes.** See our [Bahrain to Dammam taxi](/bahrain-to-dammam-taxi-service), or book both legs together on WhatsApp." },
   ],
@@ -3839,7 +3842,7 @@ export const dammamToBahrain: RouteData = {
         { trip: "Dammam Airport (DMM) to Bahrain", vehicle: "Sedan (up to 4)", fare: "Starting from 550 SAR" },
         { trip: "SUV or van, or more than four passengers", vehicle: "SUV / van", fare: "Get your fare on WhatsApp" },
       ],
-      note: "Per vehicle, one way. Prices may vary by date, vehicle and availability. Your final fare is confirmed before booking. Landing at DMM? See our [Dammam Airport to Bahrain taxi](/dammam-airport-to-bahrain-taxi-service). Picking up in Al Khobar or Dhahran? Send us the address and we confirm the fare on WhatsApp.",
+      note: "Per vehicle, one way. Prices may vary by date, vehicle and availability. Your final fare is confirmed before booking. Landing at DMM? See our [Dammam Airport to Bahrain taxi](/dammam-airport-to-bahrain-taxi-service). Picking up in Al Khobar or Dhahran? See our [taxi from Khobar to Bahrain](/khobar-to-bahrain-taxi-service), or send us the address and we confirm the fare on WhatsApp.",
       confirmedOn: "20 November 2026",
     },
     pickupAreas: {
@@ -3933,6 +3936,7 @@ export const dammamToBahrain: RouteData = {
       services: [
         { href: "/services/dammam", label: "Taxi in Dammam" },
         { href: "/services/khobar", label: "Al Khobar taxi service" },
+        { href: "/khobar-to-bahrain-taxi-service", label: "Khobar to Bahrain and BAH airport" },
         { href: "/border-crossing", label: "All border crossings" },
         { href: "/blog/bahrain-to-dammam-travel-options", label: "Every way to cross the causeway, compared" },
       ],
@@ -3940,6 +3944,242 @@ export const dammamToBahrain: RouteData = {
     finalCta: {
       heading: "Book Your Dammam to Bahrain Taxi",
       body: "A sedan from Dammam is starting from 500 SAR, toll included. Send your pickup and time and we confirm the car.",
+    },
+  },
+};
+
+/**
+ * Khobar to Bahrain (Dec 2026 GSC recovery brief, Phase 4B). Searches:
+ * "khobar to bahrain taxi", "taxi from khobar to bahrain airport". Its own
+ * angle, not a copy of Dammam to Bahrain: Khobar and Dhahran pickups, the
+ * causeway on the doorstep, and drop-off timing for Bahrain Airport.
+ * Figures are the Khobar and Dhahran rows already verified for the Dammam
+ * page (OSRM routing, Nov 2026). No fare: Khobar pickups are quoted on
+ * WhatsApp (see the Dammam page's fare note), so every price is on request.
+ */
+export const khobarToBahrain: RouteData = {
+  slug: "khobar-to-bahrain-taxi-service",
+  tags: ["gcc"],
+  priority: 2,
+  reverseSlug: "bahrain-to-dammam-taxi-service",
+  fromSlug: "khobar",
+  origin: "Khobar",
+  destination: "Bahrain",
+  isCrossBorder: true,
+  borderCrossingName: "King Fahd Causeway",
+  eyebrow: "The Closest City to the Causeway",
+  h1: "Khobar to Bahrain Taxi: Private Car to Manama and Bahrain Airport",
+  intro: "Private taxi from Al Khobar to Bahrain: your own car and driver from the Corniche, Al Rakah, Thuqbah or Dhahran, over the King Fahd Causeway to Manama, Seef, Juffair or Bahrain International Airport. About 52 km to Manama.",
+  breadcrumbLabel: "Khobar → Bahrain",
+  distance: "~52 km",
+  travelTime: "1.5 – 2 hours (incl. causeway)",
+  durationHours: "About 45 minutes driving, plus the causeway crossing",
+  heroImage: `${D2B_IMAGES}/dammam-khobar-pickup-taxi.webp`,
+  heroImageAlt: "Private taxi pickup on Al Khobar Corniche",
+  overviewTitle: "Al Khobar to Bahrain by Road",
+  overviewParagraphs: [
+    "Al Khobar is the Saudi city nearest the causeway: the toll plaza is minutes from the Corniche, so most of the trip is the bridge and the two passport posts.",
+  ],
+  documents: [
+    "Passport valid for 6+ months",
+    "Iqama and a valid exit/re-entry visa for Saudi residents",
+    "Bahrain eVisa or visa on arrival, if your nationality needs one",
+    "GCC national ID for GCC citizens",
+  ],
+  pickupPoints: ["Al Khobar Corniche", "Al Rakah", "Thuqbah", "Dhahran", "Aramco and Dhahran compounds"],
+  originAreas: ["Al Khobar", "Dhahran"],
+  destinationAreas: ["Manama", "Seef", "Juffair", "Muharraq", "Bahrain International Circuit", "Bahrain International Airport"],
+  dropoffInfo: "Any address in Bahrain, including Bahrain International Airport (BAH) in Muharraq.",
+  vehicleOptions: [
+    { name: "Sedan", capacity: "1–4 passengers", note: "Fare on WhatsApp." },
+    { name: "SUV", capacity: "1–6 passengers", note: "Fare on WhatsApp." },
+    { name: "Van", capacity: "6–10 passengers", note: "Fare on WhatsApp." },
+  ],
+  // 25 words or fewer each.
+  faqs: [
+    { q: "How far is Khobar from Bahrain?", a: "About **52 km** from Al Khobar to central Manama, roughly **45 minutes** of driving plus the causeway crossing." },
+    { q: "How far is Khobar from Bahrain Airport?", a: "About **58 km** to Bahrain International Airport (BAH) in Muharraq: roughly **50 minutes** of driving plus the causeway." },
+    { q: "How early should I leave Khobar for a flight from Bahrain?", a: "Allow about **2 hours** to the terminal on a quiet day, then add your airline's check-in time. Leave earlier on Thursday evenings." },
+    { q: "How much is a taxi from Khobar to Bahrain?", a: "It depends on the car, your pickup and the date. **Get your fare on WhatsApp**; it is confirmed before you book." },
+    { q: "Is the causeway toll included?", a: "**Yes.** Tolls, fuel and the car's border fees and insurance are part of the fare. Your driver pays at the plaza." },
+    { q: "Can you collect me from an Aramco compound?", a: "**Yes**, at the gate. If your host has arranged a pass for the car, send the details and we drive to your door." },
+    { q: "Do I need a visa for Bahrain?", a: "GCC citizens cross on their **ID**. Others need a **Bahrain eVisa** or visa on arrival, by nationality. Saudi residents also need an **exit/re-entry visa**." },
+    { q: "Do I stay in the same car at the border?", a: "**Yes.** One car and driver from Khobar to your Bahrain address. You show your own documents at both passport posts." },
+    { q: "Can I book the way back to Khobar?", a: "**Yes.** Our [Bahrain to Dammam taxi](/bahrain-to-dammam-taxi-service) drops off in Al Khobar too, or book both legs on WhatsApp." },
+  ],
+  relatedRoutes: [
+    { href: "/bahrain-to-dammam-taxi-service", label: "Bahrain to Khobar and Dammam Taxi" },
+    { href: "/dammam-to-bahrain-taxi-service", label: "Dammam to Bahrain Taxi" },
+    { href: "/dammam-airport-to-bahrain-taxi-service", label: "Dammam Airport to Bahrain Taxi" },
+    { href: "/services/khobar", label: "Khobar Taxi Service" },
+    { href: "/border-crossing", label: "All Border Crossing Routes" },
+  ],
+  ctaText: "Book Your Khobar to Bahrain Taxi",
+  lastReviewed: "4 December 2026",
+  landing: {
+    airportsServed: [{ name: "Bahrain International Airport", iataCode: "BAH" }],
+    order: [
+      "highlights", "pickupAreas", "airport", "timingGuide", "destinations", "documents",
+      "crossLinks", "faq", "returnRoutes", "finalCta",
+    ],
+    hero: {
+      subheading: "A flight from Bahrain Airport, dinner in Manama or a weekend in Juffair: one private car from your Khobar or Dhahran door, with the causeway just down the road.",
+      chips: [
+        { icon: "clock", label: "24/7" },
+        { icon: "plane", label: "Bahrain Airport drop-offs" },
+        { icon: "languages", label: "English & Arabic drivers" },
+        { icon: "banknote", label: "Cash, bank transfer or payment link" },
+        { icon: "receipt", label: "Invoice issued" },
+      ],
+      priceBadge: "Fare confirmed before booking",
+      facts: "~52 km to Manama · ~58 km to BAH · King Fahd Causeway",
+      bookOnlineHref: "/book-online?from=Khobar&to=Bahrain&mode=transfers",
+      image: {
+        src: `${D2B_IMAGES}/dammam-khobar-pickup-taxi.webp`,
+        srcSet: [
+          { src: `${D2B_IMAGES}/dammam-khobar-pickup-taxi-768.webp`, width: 768 },
+          { src: `${D2B_IMAGES}/dammam-khobar-pickup-taxi.webp`, width: 1200 },
+        ],
+        width: 1200,
+        height: 900,
+        alt: "Private taxi pickup on Al Khobar Corniche",
+        title: "Khobar to Bahrain Taxi – Gulf Trip Service",
+      },
+    },
+    form: {
+      heading: "Online Booking for Khobar to Bahrain Taxi",
+      headingStyle: "banner",
+      subheading: "Your Khobar or Dhahran pickup, your Bahrain drop-off, and a flight time if you are flying. Your fare is confirmed on the next step.",
+      maxPassengers: 10,
+      footerNote: "Get your fare on WhatsApp or by email. Nothing is charged until you confirm.",
+    },
+    highlights: {
+      heading: "Khobar to Bahrain Route at a Glance",
+      intro: "From Al Khobar it is about **52 km** to Manama and **58 km** to Bahrain Airport. Driving takes **45–50 minutes**; the causeway crossing usually adds **45–75 minutes**.",
+      items: [
+        { icon: "mapPin", label: "To Manama", value: "~52 km" },
+        { icon: "plane", label: "To Bahrain Airport", value: "~58 km", emphasis: true },
+        { icon: "clock", label: "Driving time", value: "~45–50 min" },
+        { icon: "landmark", label: "Causeway crossing", value: "Usually 45–75 min" },
+        { icon: "shieldCheck", label: "Causeway toll", value: "Included" },
+        { icon: "messageCircle", label: "Fare", value: "Get your fare on WhatsApp", emphasis: true },
+      ],
+      note: "Distances by road (OSRM routing, November 2026). The crossing is quick late at night and slow on weekend evenings.",
+      link: { href: "/distance/bahrain-to-dammam", label: "Bahrain to Dammam and Khobar distance" },
+    },
+    prices: {
+      heading: "Khobar to Bahrain Taxi Fare",
+      intro: "Fares depend on the car, the pickup and the date and are confirmed on WhatsApp before you book.",
+      currency: "SAR",
+      confirmedOn: "4 December 2026",
+      groups: [
+        {
+          heading: "Cars for this route",
+          vehicles: [
+            r2bVehicle("toyota-camry", "Toyota Camry", "Sedan", "1–4", "3", null),
+            r2bVehicle("gmc-yukon", "GMC Yukon", "SUV", "1–6", "6", null),
+            r2bVehicle("toyota-hiace", "Toyota Hiace", "Van", "6–10", "8+", null),
+          ],
+        },
+      ],
+      note: "Fare confirmed on WhatsApp before booking.",
+    },
+    pickupAreas: {
+      eyebrow: "Your pickup",
+      heading: "Where We Collect You in Al Khobar and Dhahran",
+      intro: "Every Khobar district is close to the causeway; Dhahran adds about 13 km. Give us the street, compound or hotel when you book.",
+      layout: "cards",
+      items: [
+        { name: "Al Khobar Corniche", detail: "Hotels, apartments and the waterfront along the Corniche and Prince Turki Street.", figures: ["~52 km to Manama", "~45 min driving"] },
+        { name: "Al Rakah and Thuqbah", detail: "Homes, malls and offices in central and south Khobar, near the causeway approach.", figures: ["~52 km to Manama", "~45 min driving"] },
+        { name: "Dhahran", detail: "KFUPM, the Doha district and the residential compounds north of Khobar.", figures: ["~65 km to Manama", "~55 min driving"] },
+        { name: "Aramco and Dhahran compounds", detail: "Gated: the driver meets you at the gate unless your host has arranged a pass for the car.", figures: ["Pickup at the gate", "Send the gate name"] },
+      ],
+      note: "Distances by road to central Manama (OSRM routing, November 2026). Driving time excludes the causeway crossing.",
+    },
+    airport: {
+      heading: "Khobar to Bahrain International Airport (BAH)",
+      intro: "Bahrain Airport is in Muharraq, about 58 km from Al Khobar. The drive is short; the causeway is the part to plan for.",
+      items: [
+        { icon: "clock", title: "Plan about 2 hours", body: "Roughly 50 minutes of driving plus 45–75 minutes at the causeway on a normal day. Add your airline's check-in time on top." },
+        { icon: "calendarCheck", title: "Thursday evenings", body: "The busiest time into Bahrain. For a flight that evening, leave Khobar well before the afternoon rush." },
+        { icon: "plane", title: "Send your flight number", body: "We time the pickup from your departure, not a guess, and drop you at departures." },
+        { icon: "luggage", title: "Bags and the right car", body: "A sedan takes about three cases, a GMC Yukon about six. Tell us your bags and we send the right car." },
+      ],
+      links: "Arriving at Dammam instead? See our [Dammam Airport to Bahrain taxi](/dammam-airport-to-bahrain-taxi-service). Landing in Bahrain? Our [Bahrain to Dammam taxi](/bahrain-to-dammam-taxi-service) collects you at BAH arrivals.",
+      whatsappMessage: "Hi, I need a taxi from Khobar to Bahrain Airport (BAH).",
+      ctaLabel: "Book a Khobar to Bahrain Airport taxi",
+    },
+    timingGuide: {
+      eyebrow: "When to go",
+      heading: "When to Leave Khobar for Bahrain",
+      intro: "From Khobar the drive barely changes; the causeway queue does. Saudi Arabia and Bahrain share a Friday–Saturday weekend, so the queues follow it.",
+      head: ["When", "Causeway", "Our advice"],
+      rows: [
+        { when: "Sunday to Wednesday, morning", level: "quiet", levelLabel: "Usually quiet", advice: "The easiest time to cross, and the safest for a morning flight from BAH." },
+        { when: "Thursday afternoon and evening", level: "busiest", levelLabel: "Busiest outbound", advice: "Weekend traffic into Bahrain. Leave early in the afternoon or late in the evening." },
+        { when: "Friday", level: "busy", levelLabel: "Busy", advice: "Steady both ways. Leave extra time if you have a flight." },
+        { when: "Saturday evening", level: "busiest", levelLabel: "Busiest return", advice: "Everyone heads back to Saudi Arabia. Book your return for the morning if you can." },
+        { when: "Late night", level: "quiet", levelLabel: "Usually quiet", advice: "Often the quickest crossing of the day; good for early flights." },
+        { when: "Holidays and race weekends", level: "busiest", levelLabel: "Very busy", advice: "Eid, national days and the Bahrain Grand Prix weekend bring the longest queues. Book early." },
+      ],
+      note: "These are patterns, not timetables.",
+    },
+    destinations: {
+      heading: "Where We Drop Off in Bahrain",
+      intro: "Any address in Bahrain. These are the drop-offs Khobar passengers ask for most.",
+      items: [
+        { name: "Bahrain International Airport", blurb: "Departures in Muharraq, about 58 km from Al Khobar." },
+        { name: "Manama", blurb: "Hotels, the Diplomatic Area and Bab Al Bahrain, about 52 km from Khobar.", href: "/destinations/manama" },
+        { name: "Seef", blurb: "The mall district on the west side of Manama." },
+        { name: "Juffair", blurb: "Apartments, hotels and restaurants south-east of Manama." },
+        { name: "Bahrain International Circuit", blurb: "Sakhir, about 58 km from Al Khobar. On race weekends, leave early and book the return." },
+        { name: "Amwaj Islands", blurb: "Beach clubs and lagoon cafés off Muharraq, near the airport.", href: "/destinations/amwaj-islands" },
+      ],
+      link: { href: "/destinations", label: "More Gulf destinations" },
+    },
+    documents: {
+      heading: "Documents for the Causeway",
+      intro: "Every passenger is checked at both posts. Keep these in the car, not in a suitcase.",
+      items: [
+        { title: "Exit/re-entry visa", detail: "Iqama holders need a valid exit/re-entry visa to leave Saudi Arabia and come back." },
+        { title: "Passport and Iqama", detail: "Both in date. Bring the passport even if you usually travel on your Iqama." },
+        { title: "Bahrain entry", detail: "Many nationalities can get a Bahrain eVisa online or a visa on arrival. Check yours before you go." },
+        { title: "GCC citizens", detail: "Cross with your national ID card." },
+      ],
+      callout: "Entry rules change. Please verify with official authorities before travel.",
+    },
+    crossLinks: {
+      heading: "Not Leaving from Khobar?",
+      items: [
+        { icon: "home", title: "From Dammam", body: "Central Dammam is about 75 km from Manama; sedans from Dammam start from 500 SAR.", href: "/dammam-to-bahrain-taxi-service", label: "Dammam to Bahrain taxi" },
+        { icon: "plane", title: "Landing at Dammam Airport", body: "Straight from King Fahd International Airport to Bahrain, about 105 km.", href: "/dammam-airport-to-bahrain-taxi-service", label: "Dammam Airport to Bahrain taxi" },
+        { icon: "route", title: "Further up the coast", body: "From Jubail it is about 160 km to Manama over the same causeway.", href: "/jubail-to-bahrain-taxi-service", label: "Jubail to Bahrain taxi" },
+      ],
+    },
+    faqHeading: "Khobar to Bahrain Taxi: Your Questions Answered",
+    returnTrip: { text: "Coming back to Khobar?", href: "/bahrain-to-dammam-taxi-service", label: "Taxi from Bahrain to Khobar and Dammam" },
+    popularRoutes: {
+      heading: "Other Popular Routes",
+      items: [
+        { href: "/dammam-to-bahrain-taxi-service", from: "Dammam", to: "Bahrain", tag: "Cross-border" },
+        { href: "/riyadh-to-bahrain-taxi-service", from: "Riyadh", to: "Bahrain", tag: "Cross-border" },
+        { href: "/dammam-airport-to-qatar-taxi-service", from: "Dammam Airport", to: "Qatar", tag: "Cross-border" },
+        { href: "/dammam-to-kuwait-taxi-service", from: "Dammam", to: "Kuwait", tag: "Cross-border" },
+        { href: "/saudi-arabia-to-bahrain-taxi-service", from: "Saudi Arabia", to: "Bahrain", tag: "Cross-border" },
+        { href: "/dammam-to-riyadh-taxi-service", from: "Dammam", to: "Riyadh", tag: "Intercity" },
+      ],
+      servicesHeading: "Related services",
+      services: [
+        { href: "/services/khobar", label: "Taxi service in Al Khobar" },
+        { href: "/car-with-driver-saudi-arabia", label: "Car with driver by the hour" },
+        { href: "/blog/bahrain-weekend-trip-from-saudi-arabia", label: "A Bahrain weekend from Saudi Arabia" },
+        { href: "/border-crossing", label: "All border crossings" },
+      ],
+    },
+    finalCta: {
+      heading: "Book Your Khobar to Bahrain Taxi",
+      body: "Send your pickup, your Bahrain drop-off and any flight time. We reply with your fare before you book.",
     },
   },
 };
@@ -3986,4 +4226,6 @@ export const allRoutes: RouteData[] = [
   // Phase A route pages (docs/seo/routes/new-routes-plan.md)
   jubailToBahrain,
   dammamToBahrain,
+  // Dec 2026 GSC recovery, Phase 4B
+  khobarToBahrain,
 ];

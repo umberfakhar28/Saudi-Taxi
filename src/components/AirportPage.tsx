@@ -246,6 +246,14 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
               Terminal maps and facilities: <Link href={data.guidePageHref} style={{ color: "var(--accent)", fontWeight: 600 }}>{data.fullName} guide</Link>.
             </p>
           )}
+          {/* The generic intro above carried this link; pages with their own
+              arrival guide lost it (Dec 2026 GSC review found 8 fewer links
+              to the Umrah page). Restored here for those pages. */}
+          {data.arrivalGuide && !data.relatedServices?.some((r) => r.href === "/airport-transfer-for-umrah") && (
+            <p style={{ lineHeight: 1.8, color: "var(--text-body)" }}>
+              Flying in for Umrah? Our <Link href="/airport-transfer-for-umrah" style={{ color: "var(--accent)", fontWeight: 600 }}>Umrah airport transfer</Link> page covers pilgrim pickups and the drive to Makkah or Madinah.
+            </p>
+          )}
           <ul style={{ listStyle: "none", padding: 0, margin: "1.5rem 0 0", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
             {[
               `Meet & Greet at ${data.terminals && data.terminals.length > 1 ? `all ${data.terminals.length} terminals` : "arrivals"}`,
@@ -408,6 +416,36 @@ export default function AirportPage({ data }: { data: AirportPageInfo }) {
           )}
         </div>
       </section>
+
+      {/* One terminal with its own pickup section (JED's Hajj and Umrah Terminal). */}
+      {data.terminalSpotlight && (
+        <section className="section-lg" id="hajj-terminal">
+          <div className="container" style={{ maxWidth: 960 }}>
+            <div className="section-header centered">
+              <span className="section-eyebrow">{data.terminalSpotlight.eyebrow}</span>
+              <h2 className="section-title">{data.terminalSpotlight.heading}</h2>
+              <p className="section-subtitle">{data.terminalSpotlight.intro}</p>
+            </div>
+            <ol style={{ listStyle: "none", padding: 0, margin: "0 0 var(--space-8)", display: "grid", gap: "var(--space-4)", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+              {data.terminalSpotlight.points.map((p, i) => (
+                <li key={p.title} className="card" style={{ display: "flex", gap: "var(--space-4)", alignItems: "flex-start" }}>
+                  <span aria-hidden="true" style={{ flexShrink: 0, width: 32, height: 32, borderRadius: "50%", background: "var(--navy)", color: "var(--navy-text)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>{i + 1}</span>
+                  <div>
+                    <h3 style={{ fontSize: "var(--text-base)", marginBottom: "var(--space-2)" }}>{p.title}</h3>
+                    <p style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)", marginBottom: 0 }}>{p.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p style={{ textAlign: "center", color: "var(--text-body)", marginBottom: "var(--space-6)" }}>{renderInline(data.terminalSpotlight.note)}</p>
+            <div style={{ textAlign: "center" }}>
+              <a href={waLink(data.terminalSpotlight.whatsappMessage)} className="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-wa-cta="airport-block">
+                <WhatsAppIcon size={16} /> {data.terminalSpotlight.ctaLabel}
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {data.dropOffs && data.dropOffs.length > 0 && (
         <section className="section-lg">

@@ -57,6 +57,13 @@ const services = [
         features: ["Private Vehicle", "Flexible Routes", "By Hour or Trip", "Luxury Options"],
     },
     {
+        icon: "🕐",
+        title: "Car with Driver",
+        description: "Rent a car with driver by the hour, the day or for several days: meetings, sightseeing and city-to-city trips, with the same driver waiting between stops.",
+        link: "/car-with-driver-saudi-arabia",
+        features: ["Hourly Hire", "Full Day", "Multi-Day", "Intercity"],
+    },
+    {
         icon: "🌆",
         title: "Jeddah City Tour",
         description: "Discover the vibrant coastal city of Jeddah with our guided city tour — Balad, Jeddah Corniche, Floating Mosque, Al-Shallal and more.",

@@ -218,6 +218,8 @@ export function buildSitemapEntries(): SitemapEntry[] {
     { slug: "/umrah-transport-package", priority: 0.85 },
     { slug: "/hotel-transfers", priority: 0.8 },
     { slug: "/private-taxi", priority: 0.8 },
+    // Dec 2026 GSC recovery, Phase 4A: owner of the "car with driver" searches.
+    { slug: "/car-with-driver-saudi-arabia", priority: 0.85 },
     { slug: "/corporate-transportation-services", priority: 0.8 },
     { slug: "/wedding-transportation", priority: 0.75 },
     { slug: "/school-buses-services", priority: 0.75 },
@@ -275,6 +277,8 @@ export function buildSitemapEntries(): SitemapEntry[] {
     // Phase A route pages (docs/seo/routes/new-routes-plan.md)
     { slug: "/jubail-to-bahrain-taxi-service", priority: 0.76 },
     { slug: "/dammam-to-bahrain-taxi-service", priority: 0.8 },
+    // Dec 2026 GSC recovery, Phase 4B
+    { slug: "/khobar-to-bahrain-taxi-service", priority: 0.78 },
   ].map(({ slug, priority }) => {
     const hasArabic = slug === "/dammam-airport-to-bahrain-taxi-service" || slug === "/dammam-airport-to-qatar-taxi-service" || slug === "/dammam-to-bahrain-taxi-service";
     return {

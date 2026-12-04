@@ -66,7 +66,7 @@ const data: ArticleData = {
       body: "From the airport to your hotel, then sightseeing, events and day trips with one driver.",
       routes: [
         { href: "/riyadh-airport-taxi-service", title: "Riyadh Airport (RUH)", line: "Meet & greet at every terminal", icon: "plane" },
-        { href: "/private-taxi", title: "Driver by the hour or day", line: "Sightseeing and event nights", icon: "clock" },
+        { href: "/car-with-driver-saudi-arabia", title: "Driver by the hour or day", line: "Sightseeing and event nights", icon: "clock" },
         { href: "/services/riyadh", title: "Car with driver in Riyadh", line: "KAFD, Olaya, Diriyah, Diplomatic Quarter", icon: "car" },
         { href: "/riyadh-to-bahrain-taxi-service", title: "Riyadh → Bahrain", line: "~470 km · from 1,250 SAR", icon: "route" },
       ],
@@ -178,7 +178,7 @@ const data: ArticleData = {
   ],
   routes: [
     { href: "/riyadh-airport-taxi-service", title: "Riyadh Airport transfer", body: "Meet & greet at every terminal · 24/7", icon: "plane" },
-    { href: "/private-taxi", title: "Driver by the hour or day", body: "Sightseeing and event nights", icon: "clock" },
+    { href: "/car-with-driver-saudi-arabia", title: "Driver by the hour or day", body: "Sightseeing and event nights", icon: "clock" },
     { href: "/services/riyadh", title: "Car with driver in Riyadh", body: "KAFD, Olaya, Diriyah, Diplomatic Quarter", icon: "car" },
     { href: "/riyadh-to-bahrain-taxi-service", title: "Riyadh → Bahrain", body: "~470 km · 4.5–5.5 hrs · from 1,250 SAR", icon: "route" },
   ],

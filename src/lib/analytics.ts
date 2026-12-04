@@ -150,7 +150,10 @@ const BUTTON_LOCATIONS: Record<string, string> = {
   "hotel-card": "hotel_card",
   "final-cta": "final_cta",
   "booking-box": "booking_box",
-  "distance-booking-box": "distance_booking_box",
+  // Renamed from distance_booking_box, 4 Dec 2026 (GSC recovery brief).
+  "distance-booking-box": "distance_box",
+  // Car with driver page: the hire-option cards (Dec 2026).
+  "hire-option": "hire_option",
   // Blog and guide posts (ArticlePage, Nov 2026).
   "blog-hero": "hero",
   "blog-inline": "blog_inline",

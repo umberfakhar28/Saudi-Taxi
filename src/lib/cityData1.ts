@@ -91,6 +91,8 @@ export const riyadh: CityData = {
     { href: "/guides/long-distance-private-transfers", label: "Long-Distance Private Transfers Guide" },
   ],
   premiumChauffeur: {
+    // Dec 2026 GSC recovery: "chauffeur service riyadh" is this page's query.
+    heading: "Chauffeur Service in Riyadh: By the Hour, Day or Trip",
     intro: "As the capital, Riyadh is where most of our executive and delegation bookings originate — government-related visits, KAFD and Olaya boardroom meetings, and multi-day conference schedules where a standard taxi doesn't fit the itinerary or the image.",
     features: [
       "Executive-class vehicle, not a standard sedan",

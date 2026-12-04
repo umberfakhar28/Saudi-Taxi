@@ -41,8 +41,6 @@ export interface DistanceRouteData {
   destination: string;
   region: DistanceRegion;
   breadcrumbLabel: string;
-  /** ≤ 60 characters, used without the brand suffix. */
-  title: string;
   /** ≤ 155 characters. */
   meta: string;
 
@@ -176,7 +174,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "bahrain-to-riyadh": {
     slug: "bahrain-to-riyadh", origin: "Bahrain", destination: "Riyadh", region: "bahrain",
     breadcrumbLabel: "Bahrain to Riyadh",
-    title: "Bahrain to Riyadh Distance by Road: 470 km & Taxi Fare",
     meta: "Bahrain to Riyadh is about 470 km by road, 4.5–5.5 hrs incl. the King Fahd Causeway. Same distance Riyadh to Bahrain. Private taxi from {{fare}}, 24/7.",
     km: 470, straightKm: 420,
     drive: "about 4.5 hours", withBorder: "4.5–5.5 hours",
@@ -239,7 +236,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "bahrain-to-jubail": {
     slug: "bahrain-to-jubail", origin: "Bahrain", destination: "Jubail", region: "bahrain",
     breadcrumbLabel: "Bahrain to Jubail",
-    title: "Bahrain to Jubail Distance by Road: 160 km, 2.5–3 hrs",
     meta: "Bahrain to Jubail is about 160 km by road, 2.5–3 hrs incl. the King Fahd Causeway. Same distance Jubail to Bahrain. Private taxi door to door, 24/7.",
     km: 160,
     drive: "about 2 hours", withBorder: "2.5–3 hours",
@@ -293,7 +289,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "bahrain-to-dammam": {
     slug: "bahrain-to-dammam", origin: "Bahrain", destination: "Dammam", region: "bahrain",
     breadcrumbLabel: "Bahrain to Dammam",
-    title: "Bahrain to Dammam Distance by Road: 65 km, 1–2 hrs",
     meta: "Bahrain to Dammam is about 65 km by road, 1–2 hrs incl. the King Fahd Causeway. Same distance Dammam to Bahrain. Private taxi door to door, 24/7.",
     km: 65,
     drive: "about 1 hour", withBorder: "1–2 hours",
@@ -301,6 +296,7 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
     border: CAUSEWAY,
     routeForward: { href: "/bahrain-to-dammam-taxi-service", label: "Bahrain to Dammam taxi" },
     routeReverse: { href: "/dammam-to-bahrain-taxi-service", label: "Dammam to Bahrain taxi" },
+    fareRoute: "bahrain-to-dammam-taxi-service",
     routeIntro: "The shortest causeway trip: most of the time goes on the crossing itself. Al Khobar is the first Saudi city after the causeway, and Dammam is about 20 minutes beyond it.",
     steps: [
       { title: "Manama to the causeway", body: "About 20–25 minutes from central Manama." },
@@ -348,7 +344,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "riyadh-to-kuwait": {
     slug: "riyadh-to-kuwait", origin: "Riyadh", destination: "Kuwait", region: "kuwait",
     breadcrumbLabel: "Riyadh to Kuwait",
-    title: "Riyadh to Kuwait Distance by Road: 648 km, 7h 40m, Taxi Fare",
     meta: "Riyadh to Kuwait is about 648 km by road, 7 h 40 min driving via the Al Khafji border. Same distance Kuwait to Riyadh. Private taxi from {{fare}}.",
     km: 648, straightKm: 535,
     drive: "about 7 hours 40 minutes",
@@ -407,7 +402,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "dammam-to-kuwait": {
     slug: "dammam-to-kuwait", origin: "Dammam", destination: "Kuwait", region: "kuwait",
     breadcrumbLabel: "Dammam to Kuwait",
-    title: "Dammam to Kuwait Distance by Road: 410 km, 4.5 hrs + Border",
     meta: "Dammam to Kuwait is about 410 km by road, 4.5 hrs driving (5–6 with the Khafji border). Same distance Kuwait to Dammam. Private taxi door to door, 24/7.",
     km: 410,
     drive: "about 4.5 hours", withBorder: "5–6 hours",
@@ -457,7 +451,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "khafji-to-kuwait": {
     slug: "khafji-to-kuwait", origin: "Khafji", destination: "Kuwait", region: "kuwait",
     breadcrumbLabel: "Khafji to Kuwait",
-    title: "Khafji to Kuwait Distance by Road: 125 km, 1.5 hrs",
     meta: "Khafji is about 15 km from the Al Nuwaiseeb border and 125 km from Kuwait City by road: 1.5 hrs driving, 2–3 hrs with the border. Same distance both ways.",
     km: 125,
     drive: "about 1.5 hours", withBorder: "2–3 hours",
@@ -507,7 +500,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "doha-to-riyadh": {
     slug: "doha-to-riyadh", origin: "Doha", destination: "Riyadh", region: "qatar",
     breadcrumbLabel: "Doha to Riyadh",
-    title: "Doha to Riyadh Distance by Road: 580 km & Taxi Fare",
     meta: "Doha to Riyadh is about 580 km by road, 6.5–7.5 hrs incl. the Salwa border. Same distance Riyadh to Doha. Private taxi from {{fare}}, 24/7.",
     km: 580,
     drive: "about 6.5 hours", withBorder: "6.5–7.5 hours",
@@ -562,7 +554,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "doha-to-dammam": {
     slug: "doha-to-dammam", origin: "Doha", destination: "Dammam", region: "qatar",
     breadcrumbLabel: "Doha to Dammam",
-    title: "Doha to Dammam Distance by Road: 330 km, 4 hrs + Border",
     meta: "Doha to Dammam is about 330 km by road, about 4 hrs driving plus the Salwa–Abu Samra border. Same distance Dammam to Doha. Private taxi door to door, 24/7.",
     km: 330,
     drive: "about 4 hours", withBorder: "4.5–5.5 hours",
@@ -612,7 +603,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "riyadh-to-dubai": {
     slug: "riyadh-to-dubai", origin: "Riyadh", destination: "Dubai", region: "uae",
     breadcrumbLabel: "Riyadh to Dubai",
-    title: "Riyadh to Dubai Distance by Road: 1,000 km, 10–11 hrs",
     meta: "Riyadh to Dubai is about 1,000 km by road, 10–11 hrs driving plus the Al Batha–Ghuwaifat border. Same distance Dubai to Riyadh. Private taxi door to door.",
     km: 1000,
     drive: "10–11 hours", withBorder: "11–12.5 hours",
@@ -620,6 +610,7 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
     border: BATHA,
     routeForward: { href: "/riyadh-to-dubai-taxi-service", label: "Riyadh to Dubai taxi" },
     routeReverse: { href: "/dubai-to-riyadh-taxi-service", label: "Dubai to Riyadh taxi" },
+    fareRoute: "riyadh-to-dubai-taxi-service",
     routeIntro: "A full day on the road. Route 10 runs south-east from Riyadh through Haradh to the UAE border at Al Batha, and the E11 carries on along the coast through Abu Dhabi to Dubai.",
     steps: [
       { title: "Riyadh", body: "An early pickup from your home, hotel or office." },
@@ -657,7 +648,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "dammam-to-dubai": {
     slug: "dammam-to-dubai", origin: "Dammam", destination: "Dubai", region: "uae",
     breadcrumbLabel: "Dammam to Dubai",
-    title: "Dammam to Dubai Distance by Road: 800 km, 8–9 hrs + Border",
     meta: "Dammam to Dubai is about 800 km by road, 8–9 hrs driving via the Al Batha–Ghuwaifat border. Same distance Dubai to Dammam. Private taxi door to door.",
     km: 800,
     drive: "8–9 hours", withBorder: "9–10.5 hours",
@@ -702,7 +692,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "dammam-to-abu-dhabi": {
     slug: "dammam-to-abu-dhabi", origin: "Dammam", destination: "Abu Dhabi", region: "uae",
     breadcrumbLabel: "Dammam to Abu Dhabi",
-    title: "Dammam to Abu Dhabi Distance by Road: 700 km, 7–8 hrs",
     meta: "Dammam to Abu Dhabi is about 700 km by road, 7–8 hrs driving plus the Al Batha–Ghuwaifat border. Same distance Abu Dhabi to Dammam. Private taxi, 24/7.",
     km: 700,
     drive: "7–8 hours", withBorder: "8–9.5 hours",
@@ -747,7 +736,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "riyadh-to-dammam": {
     slug: "riyadh-to-dammam", origin: "Riyadh", destination: "Dammam", region: "saudi",
     breadcrumbLabel: "Riyadh to Dammam",
-    title: "Riyadh to Dammam Distance by Road: 400 km, 4 hrs",
     meta: "Riyadh to Dammam is about 400 km on Highway 40, around 4 hours of driving with no border. Same distance Dammam to Riyadh. Private taxi door to door, 24/7.",
     km: 400,
     drive: "about 4 hours",
@@ -794,7 +782,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "riyadh-to-jeddah": {
     slug: "riyadh-to-jeddah", origin: "Riyadh", destination: "Jeddah", region: "saudi",
     breadcrumbLabel: "Riyadh to Jeddah",
-    title: "Riyadh to Jeddah Distance by Road: 950 km, 10–11 hrs",
     meta: "Riyadh to Jeddah is about 950 km by road, 10–11 hours driving on Highway 40 via Taif. Same distance Jeddah to Riyadh. Private car with driver on request.",
     km: 950,
     drive: "10–11 hours",
@@ -840,7 +827,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "riyadh-to-makkah": {
     slug: "riyadh-to-makkah", origin: "Riyadh", destination: "Makkah", region: "saudi",
     breadcrumbLabel: "Riyadh to Makkah",
-    title: "Riyadh to Makkah Distance by Road: 870 km, 9–10 hrs",
     meta: "Riyadh to Makkah is about 870 km on Highway 40 via Taif, 9–10 hours of driving. Same distance Makkah to Riyadh. Private taxi with a Miqat stop, 24/7.",
     km: 870,
     drive: "9–10 hours",
@@ -888,7 +874,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "jeddah-to-madinah": {
     slug: "jeddah-to-madinah", origin: "Jeddah", destination: "Madinah", region: "saudi",
     breadcrumbLabel: "Jeddah to Madinah",
-    title: "Jeddah to Madinah Distance by Road: 420 km, 4.5 hrs",
     meta: "Jeddah to Madinah is about 420 km by road, about 4.5 hours of driving on Route 15. Same distance Madinah to Jeddah. Private taxi from Jeddah Airport.",
     km: 420,
     drive: "about 4.5 hours",
@@ -926,6 +911,8 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
       { href: "/services/jeddah", label: "Jeddah taxi service" },
       { href: "/services/madinah", label: "Madinah taxi service" },
       { href: "/umrah-taxi-services", label: "Umrah taxi services" },
+      // Restored Dec 2026 (GSC review: this link was lost).
+      { href: "/airport-transfer-for-umrah", label: "Umrah airport transfer" },
     ],
     source: `${OSRM}: 404 km city centre to city centre, 4.6 h`,
     verified: "2026-11-20",
@@ -934,7 +921,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "jeddah-to-makkah": {
     slug: "jeddah-to-makkah", origin: "Jeddah", destination: "Makkah", region: "saudi",
     breadcrumbLabel: "Jeddah to Makkah",
-    title: "Jeddah to Makkah Distance by Road: 80 km, 1–1.5 hrs",
     meta: "Jeddah to Makkah is about 80 km by road, 1–1.5 hours on Highway 40, longer in Umrah season. Same distance Makkah to Jeddah. Private taxi from KAIA, 24/7.",
     km: 80,
     drive: "1–1.5 hours",
@@ -979,7 +965,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "makkah-to-madinah": {
     slug: "makkah-to-madinah", origin: "Makkah", destination: "Madinah", region: "saudi",
     breadcrumbLabel: "Makkah to Madinah",
-    title: "Makkah to Madinah Distance by Road: 450 km, 4–5 hrs",
     meta: "Makkah to Madinah is about 450 km on Route 15 (Hijrah Road), 4–5 hours of driving. Same distance Madinah to Makkah. Private taxi hotel to hotel, 24/7.",
     km: 450,
     drive: "4–5 hours",
@@ -1024,7 +1009,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "abha-to-riyadh": {
     slug: "abha-to-riyadh", noindex: true, origin: "Abha", destination: "Riyadh", region: "saudi",
     breadcrumbLabel: "Abha to Riyadh",
-    title: "Abha to Riyadh Distance by Road: 950 km, 11–12 hrs",
     meta: "Abha to Riyadh is about 950 km by road via Khamis Mushait and Bisha, 11–12 hours of driving. Same distance Riyadh to Abha. Private car on request.",
     km: 950,
     drive: "11–12 hours",
@@ -1064,7 +1048,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "abha-to-jeddah": {
     slug: "abha-to-jeddah", noindex: true, origin: "Abha", destination: "Jeddah", region: "saudi",
     breadcrumbLabel: "Abha to Jeddah",
-    title: "Abha to Jeddah Distance by Road: 690 km, 7.5–8.5 hrs",
     meta: "Abha to Jeddah is about 690 km by road along the Red Sea coast, 7.5–8.5 hours of driving. Same distance Jeddah to Abha. Private car with driver on request.",
     km: 690,
     drive: "7.5–8.5 hours",
@@ -1105,7 +1088,6 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
   "abha-to-madinah": {
     slug: "abha-to-madinah", noindex: true, origin: "Abha", destination: "Madinah", region: "saudi",
     breadcrumbLabel: "Abha to Madinah",
-    title: "Abha to Madinah Distance by Road: 1,080 km, 12–13 hrs",
     meta: "Abha to Madinah is about 1,080 km by road via the Red Sea coast and Jeddah, 12–13 hours of driving. Same distance Madinah to Abha. Private car on request.",
     km: 1080,
     drive: "12–13 hours",

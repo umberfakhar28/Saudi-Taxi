@@ -17,16 +17,18 @@ import type { ServiceData } from "@/components/CoreServicePage";
 export const privateTaxi: ServiceData = {
   slug: "private-taxi",
   title: "Private Taxi Service",
-  h1: "Car with Driver in Saudi Arabia: Hire by the Hour or Day",
-  breadcrumbLabel: "Car with Driver",
-  // Owner page for "rent a car with driver" (content audit, 20 Nov 2026).
-  // The comparison (rental vs taxi vs driver) stays with
+  h1: "Private Taxi Service in Saudi Arabia: Your Own Car and Driver",
+  breadcrumbLabel: "Private Taxi",
+  // Roles since 4 Dec 2026 (GSC recovery brief, Phase 4A): this page owns
+  // "private taxi"; /car-with-driver-saudi-arabia owns "rent a car with
+  // driver" (it held that intent from 20 Nov); the comparison stays with
   // /guides/rent-a-car-vs-private-driver.
-  intro: "Rent a car with a driver instead of driving yourself: your own private car and professional driver, booked by the hour, the day or for one journey. No licence, deposit or fuel to arrange, in Riyadh, Jeddah, Makkah, Madinah, Dammam and beyond.",
+  intro: "A private taxi in Saudi Arabia: your own car and professional driver, never shared, door to door. Airport runs, trips across town and journeys between cities in Riyadh, Jeddah, Makkah, Madinah, Dammam and beyond, at a fixed fare per car.",
   overviewTitle: "One Vehicle, One Driver, Your Schedule",
   overviewParagraphs: [
     "A private taxi means the vehicle is exclusively yours for the duration of your booking — no shared rides, no fixed route, no meter. You set the stops and the pace, whether that's a single cross-town trip or a full day covering several destinations.",
     "This isn't limited to the major hubs — private hire is also available in smaller cities including Abha, Yanbu, Tabuk and NEOM, using the same booking process as Riyadh, Jeddah or Dammam.",
+    "Need the car to stay with you for hours or days rather than one ride? See [car with driver hire](/car-with-driver-saudi-arabia), booked by the hour, the day or for a whole trip.",
   ],
   quickFacts: [
     { label: "Service Type", value: "Private, exclusive-use" },
@@ -263,11 +265,13 @@ export const umrahTaxiServices: ServiceData = {
   h1: "Umrah Taxi & Chauffeur Service in Makkah & Madinah",
   breadcrumbLabel: "Umrah Taxi Services",
   intro: "Trusted transportation for Umrah pilgrims. Travel between Makkah, Madinah and Jeddah Airport with comfort, safety, and peace of mind.",
-  overviewTitle: "Your Umrah Transport Partner",
+  // Dec 2026 GSC recovery (4C): "private car service for umrah" (position ~21).
+  overviewTitle: "Private Car Service for Umrah, Every Leg of the Trip",
   overviewParagraphs: [
     "Performing Umrah is a sacred journey, and transportation shouldn't be something you have to worry about. Our Umrah taxi services cover every leg — from the airport to the Holy Mosque and back — comfortably and without unnecessary stops.",
+    "Every booking is a private car for your group alone, never a shared shuttle: an [airport transfer for Umrah](/airport-transfer-for-umrah) on arrival, rides between your hotel and the Haram, the road from Makkah to Madinah, and Ziyarat days. For your whole stay, book a [car with driver by the day](/car-with-driver-saudi-arabia).",
     "Drivers are experienced with Umrah pilgrims specifically, familiar with the sacred sites, Ihram etiquette, and prayer-time planning, not just general city driving.",
-    "For city-specific detail, see our Makkah taxi service and Madinah taxi service pages, or book the Makkah to Madinah taxi directly if that's the only leg you need.",
+    "For city-specific detail, see our [Makkah taxi service](/services/makkah) and [Madinah taxi service](/services/madinah) pages, or book the [Makkah to Madinah taxi](/makkah-to-madinah-taxi-service) directly if that's the only leg you need.",
   ],
   quickFacts: [
     { label: "Service Type", value: "Umrah-focused private taxi" },
@@ -328,6 +332,8 @@ export const umrahTaxiServices: ServiceData = {
   ],
   reviews: [],
   faqs: [
+    { q: "Do you offer a private car service for Umrah?", a: "Yes. A private car and driver for your group only: from the airport, between your hotel and the Haram, Makkah to Madinah, and Ziyarat. Book one leg or your whole stay." },
+    { q: "Can I keep one car and driver for my whole Umrah stay?", a: "Yes. Multi-day bookings give you a dedicated car and driver for the length of your stay, subject to availability." },
     { q: "Can I book a taxi during Hajj season?", a: "Yes, but advance booking is essential — at least 2–4 weeks ahead, since availability during peak Hajj days is extremely limited." },
     { q: "Do you provide separate transportation for men and women?", a: "We offer family vehicles with privacy partitions, or separate vehicles on request. Female travelers can also request a female driver, subject to availability." },
     { q: "Can your taxis accommodate wheelchair users?", a: "Yes — wheelchair-accessible vans with hydraulic ramps and secure anchoring. Mention this when booking." },
@@ -436,10 +442,14 @@ export const airportTransferForUmrah: ServiceData = {
   h1: "Airport Transfer for Umrah Pilgrims — Trusted Local Drivers",
   breadcrumbLabel: "Airport Transfer for Umrah",
   intro: "Hassle-free airport transfers from Jeddah and Madinah airports. Meet & greet, flight tracking, and door-to-door service to your Umrah hotel.",
-  overviewTitle: "Seamless Airport Transfers for Your Umrah Journey",
+  // Dec 2026 GSC recovery (4C): "airport transfer for umrah" and "private car
+  // service for umrah".
+  overviewTitle: "Airport Transfer for Umrah: a Private Car from Arrivals to Your Hotel",
   overviewParagraphs: [
     "After a long international flight, the last thing you want is the stress of finding reliable transport to Makkah or Madinah. This service ensures a comfortable, pre-arranged ride is waiting the moment you step out of the airport.",
     "We serve Jeddah King Abdulaziz International Airport (KAIA) and Madinah Prince Mohammad Bin Abdulaziz Airport, with drivers trained to assist Umrah pilgrims specifically.",
+    "Landing at Jeddah's Hajj and Umrah Terminal? Send the hall code on your ticket, such as B3, and your driver waits at that hall: see [Hajj Terminal pickup at Jeddah Airport](/jeddah-airport-taxi-service#hajj-terminal). From the airport it is about 1 to 1.5 hours to Makkah by [Jeddah Airport to Makkah taxi](/jeddah-to-makkah-taxi-service).",
+    "The car is yours alone, never shared with other passengers. For the rest of your stay, our [private car service for Umrah](/umrah-taxi-services) covers hotel to Haram rides, Makkah to Madinah and Ziyarat.",
   ],
   quickFacts: [
     { label: "Service Type", value: "Umrah airport transfer" },
@@ -494,6 +504,9 @@ export const airportTransferForUmrah: ServiceData = {
     { q: "What happens if my flight is delayed?", a: "We track your flight and adjust the pickup time automatically — no extra charge, no need to contact us." },
     { q: "How will I find my driver?", a: "Your driver waits at the arrivals hall with a name board matching your booking." },
     { q: "Can I book both my arrival and departure transfer together?", a: "Yes — many pilgrims book both legs at once so the return pickup is arranged before they even land." },
+    { q: "Is it a private car or a shared shuttle?", a: "A private car for your group only, from the arrivals exit to your hotel door. It is never shared with other passengers." },
+    { q: "Do you pick up at the Hajj and Umrah Terminal in Jeddah?", a: "Yes. Send the hall code on your ticket, such as B3, with your flight number, and your driver waits at that hall's arrivals exit." },
+    { q: "How long is the drive from Jeddah Airport to Makkah?", a: "About 1 to 1.5 hours in normal traffic, longer in Ramadan and the weeks around Hajj." },
   ],
   relatedServices: [
     { href: "/umrah-transport-package", label: "Umrah Transport Package" },

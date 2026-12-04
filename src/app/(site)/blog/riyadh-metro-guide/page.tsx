@@ -67,7 +67,7 @@ const data: ArticleData = {
       routes: [
         { href: "/riyadh-airport-taxi-service", title: "Riyadh Airport (RUH)", line: "Meet & greet at every terminal", icon: "plane" },
         { href: "/services/riyadh", title: "Car with driver in Riyadh", line: "KAFD, Olaya, Diriyah, Diplomatic Quarter", icon: "car" },
-        { href: "/private-taxi", title: "Hourly or daily driver", line: "By the hour, the day or per trip", icon: "clock" },
+        { href: "/car-with-driver-saudi-arabia", title: "Hourly or daily driver", line: "By the hour, the day or per trip", icon: "clock" },
         { href: "/riyadh-to-bahrain-taxi-service", title: "Riyadh → Bahrain", line: "~470 km · from 1,250 SAR", icon: "route" },
       ],
     },
@@ -199,7 +199,7 @@ const data: ArticleData = {
   routes: [
     { href: "/riyadh-airport-taxi-service", title: "Riyadh Airport transfer", body: "Meet & greet at every terminal · 24/7", icon: "plane" },
     { href: "/services/riyadh", title: "Car with driver in Riyadh", body: "KAFD, Olaya, Diriyah, Diplomatic Quarter", icon: "car" },
-    { href: "/private-taxi", title: "Driver by the hour or day", body: "Several stops, one car", icon: "clock" },
+    { href: "/car-with-driver-saudi-arabia", title: "Driver by the hour or day", body: "Several stops, one car", icon: "clock" },
     { href: "/riyadh-to-bahrain-taxi-service", title: "Riyadh → Bahrain", body: "~470 km · 4.5–5.5 hrs · from 1,250 SAR", icon: "route" },
   ],
   related: ["/blog/getting-around-riyadh", "/blog/where-to-stay-in-riyadh", "/guides/king-khalid-airport"],

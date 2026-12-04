@@ -176,13 +176,16 @@ function useUrlMode(): Mode | null {
  * aria-required themselves). */
 const Req = () => <span className={styles.req} aria-hidden="true"> *</span>;
 
-export default function HeroSearchBar({ locale = 'en' }: { locale?: Locale }) {
+/** `defaultMode`: the tab shown before the visitor picks one (the car with
+ *  driver page opens on Hourly Drive). A ?mode= in the address still wins.
+ *  Submission is the same whichever tab started selected. */
+export default function HeroSearchBar({ locale = 'en', defaultMode = 'transfers' }: { locale?: Locale; defaultMode?: Mode }) {
     const t = TEXT[locale];
     const isRtl = locale === 'ar';
     const router = useRouter();
     const urlMode = useUrlMode();
     const [picked, setPicked] = useState<Mode | null>(null);
-    const mode: Mode = picked ?? urlMode ?? 'transfers';
+    const mode: Mode = picked ?? urlMode ?? defaultMode;
 
     const [from, setFrom] = useState('');
     const [to, setTo] = useState('');

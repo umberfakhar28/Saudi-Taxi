@@ -42,12 +42,14 @@ const services = [
     highlights: ["Door-to-Door", "Luggage Help", "24/7"],
   },
   {
+    // Was "Sightseeing & Day Tours" → /our-services; now the car with driver
+    // page (Dec 2026 GSC recovery, 4D), which covers day trips too.
     icon: <CompassIcon size={26} />,
-    title: "Sightseeing & Day Tours",
+    title: "Car with Driver",
     description:
-      "Guided day trips to the region's landmarks and historical sites, with a driver who knows the route and the story.",
-    link: "/our-services",
-    highlights: ["Guided Routes", "Half & Full Day", "Group Options"],
+      "Your own car and driver by the hour or the day: meetings, sightseeing and day trips, with the driver waiting between stops.",
+    link: "/car-with-driver-saudi-arabia",
+    highlights: ["By the Hour", "Half & Full Day", "Day Trips"],
   },
   {
     icon: <CarIcon size={26} />,

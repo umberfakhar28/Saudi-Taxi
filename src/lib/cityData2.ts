@@ -23,7 +23,9 @@ export const khobar: CityData = {
     { from: "Khobar", to: "DMM Airport", time: "25–35 min" },
     { from: "Khobar", to: "Dammam / Dhahran", time: "15–25 min" },
     { from: "Khobar", to: "Jubail", time: "~1 hr" },
-    { from: "Khobar", to: "Bahrain (King Fahd Causeway)", time: "~1–2 hrs", href: "/dammam-to-bahrain-taxi-service" },
+    // Dec 2026: Khobar now has its own Bahrain page (GSC recovery, 4B).
+    { from: "Khobar", to: "Bahrain & Bahrain Airport", time: "~1.5–2 hrs incl. causeway", href: "/khobar-to-bahrain-taxi-service" },
+    { from: "Dammam", to: "Bahrain (King Fahd Causeway)", time: "~1–2 hrs", href: "/dammam-to-bahrain-taxi-service" },
   ],
   pickupPoints: ["Khobar Corniche", "Al Rashid Mall", "Dhahran Mall", "Half Moon Bay Road hotels", "Prince Turki Street", "Khobar business district"],
   faqs: [

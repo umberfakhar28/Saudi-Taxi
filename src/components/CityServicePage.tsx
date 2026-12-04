@@ -106,7 +106,8 @@ export interface CityData {
    * folded into `benefit`, since it directly answers a repeated "luxury
    * chauffeur service" search pattern (Search Query Content Map, Cluster:
    * Luxury chauffeur & business travel). */
-  premiumChauffeur?: { intro: string; features: string[] };
+  /** heading: overrides "Luxury Chauffeur Service in {city}" (Riyadh, Dec 2026). */
+  premiumChauffeur?: { heading?: string; intro: string; features: string[] };
 
   // --- Execution Brief v3 D1 additions (RouteData's reverseSlug/fromSlug/
   // toSlug don't apply here — nearbyCities already covers the relational
@@ -209,6 +210,10 @@ function relatedServicesFor(data: CityData): { href: string; label: string }[] {
   }
   links.push({ href: "/hotel-transfers", label: "Hotel Transfers" });
   links.push({ href: "/private-taxi", label: "Private Taxi" });
+  // Dec 2026 GSC recovery (4D): every city page links to the car with driver
+  // page. Not "chauffeur service in {city}": on /services/riyadh that is the
+  // page's own target phrase.
+  links.push({ href: "/car-with-driver-saudi-arabia", label: `Car with Driver in ${data.city}` });
   if (data.tags.includes("business")) links.push({ href: "/corporate-transportation-services", label: "Corporate Transportation" });
   if (data.tags.includes("umrah")) {
     links.push({ href: "/umrah-transport-package", label: "Umrah Transport Package" });
@@ -581,7 +586,7 @@ export default function CityServicePage({ data }: { data: CityData }) {
               <div className="section-header centered">
                 <ChauffeurCapIcon size={32} style={{ color: "var(--accent)", marginBottom: "var(--space-4)" }} />
                 <span className="section-eyebrow">Luxury Chauffeur</span>
-                <h2 className="section-title">Luxury Chauffeur Service in {data.city}</h2>
+                <h2 className="section-title">{data.premiumChauffeur.heading ?? `Luxury Chauffeur Service in ${data.city}`}</h2>
               </div>
               <p style={{ color: "var(--text-body)", lineHeight: 1.8, maxWidth: 760, margin: "0 auto var(--space-8)", textAlign: "center" }}>
                 {data.premiumChauffeur.intro}
@@ -594,6 +599,11 @@ export default function CityServicePage({ data }: { data: CityData }) {
                   </div>
                 ))}
               </div>
+              <p style={{ textAlign: "center", marginTop: "var(--space-8)", marginBottom: 0 }}>
+                <Link href="/car-with-driver-saudi-arabia" style={{ color: "var(--accent)", fontWeight: 700 }}>
+                  Hire a car with driver by the hour or day →
+                </Link>
+              </p>
             </div>
           </section>
         )}

@@ -5,6 +5,17 @@
  * applies at every airport equally — don't tag it everywhere by hand.
  */
 export const AIRPORT_FAQS: { q: string; a: string; airports?: Array<"JED" | "MED" | "DMM" | "RUH" | "AHB" | "TIF" | "TUU" | "YNB" | "ULH"> }[] = [
+  // Dec 2026 GSC recovery (4C): "haj terminal b taxi" style searches.
+  {
+    q: "Can I get a taxi from Hajj Terminal hall B at Jeddah Airport?",
+    a: "Yes. Send your hall code (for example B3) and flight number when you book, and your driver meets you at that hall's arrivals exit with a name board.",
+    airports: ["JED"],
+  },
+  {
+    q: "How long is the drive from the Hajj Terminal to Makkah?",
+    a: "About 1 to 1.5 hours in normal traffic, longer in Ramadan and the weeks around Hajj. Your driver goes straight from the hall to your hotel.",
+    airports: ["JED"],
+  },
   {
     q: "Where does the driver wait at Jeddah Airport — Terminal 1, Terminal 4 or the Hajj Terminal?",
     a: "Your driver waits at the arrivals exit of whichever terminal your flight lands at — Terminal 1 for most airlines, the new Terminal 4, or a hall of the Hajj and Umrah Terminal (send the hall code, such as B3, if your ticket shows one). Your terminal is confirmed in your booking, and the driver holds a name board so you can find them easily.",

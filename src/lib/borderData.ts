@@ -71,6 +71,7 @@ export const saudiToBahrain: BorderData = {
   ],
   routeLinks: [
     { href: "/dammam-to-bahrain-taxi-service", label: "Dammam → Bahrain" },
+    { href: "/khobar-to-bahrain-taxi-service", label: "Khobar → Bahrain" },
     { href: "/jubail-to-bahrain-taxi-service", label: "Jubail → Bahrain" },
     { href: "/dammam-airport-to-bahrain-taxi-service", label: "Dammam Airport → Bahrain" },
     { href: "/riyadh-to-bahrain-taxi-service", label: "Riyadh to Bahrain taxi" },

@@ -18,8 +18,8 @@ export const metadata = generatePageMetadata({
  * airport arrivals, business days, families, and when a taxi is enough.
  *
  * The transactional "rent a car with driver" queries (B1, ~150 impressions)
- * belong to /private-taxi, retitled "Car with Driver in Saudi Arabia" the
- * same day; this guide links there as the booking page and does not target
+ * belonged to /private-taxi from 20 Nov and to /car-with-driver-saudi-arabia
+ * since 4 Dec 2026; this guide links there as the booking page and does not target
  * the transactional wording in its title.
  *
  * No fares: hourly and daily hire are quoted per trip.
@@ -118,7 +118,7 @@ const data: ArticleData = {
           "Stops and timing can change on the day; tell the driver.",
           "It works in one city, across several, or over a land border on the routes we cover.",
         ] },
-        { type: "p", text: "Book it on our [car with driver](/private-taxi) page, or send your dates on WhatsApp." },
+        { type: "p", text: "Book it on our [car with driver](/car-with-driver-saudi-arabia) page, or send your dates on WhatsApp." },
       ],
     },
     {
@@ -193,7 +193,7 @@ const data: ArticleData = {
     },
   ],
   faqs: [
-    { q: "Can I rent a car with a driver in Saudi Arabia?", a: "Yes. You book a private car with a professional driver for one journey, by the hour, by the day or for several days. Fuel and the driver are included, and you need no licence, deposit or insurance. See our [car with driver](/private-taxi) page." },
+    { q: "Can I rent a car with a driver in Saudi Arabia?", a: "Yes. You book a private car with a professional driver for one journey, by the hour, by the day or for several days. Fuel and the driver are included, and you need no licence, deposit or insurance. See our [car with driver](/car-with-driver-saudi-arabia) page." },
     { q: "Is it cheaper to rent a car or hire a driver?", a: "For a short single trip, a rental's daily rate can look cheaper. Once fuel, tolls, parking and insurance are added, the gap narrows, especially on a long or multi-stop day." },
     { q: "What is the difference between a chauffeur and a taxi?", a: "A taxi is the nearest available car for one ride, at a meter or app fare. A chauffeur, or car with driver, is reserved in advance for a set time, route or day, with the car, driver and price agreed before you travel." },
     { q: "Do Uber and Careem work in Saudi Arabia?", a: "Yes, in the main cities. They suit short trips in town. They don't cross land borders, and you can't choose the exact car size." },
@@ -203,7 +203,7 @@ const data: ArticleData = {
     { q: "Can I take a rental car from Saudi Arabia to Bahrain or Qatar?", a: "Only if the rental agreement and its insurance allow it, and many don't. A private car with driver on our cross-border routes takes you through the border door to door." },
   ],
   routes: [
-    { href: "/private-taxi", title: "Car with driver", body: "Hourly, daily or per trip, across Saudi Arabia.", icon: "car" },
+    { href: "/car-with-driver-saudi-arabia", title: "Car with driver", body: "Hourly, daily or per trip, across Saudi Arabia.", icon: "car" },
     { href: "/airport-transfers", title: "Airport transfers", body: "A driver at arrivals at every major Saudi airport.", icon: "plane" },
     { href: "/corporate-transportation-services", title: "Corporate transport", body: "Accounts and named drivers for regular business travel.", icon: "briefcase" },
     { href: "/fleet", title: "Our vehicles", body: "Sedan, SUV, van and executive cars.", icon: "users" },

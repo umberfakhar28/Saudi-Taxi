@@ -17,7 +17,7 @@ export const metadata = generatePageMetadata({
  * The comparison post; the metro details live in /blog/riyadh-metro-guide.
  *
  * Does not compete with: /guides/rent-a-car-vs-private-driver (Saudi-wide,
- * rental vs driver), /services/riyadh and /private-taxi (booking pages).
+ * rental vs driver), /services/riyadh and /car-with-driver-saudi-arabia (booking pages).
  *
  * Figures: metro fare (see riyadh-metro-guide). Airport times: our RUH page
  * (OSRM, 1 Dec 2026). Between districts: OSRM free-flow times (3 Dec 2026)
@@ -64,7 +64,7 @@ const data: ArticleData = {
       body: "One car and driver for the airport, meetings, sightseeing or a trip out of the city.",
       routes: [
         { href: "/riyadh-airport-taxi-service", title: "Riyadh Airport (RUH)", line: "Meet & greet at every terminal", icon: "plane" },
-        { href: "/private-taxi", title: "Driver by the hour or day", line: "Several stops, one car", icon: "clock" },
+        { href: "/car-with-driver-saudi-arabia", title: "Driver by the hour or day", line: "Several stops, one car", icon: "clock" },
         { href: "/services/riyadh", title: "Car with driver in Riyadh", line: "KAFD, Olaya, Diriyah, Diplomatic Quarter", icon: "car" },
         { href: "/corporate-transportation-services", title: "Business travel", line: "Meetings, roadshows, delegations", icon: "briefcase" },
       ],
@@ -182,7 +182,7 @@ const data: ArticleData = {
     { q: "When is traffic worst in Riyadh?", a: "**7–9 am and 4–7 pm**, Sunday to Thursday, and near venues on **event nights**." },
   ],
   routes: [
-    { href: "/private-taxi", title: "Driver by the hour or day", body: "Several stops, one car, fixed price", icon: "clock" },
+    { href: "/car-with-driver-saudi-arabia", title: "Driver by the hour or day", body: "Several stops, one car, fixed price", icon: "clock" },
     { href: "/riyadh-airport-taxi-service", title: "Riyadh Airport transfer", body: "Meet & greet at every terminal · 24/7", icon: "plane" },
     { href: "/services/riyadh", title: "Car with driver in Riyadh", body: "KAFD, Olaya, Diriyah, Diplomatic Quarter", icon: "car" },
     { href: "/riyadh-to-bahrain-taxi-service", title: "Riyadh → Bahrain", body: "~470 km · 4.5–5.5 hrs · from 1,250 SAR", icon: "route" },

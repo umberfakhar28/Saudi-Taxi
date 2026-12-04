@@ -345,13 +345,18 @@ export default function DistancePage({ data }: { data: DistanceRouteData }) {
               <aside className={d.booking} aria-label={`Book a taxi from ${A} to ${B}`}>
                 <h2 className={d.bookingTitle}>Need a ride from {A} to {B}?</h2>
                 <p className={d.bookingText}>
-                  {fare ? <>Private taxi <strong>from {fare.en}</strong>, door to door.</> : <>Private taxi, door to door. We confirm your fare on WhatsApp.</>}
+                  {fare ? <>Private car <strong>from {fare.en}</strong>, door to door.</> : <>Private car at a <strong>fixed fare</strong>, door to door. We confirm it on WhatsApp.</>}
                 </p>
                 <div className={d.bookingButtons}>
+                  {/* GA4 button_location "distance_box" (lib/analytics.ts). */}
                   <a href={waLink(message)} className="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-wa-cta="distance-booking-box">
                     <span className={s.icon} aria-hidden="true"><WhatsAppIcon size={16} /></span> Book on WhatsApp
                   </a>
-                  <Link href={bookHref} className="btn btn-primary">Book Online</Link>
+                  {/* "See taxi fares" where the route page publishes a fare; where it
+                      does not, the button says what the page does have. */}
+                  {data.routeForward
+                    ? <Link href={data.routeForward.href} className="btn btn-primary">{fare ? "See taxi fares" : "See route & vehicles"}</Link>
+                    : <Link href={bookHref} className="btn btn-primary">Book Online</Link>}
                 </div>
                 <Link href={reverseHref} className={d.reverseLink}>
                   Travelling {B} to {A}? <ArrowRight size={14} aria-hidden="true" />

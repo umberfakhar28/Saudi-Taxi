@@ -124,6 +124,18 @@ export interface AirportPageInfo {
    * airport (JED, MED) — links to the dedicated service pages instead of
    * duplicating their content here. */
   religiousTravel?: { intro: string; links: { href: string; label: string }[] };
+  /** One terminal that needs its own pickup section (JED: the Hajj and
+   *  Umrah Terminal, Dec 2026). Rendered after the terminal guide. */
+  terminalSpotlight?: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    points: { title: string; body: string }[];
+    /** May carry [anchor](/path) links. */
+    note: string;
+    whatsappMessage: string;
+    ctaLabel: string;
+  };
   /** 2-3 practical, non-invented travel considerations specific to this
    * airport (terminal quirks, luggage/family notes, peak periods, etc.). */
   practicalInfo?: { title: string; note: string }[];
@@ -241,8 +253,25 @@ export const AIRPORTS: AirportPageInfo[] = [
       { href: "/private-taxi", label: "Private Taxi" },
       { href: "/umrah-transport-package", label: "Umrah Transport Package" },
     ],
+    // Dec 2026 GSC recovery (4C): searches such as "haj terminal b taxi".
+    // Facts as in the terminal cards above (updated 20 Nov 2026).
+    terminalSpotlight: {
+      eyebrow: "Hajj & Umrah Terminal",
+      heading: "Hajj Terminal Pickup at Jeddah Airport",
+      intro: "The Hajj and Umrah Terminal is a separate complex of halls, a drive away from Terminal 1 and Terminal 4. Hajj and Umrah flights land here, with some regular flights, so the hall on your ticket decides where your driver waits.",
+      points: [
+        { title: "Send your hall code", body: "Tickets show a hall code such as B3. Send it with your flight number and your driver waits at that hall, not another terminal." },
+        { title: "Meeting your driver", body: "Your driver waits at the hall's arrivals exit with a name board. Keep your phone on: the halls are busy, and the driver messages you on WhatsApp." },
+        { title: "Waiting time", body: "Waiting is free for 60 minutes after landing, and your flight is tracked, so a delay does not cost you the pickup." },
+        { title: "On to Makkah or Madinah", body: "Straight from the hall to your hotel: about 1 to 1.5 hours to Makkah in normal traffic, longer in Ramadan and the weeks around Hajj." },
+        { title: "Groups and luggage", body: "Tell us how many travel and how many bags. Families take an SUV, groups a van, so nobody waits for a second car." },
+      ],
+      note: "Here for Umrah? Our [private car service for Umrah](/umrah-taxi-services) covers the rest of your stay, and our [Jeddah Airport to Makkah taxi](/jeddah-to-makkah-taxi-service) goes straight to your hotel.",
+      whatsappMessage: "Hi, I need a pickup at the Hajj and Umrah Terminal, Jeddah Airport. My hall code and flight number are:",
+      ctaLabel: "Book a Hajj Terminal pickup",
+    },
     guidePageHref: "/guides/king-abdulaziz-airport",
-    lastReviewed: "August 2026",
+    lastReviewed: "December 2026",
     tourLinks: [
       { href: "/jeddah-city-tour-services-in-saudi-arabia", label: "Jeddah City Tour" },
     ],

@@ -37,6 +37,7 @@ const serviceLinks = [
   { href: "/our-services", label: "All Services" },
   { href: "/hotel-transfers", label: "Hotel Transfers" },
   { href: "/private-taxi", label: "Private Taxi" },
+  { href: "/car-with-driver-saudi-arabia", label: "Car with Driver" },
   { href: "/umrah-transport-package", label: "Umrah Transport" },
   { href: "/ziyarat-services-in-saudi-arabia", label: "Ziyarat Services" },
   { href: "/corporate-transportation-services", label: "Corporate Transportation" },

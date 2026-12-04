@@ -57,12 +57,30 @@ export function fillFare(text: string, d: DistanceRouteData): string {
     .replace(/\{\{fare\}\}/g, own?.en ?? "");
 }
 
-/** Page metadata for a distance page: the record's own title and meta,
- *  with the fare filled in. Titles are written to fit 60 characters, so
- *  the brand suffix is left off. */
+/** "about 4.5 hours" → "4.5 hrs", "about 7 hours 40 minutes" → "7h 40m". */
+function shortDrive(drive: string): string {
+  const t = drive.replace(/^about /, "");
+  const hm = /^(\d+) hours (\d+) minutes$/.exec(t);
+  if (hm) return `${hm[1]}h ${hm[2]}m`;
+  return t.replace(/ hours$/, " hrs").replace(/ hour$/, " hr");
+}
+
+/**
+ * "{A} to {B} Distance by Road: {X} km, {T} hrs + Taxi Fare" (Dec 2026 GSC
+ * recovery brief), built from the record's own figures so the title can
+ * never disagree with the page. "+ Taxi Fare" only where the page shows a
+ * confirmed fare; elsewhere "+ Taxi", so the result never promises a price
+ * the page does not give.
+ */
+export function distanceTitle(d: DistanceRouteData): string {
+  return `${d.origin} to ${d.destination} Distance by Road: ${d.km.toLocaleString("en-US")} km, ${shortDrive(d.drive)} + ${distanceFare(d) ? "Taxi Fare" : "Taxi"}`;
+}
+
+/** Page metadata for a distance page: the generated title and the
+ *  record's own meta, with the fare filled in. No brand suffix. */
 export function distanceMetadata(d: DistanceRouteData) {
   return generatePageMetadata({
-    title: fillFare(d.title, d),
+    title: distanceTitle(d),
     brandSuffix: false,
     description: fillFare(d.meta, d),
     path: `/distance/${d.slug}`,

@@ -82,6 +82,7 @@ const Footer = () => {
                         <li className={styles.listItem}><Link href="/airport-transfers" className={styles.link}>Airport Transfers</Link></li>
                         <li className={styles.listItem}><Link href="/hotel-transfers" className={styles.link}>Hotel Transfers</Link></li>
                         <li className={styles.listItem}><Link href="/private-taxi" className={styles.link}>Private Taxi</Link></li>
+                        <li className={styles.listItem}><Link href="/car-with-driver-saudi-arabia" className={styles.link}>Car with Driver</Link></li>
                         <li className={styles.listItem}><Link href="/umrah-transport-package" className={styles.link}>Umrah Transport Package</Link></li>
                         <li className={styles.listItem}><Link href="/ziyarat-services-in-saudi-arabia" className={styles.link}>Ziyarat Services</Link></li>
                         <li className={styles.listItem}><Link href="/border-crossing" className={styles.link}>Border Crossing</Link></li>

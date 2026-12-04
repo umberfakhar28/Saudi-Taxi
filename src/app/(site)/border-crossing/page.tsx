@@ -311,7 +311,10 @@ export default function BorderCrossing() {
                                 </ul>
 
                                 {border.name.includes("Bahrain") && (
-                                    <Link href="/saudi-arabia-to-bahrain-taxi-service" className="btn btn-outline-gold btn-sm" style={{ alignSelf: 'flex-start' }}>More Details</Link>
+                                    <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+                                        <Link href="/saudi-arabia-to-bahrain-taxi-service" className="btn btn-outline-gold btn-sm">More Details</Link>
+                                        <Link href="/khobar-to-bahrain-taxi-service" className="btn btn-outline-gold btn-sm">Khobar to Bahrain taxi</Link>
+                                    </div>
                                 )}
                                 {border.name.includes("UAE") && (
                                     <Link href="/saudi-arabia-to-uae-taxi-service" className="btn btn-outline-gold btn-sm" style={{ alignSelf: 'flex-start' }}>More Details</Link>
@@ -570,6 +573,7 @@ export default function BorderCrossing() {
                 title="Popular Specific Cross-Border Routes"
                 links={[
                     { href: "/dammam-to-bahrain-taxi-service", label: "Dammam → Bahrain" },
+                    { href: "/khobar-to-bahrain-taxi-service", label: "Khobar → Bahrain" },
                     { href: "/jubail-to-bahrain-taxi-service", label: "Jubail → Bahrain" },
                     { href: "/dammam-airport-to-bahrain-taxi-service", label: "Dammam Airport → Bahrain" },
                     { href: "/bahrain-to-dammam-taxi-service", label: "Bahrain → Dammam" },
