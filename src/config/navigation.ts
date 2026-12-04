@@ -38,7 +38,7 @@ export interface NavGroup {
  *  style at the foot of its dropdown (Dec 2026 header revision). `icon`
  *  names a Lucide icon that Navbar.tsx maps to a component. */
 export interface NavHub extends NavLink {
-  icon: "grid" | "map" | "route" | "ruler" | "plane" | "car";
+  icon: "grid" | "map" | "route" | "ruler" | "plane";
 }
 
 /** One header dropdown: its category groups plus its hub links. */
@@ -180,8 +180,6 @@ export const headerNav: HeaderNav = {
     hubs: [
       { href: "/our-services", label: "All Services", icon: "grid" },
       { href: "/airport-transfers", label: "All Airport Transfers", icon: "plane" },
-      // SEO recovery Phase 3 hub page (live 4 Dec 2026).
-      { href: "/car-with-driver-saudi-arabia", label: "Car with Driver", icon: "car" },
     ],
   },
   locations: {
