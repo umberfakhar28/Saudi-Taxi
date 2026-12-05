@@ -2,17 +2,13 @@
 
 import { useState } from "react";
 import Link from "@/components/IntentLink";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { MessageIcon, MailIcon, MapPinIcon, ClockIcon, GlobeIcon, CalendarIcon, ChevronRightIcon } from "@/components/Icons";
 import styles from "@/app/(site)/contact-us/contact.module.css";
-import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
 import { getSpamPass, submissionHeaders, honeypotFieldProps } from "@/lib/antiSpamClient";
 import { normalizeContactInput, validateContact, contactMessageText, type ContactErrors } from "@/lib/contactMessage";
 import { trackLead } from "@/lib/analytics";
-
-const schemas = [
-    breadcrumbSchema([{ name: "الرئيسية", path: "/ar" }, { name: "تواصل معنا", path: "/ar/contact-us" }]),
-];
 
 const contactInfo = [
     {
@@ -138,7 +134,6 @@ export default function ArContactUsClient() {
 
     return (
         <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }} />
         <main>
             {/* Hero */}
             <section className="page-hero">
@@ -146,9 +141,7 @@ export default function ArContactUsClient() {
                 <p>
                     لديك سؤال أو مستعد للحجز؟ نحن هنا لمساعدتك على مدار الساعة. تواصل معنا عبر أي قناة أدناه.
                 </p>
-                <div className="breadcrumb">
-                    <Link href="/ar">الرئيسية</Link> / <span>تواصل معنا</span>
-                </div>
+                <Breadcrumbs lang="ar" crumbs={[{ name: "الرئيسية", path: "/ar" }, { name: "تواصل معنا", path: "/ar/contact-us" }]} />
             </section>
 
             {/* Contact Cards */}

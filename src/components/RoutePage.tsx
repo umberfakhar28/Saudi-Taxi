@@ -1,7 +1,8 @@
 import Link from "@/components/IntentLink";
 import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import Image from "next/image";
-import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
+import { serviceSchema, faqSchema, jsonLd } from "@/lib/jsonld";
+import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import { distanceLinkForRoute } from "@/lib/distanceRouteData";
 import {
   CheckCircleIcon, MapPinIcon, CarIcon, ClockIcon, ShieldIcon, MessageIcon, GlobeIcon, ArrowRightIcon,
@@ -503,6 +504,17 @@ function ContentSection({ s }: { s: NonNullable<RouteData["contentSections"]>[nu
 
 export default function RoutePage({ data, locale = 'en' }: { data: RouteData; locale?: Locale }) {
   const t = ui(locale);
+  // One list for the visible trail and the BreadcrumbList (components/
+  // Breadcrumbs). Arabic pages use Arabic names and /ar URLs; there is no
+  // Arabic /routes page, so a non-border Arabic route skips that level.
+  const pre = locale === 'ar' ? '/ar' : '';
+  const crumbs: Crumb[] = [
+    { name: t.home, path: pre || '/' },
+    ...(data.isCrossBorder
+      ? [{ name: t.borderCrossing, path: `${pre}/border-crossing` }]
+      : locale === 'ar' ? [] : [{ name: t.routes, path: '/routes' }]),
+    { name: data.breadcrumbLabel, path: `${pre}/${data.slug}` },
+  ];
   // Real fleet vehicles for this route, where it names any. Empty for the
   // routes still using the generic tier cards, which is what switches the
   // vehicle section between its two renderings.
@@ -523,11 +535,6 @@ export default function RoutePage({ data, locale = 'en' }: { data: RouteData; lo
         .map((r) => ({ name: `${r.vehicle}, ${data.origin} to ${data.destination}, ${fareTable.direction}`, price: r.amount as number, priceCurrency: fareTable.currency })),
     }),
     faqSchema(data.faqs.map((f) => ({ question: f.q, answer: plainText(f.a) }))),
-    breadcrumbSchema([
-      { name: "Home", path: "/" },
-      data.isCrossBorder ? { name: "Border Crossing", path: "/border-crossing" } : { name: "Routes", path: "/routes" },
-      { name: data.breadcrumbLabel, path: `/${data.slug}` },
-    ]),
   ];
 
   const reverseRoute = allRoutes.find((r) => r.slug === data.reverseSlug);
@@ -608,15 +615,7 @@ export default function RoutePage({ data, locale = 'en' }: { data: RouteData; lo
             {/* data.intro moved below the quick-booking form (booking-flow
                 brief §1) so the form is visible at first glance; the text
                 keeps its styling via .lead-intro. */}
-            <div className="breadcrumb">
-              <Link href="/">{t.home}</Link> /{" "}
-              {data.isCrossBorder ? (
-                <Link href="/border-crossing">{t.borderCrossing}</Link>
-              ) : (
-                <Link href="/routes">{t.routes}</Link>
-              )}{" "}
-              / <span>{data.breadcrumbLabel}</span>
-            </div>
+            <Breadcrumbs crumbs={crumbs} lang={locale === 'ar' ? 'ar' : 'en'} />
           </div>
         </section>
 

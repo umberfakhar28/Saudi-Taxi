@@ -1,6 +1,7 @@
 import Link from "@/components/IntentLink";
 import Image from "next/image";
-import { serviceSchema, faqSchema, breadcrumbSchema, blogPostingSchema, jsonLd } from "@/lib/jsonld";
+import { serviceSchema, faqSchema, blogPostingSchema, jsonLd } from "@/lib/jsonld";
+import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import { renderInline } from "@/components/RoutePage";
 import { waLink } from "@/lib/contact";
 import { WhatsAppIcon, CheckCircleIcon, ArrowRightIcon } from "@/components/Icons";
@@ -148,11 +149,15 @@ export default function GuidePage({ data }: { data: GuideData }) {
         }]
       : []),
     faqSchema(data.faqs.map((f) => ({ question: f.q, answer: f.a }))),
-    breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Guides", path: "/guides" },
-      { name: data.title, path: data.path },
-    ]),
+  ];
+
+  // One list for the visible trail and the BreadcrumbList. The category
+  // crumb is a real page (e.g. /airport-transfers), so it is in both.
+  const crumbs: Crumb[] = [
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/guides" },
+    ...(data.category ? [{ name: data.category.label, path: data.category.href }] : []),
+    { name: data.title, path: data.path },
   ];
 
   return (
@@ -168,11 +173,7 @@ export default function GuidePage({ data }: { data: GuideData }) {
               By the Gulf Trip Service team · Published <time dateTime={data.article.datePublished}>{new Date(data.article.datePublished).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
             </p>
           )}
-          <div className="breadcrumb">
-            <Link href="/">Home</Link> / <Link href="/guides">Guides</Link>
-            {data.category && <> / <Link href={data.category.href}>{data.category.label}</Link></>}
-            {" "}/ <span>{data.title}</span>
-          </div>
+          <Breadcrumbs crumbs={crumbs} />
         </div>
       </section>
 

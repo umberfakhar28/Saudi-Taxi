@@ -1,6 +1,4 @@
-import Link from "@/components/IntentLink";
 import { generatePageMetadata } from "@/lib/seo";
-import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import FaqsClient from "./FaqsClient";
 
 /**
@@ -16,20 +14,8 @@ export const metadata = generatePageMetadata({
     path: "/faqs",
 });
 
-const schemas = [
-    breadcrumbSchema([{ name: "Home", path: "/" }, { name: "FAQs", path: "/faqs" }]),
-];
 
 export default function FaqsPage() {
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }} />
-            <div className="container" style={{ paddingTop: 'var(--space-4)' }}>
-                <div className="breadcrumb">
-                    <Link href="/">Home</Link> / <span>FAQs</span>
-                </div>
-            </div>
-            <FaqsClient />
-        </>
-    );
+    // The client hero renders the page's only breadcrumb (visible + JSON-LD).
+    return <FaqsClient />;
 }

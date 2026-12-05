@@ -1,6 +1,4 @@
-import Link from "@/components/IntentLink";
 import { generatePageMetadata } from "@/lib/seo";
-import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import ArContactUsClient from "./ArContactUsClient";
 
 /**
@@ -15,20 +13,8 @@ export const metadata = generatePageMetadata({
     hreflangPath: "/contact-us",
 });
 
-const schemas = [
-    breadcrumbSchema([{ name: "الرئيسية", path: "/ar" }, { name: "تواصل معنا", path: "/ar/contact-us" }]),
-];
 
 export default function ArContactUsPage() {
-    return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }} />
-            <div className="container" style={{ paddingTop: 'var(--space-4)' }}>
-                <div className="breadcrumb">
-                    <Link href="/ar">الرئيسية</Link> / <span>تواصل معنا</span>
-                </div>
-            </div>
-            <ArContactUsClient />
-        </>
-    );
+    // The client hero renders the page's only breadcrumb (visible + JSON-LD).
+    return <ArContactUsClient />;
 }

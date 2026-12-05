@@ -1,8 +1,16 @@
 import Link from "@/components/IntentLink";
 import { generatePageMetadata } from "@/lib/seo";
-import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
+import { serviceSchema, faqSchema, jsonLd } from "@/lib/jsonld";
+import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import { CheckCircleIcon, MapPinIcon, CarIcon, ClockIcon, ShieldIcon, MessageIcon, GlobeIcon } from "@/components/Icons";
 import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
+
+// One list for the visible trail and the BreadcrumbList.
+const CRUMBS: Crumb[] = [
+  { name: "الرئيسية", path: "/ar" },
+  { name: "عبور الحدود", path: "/ar/border-crossing" },
+  { name: "مطار الدمام ← قطر", path: "/ar/dammam-airport-to-qatar-taxi-service" },
+];
 
 export const metadata = generatePageMetadata({
   title: "تاكسي من مطار الدمام إلى قطر",
@@ -27,11 +35,6 @@ const schemas = [
     areaServed: ["Dammam", "Qatar"],
   }),
   faqSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
-  breadcrumbSchema([
-    { name: "الرئيسية", path: "/ar" },
-    { name: "عبور الحدود", path: "/ar/border-crossing" },
-    { name: "مطار الدمام ← قطر", path: "/ar/dammam-airport-to-qatar-taxi-service" },
-  ]),
 ];
 
 export default function ArabicDammamToQatar() {
@@ -48,9 +51,7 @@ export default function ArabicDammamToQatar() {
             نقل بري مباشر من مطار الملك فهد الدولي في الدمام إلى الدوحة، قطر، عبر معبر سلوى (أبو سمرة).
             سيارة واحدة، سائق واحد، من الباب إلى الباب — دون الحاجة لتغيير وسيلة النقل في المنتصف.
           </p>
-          <div className="breadcrumb">
-            <Link href="/ar">الرئيسية</Link> / <Link href="/ar/border-crossing">عبور الحدود</Link> / <span>قطر</span>
-          </div>
+          <Breadcrumbs lang="ar" crumbs={CRUMBS} />
         </div>
       </section>
 

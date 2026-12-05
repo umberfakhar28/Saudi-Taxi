@@ -1,6 +1,7 @@
 import Link from "@/components/IntentLink";
 import Image from "next/image";
-import { blogPostingSchema, breadcrumbSchema, faqSchema, jsonLd } from "@/lib/jsonld";
+import { blogPostingSchema, faqSchema, jsonLd } from "@/lib/jsonld";
+import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import { ARTICLES, articleByPath } from "@/lib/articles";
 import { waLink } from "@/lib/contact";
 import { WhatsAppIcon } from "@/components/Icons";
@@ -66,15 +67,18 @@ export default function BlogPost({ data }: { data: BlogPostData }) {
       url: data.path,
       datePublished: data.date,
     }),
-    breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Blog", path: "/blog" },
-      { name: data.title, path: data.path },
-    ]),
   ];
   if (data.faqs && data.faqs.length > 0) {
     schemas.push(faqSchema(data.faqs.map((f) => ({ question: f.q, answer: f.a }))));
   }
+
+  // One list for the visible trail and the BreadcrumbList (Dec 2026 fix:
+  // the trail used to end on the category, the JSON-LD on the title).
+  const crumbs: Crumb[] = [
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+    { name: data.title, path: data.path },
+  ];
 
   return (
     <main data-page-template="blog">
@@ -84,9 +88,7 @@ export default function BlogPost({ data }: { data: BlogPostData }) {
           <span className="section-eyebrow">{data.category}</span>
           <h1>{data.title}</h1>
           <p style={{ opacity: 0.7, fontSize: "var(--text-sm)" }}>{data.date} · Gulf Trip Service</p>
-          <div className="breadcrumb">
-            <Link href="/">Home</Link> / <Link href="/blog">Blog</Link> / <span>{data.category}</span>
-          </div>
+          <Breadcrumbs crumbs={crumbs} />
         </div>
       </section>
 

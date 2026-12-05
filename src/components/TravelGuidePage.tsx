@@ -8,7 +8,8 @@ import { WhatsAppIcon } from "@/components/Icons";
 import ShareButtons from "@/components/ShareButtons";
 import MonthFilter from "@/components/MonthFilter";
 import { Block, Icon, PostCard, longDate, plain, readingMinutes, rich } from "@/components/ArticlePage";
-import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
+import { faqSchema, jsonLd } from "@/lib/jsonld";
+import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import { waLink } from "@/lib/contact";
 import { SITE_CONFIG } from "@/lib/seo";
 import {
@@ -370,6 +371,14 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
   const topic = TOPICS[d.topic];
   const minutes = readingMinutes(d);
   const isEvents = !!t.events?.length;
+  // Visible trail and BreadcrumbList from one list (Breadcrumbs). The topic
+  // (/blog?topic=…) is only a filter of /blog, not a page, so it is not a
+  // crumb (Dec 2026 GSC fix); the topic pill below the trail still shows it.
+  const crumbs: Crumb[] = [
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+    { name: d.h1, path: d.path },
+  ];
   const image = d.ogImage ?? d.cover?.src ?? SITE_CONFIG.defaultOgImage;
 
   const schemas = [
@@ -388,13 +397,6 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
       author: { "@type": "Organization", name: "Gulf Trip Service Travel Team", url: `${base}/about-us` },
       publisher: { "@type": "Organization", name: SITE_CONFIG.siteName, logo: { "@type": "ImageObject", url: `${base}/logo.svg` } },
     },
-    // Three levels: the topic view (/blog?topic=…) is a filter of /blog,
-    // not a page of its own, so it is shown but not listed here.
-    breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Blog", path: "/blog" },
-      { name: d.h1, path: d.path },
-    ]),
     ...(d.faqs.length ? [faqSchema(d.faqs.map((f) => ({ question: f.q, answer: plain(f.a) })))] : []),
   ];
 
@@ -414,14 +416,7 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
           <div className={s.layout}>
             <article className={s.main}>
               <header className={s.head}>
-                <nav aria-label="Breadcrumb" className={s.breadcrumb}>
-                  <ol>
-                    <li><Link href="/">Home</Link></li>
-                    <li><Link href="/blog">Blog</Link></li>
-                    <li><Link href={`/blog?topic=${d.topic}`}>{t.crumb ?? t.tag}</Link></li>
-                    <li aria-current="page">{d.h1}</li>
-                  </ol>
-                </nav>
+                <Breadcrumbs crumbs={crumbs} className={s.breadcrumb} listClassName="" />
                 <span className={s.tagPill}>{t.tag}</span>
                 <h1 className={s.h1}>{d.h1}</h1>
                 <p className={s.lead}>{rich(d.lead)}</p>

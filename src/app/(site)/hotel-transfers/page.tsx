@@ -1,7 +1,8 @@
 import Link from "@/components/IntentLink";
 import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import { generatePageMetadata } from "@/lib/seo";
-import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
+import { serviceSchema, faqSchema, jsonLd } from "@/lib/jsonld";
+import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import { WhatsAppIcon } from "@/components/Icons";
 import { waLink } from "@/lib/contact";
 import QuickBookForm from "@/components/QuickBookForm";
@@ -23,7 +24,13 @@ const faqs = [
 const schemas = [
     serviceSchema({ name: "Hotel Transfer Services in Saudi Arabia", description: "Door-to-door hotel transfer taxi service in Makkah, Madinah and Jeddah. Professional drivers, meet-and-greet, 24/7. Book your transfer on WhatsApp.", url: "/hotel-transfers", areaServed: ["Makkah", "Madinah", "Jeddah"] }),
     faqSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
-    breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/our-services" }, { name: "Hotel Transfers", path: "/hotel-transfers" }]),
+];
+
+// One list for the visible trail and the BreadcrumbList.
+const CRUMBS: Crumb[] = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/our-services" },
+    { name: "Hotel Transfers", path: "/hotel-transfers" },
 ];
 
 const features = [
@@ -78,9 +85,7 @@ export default function HotelTransfers() {
             <section className="page-hero">
                 <h1>Hotel Transfer & Private Car Service — Makkah, Jeddah, Madinah</h1>
                 <p>Professional door-to-door transfers between hotels, airports and holy sites across Makkah, Madinah, and Jeddah.</p>
-                <div className="breadcrumb">
-                    <Link href="/">Home</Link> / <span>Hotel Transfers</span>
-                </div>
+                <Breadcrumbs crumbs={CRUMBS} />
             </section>
 
             {/* Quick booking form (booking-flow revision brief §2) */}

@@ -405,7 +405,8 @@ export interface TravelExtras {
     routesHeading?: string;
     routes: { href: string; title: string; line: string; icon?: ArticleIcon }[];
   };
-  /** Breadcrumb label for the topic level when it differs from `tag`. */
+  /** Former topic-level breadcrumb label. Unused since Dec 2026: the topic
+   *  (/blog?topic=…) is a filter, not a page, so it is no longer a crumb. */
   crumb?: string;
   /** Key-facts box title; default "Key facts". */
   factsTitle?: string;

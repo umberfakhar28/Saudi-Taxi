@@ -515,6 +515,22 @@ ul { list-style: none; }
   text-align: start;
 }
 
+/* The list inside <Breadcrumbs> (components/Breadcrumbs.tsx): one row,
+   wrapping on small screens, "/" between crumbs. */
+.crumbs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+.crumbs-list li:not(:last-child)::after {
+  content: '/';
+  margin-inline-start: var(--space-2);
+}
+
 /* Some heroes place the breadcrumb straight inside .page-hero, without a
    .container. Give it the container's width and gutter so a start-aligned
    breadcrumb never touches the screen edge. */

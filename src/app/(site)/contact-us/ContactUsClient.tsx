@@ -2,17 +2,13 @@
 
 import { useState } from "react";
 import Link from "@/components/IntentLink";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { MessageIcon, MailIcon, MapPinIcon, ClockIcon, GlobeIcon, CalendarIcon, ChevronRightIcon } from "@/components/Icons";
 import styles from "./contact.module.css";
-import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
 import { getSpamPass, submissionHeaders, honeypotFieldProps } from "@/lib/antiSpamClient";
 import { normalizeContactInput, validateContact, contactMessageText, type ContactErrors } from "@/lib/contactMessage";
 import { trackLead } from "@/lib/analytics";
-
-const schemas = [
-    breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact Us", path: "/contact-us" }]),
-];
 
 const contactInfo = [
     {
@@ -149,7 +145,6 @@ export default function ContactUsClient() {
 
     return (
         <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }} />
         <main>
             {/* Hero */}
             <section className="page-hero">
@@ -157,9 +152,7 @@ export default function ContactUsClient() {
                 <p>
                     Have a question or ready to book? We&apos;re here to help 24/7. Reach out through any channel below.
                 </p>
-                <div className="breadcrumb">
-                    <Link href="/">Home</Link> / <span>Contact Us</span>
-                </div>
+                <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Contact Us", path: "/contact-us" }]} />
             </section>
 
             {/* Contact Cards */}

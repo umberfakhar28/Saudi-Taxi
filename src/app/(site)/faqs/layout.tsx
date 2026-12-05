@@ -1,5 +1,5 @@
 import { generatePageMetadata } from "@/lib/seo";
-import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
+import { faqSchema, jsonLd } from "@/lib/jsonld";
 
 export const metadata = generatePageMetadata({
     title: "Frequently Asked Questions | Gulf Trip Service",
@@ -24,10 +24,7 @@ const SCHEMA_FAQS = [
 
 const schemas = [
     faqSchema(SCHEMA_FAQS),
-    breadcrumbSchema([
-        { name: "Home", path: "/" },
-        { name: "FAQs", path: "/faqs" },
-    ]),
+    // The breadcrumb (visible + JSON-LD) is rendered once, in the page hero.
 ];
 
 export default function FAQsLayout({ children }: { children: React.ReactNode }) {

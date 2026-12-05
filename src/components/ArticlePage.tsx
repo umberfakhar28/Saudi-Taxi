@@ -8,7 +8,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
-import { faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
+import { faqSchema, jsonLd } from "@/lib/jsonld";
+import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import { waLink } from "@/lib/contact";
 import { SITE_CONFIG } from "@/lib/seo";
 import {
@@ -238,6 +239,12 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
   const topic = TOPICS[d.topic];
   const summary = articleByPath(d.path);
   const crumbLabel = summary?.title ?? d.h1;
+  // Visible trail and BreadcrumbList from one list (components/Breadcrumbs).
+  const crumbs: Crumb[] = [
+    { name: "Home", path: "/" },
+    { name: indexName, path: indexPath },
+    { name: crumbLabel, path: d.path },
+  ];
   const minutes = readingMinutes(d);
   const image = d.ogImage ?? d.cover?.src ?? SITE_CONFIG.defaultOgImage;
 
@@ -257,11 +264,6 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
       author: { "@type": "Organization", name: "Gulf Trip Service travel team", url: `${base}/about-us` },
       publisher: { "@type": "Organization", name: SITE_CONFIG.siteName, logo: { "@type": "ImageObject", url: `${base}/logo.svg` } },
     },
-    breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: indexName, path: indexPath },
-      { name: crumbLabel, path: d.path },
-    ]),
     ...(d.faqs.length ? [faqSchema(d.faqs.map((f) => ({ question: f.q, answer: plain(f.a) })))] : []),
   ];
 
@@ -292,13 +294,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
 
         <section className={s.hero}>
           <div className="container">
-            <nav aria-label="Breadcrumb" className={s.breadcrumb}>
-              <ol>
-                <li><Link href="/">Home</Link></li>
-                <li><Link href={indexPath}>{indexName}</Link></li>
-                <li aria-current="page">{crumbLabel}</li>
-              </ol>
-            </nav>
+            <Breadcrumbs crumbs={crumbs} className={s.breadcrumb} listClassName="" />
             <div className={`${s.heroGrid} ${d.cover ? "" : s.heroGridGlance}`}>
               <div>
                 <span className={s.heroEyebrow}>{d.kind === "guide" ? "Travel guide" : "Blog"} · {topic.label}</span>

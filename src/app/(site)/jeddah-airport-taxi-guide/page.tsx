@@ -1,5 +1,6 @@
 import { generatePageMetadata } from "@/lib/seo";
 import { readContentFile } from "@/lib/readContent";
+import { withBreadcrumbs, breadcrumbJsonLd, type Crumb } from "@/components/Breadcrumbs";
 import RelatedLinks from "@/components/RelatedLinks";
 
 export const metadata = generatePageMetadata({
@@ -9,10 +10,19 @@ export const metadata = generatePageMetadata({
   keywords: ["jeddah airport taxi", "jeddah airport transfer", "king abdulaziz airport taxi", "JED to makkah taxi"],
 });
 
+// One list for the visible trail and the BreadcrumbList JSON-LD (Dec 2026 fix:
+// the old hand-written microdata trail had crumbs without "item").
+const CRUMBS: Crumb[] = [
+  { name: "Home", path: "/" },
+  { name: "Airport Transfers", path: "/airport-transfers" },
+  { name: "Jeddah Airport", path: "/jeddah-airport-taxi-guide" },
+];
+
 export default function JeddahAirportGuide() {
-  const html = readContentFile("jeddah-airport-taxi-service.html");
+  const html = withBreadcrumbs(readContentFile("jeddah-airport-taxi-service.html"), CRUMBS);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd(CRUMBS) }} />
       <div className="guide-content" data-page-template="content-guide" dangerouslySetInnerHTML={{ __html: html }} />
       <RelatedLinks
         title="More Jeddah Taxi Services"

@@ -1,8 +1,16 @@
 import Link from "@/components/IntentLink";
 import { generatePageMetadata } from "@/lib/seo";
-import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
+import { serviceSchema, faqSchema, jsonLd } from "@/lib/jsonld";
+import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import { CheckCircleIcon, MapPinIcon, CarIcon, ClockIcon, ShieldIcon, MessageIcon, GlobeIcon } from "@/components/Icons";
 import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
+
+// One list for the visible trail and the BreadcrumbList.
+const CRUMBS: Crumb[] = [
+  { name: "الرئيسية", path: "/ar" },
+  { name: "عبور الحدود", path: "/ar/border-crossing" },
+  { name: "مطار الدمام ← البحرين", path: "/ar/dammam-airport-to-bahrain-taxi-service" },
+];
 
 export const metadata = generatePageMetadata({
   title: "تاكسي من مطار الدمام إلى البحرين من 550 ريال | سيارة خاصة",
@@ -30,11 +38,6 @@ const schemas = [
     areaServed: ["Dammam", "Bahrain"],
   }),
   faqSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
-  breadcrumbSchema([
-    { name: "الرئيسية", path: "/ar" },
-    { name: "عبور الحدود", path: "/ar/border-crossing" },
-    { name: "مطار الدمام ← البحرين", path: "/ar/dammam-airport-to-bahrain-taxi-service" },
-  ]),
 ];
 
 export default function ArabicDammamToBahrain() {
@@ -51,9 +54,7 @@ export default function ArabicDammamToBahrain() {
             نقل مباشر من مطار الملك فهد الدولي إلى جسر الملك فهد ثم إلى البحرين. استقبال فوري، أسعار ثابتة،
             وسائقون على دراية بأكثر معابر دول الخليج ازدحاماً.
           </p>
-          <div className="breadcrumb">
-            <Link href="/ar">الرئيسية</Link> / <Link href="/ar/border-crossing">عبور الحدود</Link> / <span>البحرين</span>
-          </div>
+          <Breadcrumbs lang="ar" crumbs={CRUMBS} />
         </div>
       </section>
 

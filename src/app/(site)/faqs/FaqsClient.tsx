@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "@/components/IntentLink";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import styles from "./faqs.module.css";
 import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
 
@@ -116,9 +117,7 @@ export default function FaqsClient() {
                 <p>
                     Find answers to common questions about our taxi services, booking process, pricing, and more.
                 </p>
-                <div className="breadcrumb">
-                    <Link href="/">Home</Link> / <span>FAQs</span>
-                </div>
+                <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "FAQs", path: "/faqs" }]} />
             </section>
 
             {/* FAQ Section */}
