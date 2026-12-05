@@ -9,9 +9,8 @@
  * "Popular" is the owner's list: top route pages by Search Console clicks,
  * November 2026.
  *
- * Images: none yet. Each card has an image slot; `alt` is the suggested alt
- * text for the photo the owner will supply. Add `image` (a /public path) to
- * a card below and it replaces the placeholder.
+ * Images: owner-supplied photos in IMAGES below (batch 1 on 1 Dec, batch 2
+ * on 5 Dec 2026). A card without one shows the styled placeholder.
  */
 import { allRoutes } from "./routeData";
 import { routeFare } from "./distanceFare";
@@ -60,6 +59,20 @@ const IMAGES: Partial<Record<string, string>> = {
   "dammam-airport-to-bahrain-taxi-service": R + "dammam-airport-to-bahrain-route.webp",
   "khafji-to-kuwait-taxi-service": R + "khafji-to-kuwait-route.webp",
   "riyadh-to-kuwait-taxi-service": R + "riyadh-to-kuwait-route.webp",
+  // Batch 2 (5 Dec 2026)
+  "bahrain-to-riyadh-taxi-service": R + "bahrain-to-riyadh-route.webp",
+  "dammam-to-bahrain-taxi-service": R + "dammam-to-bahrain-route.webp",
+  "bahrain-to-jubail-taxi-service": R + "bahrain-to-jubail-route.webp",
+  "jubail-to-bahrain-taxi-service": R + "jubail-to-bahrain-route.webp",
+  "kuwait-to-riyadh-taxi-service": R + "kuwait-to-riyadh-route.webp",
+  "jeddah-to-makkah-taxi-service": R + "jeddah-to-makkah-route.webp",
+  "makkah-to-madinah-taxi-service": R + "makkah-to-madinah-route.webp",
+  "madinah-to-makkah-taxi-service": R + "madinah-to-makkah-route.webp",
+  "jeddah-airport-to-madinah-taxi-service": R + "jeddah-airport-to-madinah-route.webp",
+  "jeddah-airport-taxi-service": R + "jeddah-airport-taxi.webp",
+  "riyadh-airport-taxi-service": R + "riyadh-airport-taxi.webp",
+  "dammam-airport-taxi-service": R + "dammam-airport-taxi.webp",
+  "madina-airport-taxi-service": R + "madinah-airport-taxi.webp",
 };
 
 /** Arabic alt text for the cards that have a photo (owner-supplied). */
@@ -75,7 +88,20 @@ const ALT_AR: Partial<Record<string, string>> = {
   "dammam-to-dubai-taxi-service": "مرسى دبي عند الغروب، نهاية الرحلة من الدمام إلى دبي",
   "dammam-airport-to-bahrain-taxi-service": "سائق يحمّل الأمتعة عند صالة الوصول في مطار الدمام لرحلة إلى البحرين",
   "khafji-to-kuwait-taxi-service": "سيارة خاصة تقترب من المنفذ الحدودي البري بين السعودية والكويت",
-  "riyadh-to-kuwait-taxi-service": "أبراج الكويت وأفق المدينة عند الغروب، نهاية الرحلة من الرياض إلى الكويت",
+  "riyadh-to-kuwait-taxi-service": "الطريق الصحراوي من الرياض إلى الكويت عند الغروب",
+  "bahrain-to-riyadh-taxi-service": "سيارة خاصة تغادر المنامة متجهة إلى الرياض",
+  "dammam-to-bahrain-taxi-service": "جسر الملك فهد من الدمام إلى البحرين عند الغروب",
+  "bahrain-to-jubail-taxi-service": "سيارة خاصة على واجهة المنامة البحرية قرب مركز التجارة العالمي، انطلاقاً من البحرين إلى الجبيل",
+  "jubail-to-bahrain-taxi-service": "تحميل الأمتعة على كورنيش الجبيل لرحلة خاصة إلى البحرين",
+  "kuwait-to-riyadh-taxi-service": "أبراج الكويت من سيارة خاصة متجهة إلى الرياض",
+  "jeddah-to-makkah-taxi-service": "الطريق من جدة إلى مكة مع برج الساعة في الأفق",
+  "makkah-to-madinah-taxi-service": "قهوة عربية وتمر داخل سيارة خاصة تقترب من المسجد النبوي في الرحلة من مكة إلى المدينة",
+  "madinah-to-makkah-taxi-service": "طريق بين بساتين النخيل من المدينة إلى مكة",
+  "jeddah-airport-to-madinah-taxi-service": "سائق يستقبل المسافرين في مطار جدة للرحلة إلى المدينة",
+  "jeddah-airport-taxi-service": "سيارة أجرة خاصة في انتظار المسافرين بمطار الملك عبدالعزيز في جدة",
+  "riyadh-airport-taxi-service": "سائق يحمّل الأمتعة في مطار الملك خالد الدولي بالرياض",
+  "dammam-airport-taxi-service": "سيارة خاصة جاهزة للاستقبال في مطار الملك فهد الدولي بالدمام",
+  "madina-airport-taxi-service": "مسافر يتجه إلى سيارة خاصة بانتظاره في مطار المدينة المنورة",
 };
 
 /** Suggested alt text for each card's photo. */
@@ -88,23 +114,23 @@ const ALT: Record<string, string> = {
   "dammam-airport-to-qatar-taxi-service": "Chauffeur loading luggage at Dammam Airport for a trip to Qatar",
   "dammam-to-abu-dhabi-taxi-service": "Desert road from Dammam to Abu Dhabi",
   "riyadh-to-dubai-taxi-service": "Dubai skyline at dusk, end of the Riyadh to Dubai drive",
-  "bahrain-to-riyadh-taxi-service": "Riyadh skyline, end of a Bahrain to Riyadh taxi",
+  "bahrain-to-riyadh-taxi-service": "Private car leaving Manama for the drive to Riyadh",
   "dammam-airport-to-bahrain-taxi-service": "Driver loading luggage at Dammam Airport arrivals for a trip to Bahrain",
-  "dammam-to-bahrain-taxi-service": "King Fahd Causeway between Dammam and Bahrain",
-  "bahrain-to-jubail-taxi-service": "Jubail waterfront, end of a Bahrain to Jubail taxi",
-  "jubail-to-bahrain-taxi-service": "Bahrain World Trade Center, end of a Jubail to Bahrain taxi",
+  "dammam-to-bahrain-taxi-service": "King Fahd Causeway from Dammam to Bahrain at sunset",
+  "bahrain-to-jubail-taxi-service": "Private car on the Manama waterfront by the World Trade Center, setting off from Bahrain to Jubail",
+  "jubail-to-bahrain-taxi-service": "Luggage loaded at the Jubail corniche for a private trip to Bahrain",
   "dammam-to-dubai-taxi-service": "Dubai Marina at dusk, end of the Dammam to Dubai drive",
-  "riyadh-to-kuwait-taxi-service": "Kuwait Towers and the city skyline at dusk, end of the Riyadh to Kuwait trip",
-  "kuwait-to-riyadh-taxi-service": "Riyadh skyline, end of a Kuwait to Riyadh taxi",
+  "riyadh-to-kuwait-taxi-service": "Desert highway from Riyadh to Kuwait at sunset",
+  "kuwait-to-riyadh-taxi-service": "Kuwait Towers seen from a private car leaving for Riyadh",
   "khafji-to-kuwait-taxi-service": "Private car approaching the land border checkpoint between Saudi Arabia and Kuwait",
-  "jeddah-to-makkah-taxi-service": "Masjid al-Haram in Makkah, end of a Jeddah to Makkah taxi",
-  "makkah-to-madinah-taxi-service": "Prophet's Mosque in Madinah, end of a Makkah to Madinah taxi",
-  "madinah-to-makkah-taxi-service": "Clock Tower in Makkah, end of a Madinah to Makkah taxi",
-  "jeddah-airport-to-madinah-taxi-service": "Jeddah airport arrivals, start of a taxi to Madinah",
-  "jeddah-airport-taxi-service": "Jeddah King Abdulaziz Airport terminal, airport taxi pickup",
-  "riyadh-airport-taxi-service": "Riyadh King Khalid Airport terminal, airport taxi pickup",
-  "dammam-airport-taxi-service": "Dammam King Fahd Airport terminal, airport taxi pickup",
-  "madina-airport-taxi-service": "Madinah airport terminal, airport taxi pickup",
+  "jeddah-to-makkah-taxi-service": "Highway from Jeddah to Makkah with the clock tower in the distance",
+  "makkah-to-madinah-taxi-service": "Arabic coffee and dates in a private car nearing the Prophet's Mosque on the Makkah to Madinah trip",
+  "madinah-to-makkah-taxi-service": "Road past date palm groves from Madinah to Makkah",
+  "jeddah-airport-to-madinah-taxi-service": "Chauffeur meeting travellers at Jeddah Airport for the trip to Madinah",
+  "jeddah-airport-taxi-service": "Private taxi waiting at King Abdulaziz International Airport, Jeddah",
+  "riyadh-airport-taxi-service": "Chauffeur loading luggage at King Khalid International Airport, Riyadh",
+  "dammam-airport-taxi-service": "Private car ready for pickup at King Fahd International Airport, Dammam",
+  "madina-airport-taxi-service": "Traveller walking to a waiting private car at Madinah airport",
 };
 
 /** Airport pages are not route records: their cards are written here. */
