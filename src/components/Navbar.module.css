@@ -35,6 +35,8 @@
 }
 
 .container {
+    /* The wide dropdown panels are placed against this box (see .dropdown). */
+    position: relative;
     max-width: var(--container-width);
     margin: 0 auto;
     padding: 0 var(--space-6);
@@ -69,6 +71,9 @@
     display: flex;
     gap: var(--space-2);
     align-items: center;
+    /* Full header height, so each item's hover area reaches the header's
+       bottom edge and meets its panel with no gap to fall through. */
+    align-self: stretch;
     flex: 1;
     justify-content: center;
 }
@@ -153,14 +158,26 @@
     transform: rotate(180deg);
 }
 
-/* ---- Mega-menu ---- */
+/* ---- Mega-menu ----
+   Dec 2026 fix. Each item's hover area is the full header height. The wide
+   panels (Services, Locations, Cross Border) all open in one place, centred
+   under the header row (.container), so the way down to a panel never
+   crosses another item. The single-list Company panel (.dropdownAnchored)
+   stays under its own item: it is the last one, so nothing is in the way. */
 .dropdown {
+    position: static;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.dropdownAnchored {
     position: relative;
 }
 
 .dropdownMenu {
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%) translateY(6px);
     width: max-content;
@@ -179,14 +196,27 @@
     z-index: 200;
 }
 
-/* Bridge the gap between the link and the card so the pointer can cross it. */
+/* Bridge the 8px gap between the header and the card so the pointer can
+   cross it. Hidden with the card, so a closed menu catches nothing. */
 .dropdownMenu::before {
     content: '';
     position: absolute;
     left: 0;
     right: 0;
-    top: -12px;
-    height: 12px;
+    top: -10px;
+    height: 10px;
+}
+
+/* A closed panel takes no pointer and no Tab stop. Before this, the
+   selected category's chips (visibility: visible) stayed hoverable inside
+   the invisible panel, so moving over the hero just under the header
+   opened the menu. */
+.dropdownMenu:not(.dropdownMenuOpen) {
+    pointer-events: none;
+}
+
+.dropdownMenu:not(.dropdownMenuOpen) .stackChipsOn {
+    visibility: hidden;
 }
 
 .dropdownMenuOpen {
@@ -324,12 +354,13 @@
     transition: background 150ms ease, color 150ms ease;
 }
 
+/* Hover is only a light gold tint: categories switch on click, not hover. */
 .stackCat:hover {
-    background: #F7F5F0;
+    background: rgba(184, 148, 91, 0.07);
 }
 
 .stackCat[aria-expanded="true"] {
-    background: rgba(184, 148, 91, 0.12);
+    background: rgba(184, 148, 91, 0.16);
     color: #8A6A33;
 }
 
@@ -647,19 +678,6 @@
     }
 }
 
-/* Narrow desktop row: the first dropdown's wide panel would overhang the
-   left edge if centred on its button; start it at the button instead. */
-@media (min-width: 961px) and (max-width: 1100px) {
-    .dropdownFirst .dropdownMenu {
-        left: 0;
-        transform: translateY(6px);
-    }
-
-    .dropdownFirst .dropdownMenuOpen {
-        transform: none;
-    }
-}
-
 @media (max-width: 1100px) {
     .link {
         font-size: 0.7rem;
@@ -746,6 +764,8 @@
 
     .dropdown {
         width: 100%;
+        height: auto;
+        display: block;
     }
 
     /* Closed sections leave the flow entirely in the drawer. */

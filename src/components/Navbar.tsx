@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 // Prefetch on hover/tap, not on sight (these links are on every page).
 import Link from './IntentLink';
 import IntentLink from './IntentLink';
@@ -74,18 +74,23 @@ const HubLinks = ({ hubs, pathname, onLinkClick }: { hubs: NavHub[]; pathname: s
 const StackedPanel = ({ id, menu, open, pathname, isDrawer, onLinkClick }: {
     id: string; menu: NavMenu; open: boolean; pathname: string; isDrawer: boolean; onLinkClick: () => void;
 }) => {
-    // Start on the category holding the current page, else the first.
-    const [active, setActive] = useState<number | null>(() =>
-        Math.max(0, menu.groups.findIndex((g) => g.items.some((i) => i.href === pathname))),
-    );
+    // Default: the category holding the current page, else the first. It is
+    // selected again every time the panel opens.
+    const defaultIndex = Math.max(0, menu.groups.findIndex((g) => g.items.some((i) => i.href === pathname)));
+    const [active, setActive] = useState<number | null>(defaultIndex);
+    const [prevOpen, setPrevOpen] = useState(open);
+    if (open !== prevOpen) {
+        setPrevOpen(open);
+        if (open) setActive(defaultIndex);
+    }
     // Desktop always shows one category; the drawer can have all closed.
     const shown = isDrawer ? active : (active ?? 0);
     const count = menu.groups.length;
 
+    // Arrow keys only move focus; Enter / Space (a click) selects.
     const focusCat = (i: number) => {
         const next = (i + count) % count;
         document.getElementById(`${id}-cat-${next}`)?.focus();
-        if (!isDrawer) setActive(next);
     };
 
     return (
@@ -101,10 +106,10 @@ const StackedPanel = ({ id, menu, open, pathname, isDrawer, onLinkClick }: {
                                 className={styles.stackCat}
                                 aria-expanded={on}
                                 aria-controls={`${id}-chips-${i}`}
+                                // Click (or Enter / Space) only, never hover: on the way
+                                // from a category to its chips the pointer crosses the
+                                // other categories, and hover used to switch the chips.
                                 onClick={() => setActive((cur) => (isDrawer && cur === i ? null : i))}
-                                onPointerEnter={(e) => {
-                                    if (e.pointerType === 'mouse' && !isDrawer) setActive(i);
-                                }}
                                 onKeyDown={(e) => {
                                     if (e.key === 'ArrowDown') { e.preventDefault(); focusCat(i + 1); }
                                     else if (e.key === 'ArrowUp') { e.preventDefault(); focusCat(i - 1); }
@@ -220,6 +225,93 @@ const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu 
         };
     }, []);
 
+    const navLinksRef = useRef<HTMLDivElement>(null);
+
+    /*
+      Desktop hover behaviour (Dec 2026 fix: crossing the next menu item on the
+      way to a panel's right side used to switch menus).
+      - Hover opens after OPEN_DELAY; leaving closes after CLOSE_DELAY, and
+        coming back into the item or its panel in time cancels the close.
+      - While a panel is open, another item takes over only after the pointer
+        rests on it for SWITCH_DELAY. Moving down across it (towards the
+        open panel) restarts that wait, so a diagonal path never switches.
+      - A click pins the panel: it then stays open, whatever the hover does,
+        until a click outside, Escape, or a click on another item.
+      Touch and the mobile drawer never use any of this (pointerType check).
+    */
+    const OPEN_DELAY = 120;
+    const SWITCH_DELAY = 200;
+    const CLOSE_DELAY = 300;
+    const openRef = useRef<DropdownKey | null>(null);
+    const pinnedRef = useRef(false);
+    const pendingRef = useRef<{ key: DropdownKey; timer: number } | null>(null);
+    const closeTimerRef = useRef<number | undefined>(undefined);
+    const lastYRef = useRef(0);
+
+    const show = useCallback((key: DropdownKey | null, pinned = false) => {
+        openRef.current = key;
+        pinnedRef.current = !!key && pinned;
+        setOpenDropdown(key);
+    }, []);
+    const cancelPending = () => {
+        if (pendingRef.current) window.clearTimeout(pendingRef.current.timer);
+        pendingRef.current = null;
+    };
+    const cancelClose = () => window.clearTimeout(closeTimerRef.current);
+    const schedule = (key: DropdownKey, delay: number) => {
+        cancelPending();
+        pendingRef.current = { key, timer: window.setTimeout(() => { pendingRef.current = null; show(key); }, delay) };
+    };
+    // Keep the refs in step when the state changes elsewhere (drawer closing).
+    useEffect(() => {
+        openRef.current = openDropdown;
+        if (!openDropdown) pinnedRef.current = false;
+    }, [openDropdown]);
+    useEffect(() => () => {
+        if (pendingRef.current) window.clearTimeout(pendingRef.current.timer);
+        window.clearTimeout(closeTimerRef.current);
+    }, []);
+
+    const isMouse = (e: React.PointerEvent) => e.pointerType === 'mouse' && !isDrawer;
+    const onItemEnter = (key: DropdownKey, e: React.PointerEvent) => {
+        if (!isMouse(e)) return;
+        cancelClose();
+        lastYRef.current = e.clientY;
+        if (openRef.current === key) { cancelPending(); return; }
+        if (pinnedRef.current) return; // a clicked-open panel stays
+        schedule(key, openRef.current ? SWITCH_DELAY : OPEN_DELAY);
+    };
+    const onItemMove = (key: DropdownKey, e: React.PointerEvent) => {
+        if (!isMouse(e)) return;
+        const dy = e.clientY - lastYRef.current;
+        lastYRef.current = e.clientY;
+        // Heading down towards the open panel: not a rest, so wait again.
+        if (pendingRef.current?.key === key && openRef.current && openRef.current !== key && dy > 0) {
+            schedule(key, SWITCH_DELAY);
+        }
+    };
+    const onItemLeave = (key: DropdownKey, e: React.PointerEvent) => {
+        if (!isMouse(e)) return;
+        if (pendingRef.current?.key === key) cancelPending();
+        if (!openRef.current || pinnedRef.current) return;
+        cancelClose();
+        closeTimerRef.current = window.setTimeout(() => {
+            if (!pinnedRef.current) show(null);
+        }, CLOSE_DELAY);
+    };
+
+    // A click or tap outside the menus closes an open desktop panel.
+    useEffect(() => {
+        if (!openDropdown || isDrawer) return;
+        const onDown = (e: PointerEvent) => {
+            if (navLinksRef.current?.contains(e.target as Node)) return;
+            cancelPending();
+            show(null);
+        };
+        document.addEventListener('pointerdown', onDown);
+        return () => document.removeEventListener('pointerdown', onDown);
+    }, [openDropdown, isDrawer, show]);
+
     // However the drawer was closed (hamburger, bottom-nav Menu, a link,
     // the backdrop, Escape), it reopens showing only the main headings.
     // Adjusted during render rather than in an effect (React's "storing
@@ -232,11 +324,20 @@ const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu 
 
     const close = () => {
         onCloseMenu();
-        setOpenDropdown(null);
+        cancelPending();
+        show(null);
     };
 
     const toggle = (key: DropdownKey, button?: HTMLElement) => {
-        setOpenDropdown((cur) => (cur === key ? null : key));
+        cancelPending();
+        cancelClose();
+        if (isDrawer) {
+            show(openRef.current === key ? null : key);
+        } else {
+            // Desktop: a click pins the panel; clicking its pinned item again
+            // closes it. A panel the hover opened is pinned, not closed.
+            show(openRef.current === key && pinnedRef.current ? null : key, true);
+        }
         // In the drawer, opening one section collapses the one above it,
         // which can leave the tapped heading scrolled out of view above the
         // drawer's top. Bring it back once the new layout has rendered.
@@ -266,6 +367,8 @@ const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu 
             // every render instead of only when menuOpen actually changes.
             if (e.key === 'Escape') {
                 onCloseMenu();
+                openRef.current = null;
+                pinnedRef.current = false;
                 setOpenDropdown(null);
             }
         };
@@ -283,12 +386,12 @@ const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu 
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.key !== 'Escape') return;
             const button = document.getElementById(`nav-btn-${openDropdown}`);
-            setOpenDropdown(null);
+            show(null);
             button?.focus();
         };
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
-    }, [openDropdown, isDrawer]);
+    }, [openDropdown, isDrawer, show]);
 
     const navItems: { key: DropdownKey; label: string; menu: NavMenu }[] = [
         { key: 'services', label: 'Services', menu: nav.services },
@@ -318,27 +421,26 @@ const Navbar = ({ nav, transparent = false, menuOpen, onToggleMenu, onCloseMenu 
                 </Link>
 
                 {/* ---- NAV LINKS (Balance: centered between logo and language/CTA actions) ---- */}
-                <div className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ''}`}>
+                <div ref={navLinksRef} className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ''}`}>
                     {navItems.map(({ key, label, menu }) => (
                         <div
                             key={key}
-                            className={`${styles.dropdown} ${key === 'services' ? styles.dropdownFirst : ''}`}
-                            // Hover opens a dropdown only for a real mouse on the
-                            // desktop row. On a phone a tap fires mouseenter and
-                            // then click, so the hover opened the section and the
-                            // click's toggle shut it again: the "blink", and the
-                            // second tap that was needed.
-                            onPointerEnter={(e) => {
-                                if (e.pointerType === 'mouse' && !isDrawer) setOpenDropdown(key);
-                            }}
-                            onPointerLeave={(e) => {
-                                if (e.pointerType === 'mouse' && !isDrawer) setOpenDropdown((cur) => (cur === key ? null : cur));
-                            }}
+                            // The plain Company list stays under its own item (it is
+                            // the last one, so the way down crosses nothing); the
+                            // wide panels share one centred spot under the nav.
+                            className={`${styles.dropdown} ${menu.groups.length > 1 ? '' : styles.dropdownAnchored}`}
+                            // Hover logic only for a real mouse on the desktop row
+                            // (see OPEN_DELAY above). On a phone a tap fires
+                            // pointerenter then click, and hover + toggle used to
+                            // open and shut the section in one tap.
+                            onPointerEnter={(e) => onItemEnter(key, e)}
+                            onPointerMove={(e) => onItemMove(key, e)}
+                            onPointerLeave={(e) => onItemLeave(key, e)}
                             // Keyboard: tabbing out of a desktop dropdown closes it.
                             onBlur={(e) => {
                                 if (isDrawer) return;
-                                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                                    setOpenDropdown((cur) => (cur === key ? null : cur));
+                                if (!e.currentTarget.contains(e.relatedTarget as Node | null) && openRef.current === key) {
+                                    show(null);
                                 }
                             }}
                         >

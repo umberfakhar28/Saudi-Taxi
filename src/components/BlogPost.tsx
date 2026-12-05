@@ -58,6 +58,19 @@ function relatedPosts(path: string) {
   }));
 }
 
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+/** schema.org wants an ISO 8601 date; the posts show a readable one
+ * ("June 2025" or "19 November 2026"). Month-only dates become the 1st.
+ * Anything unparseable is left out of the schema rather than emitted wrong. */
+function isoDate(text: string): string | undefined {
+  if (/^\d{4}-\d{2}-\d{2}/.test(text)) return text;
+  const m = text.trim().match(/^(?:(\d{1,2})\s+)?([A-Za-z]+)\s+(\d{4})$/);
+  const month = m ? MONTHS.indexOf(m[2].toLowerCase()) + 1 : 0;
+  if (!m || !month) return undefined;
+  return `${m[3]}-${String(month).padStart(2, "0")}-${String(m[1] ?? 1).padStart(2, "0")}`;
+}
+
 export default function BlogPost({ data }: { data: BlogPostData }) {
   const related = relatedPosts(data.path);
   const schemas: object[] = [
@@ -65,7 +78,7 @@ export default function BlogPost({ data }: { data: BlogPostData }) {
       headline: data.title,
       description: data.excerpt,
       url: data.path,
-      datePublished: data.date,
+      datePublished: isoDate(data.date),
     }),
   ];
   if (data.faqs && data.faqs.length > 0) {
