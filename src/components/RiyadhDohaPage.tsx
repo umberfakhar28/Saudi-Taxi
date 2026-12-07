@@ -214,6 +214,9 @@ export default function RiyadhDohaPage({ lang }: { lang: Lang }) {
           <ul className={s.priceNotes}>
             {c.priceNotes.map((n) => <li key={n}><Info size={15} strokeWidth={2} aria-hidden="true" />{n}</li>)}
           </ul>
+          <Link href={c.nadecTeaser.href} className={s.teaser}>
+            <MapPin size={16} strokeWidth={2} aria-hidden="true" />{c.nadecTeaser.text}<span aria-hidden="true" className={s.teaserArrow}>→</span>
+          </Link>
         </div>
       </section>
 

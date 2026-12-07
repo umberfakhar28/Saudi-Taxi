@@ -29,6 +29,7 @@ export const riyadh: CityData = {
     { from: "Riyadh", to: "Dubai", time: "~11–12.5 hrs incl. border", href: "/riyadh-to-dubai-taxi-service" },
     { from: "Riyadh", to: "Doha", time: "~6.5–7.5 hrs incl. border", href: "/riyadh-to-qatar-taxi-service" },
     { from: "Riyadh", to: "Kuwait", time: "~7 h 40 min drive + border", href: "/riyadh-to-kuwait-taxi-service" },
+    { from: "Doha", to: "Riyadh", time: "~6.5–7.5 hrs incl. border", href: "/qatar-to-riyadh-taxi-service" },
   ],
   pickupPoints: ["King Khalid International Airport", "Kingdom Centre Tower", "Diriyah Gate", "KAFD Financial District", "Riyadh Season venues", "Five-star hotels"],
   faqs: [

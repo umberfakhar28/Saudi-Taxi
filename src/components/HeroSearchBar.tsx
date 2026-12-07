@@ -14,7 +14,7 @@ import { HOURLY_DURATIONS, DEFAULT_PASSENGERS, DEFAULT_LUGGAGE } from '@/lib/sea
 import { TOURS } from '@/lib/tourData';
 import { DAYTRIP_SERVICE_ID } from '@/lib/bookingServices';
 import { isValidEmail, isValidPhone, MAX_LENGTHS } from '@/lib/bookingValidation';
-import { SEARCH_INDEX, routeLabel } from '@/lib/searchIndex';
+import { SEARCH_INDEX, routeLabel, type SearchEntry } from '@/lib/searchIndex';
 import { getSpamPass, submissionHeaders, honeypotFieldProps } from '@/lib/antiSpamClient';
 import { trackLead } from '@/lib/analytics';
 import { bookingRef } from '@/lib/bookingRef';
@@ -55,6 +55,10 @@ import styles from './HeroSearchBar.module.css';
  * data-booking-fill and data-fill-to / data-fill-vehicle fill those fields
  * and keep their own href="#..." to scroll here. Without these props the
  * form is exactly the homepage one.
+ *
+ * Doha to Riyadh page (Dec 2026): extraPlaces adds page-specific places
+ * (Doha, Hamad International Airport) to both suggestion lists, and links
+ * may also carry data-fill-from (the NADEC ↔ Doha buttons set both ends).
  */
 
 type Mode = 'transfers' | 'hourly' | 'daytrips';
@@ -200,6 +204,7 @@ export default function HeroSearchBar({
     vehicles,
     formLocation = 'homepage_hero',
     listenForFill = false,
+    extraPlaces,
 }: {
     locale?: Locale;
     defaultMode?: Mode;
@@ -209,6 +214,7 @@ export default function HeroSearchBar({
     vehicles?: BookingVehicle[];
     formLocation?: string;
     listenForFill?: boolean;
+    extraPlaces?: SearchEntry[];
 }) {
     const t = TEXT[locale];
     const isRtl = locale === 'ar';
@@ -246,6 +252,7 @@ export default function HeroSearchBar({
     const [reference, setReference] = useState('');
     const submitLock = useRef(false);
 
+    const isSuggested = (v: string) => SUGGESTED_VALUES.has(v) || !!extraPlaces?.some((e) => e.value === v);
     const formRef = useRef<HTMLFormElement>(null);
     const focusFirstError = useRef(false);
     const tabsId = useId();
@@ -258,7 +265,8 @@ export default function HeroSearchBar({
         const onClick = (e: MouseEvent) => {
             const el = (e.target as Element | null)?.closest?.<HTMLElement>('[data-booking-fill]');
             if (!el) return;
-            const { fillTo, fillVehicle } = el.dataset;
+            const { fillFrom, fillTo, fillVehicle } = el.dataset;
+            if (fillFrom !== undefined) setFrom(fillFrom);
             if (fillTo !== undefined) setTo(fillTo);
             if (fillVehicle !== undefined) setVehicle(fillVehicle);
             setErrors({});
@@ -408,8 +416,8 @@ export default function HeroSearchBar({
                     service_type: serviceForBooking,
                     pickup_location: from.trim(),
                     dropoff_location: dropoffForBooking,
-                    pickup_location_type: SUGGESTED_VALUES.has(from) ? 'suggested' : 'custom',
-                    dropoff_location_type: SUGGESTED_VALUES.has(to) ? 'suggested' : 'custom',
+                    pickup_location_type: isSuggested(from) ? 'suggested' : 'custom',
+                    dropoff_location_type: isSuggested(to) ? 'suggested' : 'custom',
                     travel_date: date,
                     travel_time: time,
                     passengers_count: passengers,
@@ -513,6 +521,7 @@ export default function HeroSearchBar({
             return (
                 <SearchAutocomplete
                     label={t.to}
+                    extra={extraPlaces}
                     icon={<Flag {...ICON} />}
                     placeholder={t.placeholder}
                     value={to}
@@ -584,6 +593,7 @@ export default function HeroSearchBar({
             <div className={fieldClass('from')}>
                 <SearchAutocomplete
                     label={t.from}
+                    extra={extraPlaces}
                     icon={<MapPin {...ICON} />}
                     placeholder={t.placeholder}
                     value={from}

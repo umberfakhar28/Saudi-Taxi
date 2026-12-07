@@ -1,22 +1,19 @@
-import RoutePage from "@/components/RoutePage";
-import { qatarToRiyadhAr } from "@/lib/ar/routeDataAr";
+import DohaRiyadhPage from "@/components/DohaRiyadhPage";
 import { generatePageMetadata } from "@/lib/seo";
 
-// Built to answer a URL Google was already ranking: Search Console showed
-// /ar/qatar-to-riyadh-taxi-service at position 1 with impressions while the
-// page returned 404. See the note on qatarToRiyadhAr for the evidence.
-//
-// Title and description follow the pattern of /ar/riyadh-to-qatar-taxi-service
-// — which earns 40 clicks at 8.4% CTR, the best Arabic page on the site — with
-// the direction reversed. No fare is quoted because this corridor publishes
-// none in either language.
+// Arabic twin of the Doha to Riyadh page (redesign, 7 Dec 2026): the same
+// sections, prices and facts, in Arabic (lib/dohaRiyadhCopy.ts). The URL
+// was first built because Google ranked it at position 1 while it was a
+// 404 (see qatarToRiyadhAr in lib/ar/routeDataAr.ts, still used by lists).
 export const metadata = generatePageMetadata({
-    title: "سيارة خاصة من الدوحة إلى الرياض | عبر منفذ أبو سمرة",
-    description: "نقل خاص من الدوحة إلى الرياض عبر منفذ أبو سمرة وسلوى. سيارة واحدة وسائق مرخّص طوال الطريق، من باب إلى باب، دون تغيير مركبة.",
+    title: "تاكسي من الدوحة إلى الرياض من 1,500 ريال | سيارة مع سائق",
+    brandSuffix: false,
+    description: "تاكسي خاص من الدوحة إلى الرياض: سيارة مع سائق من الباب إلى الباب عبر منفذ أبو سمرة وسلوى، نحو 580 كم. من 1,500 ريال للسيارة، على مدار الساعة.",
     path: "/ar/qatar-to-riyadh-taxi-service",
     hreflangPath: "/qatar-to-riyadh-taxi-service",
+    ogImage: "/og/qatar-to-riyadh-taxi.webp",
 });
 
 export default function Page() {
-    return <RoutePage data={qatarToRiyadhAr} locale="ar" />;
+    return <DohaRiyadhPage lang="ar" />;
 }

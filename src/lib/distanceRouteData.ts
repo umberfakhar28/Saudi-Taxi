@@ -505,7 +505,7 @@ export const distanceRoutes: Record<string, DistanceRouteData> = {
     drive: "about 6.5 hours", withBorder: "6.5–7.5 hours",
     highways: "Salwa Road in Qatar, then Routes 615 and 522 via Al-Ahsa and Highway 40",
     border: SALWA,
-    routeForward: { href: "/qatar-to-riyadh-taxi-service", label: "Doha to Riyadh taxi" },
+    routeForward: { href: "/qatar-to-riyadh-taxi-service", label: "Taxi from Doha to Riyadh" },
     routeReverse: { href: "/riyadh-to-qatar-taxi-service", label: "Riyadh to Doha taxi" },
     fareRoute: "riyadh-to-qatar-taxi-service",
     routeIntro: "Doha's only land border is with Saudi Arabia, so every road trip to Riyadh crosses at Salwa / Abu Samra, about an hour from Doha, then runs west through the Al-Ahsa region.",

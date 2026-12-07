@@ -21,6 +21,15 @@ interface SearchAutocompleteProps {
     /** Optional icon before the label ('bar' variant), e.g. the homepage's
      * Lucide MapPin / Flag. Other callers pass nothing and look unchanged. */
     icon?: React.ReactNode;
+    /** Page-specific places listed before the site-wide ones, e.g. Doha and
+     * Hamad International Airport on the Doha to Riyadh page (Dec 2026). */
+    extra?: SearchEntry[];
+}
+
+function matches(entries: SearchEntry[], query: string): SearchEntry[] {
+    const q = query.trim().toLowerCase();
+    if (!q) return entries;
+    return entries.filter((e) => e.label.toLowerCase().includes(q) || e.searchTerms.some((t) => t.toLowerCase().includes(q)));
 }
 
 /**
@@ -30,7 +39,7 @@ interface SearchAutocompleteProps {
  * yet), grouped by type, with full keyboard support and ARIA listbox
  * semantics rather than a plain unstyled <input>.
  */
-export default function SearchAutocomplete({ label, placeholder, value, onChange, required, invalid, variant = 'bar', icon }: SearchAutocompleteProps) {
+export default function SearchAutocomplete({ label, placeholder, value, onChange, required, invalid, variant = 'bar', icon, extra }: SearchAutocompleteProps) {
     const [open, setOpen] = useState(false);
     const [activeId, setActiveId] = useState<string | null>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -38,7 +47,7 @@ export default function SearchAutocomplete({ label, placeholder, value, onChange
     const listboxId = `${baseId}-listbox`;
     const inputId = `${baseId}-input`;
 
-    const results = searchEntries(value);
+    const results = extra ? [...matches(extra, value), ...searchEntries(value)] : searchEntries(value);
     const cities = results.filter((r) => r.type === 'city');
     const airports = results.filter((r) => r.type === 'airport');
     const flat = [...cities, ...airports];

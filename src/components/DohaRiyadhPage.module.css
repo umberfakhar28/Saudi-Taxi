@@ -1,0 +1,1456 @@
+/* Doha → Riyadh money page (Dec 2026). Same tokens as the Riyadh → Doha
+   page, its own layouts. Flat colours only (site rule: no gradients);
+   logical properties throughout so the Arabic page mirrors. */
+
+.page {
+    /* Read by RouteMap (its styles live in RiyadhDohaPage.module.css). */
+    --rd-sea: #D7E7EA;
+    --rd-land: #EFE8D8;
+    --dr-wa: #12773C;          /* WhatsApp green that passes contrast with white */
+    --dr-wa-hover: #0E5F30;
+    background: var(--bg-base);
+}
+
+.page :global(.container) {
+    position: relative;
+}
+
+/* ── Hero ───────────────────────────────────────────────────── */
+
+.hero {
+    background: var(--navy);
+    color: var(--on-dark);
+    padding: calc(var(--announce-height, 0px) + var(--topbar-height, 0px) + var(--nav-height) + var(--space-8)) 0 124px;
+}
+
+.heroGrid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+}
+
+.crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--on-dark-muted);
+    margin-bottom: var(--space-4);
+}
+
+.crumbs a {
+    color: var(--on-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--on-dark);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    margin: 0 0 var(--space-3);
+    padding-inline-start: var(--space-3);
+    border-inline-start: 3px solid var(--gold);
+}
+
+.eyebrow svg {
+    color: var(--gold);
+}
+
+.h1 {
+    color: var(--on-dark);
+    font-size: clamp(1.7rem, 1.15rem + 2.1vw, 2.75rem);
+    line-height: 1.15;
+    max-width: 22ch;
+    margin: 0 0 var(--space-4);
+}
+
+.sub {
+    color: var(--on-dark-muted);
+    font-size: var(--text-lg);
+    max-width: 58ch;
+    margin: 0 0 var(--space-5);
+}
+
+.priceBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-5);
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: var(--text-lg);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--on-dark);
+}
+
+.chips svg {
+    color: var(--gold);
+}
+
+.heroCard {
+    display: none;
+    margin: 0;
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line-dark);
+}
+
+.heroImg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.heroStats {
+    position: absolute;
+    inset-inline: var(--space-3);
+    inset-block-end: var(--space-3);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--line-dark);
+}
+
+.heroStats li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-3);
+    background: rgba(8, 24, 39, 0.88);
+}
+
+.heroStats strong {
+    color: var(--gold);
+    font-size: var(--text-lg);
+    font-weight: 800;
+}
+
+.heroStats span {
+    color: var(--on-dark);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+}
+
+@media (min-width: 1024px) {
+    .heroGrid {
+        grid-template-columns: 1.15fr 1fr;
+    }
+
+    .heroCard {
+        display: block;
+    }
+}
+
+/* The form sits on the hero's bottom edge, as on the homepage. */
+.bookStage {
+    margin-top: -92px;
+    padding-bottom: var(--space-4);
+    scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+
+/* ── Sections ───────────────────────────────────────────────── */
+
+.section {
+    padding: var(--space-16) 0;
+}
+
+.sand {
+    background: var(--bg-warm);
+}
+
+.h2 {
+    font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.05rem);
+    margin: 0 0 var(--space-3);
+}
+
+.sectionIntro {
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+    max-width: 68ch;
+    margin: 0 0 var(--space-8);
+}
+
+.lead {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--text-body);
+    margin: 0 0 var(--space-4);
+}
+
+.lead a,
+.note a,
+.callout a,
+.noteGrid a,
+.returnBanner a,
+.kkiaMore a,
+.visaCard a,
+.exitCard p a,
+.faq a {
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.note {
+    color: var(--text-muted);
+    margin: var(--space-6) 0 0;
+    line-height: 1.6;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+
+.waBtn,
+.waBtnSm,
+.goldBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.waBtn,
+.waBtnSm {
+    background: var(--dr-wa);
+    color: var(--white);
+}
+
+.waBtn:hover,
+.waBtnSm:hover {
+    background: var(--dr-wa-hover);
+}
+
+.waBtnSm {
+    padding: 8px 14px;
+    font-size: var(--text-sm);
+}
+
+.goldBtn {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.goldBtn:hover {
+    background: var(--gold-dark);
+}
+
+.outlineBtn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border: 1.5px solid var(--navy);
+    border-radius: var(--radius-md);
+    color: var(--navy);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.outlineBtn:hover {
+    background: var(--navy);
+    color: var(--on-dark);
+}
+
+.textBtn,
+.waText {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.waText {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--dr-wa);
+}
+
+.mapsLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ── Intro ──────────────────────────────────────────────────── */
+
+.introGrid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+}
+
+.whyCard {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    border-block-start: 4px solid var(--navy);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+}
+
+.whyTitle {
+    font-size: var(--text-lg);
+    margin: 0 0 var(--space-4);
+}
+
+.whyList {
+    display: grid;
+    gap: var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.whyList li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    color: var(--text-body);
+    line-height: 1.5;
+}
+
+.whyList svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-dark);
+}
+
+@media (min-width: 900px) {
+    .introGrid {
+        grid-template-columns: 1.6fr 1fr;
+        gap: var(--space-12, 48px);
+    }
+}
+
+/* ── Route: timeline + stats + map ──────────────────────────── */
+
+.routeGrid {
+    display: grid;
+    gap: var(--space-8);
+}
+
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+/* The road line runs through the nodes. */
+.timeline::before {
+    content: "";
+    position: absolute;
+    inset-block: 22px 22px;
+    inset-inline-start: 21px;
+    border-inline-start: 3px dashed var(--line-strong);
+}
+
+.tlItem {
+    position: relative;
+}
+
+.tlLeg {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: var(--space-2) 0 var(--space-2) 56px;
+    padding: 3px 10px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.tlStop {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    padding-block: var(--space-2);
+}
+
+.tlNode {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--on-dark);
+    box-shadow: 0 0 0 5px var(--bg-warm);
+}
+
+.tlItem:first-child .tlNode,
+.tlItem:last-child .tlNode {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.tlName {
+    font-size: var(--text-lg);
+    margin: 8px 0 4px;
+}
+
+.tlText {
+    margin: 0;
+    color: var(--text-body);
+    line-height: 1.55;
+}
+
+.routeSide {
+    display: flex;
+    flex-direction: column;
+}
+
+.statGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    list-style: none;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+}
+
+.statCard {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    border: 1px solid var(--line);
+}
+
+.statCard strong {
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.1;
+}
+
+.statCard span {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.mapFrame {
+    box-shadow: var(--shadow-sm);
+}
+
+.mapFrameDark {
+    border-color: var(--line-dark);
+}
+
+.callout {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    margin: var(--space-8) 0 0;
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    border-inline-start: 4px solid var(--accent-dark);
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.callout svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-dark);
+}
+
+@media (min-width: 1024px) {
+    .routeGrid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: var(--space-12, 48px);
+        align-items: start;
+    }
+
+    .routeSide {
+        position: sticky;
+        top: calc(var(--nav-height) + var(--space-6));
+    }
+}
+
+/* ── NADEC ↔ Doha ───────────────────────────────────────────── */
+
+.nadecSection {
+    padding: var(--space-16) 0;
+    background: var(--bg-base);
+    scroll-margin-top: var(--nav-height);
+}
+
+.nadec {
+    display: grid;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--navy);
+    color: var(--on-dark);
+    border: 2px solid var(--gold);
+    box-shadow: var(--shadow-lg);
+}
+
+.nadecKicker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-3);
+    padding: 4px 12px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--gold);
+    color: var(--navy);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.nadecTitle {
+    color: var(--on-dark);
+    font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.05rem);
+    margin: 0 0 var(--space-3);
+}
+
+.nadecLead {
+    color: var(--on-dark-muted);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    margin: 0 0 var(--space-6);
+}
+
+.nadecFacts {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-6);
+}
+
+.nadecFacts div {
+    display: grid;
+    gap: 2px;
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid var(--line-dark);
+}
+
+.nadecFacts dt {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.nadecFacts dd {
+    margin: 0;
+    color: var(--on-dark);
+    line-height: 1.5;
+}
+
+.nadecOffer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: stretch;
+    margin-bottom: var(--space-6);
+}
+
+.nadecPrice {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.nadecPrice span {
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.nadecPrice strong {
+    font-size: clamp(1.7rem, 1.4rem + 1vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.nadecCar {
+    flex: 1 1 240px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-dark);
+    background: var(--navy-light);
+}
+
+.nadecCar img {
+    width: 112px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: var(--radius-sm, 6px);
+    flex: none;
+}
+
+.nadecCarName {
+    margin: 0;
+    font-weight: 800;
+    color: var(--on-dark);
+}
+
+.nadecCarTag {
+    display: inline-block;
+    margin: 4px 0 0;
+    font-size: var(--text-sm);
+    color: var(--on-dark-muted);
+}
+
+.nadecActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.nadecReverse {
+    display: inline-block;
+    margin-top: var(--space-4);
+    color: var(--on-dark);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nadecMap .mapsLink {
+    color: var(--on-dark);
+}
+
+.nadecNote {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+@media (min-width: 1024px) {
+    .nadec {
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+        padding: var(--space-10, 40px);
+    }
+}
+
+/* ── Vehicles: one row per class ────────────────────────────── */
+
+.classRows {
+    display: grid;
+    gap: var(--space-8);
+}
+
+.classRow {
+    display: grid;
+    gap: var(--space-4);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--line);
+}
+
+.classRow:first-child {
+    padding-block-start: 0;
+    border-block-start: 0;
+}
+
+.classTitle {
+    font-size: var(--text-xl);
+    margin: 0 0 4px;
+}
+
+.classTag {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.classFrom {
+    display: inline-block;
+    margin: var(--space-3) 0 0;
+    padding: 4px 12px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--navy);
+    color: var(--on-dark);
+    font-weight: 800;
+}
+
+.vehicleGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.vehicleCard {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-xs);
+}
+
+.vehicleImg {
+    aspect-ratio: 4 / 3;
+    background: var(--bg-warm);
+}
+
+.vehicleImg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imgEmpty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 100%;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.vehicleBody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-4);
+}
+
+.vehicleName {
+    font-size: var(--text-lg);
+    margin: 0 0 var(--space-2);
+}
+
+.specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.specs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.vehiclePrice {
+    display: flex;
+    flex-direction: column;
+    margin: auto 0 var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.vehiclePrice strong {
+    font-size: var(--text-xl);
+    color: var(--navy);
+}
+
+.vehicleActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.noteGrid {
+    display: grid;
+    gap: var(--space-3);
+    list-style: none;
+    margin: var(--space-8) 0 0;
+    padding: 0;
+}
+
+.noteGrid li {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--bg-warm);
+    color: var(--text-body);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+}
+
+.noteGrid svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-dark);
+}
+
+@media (min-width: 768px) {
+    .noteGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .classRow {
+        grid-template-columns: 220px 1fr;
+        gap: var(--space-8);
+        align-items: start;
+    }
+}
+
+/* ── KKIA band ──────────────────────────────────────────────── */
+
+.navyBand {
+    background: var(--navy);
+    color: var(--on-dark);
+}
+
+.h2Light {
+    color: var(--on-dark);
+    font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.05rem);
+    margin: 0 0 var(--space-3);
+}
+
+.introLight {
+    color: var(--on-dark-muted);
+    font-size: var(--text-lg);
+    margin: 0 0 var(--space-6);
+}
+
+.strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    margin: 0 0 var(--space-8);
+    padding: 0;
+    list-style: none;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--line-dark);
+    border: 1px solid var(--line-dark);
+}
+
+.strip li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-4);
+    background: var(--navy-light);
+}
+
+.strip strong {
+    color: var(--gold);
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+    font-weight: 800;
+}
+
+.strip span {
+    color: var(--on-dark);
+    font-size: var(--text-sm);
+}
+
+.kkiaGrid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+}
+
+.kkiaGrid .mapsLink,
+.kkiaMore a {
+    color: var(--on-dark);
+}
+
+.kkiaAdvice {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--on-dark);
+}
+
+.kkiaAdvice svg {
+    flex: none;
+    margin-top: 3px;
+    color: var(--gold);
+}
+
+.kkiaActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.kkiaMore {
+    margin: var(--space-5) 0 0;
+    color: var(--on-dark-muted);
+    line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+    .strip {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .kkiaGrid {
+        grid-template-columns: 1.2fr 1fr;
+        gap: var(--space-12, 48px);
+    }
+}
+
+/* ── Hotels: carousels ──────────────────────────────────────── */
+
+.hotelGroup + .hotelGroup {
+    margin-top: var(--space-8);
+}
+
+.groupTitle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-lg);
+    margin: 0 0 var(--space-3);
+}
+
+.groupTitle svg {
+    color: var(--accent-dark);
+}
+
+.carousel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(250px, 1fr);
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin: 0;
+    padding: 0 0 var(--space-3);
+    list-style: none;
+    scrollbar-width: thin;
+}
+
+.hotelCard {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+}
+
+.hotelSlot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+    color: var(--accent-dark);
+}
+
+.hotelTag {
+    padding: 2px 10px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--brass-veil);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+.hotelName {
+    font-size: var(--text-base);
+    line-height: 1.35;
+    margin: 0 0 var(--space-2);
+}
+
+.hotelArea {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.hotelArea svg {
+    flex: none;
+    margin-top: 3px;
+}
+
+.hotelActions,
+.placeActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: auto;
+}
+
+@media (min-width: 1200px) {
+    .carousel {
+        grid-auto-columns: calc((100% - 3 * var(--space-4)) / 4);
+    }
+}
+
+/* ── Places: image-led cards ────────────────────────────────── */
+
+.placeGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.placeCard {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+}
+
+.placeMedia {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--navy-light);
+}
+
+.placeMedia img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.placeArt {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--gold);
+}
+
+.placeArea {
+    position: absolute;
+    inset-inline-start: var(--space-3);
+    inset-block-end: var(--space-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100% - 2 * var(--space-3));
+    padding: 4px 10px;
+    border-radius: var(--radius-full, 999px);
+    background: rgba(8, 24, 39, 0.85);
+    color: var(--on-dark);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.placeBody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-4);
+}
+
+.placeName {
+    font-size: var(--text-lg);
+    margin: 0 0 var(--space-2);
+}
+
+.placeText {
+    margin: 0 0 var(--space-3);
+    color: var(--text-body);
+    line-height: 1.55;
+    font-size: var(--text-sm);
+}
+
+.bestFor {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.bestFor strong {
+    color: var(--text-primary);
+}
+
+/* ── Visa & exit ────────────────────────────────────────────── */
+
+.visaGrid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.visaCards {
+    display: grid;
+    gap: var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.visaCard {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    border-inline-start: 4px solid var(--navy);
+}
+
+.visaCard p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.visaTitle {
+    font-size: var(--text-base);
+    margin: 0 0 var(--space-2);
+}
+
+.sourceList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+}
+
+.sourceList li {
+    display: flex;
+    flex-direction: column;
+}
+
+.sourceList a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sourceList span,
+.sourceNote {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.sourceNote {
+    margin: var(--space-2) 0 0;
+}
+
+.exitCard {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--navy);
+    color: var(--on-dark);
+}
+
+.exitCard p {
+    color: var(--on-dark-muted);
+    line-height: 1.65;
+    margin: 0 0 var(--space-4);
+}
+
+.exitCard strong {
+    color: var(--on-dark);
+}
+
+.exitCard p a {
+    color: var(--on-dark);
+}
+
+.exitTitle {
+    color: var(--on-dark);
+    font-size: var(--text-xl);
+    margin: 0 0 var(--space-3);
+}
+
+.disclaimer {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    margin: var(--space-6) 0 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    color: var(--text-body);
+    background: var(--white);
+}
+
+.disclaimer svg {
+    flex: none;
+    margin-top: 1px;
+    color: var(--warning);
+}
+
+@media (min-width: 768px) {
+    .visaCards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .visaGrid {
+        grid-template-columns: 1.7fr 1fr;
+        gap: var(--space-8);
+    }
+}
+
+/* ── FAQ accordion ──────────────────────────────────────────── */
+
+.faqWrap {
+    max-width: 900px;
+}
+
+.faqList {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+}
+
+.faq {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+}
+
+.faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary svg {
+    flex: none;
+    transition: transform 0.2s ease;
+    color: var(--accent-dark);
+}
+
+.faq[open] summary svg {
+    transform: rotate(180deg);
+}
+
+.faq p {
+    margin: 0;
+    padding: 0 var(--space-5) var(--space-4);
+    color: var(--text-body);
+    line-height: 1.6;
+}
+
+/* ── Return + related ───────────────────────────────────────── */
+
+.returnBanner {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    margin-bottom: var(--space-10, 40px);
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-inline-start: 6px solid var(--gold);
+}
+
+.returnBanner > svg {
+    flex: none;
+    color: var(--accent-dark);
+}
+
+.returnBanner p {
+    margin: 0;
+    color: var(--text-body);
+}
+
+.returnTitle {
+    font-size: var(--text-lg);
+    margin: 0 0 4px;
+}
+
+.relatedList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+}
+
+.relatedPill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 10px 16px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--white);
+    border: 1px solid var(--line-strong);
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+}
+
+.relatedPill:hover {
+    border-color: var(--navy);
+}
+
+[dir="rtl"] .flip {
+    transform: scaleX(-1);
+}
+
+/* ── Final CTA ──────────────────────────────────────────────── */
+
+.finalCta {
+    padding: var(--space-12) 0;
+    background: var(--navy);
+}
+
+.finalGrid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+}
+
+.finalTitle {
+    color: var(--on-dark);
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+    margin: 0 0 var(--space-2);
+}
+
+.finalText {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    color: var(--on-dark-muted);
+}
+
+.finalText svg {
+    flex: none;
+    color: var(--gold);
+}
+
+.finalActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+@media (min-width: 900px) {
+    .finalGrid {
+        grid-template-columns: 1fr auto;
+    }
+}
+
+/* ── Motion & small screens ─────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .faq summary svg {
+        transition: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero {
+        padding-bottom: 108px;
+    }
+
+    .section,
+    .nadecSection {
+        padding: var(--space-12) 0;
+    }
+
+    .nadec {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .waBtn,
+    .goldBtn {
+        flex: 1 1 100%;
+    }
+}

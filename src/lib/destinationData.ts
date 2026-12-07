@@ -536,7 +536,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetail> = {
     chauffeurInfo: "An hourly chauffeur suits a Museum of Islamic Art–Souq Waqif–Katara day, or a full day of business meetings across West Bay's towers without losing time to parking and traffic.",
     internalLinks: [
       { href: "/riyadh-to-qatar-taxi-service", label: "Riyadh to Doha taxi" },
-      { href: "/qatar-to-riyadh-taxi-service", label: "Qatar to Riyadh taxi service" },
+      { href: "/qatar-to-riyadh-taxi-service", label: "Taxi from Doha to Riyadh" },
       { href: "/dammam-airport-to-qatar-taxi-service", label: "Dammam Airport to Qatar taxi service" },
       { href: "/saudi-arabia-to-qatar-taxi-service", label: "Saudi Arabia to Qatar cross-border transfer" },
       { href: "/airport-transfers", label: "All airport transfer services" },

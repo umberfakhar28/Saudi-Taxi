@@ -1034,6 +1034,34 @@
     color: var(--white);
 }
 
+/* Link to the NADEC ↔ Doha section of the Doha to Riyadh page. */
+.teaser {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-warm);
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.teaser:hover {
+    border-color: var(--navy);
+}
+
+.teaser svg {
+    color: var(--accent-dark);
+}
+
+[dir="rtl"] .teaserArrow {
+    transform: scaleX(-1);
+    display: inline-block;
+}
+
 /* ── Motion ─────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {

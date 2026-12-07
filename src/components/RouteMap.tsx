@@ -40,14 +40,27 @@ const STOPS = [
 
 const DURATION = 4200;
 
+/** One stop on a custom route: map position (viewBox units), label offset. */
+export type MapStop = { key: string; x: number; y: number; lx: number; ly: number; anchor: 'start' | 'middle' | 'end'; name: string };
+
 type Props = {
   label: string;
-  names: { riyadh: string; ahsa: string; border: string; doha: string };
+  /** The default Riyadh → Doha route: the four stop names. */
+  names?: { riyadh: string; ahsa: string; border: string; doha: string };
+  /** Any other route on the same map (Doha → Riyadh page, Dec 2026): an SVG
+   *  path drawn in the order the car drives, and its stops in that order. */
+  route?: { d: string; stops: MapStop[] };
   sea: string;
   countries: { ksa: string; qatar: string; bahrain: string };
+  className?: string;
 };
 
-export default function RouteMap({ label, names, sea, countries }: Props) {
+export default function RouteMap({ label, names, route, sea, countries, className }: Props) {
+  const path = route?.d ?? ROUTE;
+  const stops: readonly MapStop[] = route?.stops ?? STOPS.map((s) => ({ ...s, name: names?.[s.key] ?? '' }));
+  const end = stops[stops.length - 1];
+  // The animation reads the stops once; they never change after mount.
+  const stopsRef = useRef(stops);
   const svgRef = useRef<SVGSVGElement>(null);
   const progRef = useRef<SVGPathElement>(null);
   const carRef = useRef<SVGGElement>(null);
@@ -72,6 +85,7 @@ export default function RouteMap({ label, names, sea, countries }: Props) {
     if (!svg || !prog || !car) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const STOPS = stopsRef.current;
     const total = prog.getTotalLength();
     // Where along the path each stop sits: the closest sampled point. Worked
     // out once, when the car first moves, to keep hydration light.
@@ -128,7 +142,7 @@ export default function RouteMap({ label, names, sea, countries }: Props) {
   }, []);
 
   return (
-    <div ref={wrapRef} className={styles.mapWrap} dir="ltr">
+    <div ref={wrapRef} className={className ? `${styles.mapWrap} ${className}` : styles.mapWrap} dir="ltr">
       <svg ref={svgRef} viewBox="0 0 1000 440" className={styles.map} role="img" aria-label={label}>
         <rect width="1000" height="440" className={styles.mapLand} />
         <polygon points={SEA} className={styles.mapSea} />
@@ -138,18 +152,18 @@ export default function RouteMap({ label, names, sea, countries }: Props) {
         <text x="822" y="190" className={styles.mapCountry} textAnchor="middle">{countries.qatar}</text>
         <text x="702" y="96" className={styles.mapCountrySmall} textAnchor="end">{countries.bahrain}</text>
 
-        <path d={ROUTE} className={styles.mapRouteBase} />
-        <path ref={progRef} d={ROUTE} className={styles.mapRoute} />
+        <path d={path} className={styles.mapRouteBase} />
+        <path ref={progRef} d={path} className={styles.mapRoute} />
 
-        {STOPS.map((s) => (
+        {stops.map((s) => (
           <g key={s.key} data-stop={s.key} className={`${styles.mapStop} ${styles.mapStopLit}`}>
             <circle cx={s.x} cy={s.y} r="13" className={styles.mapStopHalo} />
             <circle cx={s.x} cy={s.y} r="7" className={styles.mapStopDot} />
-            <text x={s.x + s.lx} y={s.y + s.ly} textAnchor={s.anchor} className={styles.mapStopLabel}>{names[s.key]}</text>
+            <text x={s.x + s.lx} y={s.y + s.ly} textAnchor={s.anchor} className={styles.mapStopLabel}>{s.name}</text>
           </g>
         ))}
 
-        <g ref={carRef} transform="translate(870 246)" aria-hidden="true">
+        <g ref={carRef} transform={`translate(${end.x} ${end.y})`} aria-hidden="true">
           <circle r="15" className={styles.mapCarRing} />
           <circle r="11" className={styles.mapCar} />
           <path d="M-6 2 L-5 -2 Q-4.5 -4 -2.5 -4 L2.5 -4 Q4.5 -4 5 -2 L6 2 Z M-4 3.5 a1.4 1.4 0 1 0 0.01 0 M4 3.5 a1.4 1.4 0 1 0 0.01 0" className={styles.mapCarIcon} />

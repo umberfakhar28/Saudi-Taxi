@@ -49,6 +49,8 @@ const EN = {
     "The fare covers fuel, tolls, your driver for the whole journey, and the vehicle's border fees and insurance for the crossing.",
     "Visas, meals, extra stops and extra waiting time are not included.",
   ],
+  // Small link to the NADEC ↔ Doha section of the Doha to Riyadh page (7 Dec 2026).
+  nadecTeaser: { text: "Travelling from NADEC to Doha Airport?", href: "/qatar-to-riyadh-taxi-service#nadec" },
 
   includedTitle: "What's Included, and How You Pay",
   included: [
@@ -174,6 +176,7 @@ const AR: RdCopy = {
     "تشمل الأجرة الوقود ورسوم الطرق والسائق طوال الرحلة، ورسوم عبور المركبة وتأمينها على الحدود.",
     "لا تشمل التأشيرات والوجبات والتوقفات الإضافية ووقت الانتظار الإضافي.",
   ],
+  nadecTeaser: { text: "مسافر من نادك إلى مطار الدوحة؟", href: "/ar/qatar-to-riyadh-taxi-service#nadec" },
 
   includedTitle: "ما تشمله الأجرة وطرق الدفع",
   included: [

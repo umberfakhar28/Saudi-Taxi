@@ -79,7 +79,7 @@ const IMAGES: Partial<Record<string, string>> = {
 const ALT_AR: Partial<Record<string, string>> = {
   "riyadh-to-qatar-taxi-service": "سيارة خاصة على الطريق الصحراوي من الرياض إلى قطر",
   "bahrain-to-dammam-taxi-service": "جسر الملك فهد بين البحرين والدمام",
-  "qatar-to-riyadh-taxi-service": "سيارة تصل إلى الرياض عند الغروب قادمة من قطر",
+  "qatar-to-riyadh-taxi-service": "تاكسي من الدوحة إلى الرياض يصل عند الغروب قرب برج المملكة",
   "riyadh-to-bahrain-taxi-service": "باب البحرين في المنامة، نهاية الرحلة من الرياض إلى البحرين",
   "qatar-to-dammam-taxi-service": "كورنيش الدمام مع أشجار النخيل والخليج",
   "dammam-airport-to-qatar-taxi-service": "سائق يحمّل الأمتعة في مطار الدمام لرحلة إلى قطر",
@@ -108,7 +108,7 @@ const ALT_AR: Partial<Record<string, string>> = {
 const ALT: Record<string, string> = {
   "riyadh-to-qatar-taxi-service": "Private car on the desert highway from Riyadh to Qatar",
   "bahrain-to-dammam-taxi-service": "King Fahd Causeway between Bahrain and Dammam",
-  "qatar-to-riyadh-taxi-service": "Car arriving in Riyadh at dusk from Qatar",
+  "qatar-to-riyadh-taxi-service": "Taxi from Doha to Riyadh arriving at dusk by the Kingdom Centre",
   "riyadh-to-bahrain-taxi-service": "Bab Al Bahrain in Manama, end of the Riyadh to Bahrain trip",
   "qatar-to-dammam-taxi-service": "Dammam corniche with palm trees and the Gulf sea",
   "dammam-airport-to-qatar-taxi-service": "Chauffeur loading luggage at Dammam Airport for a trip to Qatar",
