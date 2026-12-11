@@ -29,7 +29,7 @@ const TEXT = {
 export default function VehiclesSection({ lang = "en" }: { lang?: "en" | "ar" }) {
   const t = TEXT[lang];
   return (
-    <section className={styles.section} id="fleet" aria-labelledby="fleet-heading">
+    <section className={styles.section} id="fleet" aria-labelledby="fleet-heading" data-cv="fleet">
       <div className="container">
         <div className="section-header centered">
           <h2 className="section-title" id="fleet-heading">{t.h2}</h2>

@@ -1,0 +1,876 @@
+/* Homepage GCC route map — approved mockup (12 Dec 2026), drawn with the
+   site's own tokens. Flat colours, no gradients. Text on light surfaces is
+   navy, slate or dark brass (#6E5220), all ≥ 4.5:1; gold is a fill or a
+   stroke, or text on navy only. Animations touch transform, opacity and
+   stroke-dashoffset only, and stop under prefers-reduced-motion. */
+
+.section {
+    --gm-ink: var(--navy, #081827);
+    --gm-muted: #4A5563;
+    --gm-brass: #6E5220;
+    --gm-gold: #C49A5A;
+    --gm-line: #E7E1D4;
+    padding: var(--space-16, 64px) 0;
+    background: #F7F5F0;
+    border-block: 1px solid var(--gm-line);
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 32px;
+}
+
+.headText {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 660px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.eyebrow,
+.live {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
+}
+
+.eyebrow {
+    letter-spacing: .14em;
+    color: var(--gm-brass);
+    background: #EFE6D6;
+}
+
+.live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline-start: 12px;
+    letter-spacing: .06em;
+    color: #fff;
+    background: var(--gm-ink);
+}
+
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .live {
+    letter-spacing: 0;
+}
+
+.liveDot {
+    position: relative;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gm-gold);
+}
+
+/* The soft pulse: a ring that grows and fades (transform + opacity). */
+.liveDot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--gm-gold);
+    animation: gmLive 1.6s ease-out infinite;
+}
+
+@keyframes gmLive {
+    from { transform: scale(1); opacity: .7; }
+    to { transform: scale(3.2); opacity: 0; }
+}
+
+.title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 40px;
+    line-height: 1.15;
+    color: var(--gm-ink);
+}
+
+.intro {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--gm-muted);
+}
+
+.stats {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 430px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid var(--gm-line);
+    border-radius: 16px;
+}
+
+.stat:last-child {
+    background: var(--gm-ink);
+    border-color: var(--gm-ink);
+}
+
+.statNum {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--gm-ink);
+}
+
+[dir="rtl"] .statNum {
+    text-align: right;
+}
+
+.stat:last-child .statNum {
+    color: var(--gm-gold);
+}
+
+.statLabel {
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--gm-muted);
+}
+
+.stat:last-child .statLabel {
+    color: #D7DEE5;
+}
+
+/* ── Body: map card + route panel ───────────────────── */
+.body {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.mapCard {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: #0B1A26;
+    border-radius: 28px;
+    container-type: inline-size;
+}
+
+/* ── The map ────────────────────────────────────────── */
+.map {
+    /* Label / marker scale, raised as the map gets narrower so text stays
+       readable (see the container queries at the end). */
+    --k: 1;
+    --kb: 1;
+    --kh: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    background: #0E2233;
+    font-family: inherit;
+    overflow: hidden;
+}
+
+.country,
+.countryFaded {
+    font-weight: 700;
+    letter-spacing: 4px;
+    fill: #7F93A6;
+}
+
+.countryFaded {
+    fill: #4E6477;
+}
+
+[dir="rtl"] .country,
+[dir="rtl"] .countryFaded {
+    letter-spacing: 0;
+}
+
+.line {
+    fill: none;
+    stroke: var(--gm-gold);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.flow {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-dasharray: 7 9;
+    opacity: .8;
+    animation: gmFlow 1.4s linear infinite;
+}
+
+@keyframes gmFlow {
+    to { stroke-dashoffset: -32; }
+}
+
+.route {
+    transition: opacity .25s ease;
+}
+
+.map[data-mode="one"] .route:not([data-on]) {
+    opacity: .15;
+}
+
+.map[data-mode="one"] .route:not([data-on]) .flow {
+    display: none;
+}
+
+.map[data-mode="one"] .route[data-on] .line {
+    stroke-width: 5;
+}
+
+.map[data-mode="one"] .car:not([data-on]),
+.map[data-mode="one"] .parked:not([data-on]) {
+    opacity: 0;
+}
+
+/* Markers scale about their own point (inline --o = "xpx ypx"). */
+.city,
+.city2,
+.crossing,
+.hub {
+    transform-origin: var(--o);
+}
+
+.city,
+.city2 {
+    transform: scale(var(--k));
+}
+
+.crossing {
+    transform: scale(var(--kb));
+}
+
+.hub {
+    transform: scale(var(--kh));
+}
+
+.capital {
+    font-size: 14px;
+    font-weight: 700;
+    fill: #fff;
+}
+
+.mainLabel {
+    font-size: 13px;
+    font-weight: 600;
+    fill: #E8E2D6;
+}
+
+.minorLabel {
+    font-size: 11px;
+    font-weight: 500;
+    fill: #A9B4C0;
+}
+
+.capital,
+.mainLabel,
+.minorLabel,
+.hubName,
+.hubTag {
+    paint-order: stroke;
+    stroke: #0E2233;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.hubName {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    fill: #fff;
+    stroke: none;
+}
+
+.hubTag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    fill: var(--gm-gold);
+    stroke: none;
+}
+
+[dir="rtl"] .hubName,
+[dir="rtl"] .hubTag {
+    letter-spacing: 0;
+}
+
+.pulse {
+    transform-origin: var(--o);
+    animation: gmPulse 2.4s ease-out infinite;
+}
+
+@keyframes gmPulse {
+    from { transform: scale(1); opacity: .9; }
+    to { transform: scale(3); opacity: 0; }
+}
+
+.carIcon {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(var(--kb));
+}
+
+.car {
+    transition: opacity .25s ease;
+}
+
+.parked {
+    display: none;
+}
+
+/* Off-screen: everything holds still (the controller pauses SMIL too). */
+.section[data-paused] .flow,
+.section[data-paused] .pulse,
+.section[data-paused] .liveDot::after {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow,
+    .pulse,
+    .liveDot::after {
+        animation: none;
+    }
+
+    .pulse {
+        opacity: 0;
+    }
+
+    .car {
+        display: none;
+    }
+
+    .parked {
+        display: inline;
+    }
+}
+
+/* ── Legend ─────────────────────────────────────────── */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    margin: 0;
+    padding: 0 6px;
+    list-style: none;
+    font-size: 13px;
+    color: #D7DEE5;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend li > span {
+    flex-shrink: 0;
+}
+
+.lgHub {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gm-gold);
+    border: 2px solid #fff;
+}
+
+.lgCity {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gm-gold);
+}
+
+.lgBorder {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #fff;
+    border: 1.5px solid var(--gm-gold);
+}
+
+.lgRoute {
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--gm-gold);
+}
+
+.lgLine {
+    width: 26px;
+    border-top: 1.5px dashed #5E7286;
+}
+
+/* ── Route panel ────────────────────────────────────── */
+.panel {
+    flex: 0 0 360px;
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tab {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #E0D7C6;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--gm-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.tab:hover {
+    border-color: var(--gm-ink);
+}
+
+.tab[aria-pressed="true"] {
+    background: var(--gm-ink);
+    border-color: var(--gm-ink);
+    color: #fff;
+}
+
+.tab:focus-visible,
+.row:focus-visible,
+.wa:focus-visible,
+.details:focus-visible,
+.cardTitle:focus-visible {
+    outline: 2px solid var(--accent-primary, #2F6F73);
+    outline-offset: 2px;
+}
+
+.list,
+.card {
+    background: #fff;
+    border: 1px solid var(--gm-line);
+    border-radius: 22px;
+}
+
+.list {
+    padding: 8px;
+}
+
+.list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.list li + li .row {
+    border-top: 1px solid #F0EBE1;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 14px 12px;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.row:hover {
+    background: #F7F5F0;
+}
+
+.rowText {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.rowTitle {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--gm-ink);
+}
+
+.rowMeta {
+    font-size: 12px;
+    color: var(--gm-muted);
+}
+
+.rowPrice {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gm-brass);
+    white-space: nowrap;
+}
+
+.hint {
+    margin: 10px 12px 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--gm-muted);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+}
+
+.card[hidden],
+.list[hidden] {
+    display: none;
+}
+
+.selTag {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gm-brass);
+    background: #F7F1E6;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+[dir="rtl"] .selTag {
+    letter-spacing: 0;
+}
+
+.cardTitle {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--gm-ink);
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.fact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px;
+    background: #F7F5F0;
+    border-radius: 14px;
+}
+
+.fact dt,
+.viaLabel {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--gm-muted);
+}
+
+[dir="rtl"] .fact dt,
+[dir="rtl"] .viaLabel {
+    letter-spacing: 0;
+}
+
+.fact dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gm-ink);
+}
+
+.via {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #EADFC9;
+    border-radius: 14px;
+}
+
+/* Barrier icon in a navy tile (CSS mask, gold). */
+.viaIcon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--gm-ink);
+    position: relative;
+}
+
+.viaIcon::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    background-color: var(--gm-gold);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 21V5M19 21V5M5 9h14'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 21V5M19 21V5M5 9h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.viaText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.viaValue {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--gm-ink);
+}
+
+.fare {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+}
+
+.fareLabel {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--gm-muted);
+}
+
+.fareValue {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gm-ink);
+    text-align: end;
+}
+
+.wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: #12773C;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.wa:hover {
+    background: #0E5F30;
+    color: #fff;
+}
+
+.waIcon {
+    flex-shrink: 0;
+}
+
+.details {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gm-brass);
+    text-decoration: none;
+}
+
+.details:hover {
+    color: var(--gm-ink);
+    text-decoration: underline;
+}
+
+.note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--gm-muted);
+}
+
+/* ── Map label scale by the map's own width ─────────── */
+@container (max-width: 760px) {
+    .map { --k: 1.2; --kb: 1.15; --kh: 1.1; }
+}
+
+@container (max-width: 600px) {
+    .map { --k: 1.55; --kb: 1.4; --kh: 1.35; }
+    .suffix,
+    .countrySmall { display: none; }
+}
+
+@container (max-width: 470px) {
+    .map { --k: 1.95; --kb: 1.7; --kh: 1.6; }
+    /* Secondary cities keep their dot, lose the label. */
+    .minorLabel { display: none; }
+}
+
+@container (max-width: 380px) {
+    .map { --k: 2.2; --kb: 1.85; --kh: 1.75; }
+}
+
+/* ── Tablet ─────────────────────────────────────────── */
+@media (max-width: 1023px) {
+    .head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .title {
+        font-size: 34px;
+    }
+
+    .stats {
+        min-width: 0;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .body {
+        flex-direction: column;
+    }
+
+    .panel {
+        flex: none;
+        width: 100%;
+    }
+
+    /* One row of chips that scrolls sideways. */
+    .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-inline: -4px;
+        padding: 2px 4px;
+    }
+
+    .tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab {
+        flex-shrink: 0;
+        min-height: 44px;
+    }
+}
+
+/* ── Phones ─────────────────────────────────────────── */
+@media (max-width: 767px) {
+    .section {
+        padding: 40px 0;
+    }
+
+    .head {
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+        margin-bottom: 22px;
+    }
+
+    .headText {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .tags {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .eyebrow,
+    .live {
+        font-size: 11px;
+        padding: 6px 12px;
+    }
+
+    .title {
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    .intro {
+        font-size: 15px;
+    }
+
+    .stat {
+        padding: 12px;
+        text-align: start;
+    }
+
+    .statNum {
+        font-size: 22px;
+    }
+
+    .mapCard {
+        margin-inline: -8px;
+        padding: 6px 6px 14px;
+        border-radius: 20px;
+    }
+
+    .map {
+        border-radius: 15px;
+    }
+
+    .legend {
+        gap: 8px 16px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .cardTitle {
+        font-size: 21px;
+    }
+}

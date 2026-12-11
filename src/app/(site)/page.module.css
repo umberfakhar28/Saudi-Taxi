@@ -58,15 +58,31 @@
   contain-intrinsic-size: auto 900px;
 }
 
-/* A section whose real height is well above the 900px placeholder
-   (Trending Destinations: ~1,300px on phones). With the short placeholder
-   its skipped cards were measured outside its box, over the fleet filter
-   buttons below, and Lighthouse failed "target-size" (11 Dec 2026). A
-   placeholder at least as tall as the real section fixes that and keeps
-   the section skipped until it nears the screen (12 Dec 2026: rendering it
-   up front instead cost first-load time). */
-.homepage > section[data-cv="tall"] {
-  contain-intrinsic-size: auto 1500px;
+/* Sections whose real height is well above the 900px placeholder get
+   their own, at least as tall as the real section at each width. With a
+   short placeholder the skipped section's cards are measured outside its
+   box, over the next section's buttons, and Lighthouse fails "target-size"
+   (11 Dec 2026, fleet pills; 12 Dec, the "See the full fleet" link once
+   the GCC map moved things down). Rendering them up front instead cost
+   first-load time. Real content heights, 12 Dec 2026:
+     Trending   phones 2,950–3,290  tablet 1,880  desktop 1,370
+     Fleet      phones 1,150        tablet 3,020  desktop 1,690
+     GCC map    phones 1,380–1,470  tablet 1,520  desktop   880
+   "auto" keeps the real size once a section has been on screen. */
+.homepage > section[data-cv="trending"] { contain-intrinsic-size: auto 1450px; }
+.homepage > section[data-cv="fleet"] { contain-intrinsic-size: auto 1750px; }
+.homepage > section[data-cv="gcc"] { contain-intrinsic-size: auto 950px; }
+
+@media (max-width: 1023px) {
+  .homepage > section[data-cv="trending"] { contain-intrinsic-size: auto 1950px; }
+  .homepage > section[data-cv="fleet"] { contain-intrinsic-size: auto 3100px; }
+  .homepage > section[data-cv="gcc"] { contain-intrinsic-size: auto 1600px; }
+}
+
+@media (max-width: 767px) {
+  .homepage > section[data-cv="trending"] { contain-intrinsic-size: auto 3350px; }
+  .homepage > section[data-cv="fleet"] { contain-intrinsic-size: auto 1200px; }
+  .homepage > section[data-cv="gcc"] { contain-intrinsic-size: auto 1500px; }
 }
 .homepage .onDark :focus-visible {
   outline-color: var(--gold-300);

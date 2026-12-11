@@ -3,6 +3,7 @@ import TrendingDestinations from "@/components/TrendingDestinations";
 import Features from "@/components/Features";
 import FAQSection from "@/components/FAQSection";
 import VehiclesSection from "@/components/VehiclesSection";
+import GccRouteMap from "@/components/GccRouteMap";
 import ServicesSection from "@/components/ServicesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import Link from "@/components/IntentLink";
@@ -93,6 +94,9 @@ export default function Home() {
           (homepage revision brief §2).
           ═══════════════════════════════════════════════════════════════════ */}
       <VehiclesSection />
+
+      {/* GCC route network map (Dec 2026): Riyadh hub, borders, route panel */}
+      <GccRouteMap />
 
       {/* ═══════════════════════════════════════════════════════════════════
           WHY CHOOSE US / OUR PROMISE — large editorial photo (brief §3),

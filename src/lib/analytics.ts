@@ -174,6 +174,8 @@ const BUTTON_LOCATIONS: Record<string, string> = {
   "event-card": "event_card",
   // Homepage route cards' WhatsApp buttons (Dec 2026).
   "route-card": "route_card",
+  // Homepage GCC route map's "Book on WhatsApp" (Dec 2026).
+  "gcc-map": "gcc_map",
   "footer-social": "footer",
   "footer-contact": "footer",
   "footer-card": "footer",

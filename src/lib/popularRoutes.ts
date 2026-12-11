@@ -215,7 +215,7 @@ const TABS_EN: { id: string; label: string; slugs: string[] }[] = [
 ];
 
 /** "6.5 – 7.5 hours (incl. border)" -> "6.5–7.5 hrs"; "~7 h 40 min driving, plus the border" -> "~7 h 40 min". */
-function shortTime(t: string): string {
+export function shortTime(t: string): string {
   return t
     .replace(/\s*\(.*?\)/, "")
     .replace(/\s+driving.*$/, "")
@@ -225,7 +225,7 @@ function shortTime(t: string): string {
 }
 
 /** "~648 km by road" / "~160 km (causeway + onward leg)" -> "~648 km" / "~160 km". */
-function shortDistance(d: string): string {
+export function shortDistance(d: string): string {
   return d.split(/\s+\(|\s+by road|\s+\//)[0].trim();
 }
 
@@ -306,17 +306,17 @@ const TABS_AR: { id: string; label: string; slugs: string[] }[] = [
 
 /** "6.5 إلى 7.5 ساعات (شاملة العبور)" -> "6.5 إلى 7.5 ساعات";
  * "نحو 7 ساعات و40 دقيقة قيادة، زائد وقت الحدود" -> "نحو 7 ساعات و40 دقيقة". */
-function shortTimeAr(t: string): string {
+export function shortTimeAr(t: string): string {
   return t.replace(/\s*\(.*?\)/, "").split("،")[0].replace(/\s+قيادة$/, "").trim();
 }
 
-function shortDistanceAr(d: string): string {
+export function shortDistanceAr(d: string): string {
   return d.replace(/\s+براً$/, "").trim();
 }
 
 /** Arabic figures for a route with no Arabic RouteData (the two
  * hand-written Dammam Airport pages): converted from the English data. */
-function figuresArFromEnglish(slug: string): { time: string; distance: string } | null {
+export function figuresArFromEnglish(slug: string): { time: string; distance: string } | null {
   const r = allRoutes.find((x) => x.slug === slug);
   if (!r) return null;
   const time = shortTime(r.travelTime).replace(/–/, " إلى ").replace(/\s*hrs$/, " ساعات");
