@@ -15,6 +15,7 @@ import {
   rdVehicle, sar, vehicleWa, type Lang,
 } from "@/lib/riyadhDoha";
 import { RD_COPY } from "@/lib/riyadhDohaCopy";
+import ReviewsSection from "./ReviewsSection";
 import s from "./RiyadhDohaPage.module.css";
 
 /**
@@ -219,6 +220,9 @@ export default function RiyadhDohaPage({ lang }: { lang: Lang }) {
           </Link>
         </div>
       </section>
+
+      {/* ── Customer reviews (Mike's Riyadh → Doha review first) ── */}
+      <ReviewsSection lang={lang} pinFirst="riyadh-doha" />
 
       {/* ── Included & payment ───────────────────────────── */}
       <section className={`${s.section} ${s.tint}`}>

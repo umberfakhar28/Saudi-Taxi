@@ -17,6 +17,7 @@ import {
   nadecMapStops, type DrPlace,
 } from "@/lib/dohaRiyadh";
 import { DR_COPY } from "@/lib/dohaRiyadhCopy";
+import ReviewsSection from "./ReviewsSection";
 import s from "./DohaRiyadhPage.module.css";
 
 /**
@@ -336,6 +337,9 @@ export default function DohaRiyadhPage({ lang }: { lang: Lang }) {
           </ul>
         </div>
       </section>
+
+      {/* ── Customer reviews (Duncan's Doha → Riyadh review first) ── */}
+      <ReviewsSection lang={lang} pinFirst="doha-riyadh" />
 
       {/* ── Doha → KKIA ─────────────────────────────────── */}
       <section className={`${s.section} ${s.navyBand}`}>

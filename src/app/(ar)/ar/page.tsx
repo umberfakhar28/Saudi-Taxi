@@ -5,6 +5,7 @@ import { homeFaqsAr, faqForSchema } from "@/lib/homeFaqs";
 import { LandmarkIcon, PlaneIcon, CarIcon, HotelIcon, CompassIcon, CheckCircleIcon, GlobeIcon } from "@/components/Icons";
 import Hero from "@/components/Hero";
 import PopularRoutes from "@/components/PopularRoutes";
+import ReviewsSection from "@/components/ReviewsSection";
 import FAQSection from "@/components/FAQSection";
 import VehiclesSection from "@/components/VehiclesSection";
 import { BookingSteps, CrossBorderSection } from "@/components/HomeSections";
@@ -65,6 +66,9 @@ export default function ArabicHome() {
       <Hero locale="ar" />
 
       <PopularRoutes locale="ar" />
+
+      {/* آراء العملاء — Trustpilot reviews, text kept in English */}
+      <ReviewsSection lang="ar" />
 
       <CrossBorderSection locale="ar" />
 

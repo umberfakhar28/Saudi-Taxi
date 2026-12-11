@@ -1,0 +1,700 @@
+/* Customer reviews section — approved mockup (11 Dec 2026), drawn with the
+   site's own tokens. Flat colours, no gradients. Text colours are dark
+   (gold only as fills / icons), all ≥ 4.5:1 on their backgrounds. */
+
+.section {
+    --rv-ink: var(--navy, #081827);
+    --rv-body: #374151;
+    --rv-muted: #4A5563;
+    --rv-brass: #6E5220;           /* dark brass for small text on tints: 5.9:1 on #EFE6D6 */
+    --rv-gold: var(--gold, #B8945B);
+    --rv-line: #E7E1D4;
+    --rv-gap: 24px;
+    padding: var(--space-16, 64px) 0;
+    background: #F7F5F0;
+    border-block: 1px solid var(--rv-line);
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 36px;
+}
+
+.headText {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+}
+
+.eyebrow {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--rv-brass);
+    background: #EFE6D6;
+    padding: 7px 14px;
+    border-radius: 999px;
+}
+
+.title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 40px;
+    line-height: 1.15;
+    color: var(--rv-ink);
+}
+
+.intro {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--rv-muted);
+}
+
+.summary {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #fff;
+    border: 1px solid var(--rv-line);
+    border-radius: 20px;
+    padding: 18px 22px;
+}
+
+.summaryScore {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.scoreRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.score {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--rv-ink);
+}
+
+.summaryStars {
+    display: flex;
+    gap: 3px;
+    color: var(--rv-gold);
+}
+
+.countLong {
+    font-size: 13px;
+    color: var(--rv-muted);
+}
+
+.countLong strong {
+    color: var(--rv-ink);
+}
+
+.countShort {
+    display: none;
+    font-size: 12px;
+    color: var(--rv-muted);
+}
+
+.readAll {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--rv-ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.readAll:hover,
+.readAll:focus-visible {
+    background: #0E2438;
+    color: #fff;
+}
+
+.ext {
+    flex-shrink: 0;
+}
+
+[dir="rtl"] .ext {
+    transform: scaleX(-1);
+}
+
+/* ── Carousel ───────────────────────────────────────── */
+.carousel {
+    --per: 3;
+}
+
+.track {
+    list-style: none;
+    /* Bleeds 16px into the container gutter so card shadows, the hover
+       lift and focus rings are not clipped by the scroll box. */
+    margin: 0 -16px;
+    padding: 8px 16px 28px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--per) - 1) * var(--rv-gap)) / var(--per));
+    gap: var(--rv-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    display: flex;
+    scroll-snap-align: start;
+    min-width: 0;
+}
+
+.card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid var(--rv-line);
+    border-radius: 20px;
+    padding: 26px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(11, 26, 38, .10);
+    }
+}
+
+.cardTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cardStars {
+    display: flex;
+    gap: 3px;
+}
+
+.starBox {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: var(--rv-gold);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.starOff {
+    background: #DCD6CA;
+}
+
+.source {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--rv-muted);
+    background: #F3F0E9;
+    padding: 4px 9px;
+    white-space: nowrap;
+    border-radius: 999px;
+}
+
+.cardTitle {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--rv-ink);
+    text-align: start;
+}
+
+.cardText {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--rv-body);
+    text-align: start;
+}
+
+.cardText p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit; /* the global p line-height would break the 4-line clamp */
+}
+
+.cardText p + p {
+    margin-top: .8em;
+}
+
+/* Long reviews: 4 lines (5 on phones) until "Read more". Clamped with a
+   fixed height so the full text stays in the HTML for readers and crawlers. */
+.clamp:not([data-open]) {
+    --lines: 4;
+    max-height: calc(var(--lines) * 1.6em);
+    overflow: hidden;
+}
+
+.more {
+    align-self: flex-start;
+    margin-top: -8px;
+    padding: 4px 0;
+    min-height: 24px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--rv-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.chipRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--rv-brass);
+    background: #F7F1E6;
+    border: 1px solid #EADFC9;
+    padding: 5px 11px;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+a.chip:hover,
+a.chip:focus-visible {
+    color: var(--rv-ink);
+    border-color: var(--rv-gold);
+}
+
+.view {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-start: auto;
+    min-height: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rv-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cardFoot {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #EFEAE0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--rv-ink);
+    color: var(--rv-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.avatarGold {
+    background: #EFE6D6;
+    color: var(--rv-ink);
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--rv-ink);
+}
+
+.metaDate {
+    font-size: 13px;
+    color: var(--rv-muted);
+}
+
+.metaLine {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--rv-muted);
+}
+
+/* ── Controls ───────────────────────────────────────── */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 0;
+}
+
+.dots {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+/* 24×24 hit area around a 10px dot (target size). */
+.dot {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dot::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #B7AD97;
+    transition: width .2s ease, background-color .2s ease;
+}
+
+.dot[aria-current="true"] {
+    width: 36px;
+}
+
+.dot[aria-current="true"]::before {
+    width: 28px;
+    background: var(--rv-gold);
+}
+
+/* A dot whose card can never be the first one in view is hidden:
+   data-tail = cards after it; with 3 per view the last 2 go. */
+.dot[data-tail="0"],
+.dot[data-tail="1"] {
+    display: none;
+}
+
+.arrows {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.write {
+    margin-inline-end: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--rv-brass);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.write:hover {
+    color: var(--rv-ink);
+}
+
+.prev,
+.next {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--rv-ink);
+}
+
+.prev {
+    border: 1px solid #D9CFBD;
+    background: #fff;
+}
+
+.next {
+    border: 0;
+    background: var(--rv-gold);
+}
+
+.prev:hover {
+    border-color: var(--rv-ink);
+}
+
+.next:hover {
+    background: #A07D46;
+}
+
+[dir="rtl"] .prev svg,
+[dir="rtl"] .next svg {
+    transform: scaleX(-1);
+}
+
+.mobileCtas {
+    display: none;
+}
+
+.track :focus-visible,
+.controls :focus-visible,
+.summary :focus-visible,
+.mobileCtas :focus-visible {
+    outline: 2px solid var(--accent-primary, #2F6F73);
+    outline-offset: 2px;
+}
+
+/* ── Tablet: 2 cards ────────────────────────────────── */
+@media (max-width: 1023px) {
+    .carousel {
+        --per: 2;
+    }
+
+    .dot[data-tail="1"] {
+        display: flex;
+    }
+
+    .head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .title {
+        font-size: 34px;
+    }
+}
+
+/* ── Phones: 1 card, mobile artboard ────────────────── */
+@media (max-width: 639px) {
+    .section {
+        padding: 40px 0;
+    }
+
+    .carousel {
+        --per: 1;
+    }
+
+    .dot[data-tail="0"] {
+        display: flex;
+    }
+
+    .head {
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .headText {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .eyebrow {
+        align-self: center;
+        font-size: 11px;
+        padding: 6px 12px;
+    }
+
+    .title {
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    .intro {
+        font-size: 15px;
+    }
+
+    .summary {
+        border-radius: 999px;
+        padding: 8px 14px;
+    }
+
+    .summaryScore {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .scoreRow {
+        gap: 8px;
+    }
+
+    .score {
+        font-size: 18px;
+    }
+
+    .summaryStars {
+        gap: 2px;
+    }
+
+    .summaryStars svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .countLong,
+    .readAll {
+        display: none;
+    }
+
+    .countShort {
+        display: inline;
+    }
+
+    .card {
+        padding: 22px;
+        gap: 14px;
+        box-shadow: 0 8px 20px rgba(11, 26, 38, .08);
+    }
+
+    .cardTitle {
+        font-size: 17px;
+    }
+
+    .cardText {
+        font-size: 14px;
+    }
+
+    .clamp:not([data-open]) {
+        --lines: 5;
+    }
+
+    .chip {
+        font-size: 11px;
+    }
+
+    .name {
+        font-size: 14px;
+    }
+
+    .metaLine,
+    .metaDate {
+        font-size: 12px;
+    }
+
+    .arrows {
+        display: contents;
+    }
+
+    .write {
+        display: none;
+    }
+
+    .prev {
+        order: -1;
+        width: 44px;
+        height: 44px;
+    }
+
+    .next {
+        order: 1;
+        width: 44px;
+        height: 44px;
+    }
+
+    .dot::before {
+        width: 8px;
+        height: 8px;
+    }
+
+    .dot[aria-current="true"] {
+        width: 28px;
+    }
+
+    .dot[aria-current="true"]::before {
+        width: 22px;
+    }
+
+    .mobileCtas {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .readAllWide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border-radius: 12px;
+        background: var(--rv-ink);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .writeMobile {
+        align-self: center;
+        padding: 6px 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--rv-brass);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .dot::before {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .track {
+        scroll-behavior: smooth;
+    }
+}

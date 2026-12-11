@@ -9,6 +9,7 @@ import Link from "@/components/IntentLink";
 import Image from "next/image";
 import { CheckCircleIcon } from "@/components/Icons";
 import PopularRoutes from "@/components/PopularRoutes";
+import ReviewsSection from "@/components/ReviewsSection";
 import { AirportUmrahSection, BookingSteps, CrossBorderSection } from "@/components/HomeSections";
 import { generatePageMetadata } from "@/lib/seo";
 import AnimatedCounter from "@/components/AnimatedCounter";
@@ -71,6 +72,9 @@ export default function Home() {
 
       {/* Most Popular Private Transfer Routes (tabs, all cards in the HTML) */}
       <PopularRoutes />
+
+      {/* What Our Travellers Say — real Trustpilot reviews (content/reviews.ts) */}
+      <ReviewsSection />
 
       {/* Cross-Border Taxi to Bahrain, Qatar, UAE & Kuwait */}
       <CrossBorderSection />
