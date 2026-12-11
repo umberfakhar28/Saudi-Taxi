@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
 import styles from './fleet.module.css';
 import Link from '@/components/IntentLink';
 import Image from 'next/image';
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, SITE_CONFIG } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { waLink } from "@/lib/contact";
 import {
@@ -11,12 +11,17 @@ import {
     HeartIcon, ChauffeurCapIcon,
 } from "@/components/Icons";
 import { FLEET_CATEGORY_GUIDE, FLEET_VEHICLES, vehiclesFor } from "@/lib/fleetVehicles";
+import FleetShowcase, { FleetGalleryGrid } from "@/components/FleetShowcase";
+import { SHOWCASE, byCategory, galleryImages } from "@/lib/fleetShowcase";
 
 export const metadata = generatePageMetadata({
-    title: "Our Fleet: Sedans, SUVs, Vans & Minibuses in Saudi Arabia",
+    title: "Our Fleet: Sedans, SUVs & Vans with Driver in Saudi Arabia",
     brandSuffix: false,
-    description: "17 vehicles with a driver, from a Toyota Camry to a 22-seat Toyota Coaster. Seats, luggage space and the trips each one suits, for transfers across Saudi Arabia.",
+    description: "Real photos of our cars with a driver: sedans, family MPVs, GMC Yukon and Tahoe SUVs, vans and minibuses, with seats, routes and starting fares.",
     path: "/fleet",
+    hreflangPath: "/fleet",
+    ogImage: "/og/fleet.webp",
+    ogImageAlt: "Black Chevrolet Suburban from the Gulf Trip Service fleet, a private SUV with driver",
     keywords: [
         "taxi fleet Saudi Arabia",
         "executive sedan Saudi Arabia",
@@ -139,7 +144,23 @@ const BENEFITS = [
 export default function FleetPage() {
     const schemas = [
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Fleet", path: "/fleet" }]),
+        // The vehicles on this page, in card order. No prices here: the
+        // cards' fares belong to routes, not to the vehicle.
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Gulf Trip Service fleet",
+            itemListElement: byCategory(SHOWCASE).map((v, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: v.name.en,
+                url: `${SITE_CONFIG.baseUrl}/fleet#vehicle-${v.slug}`,
+                image: `${SITE_CONFIG.baseUrl}${v.images[0].src}`,
+            })),
+        },
     ];
+    const showcaseSlugs = new Set(SHOWCASE.map((v) => v.slug));
+    const onRequest = FLEET_VEHICLES.filter((v) => !showcaseSlugs.has(v.slug));
 
     return (
         <main>
@@ -163,11 +184,11 @@ export default function FleetPage() {
                         Our Fleet
                     </span>
                     <h1 className={styles.heroTitle}>
-                        Our Fleet: Sedans, SUVs, Vans and <em>Minibuses with a Driver</em>
+                        Our Fleet: Sedans, SUVs &amp; Vans <em>with Driver in Saudi Arabia</em>
                     </h1>
                     <p className={styles.heroSubtitle}>
-                        From executive sedans to full-size touring coaches — a fleet of clean, well-maintained
-                        vehicles matched to your group size, chosen for comfort and reliability across Saudi Arabia.
+                        Real photos of the cars our drivers use: sedans, family MPVs, full-size SUVs, vans and
+                        minibuses, each with the routes it runs and a starting fare where we publish one.
                     </p>
                     <div className={styles.heroCtas}>
                         <Link href="/book-online" className="btn btn-primary btn-lg">
@@ -178,7 +199,7 @@ export default function FleetPage() {
                             data-wa-cta="hero"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-whatsapp btn-lg"
+                            className={`btn btn-whatsapp btn-lg ${styles.waDark}`}
                         >
                             <WhatsAppIcon size={18} /> WhatsApp
                         </a>
@@ -191,42 +212,47 @@ export default function FleetPage() {
                 </div>
             </section>
 
-            {/* 2 — Fleet / Book by Vehicle Type */}
-            <section className="section-lg">
+            {/* 2 — The fleet, from the owner's own photos (Dec 2026): filter
+                pills, cards with a photo gallery and lightbox, route/city
+                tags, starting fares from the route data, WhatsApp and Book
+                online. Data: src/lib/fleetShowcase.ts. */}
+            <section className="section-lg" id="vehicles">
                 <div className="container">
                     <div className="section-header centered">
                         <span className="section-eyebrow">Our Fleet</span>
-                        <h2 className="section-title">Book by Vehicle Type</h2>
+                        <h2 className="section-title">Choose Your Car with Driver by Type</h2>
                         <p className="section-subtitle">
-                            Choose the ride that fits your journey — from a private sedan to a full-group touring coach.
+                            Every car comes with a licensed driver and is reserved for your party alone. Tap a
+                            photo to see it larger; the tags show the routes and cities each car runs.
                         </p>
                     </div>
 
-                    <div className={styles.typeGrid}>
-                        {FLEET_CATEGORIES.map((cat) => (
-                            <div key={cat.slug} className={styles.typeCard}>
-                                <div className={styles.typeImageWrap}>
-                                    <Image
-                                        src={cat.exteriorImage}
-                                        alt={`${cat.name} exterior — Gulf Trip Service fleet vehicle in Saudi Arabia`}
-                                        fill
-                                        className={styles.typeImage}
-                                        sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 22vw"
-                                    />
-                                </div>
-                                <div className={styles.typeBody}>
-                                    <h3 className={styles.typeName}>{cat.name}</h3>
-                                    <p className={styles.typeDesc}>{cat.description}</p>
-                                    <div className={styles.typeSpecs}>
-                                        <span><UserIcon size={15} /> {cat.passengers} Passengers</span>
-                                        <span><PackageIcon size={15} /> {cat.luggage} Bags</span>
-                                    </div>
-                                    <Link href={`/book-online?vehicle=${cat.slug}&vehicleName=${encodeURIComponent(cat.name)}`} className="btn btn-outline-gold btn-sm">
-                                        Book Now<span className="sr-only"> the {cat.name}</span>
+                    <FleetShowcase vehicles={SHOWCASE} lang="en" variant="full" />
+
+                    <div className={styles.onRequest}>
+                        <h3 className={styles.onRequestTitle}>More vehicles on request</h3>
+                        <p className={styles.onRequestText}>
+                            We also book these models for VIP, corporate and group trips:
+                            message us with your date and we will confirm the car.
+                        </p>
+                        <ul className={styles.onRequestList}>
+                            {onRequest.map((v) => (
+                                <li key={v.slug}>
+                                    <span className={styles.onRequestName}>{v.name}</span>
+                                    <span className={styles.onRequestMeta}>{v.type} · up to {v.passengers} passengers</span>
+                                    <Link href={`/book-online?vehicle=${v.slug}&vehicleName=${encodeURIComponent(v.name)}`} className={styles.onRequestLink}>
+                                        Book<span className="sr-only"> the {v.name}</span> →
                                     </Link>
-                                </div>
-                            </div>
-                        ))}
+                                </li>
+                            ))}
+                        </ul>
+                        <p className={styles.onRequestText}>
+                            Popular routes: <Link href="/riyadh-to-qatar-taxi-service">Riyadh to Doha</Link>,{" "}
+                            <Link href="/qatar-to-riyadh-taxi-service">Doha to Riyadh</Link>,{" "}
+                            <Link href="/riyadh-to-kuwait-taxi-service">Riyadh to Kuwait</Link>,{" "}
+                            <Link href="/riyadh-to-bahrain-taxi-service">Riyadh to Bahrain</Link> and{" "}
+                            <Link href="/dammam-to-bahrain-taxi-service">Dammam to Bahrain</Link>.
+                        </p>
                     </div>
                 </div>
             </section>
@@ -467,6 +493,20 @@ export default function FleetPage() {
                 </div>
             </section>
 
+            {/* 5c — Fleet gallery: every photo once, lazy-loaded. */}
+            <section className={`section-lg ${styles.galleryBand}`} id="gallery">
+                <div className="container">
+                    <div className="section-header centered">
+                        <span className="section-eyebrow">Gallery</span>
+                        <h2 className="section-title">Fleet Gallery</h2>
+                        <p className="section-subtitle">
+                            Photos of our own cars, taken before trips. Number plates are blurred.
+                        </p>
+                    </div>
+                    <FleetGalleryGrid images={galleryImages()} lang="en" />
+                </div>
+            </section>
+
             {/* 6 — Why Reserve Your Vehicle in Advance? Closing benefits +
                 CTA, navy band matching the sitewide closing-CTA pattern
                 used across every other page family. */}
@@ -500,7 +540,7 @@ export default function FleetPage() {
                             data-wa-cta="closing-cta"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-whatsapp btn-lg"
+                            className={`btn btn-whatsapp btn-lg ${styles.waDark}`}
                         >
                             <WhatsAppIcon size={18} /> WhatsApp Us
                         </a>

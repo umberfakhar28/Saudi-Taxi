@@ -205,6 +205,7 @@ export default function HeroSearchBar({
     formLocation = 'homepage_hero',
     listenForFill = false,
     extraPlaces,
+    vehicleOnDemand = false,
 }: {
     locale?: Locale;
     defaultMode?: Mode;
@@ -215,6 +216,10 @@ export default function HeroSearchBar({
     formLocation?: string;
     listenForFill?: boolean;
     extraPlaces?: SearchEntry[];
+    /** Homepage (Dec 2026): the Vehicle field only appears once a fleet
+     *  card's "Select in form" has picked a vehicle, so the form looks the
+     *  same as before until then. */
+    vehicleOnDemand?: boolean;
 }) {
     const t = TEXT[locale];
     const isRtl = locale === 'ar';
@@ -268,7 +273,11 @@ export default function HeroSearchBar({
             const { fillFrom, fillTo, fillVehicle } = el.dataset;
             if (fillFrom !== undefined) setFrom(fillFrom);
             if (fillTo !== undefined) setTo(fillTo);
-            if (fillVehicle !== undefined) setVehicle(fillVehicle);
+            if (fillVehicle !== undefined) {
+                setVehicle(fillVehicle);
+                // The Vehicle field is on the Transfers tab only.
+                if (!fixedMode) setPicked('transfers');
+            }
             setErrors({});
             setSubmitError(null);
             setStep((s) => (s === 'done' ? s : 1));
@@ -276,7 +285,7 @@ export default function HeroSearchBar({
         };
         document.addEventListener('click', onClick);
         return () => document.removeEventListener('click', onClick);
-    }, [listenForFill, tabsId]);
+    }, [listenForFill, tabsId, fixedMode]);
 
     // After a failed Next/Send, put the cursor in the first marked field.
     useEffect(() => {
@@ -642,7 +651,7 @@ export default function HeroSearchBar({
                 />
             </div>
 
-            {vehicles && mode === 'transfers' && (
+            {vehicles && mode === 'transfers' && (!vehicleOnDemand || vehicle) && (
                 <div className={`${styles.field} ${styles.fieldVehicle}`}>
                     <label className={styles.fieldLabel} htmlFor={`${tabsId}-vehicle`}><Car {...ICON} />{t.vehicle}</label>
                     <select

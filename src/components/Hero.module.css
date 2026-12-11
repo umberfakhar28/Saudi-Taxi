@@ -94,6 +94,8 @@
     position: relative;
     z-index: 2;
     margin-top: calc(-1 * var(--hero-pull));
+    /* #book: "Select in form" scrolls here, clear of the fixed header. */
+    scroll-margin-top: calc(var(--nav-height) + var(--space-4));
 }
 
 .notice {

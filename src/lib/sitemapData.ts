@@ -119,6 +119,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
       lastModified: lastMod("/fleet"),
       changeFrequency: "monthly",
       priority: 0.7,
+      alternates: { en: `${BASE_URL}/fleet`, ar: `${BASE_URL}/ar/fleet`, "x-default": `${BASE_URL}/fleet` },
     },
     {
       url: `${BASE_URL}/faqs`,
@@ -304,6 +305,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
     { slug: "/ar/riyadh-to-kuwait-taxi-service", enSlug: "/riyadh-to-kuwait-taxi-service", priority: 0.8 },
     { slug: "/ar/riyadh-to-bahrain-taxi-service", enSlug: "/riyadh-to-bahrain-taxi-service", priority: 0.8 },
     { slug: "/ar/dammam-to-bahrain-taxi-service", enSlug: "/dammam-to-bahrain-taxi-service", priority: 0.8 },
+    { slug: "/ar/fleet", enSlug: "/fleet", priority: 0.7 },
   ].map(({ slug, enSlug, priority }) => ({
     url: `${BASE_URL}${slug}`,
     lastModified: lastMod(slug),

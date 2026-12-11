@@ -6,6 +6,7 @@ import { LandmarkIcon, PlaneIcon, CarIcon, HotelIcon, CompassIcon, CheckCircleIc
 import Hero from "@/components/Hero";
 import PopularRoutes from "@/components/PopularRoutes";
 import FAQSection from "@/components/FAQSection";
+import VehiclesSection from "@/components/VehiclesSection";
 import { BookingSteps, CrossBorderSection } from "@/components/HomeSections";
 import styles from "../../(site)/page.module.css";
 import ar from "./home.module.css";
@@ -85,6 +86,9 @@ export default function ArabicHome() {
           </ul>
         </div>
       </section>
+
+      {/* Fleet: the owner's vehicle photos (Dec 2026), as on the English homepage */}
+      <VehiclesSection lang="ar" />
 
       {/* Why choose us: tiles, not a plain list */}
       <section className={`${ar.section} ${ar.ivory}`}>

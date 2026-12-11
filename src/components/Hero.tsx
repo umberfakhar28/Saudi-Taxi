@@ -2,6 +2,7 @@ import { ShieldCheck } from 'lucide-react';
 import HeroSearchBar from './HeroSearchBar';
 import FlightDisruptionBanner from './FlightDisruptionBanner';
 import SocialProof from './SocialProof';
+import { bookingVehicles } from '@/lib/fleetShowcase';
 import styles from './Hero.module.css';
 
 const TEXT = {
@@ -33,6 +34,9 @@ const TEXT = {
  * so nothing moves after the page loads (no layout shift).
  *
  * The navbar floats over the top of the navy block on "/" (PublicLayout).
+ *
+ * The stage is #book: the fleet cards' "Select in form" links (Dec 2026)
+ * scroll here and fill the Vehicle field, which appears only then.
  */
 export default function Hero({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
     const t = TEXT[locale];
@@ -50,8 +54,8 @@ export default function Hero({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
                 </div>
             </section>
 
-            <div className={`container ${styles.stage}`}>
-                <HeroSearchBar locale={locale} />
+            <div id="book" className={`container ${styles.stage}`}>
+                <HeroSearchBar locale={locale} vehicles={bookingVehicles(locale)} listenForFill vehicleOnDemand />
             </div>
 
             {locale === 'en' && (

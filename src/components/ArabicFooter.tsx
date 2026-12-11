@@ -75,6 +75,7 @@ const ArabicFooter = () => {
                         <li className={styles.listItem}><Link href="/airport-transfers" className={styles.link}>النقل من المطار</Link></li>
                         <li className={styles.listItem}><Link href="/umrah-transport-package" className={styles.link}>باقة نقل العمرة</Link></li>
                         <li className={styles.listItem}><Link href="/hotel-transfers" className={styles.link}>النقل من الفندق</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/fleet" className={styles.link}>أسطولنا</Link></li>
                     </Column>
 
                     <Column title="الرحلات عبر الحدود">

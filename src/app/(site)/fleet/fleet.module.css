@@ -590,3 +590,92 @@
         text-align: left;
     }
 }
+
+/* ===== Dec 2026: vehicles on request + fleet gallery ===== */
+.onRequest {
+    margin-top: var(--space-12);
+    padding: var(--space-8);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--ivory);
+}
+
+.onRequestTitle {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xl, 1.25rem);
+    color: var(--navy);
+}
+
+.onRequestText {
+    margin: 0 0 var(--space-4);
+    color: var(--text-body);
+    line-height: 1.7;
+}
+
+.onRequestText:last-child {
+    margin-bottom: 0;
+}
+
+.onRequestText a {
+    color: var(--teal);
+    font-weight: 600;
+}
+
+.onRequestList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-3);
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+}
+
+.onRequestList li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 2px var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md, 10px);
+    background: var(--white);
+    border: 1px solid var(--line);
+}
+
+.onRequestName {
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.onRequestMeta {
+    grid-column: 1 / -1;
+    order: 3;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.onRequestLink {
+    white-space: nowrap;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--teal);
+    text-decoration: none;
+}
+
+.onRequestLink:hover {
+    text-decoration: underline;
+}
+
+.galleryBand {
+    background: var(--ivory);
+}
+
+/* The site-wide WhatsApp green fails contrast with white text (1.98:1);
+   this page uses the darker green the route pages use (5.6:1). */
+.waDark.waDark {
+    background: #12773C;
+    box-shadow: none;
+}
+
+.waDark.waDark:hover {
+    background: #0E5F30;
+}
