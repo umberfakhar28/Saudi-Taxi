@@ -2,7 +2,7 @@ import Link from '@/components/IntentLink';
 import ReviewsCarousel from './ReviewsCarousel';
 import styles from './ReviewsSection.module.css';
 import {
-  REVIEWS, REVIEW_AVERAGE, REVIEW_COUNT, ALL_FIVE_STAR,
+  REVIEWS, REVIEW_COUNT, ALL_FIVE_STAR,
   TRUSTPILOT_PROFILE_URL, TRUSTPILOT_WRITE_URL, trustpilotReviewUrl,
   type CustomerReview, type ReviewRoute,
 } from '@/content/reviews';
@@ -25,9 +25,7 @@ const COPY = {
     title: 'What Our Travellers Say',
     intro: 'Real reviews from customers who booked private transfers across Saudi Arabia and the GCC.',
     countLong: (n: number) => <><strong>{n} five-star reviews</strong> on Trustpilot</>,
-    countShort: (n: number) => `${n} reviews on Trustpilot`,
     countPlain: (n: number) => `${n} reviews on Trustpilot`,
-    average: (a: string, n: number) => `Average rating ${a} out of 5 from ${n} reviews on Trustpilot`,
     readAll: 'Read all reviews',
     readAllMobile: 'Read all reviews on Trustpilot',
     write: 'Write a review',
@@ -56,9 +54,7 @@ const COPY = {
     title: 'ماذا يقول مسافرونا',
     intro: 'تقييمات حقيقية من عملاء حجزوا رحلات خاصة داخل السعودية ودول الخليج، تُعرض بلغتها الأصلية.',
     countLong: (n: number) => <><strong>{n} تقييمات بخمس نجوم</strong> على Trustpilot</>,
-    countShort: (n: number) => `${n} تقييمات على Trustpilot`,
     countPlain: (n: number) => `${n} تقييمات على Trustpilot`,
-    average: (a: string, n: number) => `متوسط التقييم ${a} من 5 من ${n} تقييمات على Trustpilot`,
     readAll: 'اقرأ جميع التقييمات',
     readAllMobile: 'اقرأ جميع التقييمات على Trustpilot',
     write: 'اكتب تقييماً',
@@ -193,7 +189,6 @@ export default function ReviewsSection({
   const list = pinFirst
     ? [...REVIEWS.filter((r) => r.route === pinFirst), ...REVIEWS.filter((r) => r.route !== pinFirst)]
     : REVIEWS;
-  const avg = REVIEW_AVERAGE.toFixed(1);
   const headingId = `${id}-heading`;
   const newTab = <span className="sr-only"> {c.newTab}</span>;
 
@@ -210,16 +205,13 @@ export default function ReviewsSection({
           <div className={styles.summary}>
             <div className={styles.summaryScore}>
               <div className={styles.scoreRow}>
-                <span className={styles.score} aria-hidden="true">{avg}</span>
                 <span className={styles.summaryStars} aria-hidden="true">
                   {Array.from({ length: 5 }, (_, k) => <Star key={k} size={20} />)}
                 </span>
-                <span className="sr-only">{c.average(avg, REVIEW_COUNT)}</span>
               </div>
-              <span className={styles.countLong} aria-hidden="true">
+              <span className={styles.countLong}>
                 {ALL_FIVE_STAR ? c.countLong(REVIEW_COUNT) : c.countPlain(REVIEW_COUNT)}
               </span>
-              <span className={styles.countShort} aria-hidden="true">{c.countShort(REVIEW_COUNT)}</span>
             </div>
             <a className={styles.readAll} href={TRUSTPILOT_PROFILE_URL} target="_blank" rel="noopener">
               {c.readAll}<ExternalIcon />{newTab}

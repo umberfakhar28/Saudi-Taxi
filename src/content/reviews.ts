@@ -130,7 +130,8 @@ export const REVIEWS: CustomerReview[] = [
   },
 ];
 
-/** Real counts only — computed from the list, never typed in. */
+/** Real counts only — computed from the list, never typed in. No average
+ *  score is shown: Trustpilot's own TrustScore (4.2 on 11 Dec 2026) is a
+ *  weighted figure, and a "5.0" next to it would contradict it. */
 export const REVIEW_COUNT = REVIEWS.length;
-export const REVIEW_AVERAGE = REVIEWS.reduce((sum, r) => sum + r.rating, 0) / REVIEW_COUNT;
 export const ALL_FIVE_STAR = REVIEWS.every((r) => r.rating === 5);

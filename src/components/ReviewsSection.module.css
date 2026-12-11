@@ -81,14 +81,6 @@
     gap: 10px;
 }
 
-.score {
-    font-family: var(--font-heading);
-    font-size: 32px;
-    font-weight: 800;
-    line-height: 1;
-    color: var(--rv-ink);
-}
-
 .summaryStars {
     display: flex;
     gap: 3px;
@@ -102,12 +94,6 @@
 
 .countLong strong {
     color: var(--rv-ink);
-}
-
-.countShort {
-    display: none;
-    font-size: 12px;
-    color: var(--rv-muted);
 }
 
 .readAll {
@@ -565,10 +551,6 @@ a.chip:focus-visible {
         gap: 8px;
     }
 
-    .score {
-        font-size: 18px;
-    }
-
     .summaryStars {
         gap: 2px;
     }
@@ -578,13 +560,12 @@ a.chip:focus-visible {
         height: 15px;
     }
 
-    .countLong,
     .readAll {
         display: none;
     }
 
-    .countShort {
-        display: inline;
+    .countLong {
+        font-size: 12px;
     }
 
     .card {

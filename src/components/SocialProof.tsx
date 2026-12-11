@@ -6,15 +6,15 @@ import styles from './SocialProof.module.css';
 const TEXT = {
     en: {
         cancel: 'Free cancellation up to 24 hours before pickup',
-        reviews: 'Verified reviews',
-        // Starts with the visible words, so voice control ("click Trustpilot
-        // verified reviews") matches it (WCAG 2.5.3 label in name).
-        reviewsLabel: 'Trustpilot verified reviews (opens in a new tab)',
+        // Not 'Verified': Trustpilot labels every one of our reviews
+        // 'Unprompted' (owner, 11 Dec 2026).
+        reviews: 'Reviews',
+        newTab: '(opens in a new tab)',
     },
     ar: {
         cancel: 'إلغاء مجاني حتى 24 ساعة قبل موعد الاستلام',
-        reviews: 'تقييمات موثّقة',
-        reviewsLabel: 'Trustpilot تقييمات موثّقة (تفتح في نافذة جديدة)',
+        reviews: 'التقييمات',
+        newTab: '(تفتح في نافذة جديدة)',
     },
 };
 
@@ -41,14 +41,16 @@ export default function SocialProof({ locale = 'en' }: { locale?: 'en' | 'ar' })
                         href={TRUSTPILOT_URL}
                         target="_blank"
                         rel="noopener"
-                        aria-label={t.reviewsLabel}
                         className={styles.trustpilot}
                     >
                         <span className={styles.star} aria-hidden="true">
                             <Star size={12} strokeWidth={0} fill="currentColor" />
                         </span>
-                        <span className={styles.wordmark}>Trustpilot</span>
+                        {/* No aria-label: the name is the visible text (WCAG 2.5.3), with a
+                            real space between the words. */}
+                        <span className={styles.wordmark}>Trustpilot</span>{' '}
                         <span className={styles.reviews}>{t.reviews}</span>
+                        <span className="sr-only"> {t.newTab}</span>
                         <ExternalLink size={13} strokeWidth={2} aria-hidden="true" className={styles.external} />
                     </a>
                 )}
