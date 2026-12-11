@@ -13,7 +13,7 @@ import styles from './TrendingDestinations.module.css';
  */
 export default function TrendingDestinations() {
     return (
-        <section className={`section-lg ${styles.section}`}>
+        <section className={`section-lg ${styles.section}`} data-render="eager">
             <div className="container">
                 <div className="section-header centered">
                     <h2 className="section-title">Private Taxi &amp; Chauffeur Service Across Saudi Arabia</h2>

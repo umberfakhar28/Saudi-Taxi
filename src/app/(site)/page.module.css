@@ -57,6 +57,16 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+/* Opt-out for a section whose real height is far above the 900px
+   placeholder (Trending Destinations on phones, ~1,300px). While it is
+   skipped its cards are measured outside its placeholder box, so they
+   appear to cover the fleet filter buttons below it: Lighthouse failed
+   "target-size" on them (11 Dec 2026). It sits just below the fold, so
+   rendering it up front costs little. */
+.homepage > section[data-render="eager"] {
+  content-visibility: visible;
+}
 .homepage .onDark :focus-visible {
   outline-color: var(--gold-300);
 }
