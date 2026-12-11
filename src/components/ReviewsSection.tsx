@@ -89,21 +89,9 @@ function formatDate(iso: string, lang: Lang): string {
   return lang === 'ar' ? `${d} ${month} ${y}` : `${month} ${d}, ${y}`;
 }
 
-function Star({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" />
-    </svg>
-  );
-}
-
-function ExternalIcon() {
-  return (
-    <svg className={styles.ext} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 17L17 7M9 7h8v8" />
-    </svg>
-  );
-}
+/* Stars and small icons are CSS backgrounds / masks, not inline SVG:
+   seven cards of 5 star boxes + 2 icons were ~200 extra DOM nodes for the
+   page to parse and hydrate (homepage perf, 12 Dec 2026). */
 
 function ReviewCard({ r, lang, index, uid, here }: { r: CustomerReview; lang: Lang; index: number; uid: string; here?: ReviewRoute }) {
   const c = COPY[lang];
@@ -114,11 +102,7 @@ function ReviewCard({ r, lang, index, uid, here }: { r: CustomerReview; lang: La
     <li className={styles.slide}>
       <article className={styles.card} aria-labelledby={`${uid}-t-${r.id}`}>
         <div className={styles.cardTop}>
-          <span className={styles.cardStars} role="img" aria-label={c.rated(r.rating)}>
-            {Array.from({ length: 5 }, (_, k) => (
-              <span key={k} className={k < r.rating ? styles.starBox : `${styles.starBox} ${styles.starOff}`}><Star size={13} /></span>
-            ))}
-          </span>
+          <span className={styles.cardStars} role="img" aria-label={c.rated(r.rating)} style={{ ['--n' as string]: r.rating }} />
           <span className={styles.source}>{c.label}</span>
         </div>
 
@@ -155,7 +139,7 @@ function ReviewCard({ r, lang, index, uid, here }: { r: CustomerReview; lang: La
             rel="noopener"
             aria-label={c.viewLabel(r.name)}
           >
-            {c.view}<ExternalIcon />
+            {c.view}
           </a>
         </div>
 
@@ -163,10 +147,7 @@ function ReviewCard({ r, lang, index, uid, here }: { r: CustomerReview; lang: La
           <span className={index % 2 === 0 ? styles.avatar : `${styles.avatar} ${styles.avatarGold}`} aria-hidden="true">{r.initials}</span>
           <div className={styles.meta}>
             <span className={styles.name}>{r.name}</span>
-            <span className={styles.metaLine}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-              {c.countries[r.country]}
-            </span>
+            <span className={styles.metaLine}>{c.countries[r.country]}</span>
             <span className={styles.metaDate}>{c.dateOf} <time dateTime={r.date}>{formatDate(r.date, lang)}</time></span>
           </div>
         </div>
@@ -205,16 +186,14 @@ export default function ReviewsSection({
           <div className={styles.summary}>
             <div className={styles.summaryScore}>
               <div className={styles.scoreRow}>
-                <span className={styles.summaryStars} aria-hidden="true">
-                  {Array.from({ length: 5 }, (_, k) => <Star key={k} size={20} />)}
-                </span>
+                <span className={styles.summaryStars} aria-hidden="true" />
               </div>
               <span className={styles.countLong}>
                 {ALL_FIVE_STAR ? c.countLong(REVIEW_COUNT) : c.countPlain(REVIEW_COUNT)}
               </span>
             </div>
             <a className={styles.readAll} href={TRUSTPILOT_PROFILE_URL} target="_blank" rel="noopener">
-              {c.readAll}<ExternalIcon />{newTab}
+              {c.readAll}{newTab}
             </a>
           </div>
         </div>

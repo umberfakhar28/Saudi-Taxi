@@ -58,14 +58,15 @@
   contain-intrinsic-size: auto 900px;
 }
 
-/* Opt-out for a section whose real height is far above the 900px
-   placeholder (Trending Destinations on phones, ~1,300px). While it is
-   skipped its cards are measured outside its placeholder box, so they
-   appear to cover the fleet filter buttons below it: Lighthouse failed
-   "target-size" on them (11 Dec 2026). It sits just below the fold, so
-   rendering it up front costs little. */
-.homepage > section[data-render="eager"] {
-  content-visibility: visible;
+/* A section whose real height is well above the 900px placeholder
+   (Trending Destinations: ~1,300px on phones). With the short placeholder
+   its skipped cards were measured outside its box, over the fleet filter
+   buttons below, and Lighthouse failed "target-size" (11 Dec 2026). A
+   placeholder at least as tall as the real section fixes that and keeps
+   the section skipped until it nears the screen (12 Dec 2026: rendering it
+   up front instead cost first-load time). */
+.homepage > section[data-cv="tall"] {
+  contain-intrinsic-size: auto 1500px;
 }
 .homepage .onDark :focus-visible {
   outline-color: var(--gold-300);

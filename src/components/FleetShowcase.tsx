@@ -1,5 +1,4 @@
 import Link from "@/components/IntentLink";
-import { Users, Luggage } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
 import { waLink } from "@/lib/contact";
 import {
@@ -132,8 +131,8 @@ function Card({ v, lang, variant, index }: { v: ShowcaseVehicle; lang: Lang; var
 
         {(v.seats != null || v.bags != null) && (
           <ul className={s.specs}>
-            {v.seats != null && <li><Users size={15} strokeWidth={2} aria-hidden="true" />{t.seats(v.seats, v)}</li>}
-            {v.bags != null && <li><Luggage size={15} strokeWidth={2} aria-hidden="true" />{t.bags(v.bags)}</li>}
+            {v.seats != null && <li data-ico="seats">{t.seats(v.seats, v)}</li>}
+            {v.bags != null && <li data-ico="bags">{t.bags(v.bags)}</li>}
           </ul>
         )}
 

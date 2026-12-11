@@ -81,10 +81,12 @@
     gap: 10px;
 }
 
+/* Five plain gold stars, one element: a repeated star tile. */
 .summaryStars {
-    display: flex;
-    gap: 3px;
-    color: var(--rv-gold);
+    --s: 20px;
+    width: calc(var(--s) * 5 + var(--s) / 8 * 4);
+    height: var(--s);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 24'%3E%3Cpath fill='%23B8945B' d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z'/%3E%3C/svg%3E") 0 0 / calc(var(--s) * 27 / 24) var(--s) repeat-x;
 }
 
 .countLong {
@@ -117,11 +119,20 @@
     color: #fff;
 }
 
-.ext {
+/* ↗ after outbound Trustpilot links (CSS mask, follows the text colour). */
+.readAll::after,
+.view::after {
+    content: "";
     flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-[dir="rtl"] .ext {
+[dir="rtl"] .readAll::after,
+[dir="rtl"] .view::after {
     transform: scaleX(-1);
 }
 
@@ -184,24 +195,28 @@
     flex-wrap: wrap;
 }
 
+/* Five 20px star boxes (gold, white star), one element. --n = the rating:
+   the gold row covers n boxes, the grey row underneath shows the rest. */
 .cardStars {
-    display: flex;
-    gap: 3px;
-}
-
-.starBox {
-    width: 20px;
+    position: relative;
+    flex-shrink: 0;
+    width: 112px;
     height: 20px;
-    border-radius: 5px;
-    background: var(--rv-gold);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 20'%3E%3Crect width='20' height='20' rx='5' fill='%23DCD6CA'/%3E%3Cpath transform='translate(3.5 3.5) scale(.5417)' fill='%23fff' d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z'/%3E%3C/svg%3E") 0 0 / 23px 20px repeat-x;
 }
 
-.starOff {
-    background: #DCD6CA;
+.cardStars::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(var(--n, 5) * 23px - 3px);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 20'%3E%3Crect width='20' height='20' rx='5' fill='%23B8945B'/%3E%3Cpath transform='translate(3.5 3.5) scale(.5417)' fill='%23fff' d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z'/%3E%3C/svg%3E") 0 0 / 23px 20px repeat-x;
+}
+
+[dir="rtl"] .cardStars,
+[dir="rtl"] .cardStars::before {
+    background-position: right -3px top 0; /* tiles end flush with the right edge */
 }
 
 .source {
@@ -346,6 +361,16 @@ a.chip:focus-visible {
 .metaDate {
     font-size: 13px;
     color: var(--rv-muted);
+}
+
+.metaLine::before {
+    content: "";
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .metaLine {
@@ -552,12 +577,7 @@ a.chip:focus-visible {
     }
 
     .summaryStars {
-        gap: 2px;
-    }
-
-    .summaryStars svg {
-        width: 15px;
-        height: 15px;
+        --s: 15px;
     }
 
     .readAll {
