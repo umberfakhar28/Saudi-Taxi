@@ -43,7 +43,8 @@ export interface PopularRouteTab {
 }
 
 /** Card photos (Dec 2026): 800×600 WebP in /public/images/home/routes, with a
- *  400×300 copy at the same name + "-400" for srcset. A route keeps the same
+ *  400×300 and a 600×450 copy at the same name + "-400" / "-600" for
+ *  srcset (the 600s are the 800s resized with sharp, WebP q80). A route keeps the same
  *  photo in every tab. Cards without one show the styled placeholder. */
 const R = "/images/home/routes/";
 const IMAGES: Partial<Record<string, string>> = {

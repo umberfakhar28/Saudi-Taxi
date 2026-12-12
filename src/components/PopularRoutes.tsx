@@ -77,13 +77,14 @@ export default function PopularRoutes({ locale = "en" }: { locale?: "en" | "ar" 
                   <Link href={c.href} className={styles.card} data-route-card={c.name}>
                     <span className={styles.media}>
                       {c.image ? (
-                        // Pre-sized WebP (800 and 400 wide), not next/image: no
-                        // per-request resizing. Below the fold, so lazy.
+                        // Pre-sized WebP (400, 600 and 800 wide), not next/image:
+                        // no per-request resizing. Below the fold, so lazy. The
+                        // 600 copy is for phones (a ~300px card at 1.75–2x).
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           src={c.image}
-                          srcSet={`${c.image.replace(/\.webp$/, "-400.webp")} 400w, ${c.image} 800w`}
-                          sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 25vw"
+                          srcSet={`${c.image.replace(/\.webp$/, "-400.webp")} 400w, ${c.image.replace(/\.webp$/, "-600.webp")} 600w, ${c.image} 800w`}
+                          sizes="(max-width: 640px) 76vw, (max-width: 1024px) 45vw, 25vw"
                           width={800}
                           height={600}
                           alt={c.alt}
