@@ -21,7 +21,7 @@ export type SwitchCarData = {
   car: {
     name: string;
     passengers: string;
-    /** Absent until the owner's photo is added; the card shows a slot. */
+    /** Absent: the card shows a slot instead. */
     image?: { src: string; srcSet: string; width: number; height: number; alt: string };
   };
   priceLabel: string;
@@ -32,6 +32,11 @@ export type SwitchCarData = {
   /** GA4 route, e.g. "Riyadh-Kuwait". */
   gaRoute: string;
 };
+
+/** The owner's RAV4 photo (12 Dec 2026), plate covered. Only 259 × 194 as
+ *  received (a WhatsApp preview); swap in the full-size original when it
+ *  arrives and add wider files to srcSet. */
+const RAV4_IMG = { src: "/images/routes/riyadh-to-kuwait/toyota-rav4-switch-car.webp", width: 259, height: 194 };
 
 const fareEn = `${SWITCH_CAR_FARE.amount.toLocaleString("en-US")} SAR`;
 const fareAr = `${SWITCH_CAR_FARE.amount.toLocaleString("en-US")} ريال`;
@@ -48,7 +53,7 @@ function en(from: string, to: string, fromSide: string, toSide: string): SwitchC
       { title: "Switch at the border", body: "Our second car is waiting for you at the Al Khafji–Al Nuwaiseeb border. You change cars there, with your bags." },
       { title: `Drop-off in ${to}`, body: `The second car takes you to your address in ${toSide}.` },
     ],
-    car: { name: "Toyota RAV4", passengers: "1–4 passengers" },
+    car: { name: "Toyota RAV4", passengers: "1–4 passengers", image: { ...RAV4_IMG, srcSet: `${RAV4_IMG.src} ${RAV4_IMG.width}w`, alt: "White Toyota RAV4 for the car switch at the Kuwait border" } },
     priceLabel: `Starting from ${fareEn}`,
     priceUnit: "per trip, one way",
     waLabel: "Book the car-switch option",
@@ -72,7 +77,7 @@ export const SWITCH_CAR = {
       { title: "التبديل عند الحدود", body: "سيارتنا الثانية بانتظارك عند منفذ الخفجي والنويصيب. تنتقل إليها هناك مع حقائبك." },
       { title: "الوصول إلى الكويت", body: "توصلك السيارة الثانية إلى عنوانك في الكويت." },
     ],
-    car: { name: "تويوتا راف 4", passengers: "1–4 ركاب" },
+    car: { name: "تويوتا راف 4", passengers: "1–4 ركاب", image: { ...RAV4_IMG, srcSet: `${RAV4_IMG.src} ${RAV4_IMG.width}w`, alt: "تويوتا راف 4 بيضاء لتبديل السيارة عند حدود الكويت" } },
     priceLabel: `يبدأ من ${fareAr}`,
     priceUnit: "للرحلة، اتجاه واحد",
     waLabel: "احجز خيار تبديل السيارة",
