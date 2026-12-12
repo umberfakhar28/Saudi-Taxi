@@ -79,7 +79,7 @@ const data: GuideData = {
     },
     {
       heading: "From Al Khafji: the Shortest Way In",
-      content: "Al Khafji is the last Saudi town before Kuwait. The border post is only about 15 km from the town centre, and Kuwait City is about 125 km away in total, around 1.5 hours of driving, or 2 to 3 hours with the crossing. Our [Khafji to Kuwait taxi](/khafji-to-kuwait-taxi-service) page explains the Al Nuwaiseeb crossing step by step.",
+      content: "Al Khafji is the last Saudi town before Kuwait. The border post is only about 15 km from the town centre, and Kuwait City is about 125 km away in total, around 1.5 hours of driving, or 2 to 3 hours with the crossing. Our [Khafji to Kuwait taxi](/khafji-to-kuwait-taxi-service) page explains the Al Nuwaiseeb crossing step by step; going the other way, book a [Kuwait to Khafji taxi](/kuwait-to-khafji-taxi-service).",
     },
     {
       heading: "What Happens at the Border",

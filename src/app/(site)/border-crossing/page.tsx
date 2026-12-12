@@ -401,7 +401,7 @@ export default function BorderCrossing() {
                         ))}
                     </div>
                     <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)', textAlign: 'center', marginTop: 'var(--space-6)' }}>
-                        Road distances by map routing, November 2026, driving only unless stated. Kuwait: see our <Link href="/guides/saudi-arabia-to-kuwait-by-road" style={{ color: 'var(--accent)', fontWeight: 700 }}>Saudi Arabia to Kuwait by road</Link> guide. Bahrain: <Link href="/blog/bahrain-to-dammam-travel-options" style={{ color: 'var(--accent)', fontWeight: 700 }}>every way to cross the causeway</Link>.
+                        Road distances by map routing, November 2026, driving only unless stated. Kuwait: see our <Link href="/guides/saudi-arabia-to-kuwait-by-road" style={{ color: 'var(--accent)', fontWeight: 700 }}>Saudi Arabia to Kuwait by road</Link> guide, or book a <Link href="/kuwait-to-khafji-taxi-service" style={{ color: 'var(--accent)', fontWeight: 700 }}>Kuwait to Khafji taxi</Link>. Bahrain: <Link href="/blog/bahrain-to-dammam-travel-options" style={{ color: 'var(--accent)', fontWeight: 700 }}>every way to cross the causeway</Link>.
                     </p>
                 </div>
             </section>

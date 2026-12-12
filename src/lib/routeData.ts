@@ -2,6 +2,7 @@ import type { RouteData } from "@/components/RoutePage";
 import type { LandingVehicle } from "./routeLanding";
 import { KUWAIT_HOTELS } from "./kuwaitHotels";
 import { RD_VEHICLES } from "./riyadhDoha";
+import { KK_FROM, KK_VEHICLES } from "./kuwaitKhafji";
 import {
   CROSS_BORDER_EXCLUSIONS,
   CROSS_BORDER_INCLUSIONS,
@@ -659,6 +660,7 @@ export const khafjiToKuwait: RouteData = {
     { q: "Can I combine this with a Dammam Airport pickup?", a: "Yes — book our Dammam Airport to Khafji service first, then continue with this Khafji to Kuwait leg, or ask us to arrange the combined itinerary in one booking." },
   ],
   relatedRoutes: [
+    { href: "/kuwait-to-khafji-taxi-service", label: "Kuwait to Khafji taxi" },
     { href: "/riyadh-to-kuwait-taxi-service", label: "Riyadh to Kuwait taxi" },
     { href: "/distance/khafji-to-kuwait", label: "Khafji to Kuwait Distance & Border Crossing Time" },
     { href: "/kuwait-to-dammam-taxi-service", label: "Kuwait to Dammam Taxi" },
@@ -1163,6 +1165,7 @@ export const kuwaitToDammam: RouteData = {
     { href: "/distance/dammam-to-kuwait", label: "Dammam–Kuwait Distance & Travel Time Guide" },
     { href: "/dammam-to-kuwait-taxi-service", label: "Dammam to Kuwait Taxi" },
     { href: "/khafji-to-kuwait-taxi-service", label: "Khafji to Kuwait Taxi" },
+    { href: "/kuwait-to-khafji-taxi-service", label: "Kuwait to Khafji taxi" },
     { href: "/kuwait-to-riyadh-taxi-service", label: "Kuwait to Riyadh Taxi" },
     { href: "/dammam-airport-to-khafji-taxi-service", label: "Dammam Airport to Khafji Taxi" },
     { href: "/border-crossing", label: "All Border Crossing Routes" },
@@ -2884,9 +2887,24 @@ export const kuwaitToKhafji: RouteData = {
   h1: "Kuwait to Khafji Private Taxi & Border Transfer — 24/7",
   intro: "Direct taxi transfer from Kuwait City across the Al Nuwaiseeb border crossing into Al Khafji, Saudi Arabia. The shortest and most direct land route between the two countries.",
   breadcrumbLabel: "Kuwait → Khafji",
-  // Map routing (OSRM), Nov 2026: about 125 km, 1.5 hours of driving.
+  // Map routing (OSRM), 12 Dec 2026: 124.5 km, 85 min of driving; 106 km
+  // and about 1 h 10 min to the border. The page itself is the bespoke
+  // KuwaitKhafjiPage (lib/kuwaitKhafji.ts); this entry feeds the hubs,
+  // sitemap and routeFare(), so its figures must match that page.
   distance: "~125 km to Khafji",
-  travelTime: "~1.5 h driving, 2 – 3 hours with the border",
+  travelTime: "~1 h 25 min driving, 2 – 3 hours with the border",
+  // Starting from the lowest confirmed KK_VEHICLES fare (owner, Dec 2026:
+  // Prado / Yukon 65 KWD). KWD only; never converted from SAR.
+  pricing: {
+    currency: "KWD",
+    amount: KK_FROM,
+    basis: "starting",
+    direction: "one-way",
+    vehicleSlugs: KK_VEHICLES.filter((v) => v.amount != null).map((v) => v.slug),
+    includes: CROSS_BORDER_INCLUSIONS,
+    excludes: CROSS_BORDER_EXCLUSIONS,
+    confirmedOn: "12 December 2026",
+  },
   vehicleSlugs: KUWAIT_VEHICLE_SLUGS,
   checklist: KSA_KUWAIT_CHECKLIST,
   heroImage: "/images/fleet-suv.jpg",
@@ -2898,7 +2916,7 @@ export const kuwaitToKhafji: RouteData = {
   ],
   borderProcessTitle: "Al Nuwaiseeb Border Crossing Process",
   borderProcessParagraphs: [
-    "From central Kuwait City, the drive to the border post takes roughly 1.5–2 hours. Passengers present passports and vehicle documents at the Kuwaiti exit post.",
+    "From central Kuwait City, the drive to the border post takes about 1 hour 10 minutes (around 106 km). Passengers present passports and vehicle documents at the Kuwaiti exit post.",
     "GCC nationals cross with their national ID card — no passport stamp required in most cases. Non-GCC nationals need a valid Saudi entry visa or Iqama if returning as a resident.",
     "The crossing is open 24 hours. Processing typically takes 30–90 minutes outside peak periods, but can extend on Thursday/Friday evenings and public holidays — we plan pickup times around known busy windows where possible.",
   ],
@@ -2906,7 +2924,6 @@ export const kuwaitToKhafji: RouteData = {
     "Valid passport (6+ months validity)",
     "Saudi entry visa or Iqama (for expatriates returning as residents)",
     "GCC national ID (for Saudi/Kuwaiti/GCC citizens)",
-    "Cash (Saudi Riyal) for any border toll — cards often accepted as backup",
     "Khafji drop-off address confirmation",
   ],
   pickupPoints: ["Kuwait City hotels", "Kuwait International Airport", "Salmiya", "Kuwait corporate offices"],
@@ -2928,6 +2945,7 @@ export const kuwaitToKhafji: RouteData = {
     { href: "/khafji-to-dammam-airport-taxi-service", label: "Khafji to Dammam Airport Taxi" },
     { href: "/kuwait-to-dammam-taxi-service", label: "Kuwait to Dammam Taxi" },
     { href: "/kuwait-to-riyadh-taxi-service", label: "Kuwait to Riyadh Taxi" },
+    { href: "/guides/saudi-arabia-to-kuwait-by-road", label: "Saudi Arabia to Kuwait by road guide" },
     { href: "/border-crossing", label: "All Border Crossing Routes" },
   ],
   ctaText: "Book Your Khafji Border Crossing",
