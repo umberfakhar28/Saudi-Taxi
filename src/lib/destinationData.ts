@@ -1047,7 +1047,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetail> = {
       { href: "/dammam-to-kuwait-taxi-service", label: "Dammam to Kuwait taxi service" },
       { href: "/kuwait-to-dammam-taxi-service", label: "Kuwait to Dammam taxi service" },
       { href: "/khafji-to-kuwait-taxi-service", label: "Khafji to Kuwait taxi service" },
-      { href: "/kuwait-to-khafji-taxi-service", label: "Kuwait to Khafji taxi service" },
+      { href: "/kuwait-to-khafji-taxi-service", label: "Kuwait to Khafji taxi" },
       { href: "/guides/saudi-arabia-to-kuwait-by-road", label: "Saudi Arabia to Kuwait by road guide" },
       { href: "/border-crossing", label: "GCC border crossing routes" },
       { href: "/distance/dammam-to-kuwait", label: "Dammam to Kuwait distance & travel time" },

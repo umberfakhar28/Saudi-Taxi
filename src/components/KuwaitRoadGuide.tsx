@@ -602,7 +602,7 @@ export default function KuwaitRoadGuide() {
               ))}
             </ul>
             <p className={s.small}>Prices may vary depending on date and availability.</p>
-            <p>Coming back the other way? Book a <Link href="/kuwait-to-riyadh-taxi-service">taxi from Kuwait to Riyadh</Link> or a <Link href="/kuwait-to-khafji-taxi-service">Kuwait to Khafji transfer</Link>, or see our <Link href="/destinations/kuwait-city">chauffeur service in Kuwait</Link> for airport and city rides once you arrive.</p>
+            <p>Coming back the other way? Book a <Link href="/kuwait-to-riyadh-taxi-service">taxi from Kuwait to Riyadh</Link> or a <Link href="/kuwait-to-khafji-taxi-service">Kuwait to Khafji taxi</Link>, or see our <Link href="/destinations/kuwait-city">chauffeur service in Kuwait</Link> for airport and city rides once you arrive.</p>
             <p className={s.reviewed}>Last reviewed: {longDate(KUWAIT_GUIDE.dateModified)}</p>
           </Section>
 
