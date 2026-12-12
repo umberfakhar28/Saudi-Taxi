@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   pageTemplateFromPath,
   trackBookOnlineClick,
+  trackCtaClick,
   trackRouteCardClick,
   trackEmailClick,
   trackFormStart,
@@ -69,6 +70,9 @@ const EMAIL_LINK_SELECTOR = 'a[href^="mailto:"]';
 
 /** Links to the booking page ride on the same listener (book_online_click). */
 const BOOK_LINK_SELECTOR = 'a[href^="/book-online"]';
+
+/** Other CTA links mark themselves with data-cta="<name>" (cta_click). */
+const CTA_LINK_SELECTOR = 'a[data-cta]';
 
 /** The route a page declares with data-route, e.g. "Dammam-Bahrain". */
 function routeFor(anchor: Element): string | undefined {
@@ -174,7 +178,8 @@ export default function WhatsAppTracking() {
       const anchor = target.closest(WHATSAPP_LINK_SELECTOR);
       const mailAnchor = anchor ? null : target.closest(EMAIL_LINK_SELECTOR);
       const bookAnchor = anchor || mailAnchor ? null : target.closest(BOOK_LINK_SELECTOR);
-      if (!anchor && !mailAnchor && !bookAnchor) return;
+      const ctaAnchor = anchor || mailAnchor || bookAnchor ? null : target.closest(CTA_LINK_SELECTOR);
+      if (!anchor && !mailAnchor && !bookAnchor && !ctaAnchor) return;
 
       const path = pathRef.current || window.location.pathname;
       if (EXCLUDED_PATH.test(path)) return;
@@ -182,6 +187,16 @@ export default function WhatsAppTracking() {
       const pageLocation = `${window.location.origin}${window.location.pathname}`;
       if (bookAnchor) {
         trackBookOnlineClick(ctaSourceFor(bookAnchor), pageTemplateFor(path), { pagePath: path, pageLocation, route: routeFor(bookAnchor) });
+        return;
+      }
+      if (ctaAnchor) {
+        trackCtaClick(ctaSourceFor(ctaAnchor), pageTemplateFor(path), {
+          pagePath: path,
+          pageLocation,
+          cta: ctaAnchor.getAttribute('data-cta') || '',
+          linkUrl: ctaAnchor.getAttribute('href') || '',
+          route: routeFor(ctaAnchor),
+        });
         return;
       }
       if (mailAnchor) {

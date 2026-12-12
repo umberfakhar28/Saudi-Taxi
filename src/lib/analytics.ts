@@ -176,6 +176,13 @@ const BUTTON_LOCATIONS: Record<string, string> = {
   "route-card": "route_card",
   // Homepage GCC route map's "Book on WhatsApp" (Dec 2026).
   "gcc-map": "gcc_map",
+  // Saudi Arabia to Kuwait by road guide (Dec 2026).
+  "guide-hero": "guide_hero",
+  "guide-mid": "guide_mid",
+  "guide-sidebar": "guide_sidebar",
+  "guide-route-card": "guide_route_card",
+  "guide-price-card": "price_card",
+  "guide-final": "final_cta",
   "footer-social": "footer",
   "footer-contact": "footer",
   "footer-card": "footer",
@@ -279,6 +286,36 @@ export function trackBookOnlineClick(
   gaEvent(BOOK_ONLINE_CLICK_EVENT, {
     button_location: buttonLocationFor(source),
     cta_source: source,
+    route: context.route ?? routeFromPath(context.pagePath),
+    page_path: context.pagePath,
+    page_template: pageTemplate,
+    page_location: context.pageLocation,
+    site_language: pageLanguage(context.pagePath),
+    transport_type: "beacon",
+  });
+}
+
+/* ───────────────────────── Other CTA clicks ───────────────────────── */
+
+/**
+ * A call-to-action link that is neither WhatsApp nor /book-online, e.g. a
+ * guide's "Book Riyadh to Kuwait" button to a route page's #booking box
+ * (Dec 2026). The link marks itself with data-cta="<short name>"; its
+ * position comes from data-wa-cta like every other button.
+ */
+export const CTA_CLICK_EVENT = "cta_click";
+
+export function trackCtaClick(
+  source: string,
+  pageTemplate: string,
+  context: ClickContext & { cta: string; linkUrl: string; route?: string },
+): void {
+  if (isRepeat(`cta|${source}|${context.cta}|${context.pagePath}`)) return;
+  gaEvent(CTA_CLICK_EVENT, {
+    button_location: buttonLocationFor(source),
+    cta_source: source,
+    cta_name: context.cta,
+    link_url: context.linkUrl,
     route: context.route ?? routeFromPath(context.pagePath),
     page_path: context.pagePath,
     page_template: pageTemplate,
