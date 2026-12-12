@@ -14,14 +14,15 @@ import {
 } from "@/lib/routePricing";
 
 /**
- * Kuwait → Riyadh: starting from 230 KWD one way per vehicle, Prado and
- * Yukon (owner, 30 Nov 2026; was 220 KWD from 19 Nov). From KUWAIT_RIYADH_FARE.
+ * Kuwait → Riyadh: starting from 3,000 SAR one way per car (owner,
+ * 12 Dec 2026; was 230 KWD). From KUWAIT_RIYADH_FARE. The car cards show
+ * "Quote on WhatsApp", not a figure each.
  */
 const KUWAIT_RIYADH_PRICING: RoutePricing = {
   ...KUWAIT_RIYADH_FARE,
   includes: CROSS_BORDER_INCLUSIONS,
   excludes: CROSS_BORDER_EXCLUSIONS,
-  confirmedOn: "19 November 2026",
+  confirmedOn: "12 December 2026",
 };
 
 /**
@@ -1220,6 +1221,9 @@ export const kuwaitToRiyadh: RouteData = {
   travelTime: "~7 h 40 min driving, plus the border",
   durationHours: "About 7 hours 40 minutes driving",
   pricing: KUWAIT_RIYADH_PRICING,
+  unpricedLabel: "Quote on WhatsApp",
+  vehiclesSubheading: "Starting from 3,000 SAR per car, one way. Ask on WhatsApp for the Prado or Yukon quote.",
+  pricingSubheading: "Starting from 3,000 SAR per car, not per seat. Each car is quoted on WhatsApp.",
   vehicleSlugs: KUWAIT_VEHICLE_SLUGS,
   checklist: KSA_KUWAIT_CHECKLIST,
   heroImage: "/images/chauffeur.jpg",
@@ -1251,13 +1255,13 @@ export const kuwaitToRiyadh: RouteData = {
     { name: "Van", capacity: "6–10 passengers", note: "For delegations or groups traveling together to Riyadh." },
   ],
   faqs: [
-    { q: "How much does a private taxi from Kuwait to Riyadh cost?", a: "Fares start from 230 KWD one way for the whole vehicle, not per seat, for both the Toyota Land Cruiser Prado and the GMC Yukon. Prices may vary depending on date and availability; we confirm your final fare on WhatsApp before you book." },
+    { q: "How much does a private taxi from Kuwait to Riyadh cost?", a: "Fares start from 3,000 SAR one way for the whole car, not per seat. For the Toyota Land Cruiser Prado or the GMC Yukon, ask for a quote on WhatsApp. Prices may vary depending on date and availability; we confirm your final fare on WhatsApp before you book." },
     { q: "What is included in the price?", a: "The private vehicle for your party alone, a licensed driver for the whole journey, door-to-door pickup and drop-off, border fees and vehicle insurance, road tolls and fuel, one free hour of waiting on airport pickups, and a planned rest stop. Your own passport and visa remain your responsibility, and waiting beyond the first hour is charged hourly." },
     { q: "Are border fees and tolls included?", a: "Yes. The border fees, the vehicle insurance for the crossing and the road tolls are all covered by the confirmed fare — there is nothing extra to pay at the border." },
     { q: "Will we have to walk across the border?", a: "No. You stay in the same vehicle with the same driver for the whole journey, and there is no changing cars at the crossing. Passengers do still present their own passports and complete immigration themselves — that part cannot be done on your behalf — but there is no walking across." },
     { q: "How long does the drive from Kuwait to Riyadh take?", a: "Roughly 7 hours 40 minutes of driving for about 648 km, plus however long the border takes on the day, which varies. See the [Kuwait to Riyadh distance by road](/distance/riyadh-to-kuwait) for the full breakdown." },
     { q: "Which border crossing does the route use?", a: "The coastal Al Nuwaiseeb (Kuwait) / Al Khafji (Saudi) crossing, then Routes 95, 550 and 65 to Riyadh. The inland Al Ruqi'i / Al Salmi crossing is used only when it suits your pickup or conditions on the day." },
-    { q: "Which vehicles are available on this route?", a: "Two: the Toyota Land Cruiser Prado and the GMC Yukon, both seating up to 6 passengers. Both carry the same starting fare, so the choice comes down to space and comfort." },
+    { q: "Which vehicles are available on this route?", a: "Two: the Toyota Land Cruiser Prado and the GMC Yukon, both seating up to 6 passengers. Ask on WhatsApp for a quote on either; the choice comes down to space and comfort." },
     { q: "Do I need a visa to enter Saudi Arabia this way?", a: "Non-GCC nationals need a valid Saudi entry visa or e-visa. GCC nationals generally cross on their national ID. Requirements differ by nationality and residency and do change — confirm yours with the relevant embassy before booking." },
     { q: "Is a single driver used for the entire trip?", a: "Yes, one vehicle and one driver cover the full route from Kuwait, across the border, to your final Riyadh destination." },
     { q: "Can this trip be booked for a group or delegation?", a: "Yes. Each vehicle seats up to 6, so larger groups are arranged as a multi-vehicle convoy. Tell us the total headcount when you enquire and we will quote accordingly." },

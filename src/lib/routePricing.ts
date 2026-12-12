@@ -113,21 +113,18 @@ export const RIYADH_KUWAIT_FARE = {
 };
 
 /**
- * The Kuwait → Riyadh fare, stripped of language. Starting from 230 KWD per
- * vehicle, one way (owner, 30 Nov 2026; was 220 KWD from 19 Nov and 300 KWD
- * from 18 Oct). Until 12 Dec 2026 it covered both directions. Pages pair it with "prices may vary depending on date and
- * availability".
- *
- * Both the English and the Arabic route objects build their `pricing` from
- * these, so the wording around the fare can differ between locales while
- * the figure, the basis and the direction cannot.
+ * The Kuwait → Riyadh fare, stripped of language. Starting from 3,000 SAR per
+ * car, one way (owner, 12 Dec 2026: "kuwait to riyadh b 3000 sar"; was
+ * 230 KWD from 30 Nov, 220 KWD from 19 Nov, 300 KWD from 18 Oct). Like
+ * Riyadh → Kuwait, the car cards carry no figure of their own: no vehicle
+ * is listed as covered, so they read "Quote on WhatsApp".
  */
 export const KUWAIT_RIYADH_FARE = {
-    currency: 'KWD' as const,
-    amount: 230,
+    currency: 'SAR' as const,
+    amount: 3000,
     basis: 'starting' as const,
     direction: 'one-way' as const,
-    vehicleSlugs: ['toyota-land-cruiser-prado', 'gmc-yukon'],
+    vehicleSlugs: [] as string[],
 };
 
 export const CROSS_BORDER_INCLUSIONS: string[] = [

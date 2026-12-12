@@ -1088,7 +1088,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetail> = {
           { title: "Hotel and city transfers", body: "Door to door between hotels, malls, offices and sights, from Sharq and Kuwait City centre to Salmiya, Al Rai and Messilah." },
           { title: "Riyadh to Kuwait taxi", body: "Private car across the Al Khafji / Al Nuwaiseeb border: about 648 km, starting from 3,000 SAR per car.", href: "/riyadh-to-kuwait-taxi-service", linkLabel: "Riyadh to Kuwait taxi" },
           { title: "Dammam and Khafji", body: "Down the coast road to the Eastern Province: about 410 km to Dammam, 125 km to Khafji.", href: "/kuwait-to-dammam-taxi-service", linkLabel: "Kuwait to Dammam taxi" },
-          { title: "Return to Riyadh", body: "The same private trip the other way, starting from 230 KWD per car.", href: "/kuwait-to-riyadh-taxi-service", linkLabel: "Kuwait to Riyadh taxi" },
+          { title: "Return to Riyadh", body: "The same private trip the other way, starting from 3,000 SAR per car.", href: "/kuwait-to-riyadh-taxi-service", linkLabel: "Kuwait to Riyadh taxi" },
         ],
         subtle: true,
       },

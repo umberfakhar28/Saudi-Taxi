@@ -217,6 +217,14 @@ export interface RouteData {
    * not confirmed one — the pricing section then does not render, rather
    * than showing a guess or a placeholder. See lib/routePricing.ts. */
   pricing?: RoutePricing;
+  /** What a car card and fare-table row say for a vehicle the fare does not
+   *  cover, e.g. "Quote on WhatsApp". Default: the table's "Request a Quote"
+   *  and no price row on the card. */
+  unpricedLabel?: string;
+  /** Route-specific lines under the vehicles and fares headings, in place
+   *  of the shared defaults. */
+  vehiclesSubheading?: string;
+  pricingSubheading?: string;
 
   /** FLEET_VEHICLES slugs actually available on this route, in display
    * order. When set, these replace the generic `vehicleOptions` tiers with
@@ -1133,7 +1141,7 @@ export default function RoutePage({ data, locale = 'en' }: { data: RouteData; lo
                   : t.vehicleOptionsFor(data.origin, data.destination)}
               </h2>
               {namedVehicles.length > 0 && hasPublishedPrice(data.pricing) && (
-                <p className="section-subtitle">{t.vehiclesSubheading}</p>
+                <p className="section-subtitle">{data.vehiclesSubheading ?? t.vehiclesSubheading}</p>
               )}
             </div>
 
@@ -1187,11 +1195,11 @@ export default function RoutePage({ data, locale = 'en' }: { data: RouteData; lo
                             {v.luggage === undefined ? t.luggageUnknown : v.luggage}
                           </dd>
                         </div>
-                        {hasPublishedPrice(data.pricing) && data.pricing.vehicleSlugs.includes(v.slug) && (
+                        {hasPublishedPrice(data.pricing) && (data.pricing.vehicleSlugs.includes(v.slug) || data.unpricedLabel) && (
                           <div style={{ display: "flex", justifyContent: "space-between", padding: "var(--space-2) 0", borderBottom: "1px solid var(--line)" }}>
                             <dt style={{ color: "var(--text-muted)" }}>{t.pricingPriceCol}</dt>
                             <dd style={{ margin: 0, fontWeight: 800, color: "var(--navy)" }}>
-                              {priceLabel(data.pricing)}
+                              {data.pricing.vehicleSlugs.includes(v.slug) ? priceLabel(data.pricing) : data.unpricedLabel}
                             </dd>
                           </div>
                         )}
@@ -1265,7 +1273,7 @@ export default function RoutePage({ data, locale = 'en' }: { data: RouteData; lo
             <div className="container">
               <div className="section-header centered">
                 <h2 className="section-title">{t.pricingHeading(data.origin, data.destination)}</h2>
-                <p className="section-subtitle">{t.pricingSubheading}</p>
+                <p className="section-subtitle">{data.pricingSubheading ?? t.pricingSubheading}</p>
               </div>
 
               <div style={{ overflowX: "auto", maxWidth: 760, margin: "0 auto" }}>
@@ -1286,7 +1294,7 @@ export default function RoutePage({ data, locale = 'en' }: { data: RouteData; lo
                           <td style={{ padding: "var(--space-4)", fontWeight: 700 }}>{v.name}</td>
                           <td style={{ padding: "var(--space-4)" }}>{v.passengers}</td>
                           <td style={{ padding: "var(--space-4)", fontWeight: 800, color: "var(--navy)", whiteSpace: "nowrap" }}>
-                            {covered ? priceLabel(data.pricing!) : t.requestQuote}
+                            {covered ? priceLabel(data.pricing!) : (data.unpricedLabel ?? t.requestQuote)}
                           </td>
                           <td style={{ padding: "var(--space-4)" }}>
                             <a
