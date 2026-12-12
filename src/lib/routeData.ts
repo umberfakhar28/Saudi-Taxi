@@ -2,7 +2,7 @@ import type { RouteData } from "@/components/RoutePage";
 import type { LandingVehicle } from "./routeLanding";
 import { KUWAIT_HOTELS } from "./kuwaitHotels";
 import { RD_VEHICLES } from "./riyadhDoha";
-import { KK_FROM, KK_VEHICLES } from "./kuwaitKhafji";
+import { KK_CURRENCY, KK_FROM, KK_VEHICLES } from "./kuwaitKhafji";
 import {
   CROSS_BORDER_EXCLUSIONS,
   CROSS_BORDER_INCLUSIONS,
@@ -2893,10 +2893,10 @@ export const kuwaitToKhafji: RouteData = {
   // sitemap and routeFare(), so its figures must match that page.
   distance: "~125 km to Khafji",
   travelTime: "~1 h 25 min driving, 2 – 3 hours with the border",
-  // Starting from the lowest confirmed KK_VEHICLES fare (owner, Dec 2026:
-  // Prado / Yukon 65 KWD). KWD only; never converted from SAR.
+  // Starting from the lowest confirmed KK_VEHICLES fare, in SAR (owner,
+  // 12 Dec 2026: Kia K5 450 SAR). Never converted from another currency.
   pricing: {
-    currency: "KWD",
+    currency: KK_CURRENCY,
     amount: KK_FROM,
     basis: "starting",
     direction: "one-way",

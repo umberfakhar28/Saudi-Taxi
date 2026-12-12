@@ -10,7 +10,7 @@ import { WhatsAppIcon } from "@/components/Icons";
 import { waLink } from "@/lib/contact";
 import { faqSchema, jsonLd, serviceSchema } from "@/lib/jsonld";
 import {
-  KK_FACTS, KK_FAQS, KK_FROM, KK_FROM_VALUE, KK_HOTELS, KK_PATH, KK_PLACES, KK_SIGHTS, KK_TO_VALUE, KK_VEHICLES, kwd,
+  KK_FACTS, KK_FAQS, KK_FROM, KK_FROM_VALUE, KK_HOTELS, KK_PATH, KK_PLACES, KK_SIGHTS, KK_TO_VALUE, KK_VEHICLES, KK_CURRENCY, fare,
   type KkVehicle,
 } from "@/lib/kuwaitKhafji";
 import s from "./KuwaitKhafjiPage.module.css";
@@ -56,7 +56,7 @@ function Wa({ text, cta, className, children }: { text: string; cta: string; cla
 const vehicleWa = (v: KkVehicle) =>
   v.amount == null
     ? `Hi, I'd like a quote for Kuwait to Khafji in a ${v.name}`
-    : `Hi, I want to book Kuwait to Khafji in a ${v.name} (from ${kwd(v.amount)})`;
+    : `Hi, I want to book Kuwait to Khafji in a ${v.name} (from ${fare(v.amount)})`;
 
 function Head({ eyebrow, title, intro, id }: { eyebrow: string; title: string; intro?: React.ReactNode; id: string }) {
   return (
@@ -123,7 +123,7 @@ function RouteMapSvg() {
 }
 
 export default function KuwaitKhafjiPage() {
-  const from = kwd(KK_FROM);
+  const from = fare(KK_FROM);
   const crumbs: Crumb[] = [
     { name: "Home", path: "/" },
     { name: "Border Crossing", path: "/border-crossing" },
@@ -137,7 +137,7 @@ export default function KuwaitKhafjiPage() {
       url: KK_PATH,
       areaServed: ["Kuwait City", "Al Khafji", "Kuwait", "Saudi Arabia"],
       airportsServed: [{ name: "Kuwait International Airport", iataCode: "KWI" }],
-      offers: priced.map((v) => ({ name: `Kuwait to Khafji: ${v.name}`, price: v.amount as number, priceCurrency: "KWD" })),
+      offers: priced.map((v) => ({ name: `Kuwait to Khafji: ${v.name}`, price: v.amount as number, priceCurrency: KK_CURRENCY })),
       startingPrice: true,
       image: "/images/routes/riyadh-to-kuwait/al-khafji-nuwaiseeb-border-crossing.webp",
     }),
@@ -191,7 +191,7 @@ export default function KuwaitKhafjiPage() {
             fixedMode="transfers"
             initialFrom={KK_FROM_VALUE}
             initialTo={KK_TO_VALUE}
-            vehicles={KK_VEHICLES.map((v) => ({ value: v.slug, label: `${v.name} – ${v.amount == null ? "quote" : `from ${kwd(v.amount)}`}` }))}
+            vehicles={KK_VEHICLES.map((v) => ({ value: v.slug, label: `${v.name} – ${v.amount == null ? "quote" : `from ${fare(v.amount)}`}` }))}
             formLocation="kuwait_khafji_page"
             listenForFill
             extraPlaces={KK_PLACES}
@@ -251,7 +251,7 @@ export default function KuwaitKhafjiPage() {
                     <li><Users {...ICON} size={16} /> {v.passengers} passengers</li>
                     {v.bags && <li><Luggage {...ICON} size={16} /> {v.bags} bags</li>}
                   </ul>
-                  <p className={s.vehiclePrice}>{v.amount == null ? "Quote on WhatsApp" : <>Starting from <strong>{kwd(v.amount)}</strong></>}</p>
+                  <p className={s.vehiclePrice}>{v.amount == null ? "Quote on WhatsApp" : <>Starting from <strong>{fare(v.amount)}</strong></>}</p>
                   <p className={s.vehicleUnit}>Per car, not per person · one way</p>
                   <div className={s.vehicleBtns}>
                     <Wa text={vehicleWa(v)} cta="vehicle-card">Book on WhatsApp</Wa>

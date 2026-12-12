@@ -14,10 +14,11 @@
  * has always carried (not independently verified); Thursday/Friday evenings
  * and public holidays are longer.
  *
- * FARES — owner brief, 12 Dec 2026: Prado / Yukon starting from 65 KWD one
- * way. Kia K5: given as 450 SAR; the owner wants KWD only and has not yet
- * confirmed the KWD figure, so it stays null (card says "Quote on WhatsApp",
- * no Offer in the schema) until they do. Never convert it ourselves.
+ * FARES — SAR (owner, 12 Dec 2026: "change currency to sar"; was KWD).
+ * Kia K5 starting from 450 SAR one way (owner brief). Prado / Yukon were
+ * given only as 65 KWD; their SAR figure is not confirmed yet, so they stay
+ * null (card says "Quote on WhatsApp", no Offer in the schema) until the
+ * owner gives it. Never convert between currencies ourselves.
  */
 
 export const KK_PATH = "/kuwait-to-khafji-taxi-service";
@@ -29,7 +30,7 @@ export type KkVehicle = {
   passengers: string;
   /** Absent when the bag capacity is not confirmed. */
   bags?: string;
-  /** KWD, one way, "starting from"; null until the owner confirms it. */
+  /** KK_CURRENCY, one way, "starting from"; null until the owner confirms it. */
   amount: number | null;
   image: { src: string; srcSet: string; width: number; height: number; alt: string };
 };
@@ -43,7 +44,7 @@ export const KK_VEHICLES: KkVehicle[] = [
     name: "Kia K5",
     category: "Sedan",
     passengers: "1–4",
-    amount: null,
+    amount: 450,
     image: {
       src: `${FLEET}/kia-k5-exterior-kuwait-to-khafji.webp`,
       srcSet: `${FLEET}/kia-k5-exterior-kuwait-to-khafji-400.webp 400w, ${FLEET}/kia-k5-exterior-kuwait-to-khafji.webp 529w`,
@@ -57,7 +58,7 @@ export const KK_VEHICLES: KkVehicle[] = [
     name: "Toyota Land Cruiser Prado",
     category: "Premium SUV",
     passengers: "1–6",
-    amount: 65,
+    amount: null,
     image: {
       src: `${R2B}/toyota-land-cruiser-prado-riyadh-to-bahrain.webp`,
       srcSet: `${R2B}/toyota-land-cruiser-prado-riyadh-to-bahrain-400.webp 400w, ${R2B}/toyota-land-cruiser-prado-riyadh-to-bahrain.webp 800w`,
@@ -72,7 +73,7 @@ export const KK_VEHICLES: KkVehicle[] = [
     category: "Premium SUV",
     passengers: "1–6",
     bags: "6",
-    amount: 65,
+    amount: null,
     image: {
       src: `${R2B}/gmc-yukon-riyadh-to-bahrain.webp`,
       srcSet: `${R2B}/gmc-yukon-riyadh-to-bahrain-400.webp 400w, ${R2B}/gmc-yukon-riyadh-to-bahrain.webp 800w`,
@@ -85,7 +86,8 @@ export const KK_VEHICLES: KkVehicle[] = [
 
 /** The lowest confirmed fare: the "Starting from" figure everywhere. */
 export const KK_FROM: number = Math.min(...KK_VEHICLES.flatMap((v) => (v.amount == null ? [] : [v.amount])));
-export const kwd = (n: number) => `${n.toLocaleString("en-US")} KWD`;
+export const KK_CURRENCY = "SAR" as const;
+export const fare = (n: number) => `${n.toLocaleString("en-US")} ${KK_CURRENCY}`;
 
 export const KK_FACTS = {
   distance: "~125 km",
@@ -138,7 +140,7 @@ export const KK_HOTELS = [
 export const KK_FAQS = [
   { q: "How far is Khafji from Kuwait?", a: "About **125 km** by road from Kuwait City, via the **Al Nuwaiseeb** border on the coast." },
   { q: "How long does Kuwait to Khafji take?", a: "About **1 h 25 min** of driving; **2–3 hours** door to door with the border." },
-  { q: "How much is a taxi from Kuwait to Khafji, per car or per person?", a: `**Starting from ${kwd(KK_FROM)} per car**, not per person, one way. Prices may vary by date and availability.` },
+  { q: "How much is a taxi from Kuwait to Khafji, per car or per person?", a: `**Starting from ${fare(KK_FROM)} per car**, not per person, one way. Prices may vary by date and availability.` },
   { q: "Is the Al Nuwaiseeb border open 24 hours?", a: "**Yes**, it is open 24 hours. Waits are usually **30–90 min**, longer on Thursday and Friday evenings." },
   { q: "What documents do I need to enter Saudi Arabia?", a: "A **passport** with a valid **Saudi visa** or **Iqama**; GCC nationals usually cross on their **national ID**." },
   { q: "Can you pick me up at Kuwait Airport?", a: "**Yes.** We meet arrivals at **KWI** with flight tracking; Khafji is about **121 km** from the airport." },
