@@ -99,9 +99,23 @@ export function routeVehicles(slugs: string[] | undefined): FleetVehicle[] {
  * untrue and the kind of claim that strands a customer at a border.
  */
 /**
- * The Kuwait-Riyadh fare, stripped of language. Starting from 230 KWD per
- * vehicle, one way, in both directions (owner, 30 Nov 2026; was 220 KWD
- * from 19 Nov and 300 KWD from 18 Oct). Pages pair it with "prices may vary depending on date and
+ * Riyadh → Kuwait, stripped of language: starting from 3,000 SAR per car,
+ * one way (owner, 12 Dec 2026; was 230 KWD). The page's car cards carry no
+ * figure of their own ("Quote on WhatsApp"). English and Arabic pages both
+ * build their pricing from this.
+ */
+export const RIYADH_KUWAIT_FARE = {
+    currency: 'SAR' as const,
+    amount: 3000,
+    basis: 'starting' as const,
+    direction: 'one-way' as const,
+    vehicleSlugs: ['toyota-land-cruiser-prado', 'gmc-yukon'],
+};
+
+/**
+ * The Kuwait → Riyadh fare, stripped of language. Starting from 230 KWD per
+ * vehicle, one way (owner, 30 Nov 2026; was 220 KWD from 19 Nov and 300 KWD
+ * from 18 Oct). Until 12 Dec 2026 it covered both directions. Pages pair it with "prices may vary depending on date and
  * availability".
  *
  * Both the English and the Arabic route objects build their `pricing` from

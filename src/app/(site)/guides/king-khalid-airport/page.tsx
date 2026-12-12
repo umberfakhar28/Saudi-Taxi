@@ -153,7 +153,7 @@ const data: ArticleData = {
             ["Dammam and Al Khobar", "About 400 km east on Highway 40. [Distance](/distance/riyadh-to-dammam)"],
             ["[Bahrain](/riyadh-to-bahrain-taxi-service)", "Across the King Fahd Causeway, starting from 1,250 SAR"],
             ["[Qatar](/riyadh-to-qatar-taxi-service)", "Via the Salwa border, starting from 1,500 SAR"],
-            ["[Kuwait](/riyadh-to-kuwait-taxi-service)", "About 648 km, starting from 230 KWD"],
+            ["[Kuwait](/riyadh-to-kuwait-taxi-service)", "About 648 km, starting from 3,000 SAR"],
           ],
           note: "Fares are per car, one way, from Riyadh; prices may vary with date and availability.",
         },

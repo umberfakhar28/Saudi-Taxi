@@ -1,21 +1,22 @@
 import type { RouteData } from "@/components/RoutePage";
 import type { LandingVehicle } from "@/lib/routeLanding";
 import { KUWAIT_HOTELS_AR } from "@/lib/kuwaitHotels";
+import { SWITCH_CAR, SWITCH_CAR_FARE } from "@/lib/switchCar";
 import {
     CROSS_BORDER_EXCLUSIONS_AR,
     CROSS_BORDER_INCLUSIONS_AR,
     KSA_KUWAIT_CHECKLIST_AR,
-    KUWAIT_RIYADH_FARE,
+    RIYADH_KUWAIT_FARE,
     type RoutePricing,
 } from "@/lib/routePricing";
 
 /** The English page's fare, with Arabic wording around it. The numbers
  *  are the shared constant, so the two locales cannot disagree. */
-const KUWAIT_RIYADH_PRICING_AR: RoutePricing = {
-    ...KUWAIT_RIYADH_FARE,
+const RIYADH_KUWAIT_PRICING_AR: RoutePricing = {
+    ...RIYADH_KUWAIT_FARE,
     includes: CROSS_BORDER_INCLUSIONS_AR,
     excludes: CROSS_BORDER_EXCLUSIONS_AR,
-    confirmedOn: "18 أكتوبر 2026",
+    confirmedOn: "12 ديسمبر 2026",
 };
 
 /**
@@ -235,7 +236,7 @@ export const qatarToRiyadhAr: RouteData = {
 function kuwaitVehicleAr(slug: string, name: string, luggage: string | undefined, alt: string): LandingVehicle {
     const base = `/images/routes/riyadh-to-bahrain/${slug}-riyadh-to-bahrain`;
     return {
-        name, category: "دفع رباعي", passengers: "1–6", luggage, amount: KUWAIT_RIYADH_FARE.amount,
+        name, category: "دفع رباعي", passengers: "1–6", luggage, amount: null,
         image: {
             src: `${base}.webp`,
             srcSet: [{ src: `${base}-400.webp`, width: 400 }, { src: `${base}.webp`, width: 800 }],
@@ -263,12 +264,12 @@ export const riyadhToKuwaitAr: RouteData = {
     borderCrossingName: "منفذ الخفجي / النويصيب",
     eyebrow: "تاكسي خاص عبر الحدود",
     h1: "تاكسي من الرياض إلى الكويت براً بسيارة خاصة من الباب إلى الباب",
-    intro: "تاكسي خاص من الرياض إلى الكويت براً: سيارة واحدة وسائق مرخّص من عنوانك في الرياض حتى مدينة الكويت أو السالمية أو مطار الكويت. المسافة نحو 648 كم عبر منفذ الخفجي والنويصيب، ومدة القيادة نحو 7 ساعات و40 دقيقة، والسعر يبدأ من 230 دينار كويتي للسيارة.",
+    intro: "تاكسي خاص من الرياض إلى الكويت براً: سيارة واحدة وسائق مرخّص من عنوانك في الرياض حتى مدينة الكويت أو السالمية أو مطار الكويت. المسافة نحو 648 كم عبر منفذ الخفجي والنويصيب، ومدة القيادة نحو 7 ساعات و40 دقيقة، والسعر يبدأ من 3,000 ريال للسيارة.",
     breadcrumbLabel: "الرياض ← الكويت",
     distance: "نحو 648 كم براً",
     travelTime: "نحو 7 ساعات و40 دقيقة قيادة، زائد وقت الحدود",
     durationHours: "نحو 7 ساعات و40 دقيقة قيادة",
-    pricing: KUWAIT_RIYADH_PRICING_AR,
+    pricing: RIYADH_KUWAIT_PRICING_AR,
     vehicleSlugs: ["toyota-land-cruiser-prado", "gmc-yukon"],
     checklist: KSA_KUWAIT_CHECKLIST_AR,
     heroImage: `${R2K_IMAGES_AR}/riyadh-to-kuwait-taxi-by-road.webp`,
@@ -291,15 +292,15 @@ export const riyadhToKuwaitAr: RouteData = {
     pickupPoints: ["فنادق الرياض", "حي العليا", "مركز الملك عبدالله المالي", "مطار الملك خالد الدولي", "السكن الخاص داخل الرياض"],
     dropoffInfo: "التوصيل إلى عنوانك في مدينة الكويت أو السالمية أو أي منطقة أخرى، أو إلى مطار الكويت الدولي.",
     vehicleOptions: [
-        { name: "تويوتا لاند كروزر برادو", capacity: "1–6 ركاب", note: "يبدأ من 230 دينار كويتي للرحلة في اتجاه واحد." },
-        { name: "جي إم سي يوكن", capacity: "1–6 ركاب", note: "يبدأ من 230 دينار كويتي، بمساحة أكبر للحقائب." },
+        { name: "تويوتا لاند كروزر برادو", capacity: "1–6 ركاب", note: "السعر عبر واتساب." },
+        { name: "جي إم سي يوكن", capacity: "1–6 ركاب", note: "السعر عبر واتساب، بمساحة أكبر للحقائب." },
     ],
     // Short answers to the Arabic searches this page is shown for
     // ("المسافة من الرياض الى الكويت بالسيارة", "كم كيلو من الرياض الى الكويت").
     faqs: [
         { q: "كم المسافة من الرياض إلى الكويت بالسيارة؟", a: "نحو **648 كم** عبر منفذ الخفجي والنويصيب، ومدة القيادة نحو **7 ساعات و40 دقيقة** زائد وقت الحدود." },
         { q: "كم كيلو من الرياض إلى الكويت؟", a: "نحو **648 كيلومتراً** براً على الطرق 65 و550 و95 في السعودية، ثم الطريق 40 داخل الكويت." },
-        { q: "كم سعر التاكسي من الرياض إلى الكويت؟", a: "**يبدأ من 230 دينار كويتي** للسيارة كاملة في اتجاه واحد، وليس للراكب. قد تختلف الأسعار حسب التاريخ والتوفر." },
+        { q: "كم سعر التاكسي من الرياض إلى الكويت؟", a: "**يبدأ من 3,000 ريال** للسيارة كاملة في اتجاه واحد، وليس للراكب. قد تختلف الأسعار حسب التاريخ والتوفر." },
         { q: "أيهما أفضل: السفر بالسيارة أم بالطائرة؟", a: "الطيران أسرع للمسافر وحده. أما السيارة فتأخذك **من الباب إلى الباب** مع كل أمتعتك ودون تنقل بين المطارات." },
         { q: "من أي منفذ يعبر التاكسي إلى الكويت؟", a: "من المنفذ الساحلي: **الخفجي (السعودية) والنويصيب (الكويت)**، عبر الطرق 65 و550 و95، ثم الطريق 40 داخل الكويت." },
         { q: "ماذا يحدث عند منفذ الخفجي؟", a: "تبقى في السيارة. يتولى السائق **أوراق المركبة**، ويقدّم كل راكب **جوازه وتأشيرته** بنفسه في المنفذين." },
@@ -307,7 +308,7 @@ export const riyadhToKuwaitAr: RouteData = {
         { q: "هل توصلون إلى مطار الكويت؟", a: "**نعم.** نوصل إلى **مطار الكويت الدولي** ونستقبل القادمين فيه، مع متابعة الرحلة وساعة انتظار مجانية." },
         { q: "كيف أدفع؟", a: "**نقداً** للسائق بعد الوصول، أو **تحويل بنكي** بعد الانطلاق، أو **بطاقة أو رابط دفع** (تُضاف ضريبة 15% على الدفع بالبطاقة)." },
         { q: "هل أحصل على فاتورة؟", a: "**نعم.** تصدر فاتورة لكل حجز، للشركات أو للاستخدام الشخصي." },
-        { q: "هل يمكن حجز رحلة العودة من الكويت إلى الرياض؟", a: "**نعم.** احجز الرحلتين معاً، والعودة أيضاً **تبدأ من 230 دينار كويتي**." },
+        { q: "هل يمكن حجز رحلة العودة من الكويت إلى الرياض؟", a: "**نعم.** احجز الرحلتين معاً، وسنؤكد لك سعر العودة عبر واتساب." },
         { q: "هل السيارة مشتركة مع ركاب آخرين؟", a: "**لا.** السيارة والسائق لك وحدك، من باب منزلك في الرياض حتى عنوانك في الكويت." },
     ],
     relatedRoutes: [
@@ -325,7 +326,7 @@ export const riyadhToKuwaitAr: RouteData = {
             { name: "Kuwait International Airport", iataCode: "KWI" },
         ],
         order: [
-            "highlights", "prices", "bookingMethods", "payment", "included", "timeline", "crossing",
+            "highlights", "prices", "switchCar", "bookingMethods", "payment", "included", "timeline", "crossing",
             "documents", "airport", "destinations", "hotels", "nearby", "returnRoutes", "faq", "finalCta",
         ],
         faqHeading: "أسئلة شائعة عن تاكسي الرياض إلى الكويت",
@@ -337,7 +338,7 @@ export const riyadhToKuwaitAr: RouteData = {
                 { icon: "languages", label: "سائقون يتحدثون العربية والإنجليزية" },
                 { icon: "receipt", label: "فاتورة لكل حجز" },
             ],
-            priceBadge: "يبدأ من 230 دينار كويتي",
+            priceBadge: "يبدأ من 3,000 ريال",
             priceTag: "قد تختلف الأسعار حسب التاريخ والتوفر",
             bookOnlineHref: "/ar/book-online?from=Riyadh&to=Kuwait&mode=transfers",
             image: {
@@ -362,27 +363,33 @@ export const riyadhToKuwaitAr: RouteData = {
         },
         highlights: {
             heading: "رحلة الرياض إلى الكويت باختصار",
-            intro: "تاكسي خاص من أي عنوان في الرياض إلى مدينة الكويت أو السالمية أو مطار الكويت: نحو **648 كم براً**، ونحو **7 ساعات و40 دقيقة** قيادة، عبر منفذ **الخفجي والنويصيب**، **ابتداءً من 230 دينار كويتي**.",
+            intro: "تاكسي خاص من أي عنوان في الرياض إلى مدينة الكويت أو السالمية أو مطار الكويت: نحو **648 كم براً**، ونحو **7 ساعات و40 دقيقة** قيادة، عبر منفذ **الخفجي والنويصيب**، **ابتداءً من 3,000 ريال**.",
             items: [
                 { icon: "navigation", label: "الرحلة", value: "الرياض ← الكويت" },
                 { icon: "mapPin", label: "المسافة", value: "نحو 648 كم براً" },
                 { icon: "clock", label: "مدة القيادة", value: "نحو 7:40 ساعة + الحدود", emphasis: true },
                 { icon: "landmark", label: "المنفذ الحدودي", value: "الخفجي / النويصيب" },
                 { icon: "car", label: "نوع الرحلة", value: "خاصة، من الباب إلى الباب" },
-                { icon: "tag", label: "السعر", value: "يبدأ من 230 دينار كويتي", emphasis: true },
+                { icon: "tag", label: "السعر", value: "يبدأ من 3,000 ريال", emphasis: true },
             ],
             note: "مدة القيادة تقديرية، ويضاف إليها وقت الحدود والازدحام والاستراحة.",
             link: { href: "/distance/riyadh-to-kuwait", label: "المسافة من الرياض إلى الكويت بالسيارة" },
         },
+        schemaOffers: [
+            { name: "تاكسي خاص من الرياض إلى الكويت، اتجاه واحد", price: RIYADH_KUWAIT_FARE.amount },
+            { name: "من الرياض إلى الكويت مع تبديل السيارة عند الحدود، اتجاه واحد", price: SWITCH_CAR_FARE.amount },
+        ],
+        switchCar: SWITCH_CAR.riyadhKuwaitAr,
         prices: {
             heading: "أسعار تاكسي الرياض إلى الكويت 2026",
-            intro: "السعر **للسيارة كاملة** وليس للراكب، ويشمل السيارة والسائق والوقود ورسوم الطرق ورسوم عبور المركبة.",
-            currency: "KWD",
+            intro: "**يبدأ من 3,000 ريال للسيارة كاملة** وليس للراكب، ويشمل السيارة والسائق والوقود ورسوم الطرق ورسوم عبور المركبة؛ اسألنا عبر واتساب عن سعر سيارتك.",
+            currency: "SAR",
             basis: "starting",
-            confirmedOn: "19 نوفمبر 2026",
+            confirmedOn: "12 ديسمبر 2026",
+            unpricedLabel: "السعر عبر واتساب",
             groups: [
                 {
-                    heading: "دفع رباعي · يبدأ من 230 دينار كويتي",
+                    heading: "دفع رباعي · السعر عبر واتساب",
                     vehicles: [
                         kuwaitVehicleAr("toyota-land-cruiser-prado", "تويوتا لاند كروزر برادو", undefined, "تويوتا لاند كروزر برادو لتاكسي خاص من الرياض إلى الكويت"),
                         kuwaitVehicleAr("gmc-yukon", "جي إم سي يوكن", "6", "جي إم سي يوكن لتاكسي خاص من الرياض إلى الكويت"),
@@ -564,7 +571,7 @@ export const riyadhToKuwaitAr: RouteData = {
         },
         finalCta: {
             heading: "احجز تاكسي الرياض إلى الكويت اليوم",
-            body: "يبدأ من 230 دينار كويتي للسيارة، خاص ومن الباب إلى الباب. راسلنا عبر واتساب أو احجز أونلاين، على مدار الساعة.",
+            body: "يبدأ من 3,000 ريال للسيارة، خاص ومن الباب إلى الباب. راسلنا عبر واتساب أو احجز أونلاين، على مدار الساعة.",
         },
     },
 };

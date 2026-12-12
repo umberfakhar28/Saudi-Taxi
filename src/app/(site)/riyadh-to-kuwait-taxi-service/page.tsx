@@ -4,12 +4,12 @@ import { riyadhToKuwait } from "@/lib/routeData";
 
 // The main lead page for the Kuwait cluster (docs/seo/kuwait/keyword-map.md).
 // Search demand is "riyadh to kuwait by road / by car", so the title says
-// "by Road" and leads with the fare. 56 characters, so the brand suffix is
+// "by Road" and leads with the fare. 58 characters, so the brand suffix is
 // left off; Google shows the site name above the title anyway.
 export const metadata = generatePageMetadata({
-  title: "Riyadh to Kuwait Taxi by Road from 230 KWD | Private Car",
+  title: "Riyadh to Kuwait Taxi by Road from 3,000 SAR | Private Car",
   brandSuffix: false,
-  description: "Private taxi from Riyadh to Kuwait City by road: about 648 km, 7 h 40 min via the Al Khafji border. From 230 KWD per car, 24/7. Book on WhatsApp.",
+  description: "Private taxi from Riyadh to Kuwait City by road: about 648 km, 7 h 40 min via the Al Khafji border. From 3,000 SAR per car, 24/7. Book on WhatsApp.",
   path: "/riyadh-to-kuwait-taxi-service",
   hreflangPath: "/riyadh-to-kuwait-taxi-service",
   ogImage: "/images/routes/riyadh-to-kuwait/riyadh-to-kuwait-taxi-by-road-og.jpg",

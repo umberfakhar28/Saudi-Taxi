@@ -99,7 +99,7 @@ const ROUTES = [
     paras: [
       "From Riyadh the road runs north-east to the Gulf coast on Routes 65, 550 and 95, crosses at Al Khafji / Al Nuwaiseeb, and finishes on Route 40 into Kuwait City.",
       "It is about 648 km and roughly 7 hours 40 minutes of driving, so with a rest stop and the border most travelers plan a full day. Leaving early is the best way to reach the border in daylight.",
-      "If you would rather not drive, a [private taxi from Riyadh to Kuwait](/riyadh-to-kuwait-taxi-service) covers the whole trip door to door in one car, starting from 230 KWD per vehicle.",
+      "If you would rather not drive, a [private taxi from Riyadh to Kuwait](/riyadh-to-kuwait-taxi-service) covers the whole trip door to door in one car, starting from 3,000 SAR per vehicle.",
     ],
     note: "Riyadh to Kuwait private taxi: one car, one driver, door to door.",
     route: "/riyadh-to-kuwait-taxi-service",
@@ -188,7 +188,7 @@ const PRICES = [
 ];
 
 const RELATED = [
-  { href: "/riyadh-to-kuwait-taxi-service", label: "Riyadh to Kuwait Taxi", reason: "Private car door to door, starting from 230 KWD per car.", img: "/images/home/routes/riyadh-to-kuwait-route-400.webp", alt: "The desert highway from Riyadh to Kuwait at sunset" },
+  { href: "/riyadh-to-kuwait-taxi-service", label: "Riyadh to Kuwait Taxi", reason: "Private car door to door, starting from 3,000 SAR per car.", img: "/images/home/routes/riyadh-to-kuwait-route-400.webp", alt: "The desert highway from Riyadh to Kuwait at sunset" },
   { href: "/distance/riyadh-to-kuwait", label: "Riyadh to Kuwait Distance", reason: "648 km by road: route, time and border in detail.", img: "/images/routes/riyadh-to-kuwait/riyadh-to-kuwait-taxi-by-road-768.webp", alt: "SUV on the desert highway toward Kuwait City" },
   { href: "/distance/dammam-to-kuwait", label: "Dammam to Kuwait Distance", reason: "410 km up the Gulf coast, in both directions.", img: "/images/home/routes/kuwait-to-riyadh-route-400.webp", alt: "Kuwait Towers seen from a private car" },
   { href: "/khafji-to-kuwait-taxi-service", label: "Khafji to Kuwait Taxi", reason: "The shortest way in, and the Al Nuwaiseeb crossing step by step.", img: "/images/home/routes/khafji-to-kuwait-route-400.webp", alt: "Private car approaching the Saudi–Kuwait land border" },
@@ -204,7 +204,7 @@ const FAQS = [
   { q: "Which is the main Kuwait–Saudi border crossing?", a: "**Al Khafji** on the Saudi side and **Al Nuwaiseeb** on the Kuwaiti side, on the coast road (Route 95 in Saudi Arabia, Route 40 in Kuwait)." },
   { q: "What documents do I need to enter Kuwait by road?", a: "A **passport valid for six months** or more, and a **Kuwait visa or eVisa** if your nationality needs one. GCC citizens usually cross on their **national ID**. Check official sources before you travel." },
   { q: "Do I have to change cars at the border?", a: "**No.** In a private car or taxi you stay in the same vehicle through both posts; you only step out if officials ask you to." },
-  { q: "How much is a taxi from Riyadh to Kuwait?", a: "A private taxi with Gulf Trip Service **starts from 230 KWD per car, one way**. Prices may vary depending on date and availability." },
+  { q: "How much is a taxi from Riyadh to Kuwait?", a: "A private taxi with Gulf Trip Service **starts from 3,000 SAR per car, one way**. Prices may vary depending on date and availability." },
 ];
 
 const TOC = [

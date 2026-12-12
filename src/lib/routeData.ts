@@ -3,25 +3,37 @@ import type { LandingVehicle } from "./routeLanding";
 import { KUWAIT_HOTELS } from "./kuwaitHotels";
 import { RD_VEHICLES } from "./riyadhDoha";
 import { KK_CURRENCY, KK_FROM, KK_VEHICLES } from "./kuwaitKhafji";
+import { SWITCH_CAR, SWITCH_CAR_FARE } from "./switchCar";
 import {
   CROSS_BORDER_EXCLUSIONS,
   CROSS_BORDER_INCLUSIONS,
   KSA_KUWAIT_CHECKLIST,
   KUWAIT_RIYADH_FARE,
+  RIYADH_KUWAIT_FARE,
   type RoutePricing,
 } from "@/lib/routePricing";
 
 /**
- * Kuwait <-> Riyadh: starting from 230 KWD one way per vehicle, Prado and
- * Yukon, both directions (owner, 30 Nov 2026; was 220 KWD from 19 Nov). The figure comes from
- * KUWAIT_RIYADH_FARE, which the Arabic pages share, so no page can quote
- * a different number.
+ * Kuwait → Riyadh: starting from 230 KWD one way per vehicle, Prado and
+ * Yukon (owner, 30 Nov 2026; was 220 KWD from 19 Nov). From KUWAIT_RIYADH_FARE.
  */
 const KUWAIT_RIYADH_PRICING: RoutePricing = {
   ...KUWAIT_RIYADH_FARE,
   includes: CROSS_BORDER_INCLUSIONS,
   excludes: CROSS_BORDER_EXCLUSIONS,
   confirmedOn: "19 November 2026",
+};
+
+/**
+ * Riyadh → Kuwait: starting from 3,000 SAR one way per car (owner,
+ * 12 Dec 2026; was 230 KWD). From RIYADH_KUWAIT_FARE, which the Arabic page
+ * shares. The car cards show "Quote on WhatsApp", not a figure each.
+ */
+const RIYADH_KUWAIT_PRICING: RoutePricing = {
+  ...RIYADH_KUWAIT_FARE,
+  includes: CROSS_BORDER_INCLUSIONS,
+  excludes: CROSS_BORDER_EXCLUSIONS,
+  confirmedOn: "12 December 2026",
 };
 
 /**
@@ -585,10 +597,22 @@ export const khafjiToKuwait: RouteData = {
   h1: "Khafji to Kuwait Private Taxi & Border Transfer — 24/7",
   intro: "Direct taxi transfer from Al Khafji, Saudi Arabia, across the Al Nuwaiseeb border crossing into Kuwait. The shortest and most direct land route between the two countries — ideal for business travelers, workers, and families.",
   breadcrumbLabel: "Khafji → Kuwait",
-  // Map routing (OSRM), Nov 2026: 124 km and about 1.4 hours of driving
-  // to central Kuwait City. Was "~180 km", which was wrong.
+  // Map routing (OSRM), 12 Dec 2026: 124.4 km and 86 min of driving to
+  // central Kuwait City. The page is the bespoke KhafjiKuwaitPage
+  // (lib/khafjiKuwait.ts); this entry feeds the hubs, sitemap and routeFare().
   distance: "~15 km to border / ~125 km to Kuwait City",
-  travelTime: "~1.5 h driving, 2 – 3 hours with the border",
+  travelTime: "~1 h 25 min driving, 2 – 3 hours with the border",
+  // Same fares as Kuwait → Khafji (KK_VEHICLES): from 450 SAR.
+  pricing: {
+    currency: KK_CURRENCY,
+    amount: KK_FROM,
+    basis: "starting",
+    direction: "one-way",
+    vehicleSlugs: KK_VEHICLES.filter((v) => v.amount != null).map((v) => v.slug),
+    includes: CROSS_BORDER_INCLUSIONS,
+    excludes: CROSS_BORDER_EXCLUSIONS,
+    confirmedOn: "12 December 2026",
+  },
   vehicleSlugs: KUWAIT_VEHICLE_SLUGS,
   checklist: KSA_KUWAIT_CHECKLIST,
   heroImage: "/images/fleet-suv.jpg",
@@ -609,7 +633,6 @@ export const khafjiToKuwait: RouteData = {
     "Kuwait entry visa or visa-on-arrival eligibility (non-GCC nationals)",
     "GCC national ID (for Saudi/Kuwaiti/GCC citizens)",
     "Iqama or Saudi residency proof (for expatriates)",
-    "Cash (Kuwaiti Dinar) for border toll and mandatory vehicle insurance — cards often accepted as backup",
     "Kuwait drop-off address confirmation",
   ],
   pickupPoints: ["Al Khafji city center", "Khafji Joint Operations (KJO) compound", "Khafji hotels", "Ras Al Khafji coastal area"],
@@ -1252,6 +1275,7 @@ export const kuwaitToRiyadh: RouteData = {
   ],
   ctaText: "Book Your Riyadh Transfer",
   lastReviewed: "19 November 2026",
+  switchCar: SWITCH_CAR.kuwaitRiyadh,
   stops: [
     { name: "Midway rest stop", note: "A scheduled break roughly halfway through the desert crossing, before continuing into Riyadh." },
   ],
@@ -2968,7 +2992,7 @@ export const riyadhToKuwait: RouteData = {
   borderCrossingName: "Al Khafji / Al Nuwaiseeb Border",
   eyebrow: "Private Cross-Border Taxi",
   h1: "Riyadh to Kuwait Taxi by Road: Private Car Door to Door",
-  intro: "Private Riyadh to Kuwait taxi by road: one car and one licensed driver from your door in Riyadh to your address in Kuwait City, Salmiya or Kuwait Airport. About 648 km via the Al Khafji–Al Nuwaiseeb border, roughly 7 hours 40 minutes of driving, starting from 230 KWD per car.",
+  intro: "Private Riyadh to Kuwait taxi by road: one car and one licensed driver from your door in Riyadh to your address in Kuwait City, Salmiya or Kuwait Airport. About 648 km via the Al Khafji–Al Nuwaiseeb border, roughly 7 hours 40 minutes of driving, starting from 3,000 SAR per car.",
   breadcrumbLabel: "Riyadh → Kuwait",
   // Route and figures confirmed by the owner, 19 Nov 2026: the coastal
   // Al Khafji / Al Nuwaiseeb crossing, Routes 65, 550 and 95 in Saudi
@@ -2976,7 +3000,7 @@ export const riyadhToKuwait: RouteData = {
   distance: "~648 km by road",
   travelTime: "~7 h 40 min driving, plus the border",
   durationHours: "About 7 hours 40 minutes driving",
-  pricing: KUWAIT_RIYADH_PRICING,
+  pricing: RIYADH_KUWAIT_PRICING,
   vehicleSlugs: KUWAIT_VEHICLE_SLUGS,
   checklist: KSA_KUWAIT_CHECKLIST,
   heroImage: `${R2K_IMAGES}/riyadh-to-kuwait-taxi-by-road.webp`,
@@ -3003,15 +3027,15 @@ export const riyadhToKuwait: RouteData = {
   destinationAreas: ["Kuwait City", "Salmiya", "Hawally", "Al Rai", "Farwaniya", "Kuwait International Airport"],
   dropoffInfo: "Direct drop-off anywhere in Kuwait City, Salmiya or at Kuwait International Airport for onward connections.",
   vehicleOptions: [
-    { name: "Toyota Land Cruiser Prado", capacity: "1–6 passengers", note: "Starting from 230 KWD one way." },
-    { name: "GMC Yukon", capacity: "1–6 passengers", note: "Starting from 230 KWD one way, with more room for bags." },
+    { name: "Toyota Land Cruiser Prado", capacity: "1–6 passengers", note: "Quote on WhatsApp." },
+    { name: "GMC Yukon", capacity: "1–6 passengers", note: "Quote on WhatsApp; more room for bags." },
   ],
   // Short answers (25 words or fewer) to the searches this page is shown
   // for. FAQPage schema reads the same text.
   faqs: [
     { q: "How far is Riyadh to Kuwait by road?", a: "About **648 km** via the Al Khafji–Al Nuwaiseeb border, roughly **7 hours 40 minutes** of driving plus time at the border." },
     { q: "How long does the drive from Riyadh to Kuwait take?", a: "Roughly **7 hours 40 minutes** of driving. Add a rest stop and the border, where waiting time **varies** with the day and hour." },
-    { q: "How much is a taxi from Riyadh to Kuwait?", a: "**Starting from 230 KWD** one way for the whole car, not per seat. Prices may vary depending on date and availability." },
+    { q: "How much is a taxi from Riyadh to Kuwait?", a: "**Starting from 3,000 SAR** one way for the whole car, not per seat. Prices may vary depending on date and availability." },
     { q: "Is it better to travel from Riyadh to Kuwait by car or by plane?", a: "Flying is quicker alone. By car you go **door to door** with all your luggage and no airport transfers at either end." },
     { q: "Which border crossing does the Riyadh to Kuwait taxi use?", a: "The coastal **Al Khafji (Saudi) / Al Nuwaiseeb (Kuwait)** crossing, via Routes 65, 550 and 95, then Route 40 into Kuwait." },
     { q: "What happens at the Khafji border?", a: "You stay in the car. Your driver handles the **vehicle papers**; each passenger shows their **own passport and visa** at both posts." },
@@ -3019,7 +3043,7 @@ export const riyadhToKuwait: RouteData = {
     { q: "Can you take me to Kuwait Airport?", a: "**Yes.** We drop off at **Kuwait International Airport (KWI)** and meet arrivals there, with flight tracking and one hour of free waiting." },
     { q: "How do I pay for the Riyadh to Kuwait taxi?", a: "**Cash** to the driver after drop-off, **bank transfer** after pickup, or **card or payment link** (an additional 15% VAT applies to card payments)." },
     { q: "Do I get an invoice?", a: "**Yes.** An invoice is issued for every booking, for company expenses or your own records." },
-    { q: "Can I book a return taxi from Kuwait to Riyadh?", a: "**Yes.** Book both legs together, or see our [taxi from Kuwait to Riyadh](/kuwait-to-riyadh-taxi-service), also **starting from 230 KWD**." },
+    { q: "Can I book a return taxi from Kuwait to Riyadh?", a: "**Yes.** Book both legs together, or see our [taxi from Kuwait to Riyadh](/kuwait-to-riyadh-taxi-service)." },
     { q: "Is the car shared with other passengers?", a: "**No.** The car and driver are yours alone, from your door in Riyadh to your address in Kuwait." },
   ],
   relatedRoutes: [
@@ -3041,7 +3065,7 @@ export const riyadhToKuwait: RouteData = {
       { name: "Kuwait International Airport", iataCode: "KWI" },
     ],
     order: [
-      "highlights", "prices", "bookingMethods", "payment", "included", "timeline", "crossing",
+      "highlights", "prices", "switchCar", "bookingMethods", "payment", "included", "timeline", "crossing",
       "documents", "airport", "destinations", "hotels", "nearby", "returnRoutes", "faq", "finalCta",
     ],
     hero: {
@@ -3052,7 +3076,7 @@ export const riyadhToKuwait: RouteData = {
         { icon: "languages", label: "English & Arabic drivers" },
         { icon: "receipt", label: "Invoice issued" },
       ],
-      priceBadge: "Starting from 230 KWD",
+      priceBadge: "Starting from 3,000 SAR",
       priceTag: "Prices may vary depending on date & availability",
       bookOnlineHref: "/book-online?from=Riyadh&to=Kuwait&mode=transfers",
       image: {
@@ -3077,30 +3101,38 @@ export const riyadhToKuwait: RouteData = {
     },
     highlights: {
       heading: "Riyadh to Kuwait Route at a Glance",
-      intro: "Private, door-to-door taxi from any Riyadh address to Kuwait City, Salmiya or Kuwait Airport: about **648 km by road**, roughly **7 h 40 min** of driving, across the **Al Khafji–Al Nuwaiseeb** border, **starting from 230 KWD**.",
+      intro: "Private, door-to-door taxi from any Riyadh address to Kuwait City, Salmiya or Kuwait Airport: about **648 km by road**, roughly **7 h 40 min** of driving, across the **Al Khafji–Al Nuwaiseeb** border, **starting from 3,000 SAR**.",
       items: [
         { icon: "navigation", label: "Route", value: "Riyadh → Kuwait" },
         { icon: "mapPin", label: "Distance", value: "~648 km by road" },
         { icon: "clock", label: "Driving time", value: "~7 h 40 min + border", emphasis: true },
         { icon: "landmark", label: "Border crossing", value: "Al Khafji / Al Nuwaiseeb" },
         { icon: "car", label: "Transfer type", value: "Private, door to door" },
-        { icon: "tag", label: "Fare", value: "Starting from 230 KWD", emphasis: true },
+        { icon: "tag", label: "Fare", value: "Starting from 3,000 SAR", emphasis: true },
       ],
       note: "Driving time is an estimate. Border queues, traffic and rest stops add to it.",
       link: { href: "/distance/riyadh-to-kuwait", label: "Riyadh to Kuwait distance by road" },
     },
+    schemaOffers: [
+      { name: "Riyadh to Kuwait private taxi, one-way", price: RIYADH_KUWAIT_FARE.amount },
+      { name: "Riyadh to Kuwait with a car switch at the border, one-way", price: SWITCH_CAR_FARE.amount },
+    ],
+    switchCar: SWITCH_CAR.riyadhKuwait,
     prices: {
       heading: "Riyadh to Kuwait Taxi Fare 2026",
-      intro: "**Per-car** fares, not per seat. One price covers the car, the driver, fuel, tolls and the vehicle's border fees.",
-      currency: "KWD",
+      intro: "**Starting from 3,000 SAR per car**, not per seat. One price covers the car, the driver, fuel, tolls and the vehicle's border fees; ask on WhatsApp for the fare in your car.",
+      currency: "SAR",
       basis: "starting",
-      confirmedOn: "19 November 2026",
+      confirmedOn: "12 December 2026",
+      // Owner, 12 Dec 2026: the route starts from 3,000 SAR; the cars carry
+      // no figure each. Offers: the starting fare and the switch-car fare.
+      unpricedLabel: "Quote on WhatsApp",
       groups: [
         {
-          heading: "SUV · starting from 230 KWD",
+          heading: "SUV · quote on WhatsApp",
           vehicles: [
-            r2bVehicle("toyota-land-cruiser-prado", "Toyota Land Cruiser Prado", "SUV", "1–6", undefined, 230, "Toyota Land Cruiser Prado for a private Riyadh to Kuwait taxi"),
-            r2bVehicle("gmc-yukon", "GMC Yukon", "SUV", "1–6", "6", 230, "GMC Yukon for a private Riyadh to Kuwait taxi"),
+            r2bVehicle("toyota-land-cruiser-prado", "Toyota Land Cruiser Prado", "SUV", "1–6", undefined, null, "Toyota Land Cruiser Prado for a private Riyadh to Kuwait taxi"),
+            r2bVehicle("gmc-yukon", "GMC Yukon", "SUV", "1–6", "6", null, "GMC Yukon for a private Riyadh to Kuwait taxi"),
           ],
         },
       ],
@@ -3285,7 +3317,7 @@ export const riyadhToKuwait: RouteData = {
     },
     finalCta: {
       heading: "Book Your Riyadh to Kuwait Taxi Today",
-      body: "Starting from 230 KWD per car, private and door to door. Message us on WhatsApp or book online, 24/7.",
+      body: "Starting from 3,000 SAR per car, private and door to door. Message us on WhatsApp or book online, 24/7.",
     },
   },
 };

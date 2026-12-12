@@ -1,15 +1,28 @@
 import { generatePageMetadata } from "@/lib/seo";
-import RoutePage from "@/components/RoutePage";
-import { khafjiToKuwait } from "@/lib/routeData";
+import KhafjiKuwaitPage from "@/components/KhafjiKuwaitPage";
+import { KK_FROM, fare } from "@/lib/kuwaitKhafji";
+import { KQ_PATH } from "@/lib/khafjiKuwait";
 
+// Bespoke page (Dec 2026 redesign); was RoutePage(khafjiToKuwait). Owns the
+// border searches ("khafji border kuwait", "nuwaiseeb border"), so the
+// border section keeps its heading. The fare is the same KK_FROM the page
+// and Kuwait → Khafji show.
 export const metadata = generatePageMetadata({
-  title: "Khafji to Kuwait Taxi via Al Nuwaiseeb Border 24/7",
+  title: `Khafji to Kuwait Taxi from ${fare(KK_FROM)} | Al Nuwaiseeb Border`,
   brandSuffix: false,
-  description: "Private taxi from Khafji to Kuwait City via Al Nuwaiseeb: 15 km to the border, ~125 km in all. Fixed fare per car, licensed driver. Book on WhatsApp.",
-  path: "/khafji-to-kuwait-taxi-service",
-  keywords: ["Khafji to Kuwait taxi", "Al Nuwaiseeb border transfer", "Khafji Kuwait border crossing", "Saudi Arabia to Kuwait taxi"],
+  description: `Khafji to Kuwait taxi: ~125 km, 2–3 hours door to door via the Al Nuwaiseeb border. Private car starting from ${fare(KK_FROM)}, 24/7. Book on WhatsApp.`,
+  path: KQ_PATH,
+  keywords: [
+    "Khafji to Kuwait taxi",
+    "Khafji to Kuwait",
+    "Khafji border Kuwait",
+    "Al Nuwaiseeb border",
+    "Khafji to Kuwait City taxi",
+    "Khafji to Kuwait Airport",
+    "Saudi Arabia to Kuwait taxi",
+  ],
 });
 
 export default function Page() {
-  return <RoutePage data={khafjiToKuwait} />;
+  return <KhafjiKuwaitPage />;
 }

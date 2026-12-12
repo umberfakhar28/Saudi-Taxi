@@ -174,6 +174,8 @@ const BUTTON_LOCATIONS: Record<string, string> = {
   "event-card": "event_card",
   // Homepage route cards' WhatsApp buttons (Dec 2026).
   "route-card": "route_card",
+  // Riyadh ↔ Kuwait switch-car option (12 Dec 2026).
+  "switch-car": "switch_car",
   // Homepage GCC route map's "Book on WhatsApp" (Dec 2026).
   "gcc-map": "gcc_map",
   // Saudi Arabia to Kuwait by road guide (Dec 2026).

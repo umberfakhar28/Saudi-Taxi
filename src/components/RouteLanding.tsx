@@ -21,6 +21,7 @@ import { serviceSchema, faqSchema, breadcrumbSchema, videoSchema, jsonLd } from 
 import { waLink, pageWhatsAppMessage, EMAIL } from "@/lib/contact";
 import { formatRoutePrice } from "@/lib/routePricing";
 import type { LandingIcon, LandingImage, LandingPlaceCards, LandingSection, LandingVehicle } from "@/lib/routeLanding";
+import SwitchCarSection from "@/components/SwitchCarSection";
 import s from "./RouteLanding.module.css";
 
 /** The only icons this page bundles: imported by name, so Lucide's other
@@ -380,6 +381,8 @@ export default function RouteLanding({ data, locale = "en" }: { data: RouteData;
     ),
 
     /* Prices and vehicles, grouped by fare. */
+    switchCar: (bg) => (L.switchCar ? <SwitchCarSection data={L.switchCar} className={bg} /> : null),
+
     prices: (bg) => (
       <section id="price" className={`section ${bg}`}>
         <div className="container">
@@ -417,7 +420,7 @@ export default function RouteLanding({ data, locale = "en" }: { data: RouteData;
                             <li><Icon name="luggage" size={16} /> {v.luggage ? t.bags(v.luggage) : t.bagsAsk}</li>
                           </ul>
                           <p className={s.carPrice}>
-                            {price ? <><strong>{price}</strong> <span>{t.oneWay}</span></> : <strong>{t.priceOnRequest}</strong>}
+                            {price ? <><strong>{price}</strong> <span>{t.oneWay}</span></> : <strong>{prices.unpricedLabel ?? t.priceOnRequest}</strong>}
                           </p>
                           <a href={vehicleWhatsApp(v)} className={`btn btn-whatsapp ${s.carCta}`} target="_blank" rel="noopener noreferrer" data-wa-cta="vehicle-card" data-vehicle={v.name}>
                             <span className={s.icon} aria-hidden="true"><WhatsAppIcon size={16} /></span>

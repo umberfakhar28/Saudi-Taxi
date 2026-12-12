@@ -10,6 +10,8 @@
 
 /** Icon names the layout knows how to draw. Each maps to one Lucide icon
  *  in RouteLanding.tsx; only the icons listed there are bundled. */
+import type { SwitchCarData } from "./switchCar";
+
 export type LandingIcon =
     | "mapPin" | "clock" | "landmark" | "route" | "coffee" | "tag" | "car"
     | "shieldCheck" | "home" | "luggage" | "fuel" | "messageCircle" | "users"
@@ -31,7 +33,9 @@ export type LandingSection =
     // that let each page have its own structure, not one fixed skeleton.
     | "pickupAreas" | "compare" | "timingGuide" | "checklist" | "ideas" | "crossLinks" | "fares"
     // Riyadh to Dubai redesign (28 Nov 2026).
-    | "hotelTabs" | "malls" | "dining" | "cities";
+    | "hotelTabs" | "malls" | "dining" | "cities"
+    // Riyadh ↔ Kuwait switch-car option (12 Dec 2026).
+    | "switchCar";
 
 /** Cards for places at the destination (malls, dining areas), each with a
  *  WhatsApp button naming the place. Names, area and one line only: no
@@ -112,6 +116,9 @@ export interface RouteLanding {
         basis?: "starting" | "fixed";
         confirmedOn: string;
         groups: { heading: string; vehicles: LandingVehicle[] }[];
+        /** Card text for a car with no figure (amount null). Default
+         *  "Price on request". */
+        unpricedLabel?: string;
         /** Short note card: private car vs a shared seat. */
         privateVsShared?: { title: string; body: string };
         /** What moves the fare, as a short icon list. No figures until the
@@ -274,6 +281,8 @@ export interface RouteLanding {
     /** Offers for the Service schema when they differ from the vehicle
      *  cards (e.g. one car, two drop-off fares). Omit for no Offer. */
     schemaOffers?: { name: string; price: number }[];
+    /** "Switch Car with Less Cost" (lib/switchCar), Riyadh ↔ Kuwait only. */
+    switchCar?: SwitchCarData;
     /** Where pickups happen at the origin, with the road distance from each.
      *  "cards" for named zones, "table" for a distance comparison. */
     pickupAreas?: {

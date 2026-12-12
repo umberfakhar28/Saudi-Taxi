@@ -23,11 +23,11 @@
  *
  * PRICES: only fares that exist in the route data, for the route on the
  * card's tag: Riyadh ↔ Doha (RD_VEHICLES, same both ways per the owner) and
- * Riyadh ↔ Kuwait (KUWAIT_RIYADH_FARE). Everything else is "Get a quote".
+ * Riyadh ↔ Kuwait cars have no per-car figure (12 Dec 2026). Everything
+ * else is "Get a quote".
  */
 
 import { rdVehicle } from "./riyadhDoha";
-import { KUWAIT_RIYADH_FARE } from "./routePricing";
 
 export type Lang = "en" | "ar";
 export type L = { en: string; ar: string };
@@ -114,7 +114,9 @@ function rdPrice(slug: string): FleetPrice | undefined {
   return a == null ? undefined : { amount: a, currency: "SAR", route: R.riyadhDoha.label };
 }
 
-const KUWAIT_PRICE: FleetPrice = { amount: KUWAIT_RIYADH_FARE.amount, currency: KUWAIT_RIYADH_FARE.currency, route: R.riyadhKuwait.label };
+// Riyadh → Kuwait cars carry no figure each since 12 Dec 2026 (the route
+// starts from 3,000 SAR; cars are "Quote on WhatsApp"), so the Prado card
+// shows "Get a quote" like the rest.
 
 /* ── Best-for lines ───────────────────────────────────────────── */
 
@@ -295,7 +297,7 @@ export const SHOWCASE: ShowcaseVehicle[] = [
     slug: "toyota-land-cruiser-prado", cat: "premium", seats: 6, bags: null,
     name: { en: "Toyota Land Cruiser Prado", ar: "تويوتا لاند كروزر برادو" },
     bestFor: BEST.premium,
-    routes: [R.riyadhKuwait, R.kuwaitQatar], price: KUWAIT_PRICE,
+    routes: [R.riyadhKuwait, R.kuwaitQatar],
     images: [
       img("toyota-land-cruiser-prado-exterior-riyadh-to-kuwait", 1125, 1122, { en: "White Toyota Land Cruiser Prado with driver for Riyadh to Kuwait and Kuwait to Qatar trips", ar: "سيارة تويوتا لاند كروزر برادو بيضاء مع سائق لرحلات الرياض إلى الكويت والكويت إلى قطر" }, { pos: "50% 58%" }),
     ],

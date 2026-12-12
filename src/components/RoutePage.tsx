@@ -33,6 +33,8 @@ import { AIRPORTS } from "@/lib/airportRoutesData";
 import { getDestination } from "@/lib/destinationData";
 import { hotelsForCity } from "@/lib/hotelData";
 import type { RouteLanding } from "@/lib/routeLanding";
+import SwitchCarSection from "@/components/SwitchCarSection";
+import type { SwitchCarData } from "@/lib/switchCar";
 import styles from "./RoutePage.module.css";
 
 /** Maps a route's non-Saudi endpoint name (as written in RouteData's
@@ -205,6 +207,8 @@ export interface RouteData {
    * set when this content has actually just been reviewed (see ground rule
    * against fake update dates). */
   lastReviewed?: string;
+  /** "Switch Car with Less Cost" (lib/switchCar), Riyadh ↔ Kuwait only. */
+  switchCar?: SwitchCarData;
 
   // --- Kuwait route brief additions. All optional, so the ~30 routes that
   // do not set them render exactly as they did before. ---
@@ -1344,6 +1348,8 @@ export default function RoutePage({ data, locale = 'en' }: { data: RouteData; lo
         )}
 
         {sectionsAt("afterVehicles").map((s) => <ContentSection key={s.id} s={s} />)}
+
+        {data.switchCar && <SwitchCarSection data={data.switchCar} />}
 
         {/* Pre-travel checklist — cross-border routes only. */}
         {data.checklist && data.checklist.length > 0 && (
