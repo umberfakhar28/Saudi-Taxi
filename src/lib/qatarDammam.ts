@@ -13,8 +13,8 @@
  *   Doha → King Fahd International Airport: 355 km, ~4 h 10 min.
  * - Via Al-Ahsa: Doha → Hofuf 266 km (~3 h); Hofuf → Dammam 151 km
  *   (~1 h 45 min); Doha → Dammam via Hofuf 417 km, ~4 h 50 min driving.
- * The site's Doha to Dammam distance guide says ~330 km (same direct road),
- * so the page gives "about 330–340 km". Border time at Abu Samra and Salwa
+ * Owner confirmed 15 Dec 2026: 337 km, 3 h 49 min driving (Google Maps),
+ * so the page gives "337 km" and "about 3 h 50 min of driving". Border time at Abu Samra and Salwa
  * comes on top and varies; door-to-door figures are ranges.
  */
 
@@ -33,9 +33,9 @@ export const QD_SUB =
   "One private car from your address in Doha, The Pearl, Lusail or Hamad Airport, through the Abu Samra and Salwa border posts, to your door in Dammam, Al Khobar, Dhahran or King Fahd International Airport.";
 
 export const QD_FACTS = {
-  distance: "about 330–340 km",
+  distance: "337 km",
   distanceVia: "about 420 km via Al-Ahsa",
-  drive: "about 4 hours of driving",
+  drive: "about 3 h 50 min of driving",
   total: "about 4.5–5.5 hours door to door",
   airport: "about 5–6 hours to KFIA",
 };
@@ -86,7 +86,7 @@ export const QD_DOCUMENTS = [
 export const QD_FAQS: { q: string; a: string }[] = [
   { q: "How much is a taxi from Doha to Dammam?", a: "We give you a fixed price per car on WhatsApp before you book, never per person." },
   { q: "How long does Doha to Dammam take?", a: "About 4.5–5.5 hours door to door on the direct road; border times vary." },
-  { q: "How far is Doha from Dammam by road?", a: "About 330–340 km on the direct road, or about 420 km via Al-Ahsa." },
+  { q: "How far is Doha from Dammam by road?", a: "337 km on the direct road, about 3 h 50 min of driving plus the border; or about 420 km via Al-Ahsa." },
   { q: "Does one driver take me all the way?", a: "Yes, the same car and driver from Doha to your door in Dammam, Khobar or Dhahran." },
   { q: "What documents do I need at Salwa?", a: "A passport or GCC ID, plus a Saudi visa or Iqama if you are not a GCC national; check the current rules first." },
   { q: "Can I stop in Al-Ahsa on the way?", a: "Yes, add a stop at the oasis, Al Qarah Mountain or Qaisariya Souq; we price it on WhatsApp." },

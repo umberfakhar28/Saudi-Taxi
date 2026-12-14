@@ -8,7 +8,7 @@ import { QD_PATH } from "@/lib/qatarDammam";
 export const metadata = generatePageMetadata({
   title: "Doha to Dammam Taxi | Qatar to Dammam via Salwa Border",
   brandSuffix: false,
-  description: "Private car from Doha to Dammam, Khobar or KFIA via Salwa: about 330–340 km, one driver all the way, optional Al-Ahsa stop. Fixed price per car.",
+  description: "Private car from Doha to Dammam, Khobar or KFIA via Salwa: 337 km, one driver all the way, optional Al-Ahsa stop. Fixed price per car.",
   path: QD_PATH,
   hreflangPath: QD_PATH,
   keywords: ["Doha to Dammam taxi", "Qatar to Dammam taxi", "Salwa border taxi", "Doha to Khobar taxi", "Qatar to Saudi Arabia taxi"],
