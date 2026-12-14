@@ -1,17 +1,20 @@
 import { generatePageMetadata } from "@/lib/seo";
-import CityServicePage from "@/components/CityServicePage";
-import { jubail } from "@/lib/cityData2";
+import JubailPage from "@/components/JubailPage";
+import { JB_PATH } from "@/lib/jubailPage";
 
+// Bespoke page (Dec 2026 redesign, "Business | leisure split"); was
+// CityServicePage(jubail). The jubail object in cityData2 stays for the
+// service listings and the GCC map. No confirmed fare: no Offer.
 export const metadata = generatePageMetadata({
-  title: "Jubail Taxi Service: Airport, Bahrain & Intercity 24/7",
+  title: "Jubail Taxi Service | Airport, Bahrain & Intercity Rides",
   brandSuffix: false,
-  description: "Private taxi in Jubail: Dammam Airport transfers, Jubail to Bahrain, Khobar and Riyadh, industrial city pickups. Fixed fare per car. Book on WhatsApp.",
-  path: "/services/jubail",
-  keywords: ["Jubail taxi", "Jubail Industrial City transfer", "Jubail airport taxi", "corporate taxi Jubail"],
-  ogImage: jubail.heroImage,
-  ogImageAlt: jubail.heroImageAlt,
+  description: "Jubail taxi for the Industrial City and city: KFIA in about 1 hour, plant-gate pickups, beaches, and rides to Dammam, Khobar, Bahrain and Riyadh.",
+  path: JB_PATH,
+  keywords: ["Jubail taxi", "Jubail taxi service", "Jubail Industrial City taxi", "Jubail to Dammam Airport taxi", "Jubail to Bahrain taxi"],
+  ogImage: "/images/jubail/jubail-coastal-road-industrial-skyline.webp",
+  ogImageAlt: "Coastal highway with the Jubail Industrial City skyline at sunset",
 });
 
-export default function JubailPage() {
-  return <CityServicePage data={jubail} />;
+export default function Page() {
+  return <JubailPage />;
 }

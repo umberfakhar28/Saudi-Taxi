@@ -1,19 +1,20 @@
 import { generatePageMetadata } from "@/lib/seo";
-import CityServicePage from "@/components/CityServicePage";
-import { alAhsa } from "@/lib/cityData3";
+import AlAhsaPage from "@/components/AlAhsaPage";
+import { AA_PATH } from "@/lib/alAhsaPage";
 
-// W7 P2 (docs/page-gap-analysis.md) — Al-Ahsa was previously only referenced
-// as a rest-stop/waypoint on GCC route pages, never as a destination.
+// Bespoke page (Dec 2026 redesign, "Heritage day planner"); was
+// CityServicePage(alAhsa). The alAhsa object in cityData3 stays for the
+// service listings and the GCC map. No confirmed fare: no Offer.
 export const metadata = generatePageMetadata({
-  title: "Al-Ahsa (Hofuf) Taxi: Umrah, Airport & Intercity Car",
+  title: "Al-Ahsa Taxi & Private Driver | Hofuf Tours & Airport",
   brandSuffix: false,
-  description: "Private car from Al-Ahsa and Hofuf to Makkah for Umrah, Dammam Airport, Riyadh and Bahrain. Fixed fare per car, English & Arabic drivers. WhatsApp.",
-  path: "/services/al-ahsa",
-  keywords: ["Al-Ahsa taxi", "Hofuf taxi", "Al-Ahsa Oasis transfer", "Al-Ahsa car service"],
-  ogImage: alAhsa.heroImage,
-  ogImageAlt: alAhsa.heroImageAlt,
+  description: "Car with driver in Al-Ahsa: half- or full-day oasis tours, Al Qarah and Hofuf souq, plus transfers to Dammam Airport, Riyadh, Doha and Bahrain.",
+  path: AA_PATH,
+  keywords: ["Al-Ahsa taxi", "Hofuf taxi", "Al-Ahsa private driver", "Al-Ahsa tour", "Al-Ahsa to Dammam Airport taxi"],
+  ogImage: "/images/al-ahsa/al-ahsa-oasis-palms-golden-hour.webp",
+  ogImageAlt: "Date palms in the Al-Ahsa oasis at golden hour",
 });
 
-export default function AlAhsaPage() {
-  return <CityServicePage data={alAhsa} />;
+export default function Page() {
+  return <AlAhsaPage />;
 }

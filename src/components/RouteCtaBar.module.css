@@ -1,0 +1,78 @@
+/* Phone-only route action bar (Dec 2026). Sits on top of MobileBottomNav
+   (z-index 1002) and slides up once the booking form is off screen. */
+
+.bar,
+.spacer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .spacer {
+    display: block;
+    height: 64px;
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+    z-index: 1001;
+    padding: 8px 12px;
+    background: rgba(245, 242, 234, 0.97);
+    border-top: 1px solid rgba(8, 24, 39, 0.12);
+    box-shadow: 0 -6px 18px rgba(8, 24, 39, 0.12);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
+  }
+
+  .show {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.22s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .show {
+    transition: none;
+  }
+}
+
+.wa,
+.quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wa {
+  background: #12773c;
+  color: #fff;
+}
+
+.wa:hover {
+  background: #0e5f30;
+  color: #fff;
+}
+
+.quote {
+  background: var(--navy);
+  color: var(--on-dark, #f5f2ea);
+}
+
+.quote:hover {
+  background: var(--navy-light);
+  color: var(--on-dark, #f5f2ea);
+}

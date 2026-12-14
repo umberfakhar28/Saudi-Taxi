@@ -1,15 +1,20 @@
 import { generatePageMetadata } from "@/lib/seo";
-import RoutePage from "@/components/RoutePage";
-import { qatarToDammam } from "@/lib/routeData";
+import QatarDammamPage from "@/components/QatarDammamPage";
+import { QD_PATH } from "@/lib/qatarDammam";
 
+// Bespoke page (Dec 2026 redesign, "Vertical route map + stopover"); was
+// RoutePage(qatarToDammam). No confirmed fare: no number in the title or
+// description, and no Offer in the schema. No Arabic twin exists yet.
 export const metadata = generatePageMetadata({
-  title: "Doha to Dammam Taxi: Qatar to Dammam Private Car 24/7",
+  title: "Doha to Dammam Taxi | Qatar to Dammam via Salwa Border",
   brandSuffix: false,
-  description: "Private taxi from Doha to Dammam, Khobar or Dammam Airport via the Salwa border: ~330 km, 4.5–5.5 hrs. Fixed fare per car. Book on WhatsApp.",
-  path: "/qatar-to-dammam-taxi-service",
-  keywords: ["Qatar to Dammam taxi", "Doha to Dammam transfer", "Salwa border taxi", "Qatar to Saudi Arabia taxi"],
+  description: "Private car from Doha to Dammam, Khobar or KFIA via Salwa: about 330–340 km, one driver all the way, optional Al-Ahsa stop. Fixed price per car.",
+  path: QD_PATH,
+  keywords: ["Doha to Dammam taxi", "Qatar to Dammam taxi", "Salwa border taxi", "Doha to Khobar taxi", "Qatar to Saudi Arabia taxi"],
+  ogImage: "/images/qatar-to-dammam/border-checkpoint-golden-hour.webp",
+  ogImageAlt: "Private car at the Salwa land border on the way from Doha to Dammam",
 });
 
 export default function Page() {
-  return <RoutePage data={qatarToDammam} />;
+  return <QatarDammamPage />;
 }

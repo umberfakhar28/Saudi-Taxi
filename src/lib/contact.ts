@@ -60,6 +60,11 @@ const PAGE_WHATSAPP_MESSAGES: Record<string, string> = {
   "/riyadh-to-kuwait-taxi-service": "Hi, I want to book Riyadh to Kuwait",
   "/jubail-to-bahrain-taxi-service": "Hi, I want to book Jubail to Bahrain",
   "/dammam-to-bahrain-taxi-service": "Hi, I want to book Dammam to Bahrain",
+  "/bahrain-to-dammam-taxi-service": "Hi, I want to book Bahrain to Dammam (sedan from 500 SAR per car)",
+  "/qatar-to-dammam-taxi-service": "Hi, I want the fixed price for Doha to Dammam",
+  "/services/al-ahsa": "Hi, I need a car with driver in Al-Ahsa",
+  "/services/umluj": "Hi, I need a private car in Umluj",
+  "/services/jubail": "Hi, I need a taxi in Jubail",
   "/ar/dammam-to-bahrain-taxi-service": "السلام عليكم، أرغب في حجز تاكسي من الدمام إلى البحرين",
   "/ar/riyadh-to-kuwait-taxi-service": "السلام عليكم، أرغب في حجز تاكسي من الرياض إلى الكويت",
 };
