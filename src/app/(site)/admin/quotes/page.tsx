@@ -14,6 +14,8 @@ import { useFeedback } from '@/components/admin/AdminFeedback';
 import Tooltip from '@/components/admin/Tooltip';
 import { stampWhatsAppShared } from '@/components/admin/WhatsAppSharedTag';
 import ReturnTripFields from '@/components/admin/ReturnTripFields';
+import { useFormGuard } from '@/components/admin/useFormGuard';
+import FormDraftBanner from '@/components/admin/FormDraftBanner';
 import { returnTripColumns, returnWhen, isReturnTrip } from '@/lib/returnTrip';
 
 /**
@@ -200,6 +202,7 @@ export default function QuotesPage() {
         showToast('success', nextStatus !== originalStatus
             ? `Quote updated and marked ${nextStatus}.`
             : 'Quote updated.');
+        editGuard.markSaved();
         setEditModal(null);
     };
 
@@ -345,14 +348,24 @@ export default function QuotesPage() {
         q.pickup_location.toLowerCase().includes(search.toLowerCase())
     );
 
+    // Item 9: Back, Esc, the X, Cancel and the backdrop ask before
+    // discarding edits; Enter moves on; Ctrl+Enter saves; drafts are kept.
+    const editGuard = useFormGuard({
+        open: !!editModal, value: editModal, onClose: () => setEditModal(null),
+        onSubmit: () => { void saveEdit(); },
+        draftKey: editModal ? `quote-edit:${editModal.id}` : null, onRestore: (d) => setEditModal(d),
+        busy: savingEdit,
+    });
+    const viewGuard = useFormGuard({ open: !!viewModal, value: null, onClose: () => setViewModal(null) });
+
     return (
         <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.75rem' }}>
+            <div className="adm-page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.75rem' }}>
                 <div>
                     <h1 className="admin-page-title">Quotes</h1>
                     <p className="admin-page-sub" style={{ margin: 0 }}>Manage price quotes for customers.</p>
                 </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div className="adm-page-actions" style={{ display: 'flex', gap: '0.5rem' }}>
                     <button onClick={fetchQuotes} className="admin-btn-secondary">
                         <RefreshCw size={15} /> Refresh
                     </button>
@@ -380,7 +393,7 @@ export default function QuotesPage() {
             </div>
 
             <div className="admin-table-wrap">
-                <table className="admin-table">
+                <table className="admin-table adm-cards">
                     <thead>
                         <tr>
                             <th>Customer</th>
@@ -396,35 +409,35 @@ export default function QuotesPage() {
                             <tr><td colSpan={6} style={{ padding: '4rem', textAlign: 'center', color: 'var(--adm-faint)' }}>Loading quotes...</td></tr>
                         ) : filtered.length > 0 ? filtered.map(q => (
                             <tr key={q.id}>
-                                <td>
+                                <td data-label="Customer" data-cell="head">
                                     <div style={{ fontWeight: 600, color: 'var(--adm-ink)' }}>{q.customer_name}</div>
                                     {q.customer_email && (
                                         <div style={{ fontSize: '0.75rem', color: 'var(--adm-muted)', marginTop: 2 }}>{q.customer_email}</div>
                                     )}
                                     <div style={{ fontSize: '0.75rem', color: 'var(--adm-muted)' }}>{q.customer_phone}</div>
                                 </td>
-                                <td>
+                                <td data-label="Trip">
                                     <div style={{ fontSize: '0.8rem' }}><span style={{ color: 'var(--adm-success)' }}>↑</span> {q.pickup_location}</div>
                                     <div style={{ fontSize: '0.8rem', marginTop: 3 }}><span style={{ color: 'var(--adm-danger)' }}>↓</span> {q.dropoff_location}</div>
                                     <div style={{ fontSize: '0.75rem', color: 'var(--adm-muted)', marginTop: 4 }}>
                                         {q.vehicle_type} • {q.distance_km} km
                                     </div>
                                 </td>
-                                <td>
+                                <td data-label="Price">
                                     <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{formatMoney(quoteTotal(q), q.currency)}</div>
                                     {q.admin_override_amount && (
                                         <div style={{ fontSize: '0.7rem', color: 'var(--adm-warning)', fontWeight: 600 }}>Edited</div>
                                     )}
                                 </td>
-                                <td>
+                                <td data-label="Generated">
                                     <div style={{ fontSize: '0.82rem', fontWeight: 500 }}>{createdAt(q.created_at)}</div>
                                 </td>
-                                <td>
+                                <td data-label="Status">
                                     <span className={statusClass(q.status)}>
                                         {q.status.charAt(0).toUpperCase() + q.status.slice(1)}
                                     </span>
                                 </td>
-                                <td>
+                                <td data-cell="actions">
                                     <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
                                         <Tooltip label="View quote" text="See every detail recorded on this quote.">
                                             <button className="admin-icon-btn" aria-label="View quote" onClick={() => setViewModal(q)}>
@@ -520,17 +533,18 @@ export default function QuotesPage() {
 
             {/* ── Edit Quote ── */}
             {editModal && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={() => setEditModal(null)}>
-                    <div onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 16, padding: '1.75rem', width: '100%', maxWidth: 620, maxHeight: '90vh', overflowY: 'auto' }}>
+                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} className="adm-modal-backdrop" onClick={editGuard.requestClose}>
+                    <div className="adm-modal-sheet" onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 16, padding: 'clamp(1rem, 4vw, 1.75rem)', width: '100%', maxWidth: 620, maxHeight: '90vh', overflowY: 'auto' }} {...editGuard.rootProps}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
                             <div>
                                 <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--adm-navy)' }}>Edit Quote</div>
                                 <div style={{ fontSize: '0.75rem', color: 'var(--adm-faint)', fontFamily: 'monospace', marginTop: 2 }}>{quoteRef(editModal)}</div>
                             </div>
-                            <button onClick={() => setEditModal(null)} aria-label="Close" className="admin-icon-btn"><X size={16} /></button>
+                            <button onClick={editGuard.requestClose} aria-label="Close" className="admin-icon-btn adm-touch"><X size={16} /></button>
                         </div>
+                        <FormDraftBanner guard={editGuard} />
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                        <div className="adm-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                             {[
                                 { key: 'customer_name', label: 'Customer Name', span: true },
                                 { key: 'customer_phone', label: 'Phone' },
@@ -551,7 +565,8 @@ export default function QuotesPage() {
                                         value={f.type === 'time' ? toTimeInputValue(editModal[f.key]) : (editModal[f.key] ?? '')}
                                         onChange={e => setEditModal({ ...editModal, [f.key]: e.target.value })}
                                         className="admin-search-input"
-                                        style={{ width: '100%', boxSizing: 'border-box' }}
+                                        style={{ width: '100%', boxSizing: 'border-box', minHeight: 44 }}
+                                        inputMode={f.type === 'number' ? 'decimal' : f.key === 'customer_phone' ? 'tel' : f.key === 'customer_email' ? 'email' : undefined}
                                     />
                                 </div>
                             ))}
@@ -617,8 +632,8 @@ export default function QuotesPage() {
                             Both notes are visible to the customer — keep internal remarks out of them.
                         </div>
 
-                        <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem', justifyContent: 'flex-end' }}>
-                            <button className="admin-btn-secondary" onClick={() => setEditModal(null)}>Cancel</button>
+                        <div className="adm-sticky-actions" style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem', justifyContent: 'flex-end' }}>
+                            <button className="admin-btn-secondary" onClick={editGuard.requestClose}>Cancel</button>
                             <button className="admin-btn-primary" onClick={saveEdit} disabled={savingEdit}>
                                 {savingEdit ? 'Saving…' : 'Save Changes'}
                             </button>
@@ -628,11 +643,11 @@ export default function QuotesPage() {
             )}
 
             {viewModal && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={() => setViewModal(null)}>
-                    <div onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 14, maxWidth: 480, width: '100%', maxHeight: '85vh', overflowY: 'auto' }}>
+                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} className="adm-modal-backdrop" onClick={viewGuard.requestClose}>
+                    <div className="adm-modal-sheet" onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 14, maxWidth: 480, width: '100%', maxHeight: '85vh', overflowY: 'auto' }}>
                         <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--adm-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--adm-navy)' }}>Quote Details</div>
-                            <button onClick={() => setViewModal(null)} className="admin-icon-btn"><X size={16} /></button>
+                            <button onClick={viewGuard.requestClose} aria-label="Close" className="admin-icon-btn adm-touch"><X size={16} /></button>
                         </div>
                         <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.88rem' }}>
                             <Row label="Status"><span className={statusClass(viewModal.status)}>{viewModal.status.charAt(0).toUpperCase() + viewModal.status.slice(1)}</span></Row>

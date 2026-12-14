@@ -31,6 +31,9 @@ export interface ParsedBooking {
     /** Upper-case ISO code as written: SAR, BHD, AED, QAR, KWD, OMR, USD, PKR. */
     currency?: string;
     special_notes?: string;
+    /** As written ("Pakistani", "KSA"); lib/countries.toCountry maps it to
+     *  the list's name. Admin-only. */
+    nationality?: string;
 }
 
 export interface ParseResult {
@@ -73,10 +76,11 @@ function clean(value: string): string {
 /* ── Labels ───────────────────────────────────────────────────────── */
 
 type Key = 'name' | 'phone' | 'email' | 'pickup' | 'dropoff' | 'date' | 'time' | 'datetime'
-    | 'passengers' | 'luggage' | 'vehicle' | 'price' | 'notes' | 'flight' | 'route';
+    | 'passengers' | 'luggage' | 'vehicle' | 'price' | 'notes' | 'flight' | 'route' | 'nationality';
 
 /** Label words, longest first within each key so "pickup time" beats "pickup". */
 const LABELS: [Key, string[]][] = [
+    ['nationality', ['nationality', 'citizenship', 'الجنسية', 'جنسية']],
     ['datetime', ['date and time', 'date & time', 'date/time', 'pickup date and time', 'pickup date & time', 'التاريخ والوقت', 'الموعد']],
     ['time', ['pickup time', 'pick up time', 'pick-up time', 'time', 'الوقت', 'الساعة', 'وقت الاستلام']],
     ['date', ['pickup date', 'pick up date', 'travel date', 'trip date', 'date', 'day', 'التاريخ', 'تاريخ', 'اليوم']],
@@ -409,6 +413,7 @@ export function parseBookingText(input: string, now: Date = new Date()): ParseRe
             case 'price': setPrice(value, true); break;
             case 'flight': notes.push(`Flight: ${value}`); break;
             case 'notes': notes.push(value); break;
+            case 'nationality': if (value.length <= 60) set('nationality', value); break;
         }
     }
 

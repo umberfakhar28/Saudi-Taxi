@@ -61,12 +61,12 @@ function InvoicesPageInner() {
 
     return (
         <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.75rem' }}>
+            <div className="adm-page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.75rem' }}>
                 <div>
                     <h1 className="admin-page-title">Invoices</h1>
                     <p className="admin-page-sub" style={{ margin: 0 }}>Track payments and generate bills.</p>
                 </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div className="adm-page-actions" style={{ display: 'flex', gap: '0.5rem' }}>
                     <button onClick={fetchInvoices} className="admin-btn-secondary">
                         <RefreshCw size={15} /> Refresh
                     </button>
@@ -102,7 +102,7 @@ function InvoicesPageInner() {
             </div>
 
             <div className="admin-table-wrap">
-                <table className="admin-table">
+                <table className="admin-table adm-cards">
                     <thead>
                         <tr>
                             <th>Invoice #</th>
@@ -126,33 +126,33 @@ function InvoicesPageInner() {
                                 aria-selected={isSelected || undefined}
                                 style={isSelected ? { background: 'var(--adm-gold-tint)', boxShadow: 'inset 4px 0 0 var(--adm-gold)' } : undefined}
                             >
-                                <td>
+                                <td data-label="Invoice" data-cell="head">
                                     <div style={{ fontWeight: 700, color: 'var(--adm-ink)' }}>{inv.invoice_number}</div>
                                     {inv.trip_type === 'return' && <div style={{ fontSize: '0.7rem', color: 'var(--adm-navy)', fontWeight: 700, marginTop: 2 }}>↩ Return trip</div>}
                                 </td>
-                                <td>
+                                <td data-label="Customer">
                                     <div style={{ fontWeight: 600, color: 'var(--adm-ink)' }}>{inv.customer_name}</div>
                                     {/* Email is optional; the phone is what the row
                                         is actually traced by, so it stands in. */}
                                     <div style={{ fontSize: '0.75rem', color: 'var(--adm-muted)' }}>{inv.customer_email || inv.customer_phone || '—'}</div>
                                 </td>
-                                <td>
+                                <td data-label="Amount">
                                     <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{formatSAR(inv.total_amount)}</div>
                                 </td>
-                                <td>
+                                <td data-label="Issued">
                                     <div style={{ fontSize: '0.85rem' }}>{format(new Date(inv.created_at), 'dd MMM yyyy')}</div>
                                 </td>
-                                <td>
+                                <td data-label="Due">
                                     <div style={{ fontSize: '0.85rem', color: inv.status === 'unpaid' && new Date(inv.due_date) < new Date() ? 'var(--adm-danger)' : 'inherit' }}>
                                         {inv.due_date ? format(new Date(inv.due_date), 'dd MMM yyyy') : 'N/A'}
                                     </div>
                                 </td>
-                                <td>
+                                <td data-label="Status">
                                     <span className={statusClass(inv.status)}>
                                         {inv.status.replace('_', ' ').charAt(0).toUpperCase() + inv.status.replace('_', ' ').slice(1)}
                                     </span>
                                 </td>
-                                <td>
+                                <td data-cell="actions">
                                     <div style={{ display: 'flex', gap: '0.35rem' }}>
                                         <Link prefetch={false} href={`/admin/invoices/${inv.id}`} className="admin-icon-btn" title="View Details"><FileText size={15} /></Link>
                                         <Link prefetch={false} href={`/admin/invoices/${inv.id}`} className="admin-icon-btn" title="Download PDF"><Download size={15} /></Link>

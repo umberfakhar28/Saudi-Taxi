@@ -5,9 +5,13 @@
  *
  * Serves the invoice detail page (where it is also what `window.print()`
  * puts on paper) and the preview modal on the Bookings page. Same design as
- * the PDF and image (lib/invoicePng.ts) — navy header band, ivory Bill To
- * panel, navy item table, Total Amount box, Total Due, THANK YOU and Terms —
- * and the same content, because both read lib/invoiceDocument.ts.
+ * the PDF and image (lib/invoiceLayout.ts): navy header, ivory Bill To panel
+ * on a 60 / 40 grid, Trip details, item table, totals with the Total amount
+ * box, and the closing section — and the same content, because both read
+ * lib/invoiceDocument.ts.
+ *
+ * Type scale (the PDF's points × 1.33, so the screen matches the paper):
+ * 28 title · 13 headings · 11 body · 9.5 labels · 20 key amounts.
  */
 
 import { LogoMark } from '@/components/Logo';
@@ -23,233 +27,254 @@ const INK = '#1C2528';
 const TEXT = '#3A4447';
 const MUTED = '#5A6569';
 const FAINT = '#6B7280';
-const GREEN = '#16A34A';
+const GREEN = '#15803D';
+const RED = '#B91C1C';
 const HEAD = "'Manrope Variable', var(--font-body, Inter), 'Noto Sans Arabic Variable', Arial, sans-serif";
 
+const SIZE = { title: 'clamp(1.75rem, 6vw, 2.3rem)', heading: '1.08rem', body: '0.92rem', small: '0.79rem', amount: '1.65rem' };
+
 const LABEL: React.CSSProperties = {
-    fontSize: '0.64rem', fontWeight: 800, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.1em',
+    fontSize: SIZE.small, fontWeight: 600, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.04em',
 };
+const HEADING: React.CSSProperties = { fontFamily: HEAD, fontWeight: 700, fontSize: SIZE.heading, color: NAVY };
+
+const CSS = `
+.inv-grid { display: grid; grid-template-columns: 3fr 2fr; }
+.inv-grid > .inv-r { border-left: 1px solid ${GOLD}; }
+.inv-trip { display: grid; grid-template-columns: 3fr 2fr; gap: 0.9rem 2rem; }
+.inv-close { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem 2rem; }
+.inv-totals { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; }
+@media (max-width: 600px) {
+  .inv-grid, .inv-trip, .inv-close, .inv-totals { grid-template-columns: 1fr; }
+  .inv-grid > .inv-r { border-left: none; border-top: 1px solid ${GOLD}; padding-top: 0.9rem !important; padding-left: 0 !important; margin-top: 0.9rem; }
+  .inv-grid > .inv-l { padding-right: 0 !important; }
+  /* Stacked: each column carries its own label. */
+  .inv-rlabel { display: none; }
+  .inv-rlabel-m { display: block !important; margin-bottom: 4px; }
+}
+`;
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+    return (
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', padding: '0.28rem 0' }}>
+            <span style={LABEL}>{label}</span>
+            <span style={{ textAlign: 'right' }}>{children}</span>
+        </div>
+    );
+}
 
 export default function InvoiceDocumentView({ invoice }: { invoice: InvoiceRecord }) {
     const doc = buildInvoiceDocument(invoice);
-    const isQuote = /quot/i.test(doc.title);
+    const isQuote = doc.isQuote;
     const badge = INVOICE_BADGE_COLORS[doc.badge.value];
-    const before = doc.totalRows.filter((r) => r.kind === 'line' || (r.kind === 'credit' && r.label === 'Discount'));
-    const total = doc.totalRows.find((r) => r.kind === 'total');
-    const after = doc.totalRows.filter((r) => (r.kind === 'credit' && r.label !== 'Discount') || r.kind === 'balance');
+    const totalIdx = doc.totalRows.findIndex((r) => r.kind === 'total');
+    const before = doc.totalRows.slice(0, Math.max(totalIdx, 0));
+    const total = totalIdx >= 0 ? doc.totalRows[totalIdx] : null;
+    const after = totalIdx >= 0 ? doc.totalRows.slice(totalIdx + 1) : [];
+    const company = doc.billToCompany;
+    const reach = doc.billToLines.slice(0, 2).join('  ·  ');
+    const restLines = doc.billToLines.slice(2);
+    const payColor = doc.settled ? GREEN : doc.badge.value === 'overdue' ? RED : INK;
 
     return (
         <div className="invoice-sheet" style={{
             background: '#fff', borderRadius: 12, boxShadow: '0 4px 20px rgba(8,24,39,0.10)', overflow: 'hidden',
-            maxWidth: 780, margin: '0 auto', color: INK, fontVariantNumeric: 'tabular-nums',
+            maxWidth: 794, margin: '0 auto', color: INK, fontVariantNumeric: 'tabular-nums', fontSize: SIZE.body,
             fontFamily: "var(--font-body, Inter), 'Noto Sans Arabic Variable', Arial, sans-serif",
         }}>
+            <style>{CSS}</style>
             {/* ── Header band ─────────────────────────────────────────── */}
             <div className="invoice-header" style={{
-                background: NAVY, borderBottom: `4px solid ${GOLD}`, padding: 'clamp(1.25rem, 4vw, 2rem) clamp(1.25rem, 5vw, 2.5rem)',
+                background: NAVY, borderBottom: `4px solid ${GOLD}`, padding: 'clamp(1.1rem, 4vw, 1.6rem) clamp(1.1rem, 5vw, 3.35rem)',
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap',
             }}>
-                <div>
-                    <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 'clamp(1.8rem, 6vw, 2.6rem)', color: '#fff', letterSpacing: '0.05em', lineHeight: 1 }}>
-                        {doc.title}
+                <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: SIZE.title, color: '#fff', lineHeight: 1 }}>{doc.title}</div>
+                <div style={{ textAlign: 'right' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
+                        <LogoMark size={30} variant="color" />
+                        <span style={{ ...HEADING, color: '#fff' }}>{COMPANY_NAME}</span>
                     </div>
-                    <div style={{ color: GOLD, fontWeight: 700, fontSize: '0.7rem', letterSpacing: '0.2em', marginTop: 10 }}>
-                        {COMPANY_NAME.toUpperCase()}
-                    </div>
-                </div>
-                <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
-                    <LogoMark size={52} variant="color" />
-                    <div>
-                        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: '0.92rem', color: '#fff' }}>{COMPANY_NAME}</div>
-                        <div style={{ fontSize: '0.72rem', color: 'rgba(245,242,234,0.78)', marginTop: 3 }}>
-                            {COMPANY_LOCALITY} · {PHONE_DISPLAY} · {EMAIL}
-                        </div>
+                    <div style={{ fontSize: SIZE.small, color: 'rgba(245,242,234,0.8)', marginTop: 4 }}>
+                        {COMPANY_LOCALITY} · {PHONE_DISPLAY} · {EMAIL}
                     </div>
                 </div>
             </div>
 
-            <div style={{ padding: 'clamp(1rem, 4vw, 2rem) clamp(1rem, 5vw, 2.5rem) clamp(1.25rem, 4vw, 2rem)' }}>
-                {/* ── Bill To / invoice number ────────────────────────── */}
-                <div className="invoice-cols" style={{
-                    background: IVORY, borderRadius: 12, padding: '1.25rem 1.4rem', marginBottom: '1.25rem',
-                    display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem',
-                }}>
-                    <div>
+            <div style={{ padding: 'clamp(1rem, 4vw, 1.4rem) clamp(1rem, 5vw, 3.35rem) clamp(1.25rem, 4vw, 1.6rem)' }}>
+                {/* ── Bill To (60%) | invoice details (40%) ──────────────── */}
+                <div className="invoice-cols" style={{ background: IVORY, borderRadius: 10, padding: '1rem 1.35rem 1.1rem', marginBottom: '1.1rem' }}>
+                    <div className="inv-grid" style={{ marginBottom: company?.name ? 4 : 6 }}>
                         <div style={{ ...LABEL, color: GOLD_INK }}>{isQuote ? 'Prepared for' : 'Bill to'}</div>
-                        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: '1.15rem', marginTop: 6, wordBreak: 'break-word' }}>{doc.billToName}</div>
-                        {doc.billToLines.map((line) => (
-                            <div key={line} style={{ fontSize: '0.82rem', color: TEXT, marginTop: 3, whiteSpace: 'pre-line', wordBreak: 'break-word' }}>{line}</div>
-                        ))}
+                        <div className="inv-rlabel" style={{ ...LABEL, color: GOLD_INK, paddingLeft: '1.35rem', borderLeft: 'none' }}>{isQuote ? 'Quotation details' : 'Invoice details'}</div>
                     </div>
-                    <div className="invoice-meta" style={{ textAlign: 'right', borderLeft: `1px solid ${GOLD}`, paddingLeft: '1.25rem' }}>
-                        {doc.number && (
-                            <div style={{ marginBottom: 12 }}>
-                                <div style={LABEL}>{isQuote ? 'Quotation number' : 'Invoice number'}</div>
-                                <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
-                                    {!isQuote && (
-                                        <span style={{
-                                            background: badge.bg, color: badge.fg, padding: '0.2rem 0.65rem', borderRadius: 999,
-                                            fontSize: '0.64rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em',
-                                        }}>{doc.badge.label}</span>
-                                    )}
-                                    <span style={{ fontWeight: 800, fontSize: '1rem' }}>{doc.number}</span>
-                                </div>
-                            </div>
-                        )}
-                        {doc.metaCells.map((cell) => (
-                            <div key={cell.label} style={{ marginBottom: 10 }}>
-                                <div style={LABEL}>{cell.label === 'Issued' ? 'Date' : cell.label}</div>
-                                <div style={{ fontWeight: cell.strong ? 800 : 600, fontSize: cell.strong ? '1.02rem' : '0.88rem', color: cell.strong ? GOLD_INK : INK, marginTop: 3 }}>
-                                    {cell.value}
-                                </div>
-                            </div>
-                        ))}
+                    {company?.name && (
+                        <div style={{ ...HEADING, color: INK, marginBottom: 10, wordBreak: 'break-word' }}>{company.name}</div>
+                    )}
+                    <div className="inv-grid">
+                        <div className="inv-l" style={{ paddingRight: '1.35rem', minWidth: 0 }}>
+                            {company ? (
+                                <>
+                                    {company.lines.map((l, i) => <div key={i} style={{ color: TEXT, lineHeight: 1.45, wordBreak: 'break-word' }}>{l}</div>)}
+                                    <div style={{ fontWeight: 600, marginTop: company.lines.length ? 8 : 0, wordBreak: 'break-word' }}>{doc.billToName}</div>
+                                </>
+                            ) : (
+                                <div style={{ ...HEADING, color: INK, wordBreak: 'break-word' }}>{doc.billToName}</div>
+                            )}
+                            {reach && <div style={{ color: TEXT, lineHeight: 1.45, marginTop: 2, wordBreak: 'break-word' }}>{reach}</div>}
+                            {restLines.map((l, i) => <div key={i} style={{ color: TEXT, lineHeight: 1.45, whiteSpace: 'pre-line', wordBreak: 'break-word' }}>{l}</div>)}
+                        </div>
+                        <div className="inv-r invoice-meta" style={{ paddingLeft: '1.35rem' }}>
+                            <div className="inv-rlabel-m" style={{ ...LABEL, color: GOLD_INK, display: 'none' }}>{isQuote ? 'Quotation details' : 'Invoice details'}</div>
+                            {doc.number && (
+                                <Row label={isQuote ? 'Quotation No.' : 'Invoice No.'}><strong style={{ fontWeight: 700 }}>{doc.number}</strong></Row>
+                            )}
+                            {!isQuote && (
+                                <Row label="Status">
+                                    <span style={{
+                                        background: badge.bg, color: badge.fg, padding: '0.12rem 0.6rem', borderRadius: 999,
+                                        fontSize: SIZE.small, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em',
+                                    }}>{doc.badge.label}</span>
+                                </Row>
+                            )}
+                            {doc.metaCells.map((cell) => (
+                                <Row key={cell.label} label={cell.label === 'Issued' ? 'Date' : cell.label}>
+                                    <span style={{ fontWeight: cell.strong ? 700 : 500, color: cell.strong ? GOLD_INK : INK }}>{cell.value}</span>
+                                </Row>
+                            ))}
+                        </div>
                     </div>
                 </div>
 
                 {/* ── Trip details ─────────────────────────────────────── */}
-                <div style={{ border: `1px solid ${LINE}`, borderRadius: 12, padding: '1rem 1.25rem', marginBottom: '1.25rem' }}>
-                    <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: '0.72rem', letterSpacing: '0.14em', color: NAVY }}>TRIP DETAILS</div>
-                    <div style={{ width: 40, height: 2, background: GOLD, margin: '6px 0 12px' }} />
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem 1.5rem' }}>
-                        <div>
-                            <div style={{ ...LABEL, color: FAINT, fontSize: '0.6rem' }}>Pickup</div>
-                            <div style={{ fontSize: '0.86rem', fontWeight: 600, marginTop: 3, wordBreak: 'break-word' }}>
-                                <span style={{ color: GREEN, fontWeight: 800 }}>↑</span> {doc.pickup}
+                <div style={{ border: `1px solid ${LINE}`, borderRadius: 10, padding: '1rem 1.35rem 1.1rem', marginBottom: '1.1rem' }}>
+                    <div style={HEADING}>TRIP DETAILS</div>
+                    <div style={{ width: 34, height: 2, background: GOLD, margin: '6px 0 12px' }} />
+                    <div className="inv-trip">
+                        <div style={{ minWidth: 0 }}>
+                            <div style={{ ...LABEL, display: 'flex', alignItems: 'center', gap: 7 }}>
+                                <span style={{ width: 8, height: 8, borderRadius: 99, background: GREEN, display: 'inline-block' }} />Pickup
                             </div>
+                            <div style={{ fontWeight: 600, marginTop: 3, paddingLeft: 15, wordBreak: 'break-word' }}>{doc.pickup}</div>
+                            {doc.pickupRows.length > 0 && (
+                                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(9.5rem, auto) 1fr', gap: '0.25rem 0.75rem', marginTop: 10, paddingLeft: 15, alignItems: 'baseline' }}>
+                                    {doc.pickupRows.map((r) => (
+                                        <div key={r.label} style={{ display: 'contents' }}>
+                                            <span style={LABEL}>{r.label}</span>
+                                            <span style={{ fontWeight: 500 }}>{r.value}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
-                        <div>
-                            <div style={{ ...LABEL, color: FAINT, fontSize: '0.6rem' }}>Drop-off</div>
-                            <div style={{ fontSize: '0.86rem', fontWeight: 600, marginTop: 3, wordBreak: 'break-word' }}>
-                                <span style={{ color: '#DC2626', fontWeight: 800 }}>↓</span> {doc.dropoff}
+                        <div style={{ minWidth: 0 }}>
+                            <div style={{ ...LABEL, display: 'flex', alignItems: 'center', gap: 7 }}>
+                                <span style={{ width: 8, height: 8, borderRadius: 99, background: RED, display: 'inline-block' }} />Drop-off
                             </div>
+                            <div style={{ fontWeight: 600, marginTop: 3, paddingLeft: 15, wordBreak: 'break-word' }}>{doc.dropoff}</div>
+                            {doc.dropoffRows.map((r) => (
+                                <div key={r.label} style={{ marginTop: 10, paddingLeft: 15 }}>
+                                    <div style={LABEL}>{r.label}</div>
+                                    <div style={{ fontWeight: 500, marginTop: 2 }}>{r.value}</div>
+                                </div>
+                            ))}
                         </div>
                     </div>
-                    {(doc.outboundWhen || doc.returnWhen) && (
-                        <div style={{ fontSize: '0.8rem', color: TEXT, fontWeight: 600, marginTop: 12, display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-                            {doc.outboundWhen && <span>Pickup: {doc.outboundWhen}</span>}
-                            {doc.returnWhen && <span>Return: {doc.returnWhen}</span>}
-                        </div>
-                    )}
-                    {doc.tripDetails.length > 0 && (
-                        <div style={{ fontSize: '0.78rem', color: MUTED, marginTop: 8, lineHeight: 1.6 }}>
-                            {doc.tripDetails.map((d) => `${d.label}: ${d.value}`).join('   ·   ')}
-                        </div>
-                    )}
                 </div>
 
                 {/* ── Notes ────────────────────────────────────────────── */}
                 {doc.notes.map((n) => (
                     <div key={n.label} style={{
                         background: n.tone === 'accent' ? '#F6EFE2' : IVORY,
-                        borderLeft: `4px solid ${n.tone === 'accent' ? GOLD : '#B7AD97'}`,
-                        borderRadius: 10, padding: '0.85rem 1.1rem', marginBottom: '1rem',
+                        borderLeft: `3px solid ${n.tone === 'accent' ? GOLD : '#B7AD97'}`,
+                        borderRadius: 10, padding: '0.8rem 1.35rem', marginBottom: '0.9rem',
                     }}>
                         <div style={{ ...LABEL, color: n.tone === 'accent' ? GOLD_INK : MUTED }}>{n.label}</div>
-                        <div style={{ fontSize: '0.86rem', fontWeight: 600, marginTop: 6, whiteSpace: 'pre-line' }}>{n.text}</div>
+                        <div style={{ marginTop: 5, whiteSpace: 'pre-line' }}>{n.text}</div>
                     </div>
                 ))}
 
                 {/* ── Items ────────────────────────────────────────────── */}
-                <div style={{ overflowX: 'auto', marginTop: '1.5rem' }}>
+                <div style={{ overflowX: 'auto', marginTop: '1.1rem' }}>
                     <table style={{ width: '100%', minWidth: 460, borderCollapse: 'separate', borderSpacing: 0 }}>
                         <thead>
                             <tr style={{ background: NAVY, color: '#fff' }}>
-                                {['Item description', 'Quantity', 'Price', 'Total'].map((h, i) => (
+                                {['Description', 'Qty', 'Price', 'Total'].map((h, i) => (
                                     <th key={h} style={{
-                                        padding: '0.75rem 1rem', fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
+                                        ...LABEL, color: '#fff', padding: '0.55rem 1rem',
                                         textAlign: i === 0 ? 'left' : i === 1 ? 'center' : 'right',
-                                        borderRadius: i === 0 ? '8px 0 0 8px' : i === 3 ? '0 8px 8px 0' : 0,
+                                        borderRadius: i === 0 ? '7px 0 0 7px' : i === 3 ? '0 7px 7px 0' : 0,
                                     }}>{h}</th>
                                 ))}
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td style={{ padding: '1rem', borderBottom: `1px solid ${LINE}` }}>
-                                    <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>{doc.item.description}</div>
-                                    {doc.item.reference && <div style={{ fontSize: '0.74rem', color: FAINT, marginTop: 3 }}>{doc.item.reference}</div>}
-                                </td>
-                                <td style={{ padding: '1rem', textAlign: 'center', borderBottom: `1px solid ${LINE}`, color: TEXT, fontWeight: 600 }}>{doc.item.quantity}</td>
-                                <td style={{ padding: '1rem', textAlign: 'right', borderBottom: `1px solid ${LINE}`, color: TEXT, fontWeight: 600, whiteSpace: 'nowrap' }}>{doc.item.price}</td>
-                                <td style={{ padding: '1rem', textAlign: 'right', borderBottom: `1px solid ${LINE}`, fontWeight: 800, whiteSpace: 'nowrap' }}>{doc.item.total}</td>
-                            </tr>
+                            {doc.items.map((it, i) => (
+                                <tr key={i}>
+                                    <td style={{ padding: '0.75rem 1rem', borderBottom: `1px solid ${LINE}` }}>
+                                        <div style={{ fontWeight: 600 }}>{it.description}</div>
+                                        {it.reference && <div style={{ fontSize: SIZE.small, color: FAINT, marginTop: 2 }}>{it.reference}</div>}
+                                    </td>
+                                    <td style={{ padding: '0.75rem 1rem', textAlign: 'center', borderBottom: `1px solid ${LINE}`, color: TEXT, verticalAlign: 'top' }}>{it.quantity}</td>
+                                    <td style={{ padding: '0.75rem 1rem', textAlign: 'right', borderBottom: `1px solid ${LINE}`, color: TEXT, whiteSpace: 'nowrap', verticalAlign: 'top' }}>{it.price}</td>
+                                    <td style={{ padding: '0.75rem 1rem', textAlign: 'right', borderBottom: `1px solid ${LINE}`, fontWeight: 600, whiteSpace: 'nowrap', verticalAlign: 'top' }}>{it.total}</td>
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
                 </div>
 
-                {/* ── Totals ───────────────────────────────────────────── */}
-                <div style={{ marginLeft: 'auto', maxWidth: 340, marginTop: '0.9rem' }}>
-                    {before.map((r) => (
-                        <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.5rem 1rem', borderBottom: `1px solid ${LINE}`, fontSize: '0.84rem' }}>
-                            <span style={{ color: MUTED, fontWeight: 600 }}>{r.label}</span>
-                            <span style={{ fontWeight: 700, color: r.kind === 'credit' ? GREEN : INK }}>{r.value}</span>
-                        </div>
-                    ))}
-                    {total && (
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', background: NAVY, borderRadius: 10, padding: '0.85rem 1rem', marginTop: 8 }}>
-                            <span style={{ fontFamily: HEAD, color: '#fff', fontWeight: 800, fontSize: '0.78rem', letterSpacing: '0.1em' }}>TOTAL AMOUNT</span>
-                            <span style={{ fontFamily: HEAD, color: GOLD, fontWeight: 800, fontSize: '1.15rem' }}>{total.value}</span>
-                        </div>
-                    )}
-                    {after.map((r) => (
-                        <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.45rem 1rem', fontSize: '0.84rem' }}>
-                            <span style={{ color: r.kind === 'balance' ? INK : MUTED, fontWeight: r.kind === 'balance' ? 800 : 600 }}>{r.label}</span>
-                            <span style={{ fontWeight: 800, color: r.kind === 'balance' ? INK : GREEN }}>{r.value}</span>
-                        </div>
-                    ))}
-                </div>
-
-                {/* ── Payment method + Total Due ───────────────────────── */}
-                <div className="invoice-foot" style={{
-                    borderTop: `1px solid ${GOLD}`, borderBottom: `1px solid ${GOLD}`, marginTop: '1.5rem', padding: '1rem 0',
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem', flexWrap: 'wrap',
-                }}>
-                    <div>
+                {/* ── Payment method (60%) | totals (40%) ─────────────── */}
+                <div className="inv-totals" style={{ marginTop: '0.8rem' }}>
+                    <div style={{ paddingLeft: '1rem' }}>
                         {doc.paymentMethod && (
                             <>
                                 <div style={LABEL}>Payment method</div>
-                                <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: '1.02rem', marginTop: 4 }}>{doc.paymentMethod}</div>
+                                <div style={{ fontWeight: 500, marginTop: 3 }}>{doc.paymentMethod}</div>
                             </>
                         )}
                     </div>
-                    <div style={{ textAlign: 'right', marginLeft: 'auto' }}>
-                        <div style={LABEL}>{doc.headline.label}</div>
-                        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 'clamp(1.5rem, 5vw, 2rem)', color: doc.settled ? GREEN : NAVY, marginTop: 2 }}>
-                            {doc.headline.value}
-                        </div>
-                    </div>
-                </div>
-
-                {/* ── THANK YOU + Terms & Conditions ───────────────────── */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.25rem', marginTop: '1.5rem' }}>
                     <div>
-                        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 'clamp(1.6rem, 5vw, 2.1rem)', color: NAVY, letterSpacing: '0.04em', lineHeight: 1.1 }}>THANK YOU</div>
-                        <div style={{ fontSize: '0.8rem', color: MUTED, marginTop: 6 }}>for travelling with {COMPANY_NAME}</div>
-                    </div>
-                    <div>
-                        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: '0.7rem', letterSpacing: '0.14em', color: NAVY }}>
-                            {isQuote ? 'TERMS' : 'TERMS & CONDITIONS'}
-                        </div>
-                        {doc.footerLines.map((line, i) => {
-                            const first = i === 0 && doc.footerLines.length > 1;
+                        {before.map((r) => (
+                            <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.4rem 1rem', borderBottom: `1px solid ${LINE}` }}>
+                                <span style={{ color: MUTED }}>{r.label}</span>
+                                <span style={{ fontWeight: 500, color: r.kind === 'credit' ? GREEN : INK }}>{r.value}</span>
+                            </div>
+                        ))}
+                        {total && (
+                            <div style={{ background: NAVY, borderRadius: 8, padding: '0.6rem 1rem 0.65rem', marginTop: 7 }}>
+                                <div style={{ ...LABEL, color: '#fff' }}>Total amount</div>
+                                <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: SIZE.amount, color: GOLD, textAlign: 'right', lineHeight: 1.15 }}>{total.value}</div>
+                            </div>
+                        )}
+                        {after.map((r) => {
+                            const balance = r.kind === 'balance';
+                            const credited = r.kind === 'paid' && r.value.startsWith('−');
                             return (
-                                <div key={line} style={{
-                                    fontSize: '0.8rem', lineHeight: 1.55, marginTop: i === 0 ? 8 : 4,
-                                    fontWeight: first ? 700 : 500, color: first ? (doc.settled ? GREEN : INK) : TEXT,
-                                }}>{line}</div>
+                                <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.4rem 1rem' }}>
+                                    <span style={{ color: balance ? INK : MUTED, fontWeight: balance ? 700 : 400 }}>{r.label}</span>
+                                    <span style={{ fontWeight: balance ? 700 : 500, color: credited ? GREEN : INK }}>{r.value}</span>
+                                </div>
                             );
                         })}
                     </div>
                 </div>
 
-                {/* ── Sign-off ─────────────────────────────────────────── */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginTop: '1.75rem' }}>
-                    <span style={{ width: 40, height: 1, background: GOLD }} />
-                    <span style={{ fontSize: '0.66rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: GOLD_INK, fontWeight: 800 }}>
-                        {doc.signature}
-                    </span>
-                    <span style={{ width: 40, height: 1, background: GOLD }} />
+                {/* ── Closing ──────────────────────────────────────────── */}
+                <div className="invoice-foot" style={{ borderTop: `1px solid ${GOLD}`, marginTop: '1.4rem', paddingTop: '1rem' }}>
+                    <div className="inv-close">
+                        <div>
+                            <div style={HEADING}>{doc.thanks.title}</div>
+                            <div style={{ color: MUTED, marginTop: 4 }}>{doc.thanks.line}</div>
+                        </div>
+                        <div>
+                            {doc.footerNote && <div style={{ fontWeight: 600, color: payColor, lineHeight: 1.4 }}>{doc.footerNote}</div>}
+                            <div style={{ fontSize: SIZE.small, color: TEXT, lineHeight: 1.45, marginTop: doc.footerNote ? 6 : 0 }}>{doc.contactLine}</div>
+                        </div>
+                    </div>
+                    <div style={{ fontSize: SIZE.small, color: MUTED, marginTop: '1rem' }}>{doc.terms}</div>
+                    <div style={{ borderTop: `1px solid ${GOLD}`, marginTop: '0.7rem', paddingTop: '0.55rem', textAlign: 'center', ...LABEL, color: GOLD_INK, textTransform: 'none', letterSpacing: 0 }}>
+                        {doc.website}
+                    </div>
                 </div>
             </div>
         </div>

@@ -52,6 +52,13 @@ export function tripTypeLabel(value?: string | null): string {
     return TRIP_TYPES.find((t) => t.value === value)?.label ?? '';
 }
 
+/** How the trip type reads on the document itself (Dec 2026 brief). */
+function tripTypeOnDocument(value?: string | null): string {
+    if (value === 'return') return 'Round trip';
+    if (value === 'one-way') return 'One way';
+    return '';
+}
+
 export const INVOICE_STATUSES = [
     { value: 'unpaid', label: 'Unpaid' },
     { value: 'partially_paid', label: 'Partially Paid' },
@@ -61,6 +68,45 @@ export const INVOICE_STATUSES = [
 export function invoiceStatusLabel(value?: string | null): string {
     return INVOICE_STATUSES.find((s) => s.value === (value || 'unpaid'))?.label
         ?? String(value ?? 'Unpaid').replace(/_/g, ' ');
+}
+
+/* ── Company invoice ──────────────────────────────────────────────── */
+
+/**
+ * The billing company on a company invoice (migration 015, column
+ * `company_details` on invoices and customers). Each field has its own
+ * "Show on invoice" switch: only switched-on fields reach the files. The
+ * "Company invoice" checkbox itself is admin-only and never printed.
+ */
+export interface CompanyDetails {
+    name?: string | null;
+    license?: string | null;
+    address?: string | null;
+    vat?: string | null;
+    show?: { name?: boolean; license?: boolean; address?: boolean; vat?: boolean } | null;
+}
+
+/** The longest real company name so far is 62 characters; double that, with room. */
+export const COMPANY_LIMITS = { name: 125, license: 40, address: 200, vat: 30 } as const;
+
+export const COMPANY_FIELD_LABELS = {
+    name: 'Company name',
+    license: 'License number (CR)',
+    address: 'Address',
+    vat: 'VAT number',
+} as const;
+
+/** The lines a company prints in the Bill To block, in the brief's order. */
+export function companyBillTo(c?: CompanyDetails | null): { name: string; lines: string[] } | null {
+    if (!c) return null;
+    const on = (k: keyof NonNullable<CompanyDetails['show']>) => c.show?.[k] !== false;
+    const t = (v?: string | null) => (typeof v === 'string' ? v.trim() : '');
+    const name = on('name') ? t(c.name) : '';
+    const lines: string[] = [];
+    if (on('license') && t(c.license)) lines.push(`License No. (CR): ${t(c.license)}`);
+    if (on('address') && t(c.address)) lines.push(...t(c.address).split(/\r?\n/).map((l) => l.trim()).filter(Boolean));
+    if (on('vat') && t(c.vat)) lines.push(`VAT No.: ${t(c.vat)}`);
+    return name || lines.length ? { name, lines } : null;
 }
 
 /* ── The stored shape ─────────────────────────────────────────────── */
@@ -83,6 +129,7 @@ export interface InvoiceRecord {
     customer_phone?: string | null;
     customer_email?: string | null;
     billing_address?: string | null;
+    company_details?: CompanyDetails | null;
 
     pickup_location?: string | null;
     dropoff_location?: string | null;
@@ -118,6 +165,13 @@ export interface InvoiceRecord {
     adminNote?: string | null;
 }
 
+/** What an export takes: an `invoices` row (or a quote shaped like one). */
+export type InvoiceExportData = InvoiceRecord & {
+    /** Legacy alias kept for the quote export, which passes the booking ref
+     *  separately rather than on the record. */
+    bookingNumber?: string | null;
+};
+
 /* ── The view model ───────────────────────────────────────────────── */
 
 export interface MetaCell {
@@ -135,7 +189,8 @@ export interface DetailRow {
 export interface TotalRow {
     label: string;
     value: string;
-    kind: 'line' | 'total' | 'credit' | 'balance';
+    /** 'paid' sits after the total, like 'balance'. */
+    kind: 'line' | 'total' | 'credit' | 'paid' | 'balance';
 }
 
 export interface NoteBlockData {
@@ -144,9 +199,18 @@ export interface NoteBlockData {
     tone: 'accent' | 'plain';
 }
 
+export interface ItemRow {
+    description: string;
+    reference: string;
+    quantity: string;
+    price: string;
+    total: string;
+}
+
 export interface InvoiceDocument {
     title: string;
     number: string;
+    isQuote: boolean;
     statusValue: string;
     statusLabel: string;
     currency: CurrencyCode;
@@ -154,9 +218,12 @@ export interface InvoiceDocument {
     /** Issued / due / amount outstanding. Only the cells that have a fact. */
     metaCells: MetaCell[];
 
+    /** The contact person (the customer). */
     billToName: string;
     /** Phone, email, address — whichever exist, in that order. */
     billToLines: string[];
+    /** A company invoice's printed company lines, above the contact person. */
+    billToCompany: { name: string; lines: string[] } | null;
 
     pickup: string;
     dropoff: string;
@@ -164,14 +231,21 @@ export interface InvoiceDocument {
     outboundWhen: string;
     /** Populated only for a return trip with a return date. */
     returnWhen: string;
-    /** Vehicle, passengers, luggage, trip type — whichever are known. */
+    /** Trip type, vehicle, passengers, luggage — whichever are known (the email lists these). */
     tripDetails: DetailRow[];
+    /** Under PICKUP: date & time, trip type, vehicle, passengers, luggage. */
+    pickupRows: DetailRow[];
+    /** Under DROP-OFF: the return date & time on a round trip. */
+    dropoffRows: DetailRow[];
 
     lineDescription: string;
     /** "Booking Ref: BK-…" or ''. */
     lineReference: string;
     lineAmount: string;
+    /** The billed lines: the fare, then any additional charge. */
+    items: ItemRow[];
 
+    /** Subtotal → Discount → VAT → Total amount → Paid → Balance due. */
     totalRows: TotalRow[];
     notes: NoteBlockData[];
 
@@ -179,32 +253,31 @@ export interface InvoiceDocument {
     settled: boolean;
     /** Formatted due date, or ''. */
     dueOn: string;
-    /** The payment sentence: the first footer line. Kept under its old name
-     *  for the email. */
+    /** The payment status sentence. Kept under its old name for the email. */
     footerNote: string;
+    /** "Questions about this invoice? …" */
+    contactLine: string;
     /** "Cash" / "Bank Transfer" / ''. */
     paymentMethod: string;
 
-    /**
-     * Every line under "Terms & Conditions" at the foot of the document, in
-     * order: the payment sentence for this invoice's state, then how to reach
-     * us. The renderers print exactly these, so the on-screen invoice, the
-     * PDF, the image and the email can no longer disagree (item 5: the PDF
-     * and image had their own footer and never printed the second line).
-     */
+    /** Footer lines in order: the payment sentence, then how to reach us. */
     footerLines: string[];
-    /** The sign-off under the footer: the company name. */
+    /** The closing panel: "Thank you for travelling with …" and one line. */
+    thanks: { title: string; line: string };
+    /** One short terms line. */
+    terms: string;
+    /** Printed at the very bottom. */
+    website: string;
+    /** The company name. */
     signature: string;
 
     /** The status shown on the badge. 'overdue' is derived: unpaid (or part
      *  paid) with the due date passed. The stored status is unchanged. */
     badge: { value: 'paid' | 'partially_paid' | 'unpaid' | 'overdue'; label: string };
 
-    /** The one figure the customer acts on, shown large: what is still owed,
-     *  or what was paid once settled. */
+    /** The one figure the customer acts on: what is still owed, or what was
+     *  paid once settled. The email shows it large. */
     headline: { label: string; value: string };
-    /** The billed line, as an item row: quantity 1, price = total = fare. */
-    item: { description: string; reference: string; quantity: string; price: string; total: string };
 }
 
 /** Status badge colours — paid green, pending amber, overdue red, part-paid blue. */
@@ -214,6 +287,8 @@ export const INVOICE_BADGE_COLORS: Record<InvoiceDocument['badge']['value'], { b
     partially_paid: { bg: '#DBEAFE', fg: '#1E40AF', solid: '#2563EB' },
     overdue: { bg: '#FEE2E2', fg: '#991B1B', solid: '#DC2626' },
 };
+
+export const WEBSITE = 'gulftripservice.com';
 
 /* ── File name ────────────────────────────────────────────────────── */
 
@@ -228,8 +303,8 @@ const ARABIC_LATIN: Record<string, string> = {
  *  name survives every mail client and file system. */
 export function fileSlug(value: string): string {
     const latin = String(value ?? '')
-        .replace(/[؀-ۿ]/g, (ch) => ARABIC_LATIN[ch] ?? '')
-        .normalize('NFKD').replace(/[̀-ͯ]/g, '');
+        .replace(/[\u0600-\u06FF]/g, (ch) => ARABIC_LATIN[ch] ?? '')
+        .normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
     return latin.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
 }
 
@@ -248,6 +323,20 @@ const num = (v: unknown): number => {
 
 const text = (v: unknown): string => (typeof v === 'string' ? v.trim() : v == null ? '' : String(v).trim());
 
+const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+
+/**
+ * The amount VAT is charged on: the fare plus any additional charge, less
+ * the discount. Never negative.
+ */
+export function taxableBase(parts: {
+    subtotal?: number | string | null;
+    extra_charges?: number | string | null;
+    discount_amount?: number | string | null;
+}): number {
+    return Math.max(num(parts.subtotal) + num(parts.extra_charges) - num(parts.discount_amount), 0);
+}
+
 /**
  * The total an invoice should charge, from its parts.
  *
@@ -260,16 +349,14 @@ export function computeInvoiceTotal(parts: {
     tax_amount?: number | string | null;
     discount_amount?: number | string | null;
 }): number {
-    const gross = num(parts.subtotal) + num(parts.extra_charges) + num(parts.tax_amount) - num(parts.discount_amount);
     // A discount larger than the fare should read as nothing to pay, never as
     // a negative amount the customer might think is owed back to them.
-    return Math.max(Math.round(gross * 1000) / 1000, 0);
+    return round2(taxableBase(parts) + num(parts.tax_amount));
 }
 
-/** Tax from a percentage rate, for the form's live recalculation. */
-export function taxFromRate(subtotal: number | string | null | undefined, rate: number | string | null | undefined): number {
-    const amount = (num(subtotal) * num(rate)) / 100;
-    return Math.round(amount * 100) / 100;
+/** VAT from a percentage rate on an amount, rounded to 2 decimals, for the form's live recalculation. */
+export function taxFromRate(base: number | string | null | undefined, rate: number | string | null | undefined): number {
+    return round2((num(base) * num(rate)) / 100);
 }
 
 /**
@@ -279,22 +366,25 @@ export function taxFromRate(subtotal: number | string | null | undefined, rate: 
  * recorded, leave the line out entirely when it was not. Nothing here
  * invents a default, a zero or a placeholder — an invoice raised before
  * migration 007 is simply a shorter document, not a document full of
- * blanks.
+ * blanks. The one deliberate exception is VAT, which an invoice always
+ * states, as "VAT (0%) SAR 0.00" when none was charged (Dec 2026 brief).
  */
 export function buildInvoiceDocument(inv: InvoiceRecord): InvoiceDocument {
     const currency = toCurrencyCode(inv.currency);
     const money = (v: number | string | null | undefined) => formatMoney(num(v), currency);
+    const isQuote = /quot/i.test(inv.documentTitle || '');
 
     // ── Money ────────────────────────────────────────────────────────
-    const subtotal = num(inv.subtotal ?? inv.total_amount);
+    const fare = num(inv.subtotal ?? inv.total_amount);
     const extra = num(inv.extra_charges);
     const tax = num(inv.tax_amount);
+    const rate = num(inv.tax_rate);
     const discount = num(inv.discount_amount);
     // Trust the stored total: it is what the customer was told to pay, and
     // the four invoices raised before the parts existed have only this.
     const total = num(inv.total_amount);
     const paid = num(inv.paid_amount);
-    const balance = Math.max(total - paid, 0);
+    const balance = Math.max(round2(total - paid), 0);
     const settled = (inv.status || '') === 'paid' || (total > 0 && paid >= total);
 
     // ── Dates ────────────────────────────────────────────────────────
@@ -303,8 +393,8 @@ export function buildInvoiceDocument(inv: InvoiceRecord): InvoiceDocument {
 
     const metaCells: MetaCell[] = [];
     if (issuedOn) metaCells.push({ label: 'Issued', value: issuedOn });
-    if (dueOn && !settled) metaCells.push({ label: 'Payment due', value: dueOn });
-    if (dueOn || paid > 0) {
+    if (dueOn && !settled && !isQuote) metaCells.push({ label: 'Payment due', value: dueOn });
+    if (!isQuote && (dueOn || paid > 0 || total > 0)) {
         metaCells.push(settled
             ? { label: 'Amount paid', value: money(total), strong: true }
             : { label: 'Amount due', value: money(balance), strong: true });
@@ -329,36 +419,51 @@ export function buildInvoiceDocument(inv: InvoiceRecord): InvoiceDocument {
     const luggage = inv.luggage_count == null || inv.luggage_count === ''
         ? null : num(inv.luggage_count);
 
+    const tripType = tripTypeOnDocument(inv.trip_type);
     const tripDetails: DetailRow[] = [];
-    if (inv.trip_type) tripDetails.push({ label: 'Trip', value: tripTypeLabel(inv.trip_type) });
+    if (tripType) tripDetails.push({ label: 'Trip type', value: tripType });
     if (text(inv.vehicle_type)) tripDetails.push({ label: 'Vehicle', value: text(inv.vehicle_type) });
-    if (passengers !== null) {
-        tripDetails.push({ label: 'Passengers', value: String(passengers) });
-    }
-    if (luggage !== null) {
-        tripDetails.push({ label: 'Luggage', value: `${luggage} ${luggage === 1 ? 'bag' : 'bags'}` });
-    }
+    if (passengers !== null) tripDetails.push({ label: 'Passengers', value: String(passengers) });
+    if (luggage !== null) tripDetails.push({ label: 'Luggage', value: `${luggage} ${luggage === 1 ? 'bag' : 'bags'}` });
 
-    // ── The billed line ──────────────────────────────────────────────
+    const pickupRows: DetailRow[] = [
+        ...(outboundWhen ? [{ label: 'Pickup date & time', value: outboundWhen }] : []),
+        ...tripDetails,
+    ];
+    const dropoffRows: DetailRow[] = isReturn
+        ? [{ label: 'Return date & time', value: returnWhen || 'To be confirmed' }]
+        : [];
+
+    // ── The billed lines ─────────────────────────────────────────────
     const service = serviceLabel(inv.service_type) || 'Transportation Service';
-    const lineDescription = isReturn ? `${service} (return)` : service;
+    const lineDescription = isReturn ? `${service} (round trip)` : service;
     const ref = text(inv.booking_number);
-
-    // ── Totals ───────────────────────────────────────────────────────
-    const totalRows: TotalRow[] = [{ label: 'Subtotal', value: money(subtotal), kind: 'line' }];
+    const lineAmount = money(fare);
+    const items: ItemRow[] = [{
+        description: lineDescription,
+        reference: ref ? `Booking Ref: ${ref}` : '',
+        quantity: '1',
+        price: lineAmount,
+        total: lineAmount,
+    }];
     if (extra > 0) {
-        totalRows.push({ label: text(inv.extra_charges_label) || 'Additional charges', value: money(extra), kind: 'line' });
+        const label = text(inv.extra_charges_label) || 'Additional charges';
+        items.push({ description: label, reference: '', quantity: '1', price: money(extra), total: money(extra) });
     }
-    if (tax > 0) {
-        const rate = num(inv.tax_rate);
-        totalRows.push({ label: rate > 0 ? `VAT (${rate}%)` : 'VAT', value: money(tax), kind: 'line' });
+
+    // ── Totals: Subtotal → Discount → VAT → Total amount → Paid → Balance due
+    const totalRows: TotalRow[] = [{ label: 'Subtotal', value: money(fare + extra), kind: 'line' }];
+    if (discount > 0) totalRows.push({ label: 'Discount', value: `−${money(discount)}`, kind: 'credit' });
+    // An invoice always states its VAT; a quotation only when there is some.
+    if (!isQuote || tax > 0) {
+        const label = rate > 0 || tax === 0 ? `VAT (${Number(rate.toFixed(2))}%)` : 'VAT';
+        totalRows.push({ label, value: money(tax), kind: 'line' });
     }
-    if (discount > 0) {
-        totalRows.push({ label: 'Discount', value: `−${money(discount)}`, kind: 'credit' });
+    totalRows.push({ label: 'Total amount', value: money(total), kind: 'total' });
+    if (!isQuote) {
+        totalRows.push({ label: 'Paid', value: paid > 0 ? `−${money(paid)}` : money(0), kind: 'paid' });
+        if (!settled && balance > 0) totalRows.push({ label: 'Balance due', value: money(balance), kind: 'balance' });
     }
-    totalRows.push({ label: 'Total', value: money(total), kind: 'total' });
-    if (paid > 0) totalRows.push({ label: 'Paid', value: `−${money(paid)}`, kind: 'credit' });
-    if (paid > 0 && !settled) totalRows.push({ label: 'Balance due', value: money(balance), kind: 'balance' });
 
     // ── Notes ────────────────────────────────────────────────────────
     const notes: NoteBlockData[] = [];
@@ -366,28 +471,24 @@ export function buildInvoiceDocument(inv: InvoiceRecord): InvoiceDocument {
     if (text(inv.notes)) notes.push({ label: inv.notesLabel || 'Notes', text: text(inv.notes), tone: 'plain' });
     if (text(inv.payment_notes)) notes.push({ label: 'Payment details', text: text(inv.payment_notes), tone: 'plain' });
 
-    // ── Footer ───────────────────────────────────────────────────────
+    // ── Payment status sentence ──────────────────────────────────────
     // One sentence per payment state, so a customer always reads what to do
-    // next — the PDF used to print nothing at all for an unpaid invoice with
-    // no due date.
+    // next.
     const method = paymentMethodLabel(inv.payment_method);
     const by = method ? ` by ${method.toLowerCase()}` : '';
-    const isQuote = /quot/i.test(inv.documentTitle || '');
     const todayIso = new Date().toISOString().slice(0, 10);
     const overdue = !settled && !isQuote && !!inv.due_date && String(inv.due_date).slice(0, 10) < todayIso;
     const footerNote = isQuote
         ? ''
         : settled
-            ? `Paid in full${by} — no further action needed.`
-            : paid > 0
-                ? `Part-paid: ${money(paid)} received, ${money(balance)} still due${dueOn ? ` by ${dueOn}` : ''}${by}.`
-                : overdue
-                    ? `Payment of ${money(balance)} was due on ${dueOn} — please settle${by} as soon as possible.`
-                    : dueOn
-                        ? `Please settle ${money(balance)} by ${dueOn}${by}.`
-                        : `Amount due: ${money(balance)}${method ? `, payable${by}` : ''}.`;
+            ? `Paid in full${by}. No further action needed.`
+            : overdue
+                ? `Balance due: ${money(balance)}, overdue since ${dueOn}. Please settle${by} as soon as possible.`
+                : paid > 0
+                    ? `Balance due: ${money(balance)}${dueOn ? ` by ${dueOn}` : ''}. ${money(paid)} received${by}.`
+                    : `Balance due: ${money(balance)}${dueOn ? ` by ${dueOn}` : ''}${method ? `, payable${by}` : ''}.`;
     // No-break spaces inside the number, so a line wrap never splits it.
-    const contactLine = `Questions about this ${isQuote ? 'quotation' : 'invoice'}? Message us on WhatsApp ${PHONE_DISPLAY.replace(/ /g, ' ')} or email ${EMAIL}.`;
+    const contactLine = `Questions about this ${isQuote ? 'quotation' : 'invoice'}? Message us on WhatsApp ${PHONE_DISPLAY.replace(/ /g, '\u00A0')} or email ${EMAIL}.`;
 
     const statusValue = inv.status || 'unpaid';
     const badge: InvoiceDocument['badge'] = settled
@@ -398,43 +499,51 @@ export function buildInvoiceDocument(inv: InvoiceRecord): InvoiceDocument {
                 ? { value: 'partially_paid', label: 'Partially Paid' }
                 : { value: 'unpaid', label: 'Unpaid' };
 
-    const lineAmount = money(subtotal);
-
     return {
-        footerLines: [footerNote, contactLine].filter(Boolean),
-        signature: COMPANY_NAME,
-        badge,
-        headline: settled
-            ? { label: 'Amount Paid', value: money(total) }
-            : { label: isQuote ? 'Quoted Total' : 'Total Due', value: money(isQuote ? total : balance) },
-        item: {
-            description: isReturn ? `${service} (return)` : service,
-            reference: ref ? `Booking Ref: ${ref}` : '',
-            quantity: '1',
-            price: lineAmount,
-            total: lineAmount,
-        },
         title: (inv.documentTitle || 'Invoice').toUpperCase(),
         number: text(inv.invoice_number),
+        isQuote,
         statusValue,
         statusLabel: invoiceStatusLabel(inv.status),
         currency,
         metaCells,
         billToName: text(inv.customer_name) || '—',
         billToLines,
+        billToCompany: isQuote ? null : companyBillTo(inv.company_details),
         pickup: text(inv.pickup_location) || '—',
         dropoff: text(inv.dropoff_location) || '—',
         outboundWhen,
         returnWhen,
         tripDetails,
+        pickupRows,
+        dropoffRows,
         lineDescription,
         lineReference: ref ? `Booking Ref: ${ref}` : '',
         lineAmount,
+        items,
         totalRows,
         notes,
         settled,
         dueOn,
         footerNote,
+        contactLine,
         paymentMethod: method,
+        footerLines: [footerNote, contactLine].filter(Boolean),
+        thanks: {
+            title: isQuote ? `Thank you for choosing ${COMPANY_NAME}` : `Thank you for travelling with ${COMPANY_NAME}`,
+            line: isQuote ? 'Reply on WhatsApp or by email to confirm this price.' : 'We wish you a safe journey and hope to see you again.',
+        },
+        terms: 'Terms: prices are per vehicle, not per seat. Cancellations as per the terms and conditions on our website.',
+        website: WEBSITE,
+        signature: COMPANY_NAME,
+        badge,
+        headline: settled
+            ? { label: 'Amount Paid', value: money(total) }
+            : { label: isQuote ? 'Quoted Total' : 'Total Due', value: money(isQuote ? total : balance) },
     };
+}
+
+/** The shared document model for an export. */
+export function exportDocument(inv: InvoiceExportData): InvoiceDocument {
+    return buildInvoiceDocument({ ...inv, booking_number: inv.booking_number ?? inv.bookingNumber ?? null });
 }

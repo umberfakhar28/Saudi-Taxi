@@ -12,10 +12,13 @@ import { useFeedback } from '@/components/admin/AdminFeedback';
 import Tooltip from '@/components/admin/Tooltip';
 import { bookingMessage, canWhatsApp, toWhatsAppNumber, waLinkTo } from '@/lib/whatsapp';
 import { quoteRef, quoteTotal, quoteSummary, latestQuote, bookingQuoteState, QUOTE_STATE_LABEL, QUOTE_STATE_STYLE, type QuoteRecord } from '@/lib/quotes';
-import InvoiceForm, { invoiceFormFromBooking, invoiceFormToRow, type InvoiceFormValues } from '@/components/admin/InvoiceForm';
+import InvoiceForm, { invoiceFormFromBooking, invoiceFormToRow, migration015Hint, rememberCompanyOnCustomer, type InvoiceFormValues } from '@/components/admin/InvoiceForm';
 import { buildInvoiceDocument } from '@/lib/invoiceDocument';
 import InvoiceDocumentView from '@/components/admin/InvoiceDocumentView';
 import PasteBookingBox from '@/components/admin/PasteBookingBox';
+import NationalityInput from '@/components/admin/NationalityInput';
+import { useFormGuard } from '@/components/admin/useFormGuard';
+import FormDraftBanner from '@/components/admin/FormDraftBanner';
 import ReturnTripFields from '@/components/admin/ReturnTripFields';
 import { returnTripColumns, returnWhen, isReturnTrip } from '@/lib/returnTrip';
 import WhatsAppSharedTag, { stampWhatsAppShared, whatsAppSharedAt } from '@/components/admin/WhatsAppSharedTag';
@@ -58,6 +61,27 @@ interface BookingRow {
 const STATUS_OPTIONS = ['all', 'pending', 'confirmed', 'completed', 'cancelled', 'past'];
 const PAYMENT_OPTIONS = ['all', 'paid', 'unpaid', 'partially_paid'];
 
+/** The New Booking form when it opens. */
+const emptyNewBooking = () => ({
+    customer_name: '', customer_phone: '', customer_email: '', nationality: '', service_type: '',
+    pickup_location: '', dropoff_location: '', travel_date: '', travel_time: '',
+    trip_type: 'one-way', return_date: '', return_time: '', passengers_count: 1,
+    quote_amount: '', special_notes: '', car_type: '', status: 'pending', currency: 'SAR',
+});
+
+/**
+ * The nationality column for an insert or update. Admin-only (never on
+ * public pages, in GA4 or on invoices). Until migration 015 adds the
+ * column, writing it would fail the whole save, so it is only sent when
+ * there is a value or the column is known to exist (`known`: the row
+ * came back with it) — which also lets an existing value be cleared.
+ */
+function nationalityColumn(b: { nationality?: unknown }, known: boolean): { nationality?: string | null } {
+    const v = typeof b.nationality === 'string' ? b.nationality.trim().slice(0, 60) : '';
+    if (v) return { nationality: v };
+    return known ? { nationality: null } : {};
+}
+
 function BookingsPageInner() {
     const searchParams = useSearchParams();
     const router = useRouter();
@@ -94,11 +118,13 @@ function BookingsPageInner() {
     const [invoiceForm, setInvoiceForm] = useState<InvoiceFormValues | null>(null);
     const [savingInvoice, setSavingInvoice] = useState(false);
     const [newBookingModal, setNewBookingModal] = useState(false);
-    // Item 2: fields the admin has typed in (auto-fill never overwrites
-    // them) and fields auto-fill wrote (highlighted until edited).
-    const [nbTouched, setNbTouched] = useState<Set<string>>(new Set());
+    // Fields auto-fill wrote and the admin has not edited since (highlighted,
+    // and updated by a later paste without asking), and the ones the last
+    // paste just changed (flashed briefly).
     const [nbFilled, setNbFilled] = useState<Set<string>>(new Set());
-    const [newBooking, setNewBooking] = useState<any>({ customer_name:'', customer_phone:'', customer_email:'', service_type:'', pickup_location:'', dropoff_location:'', travel_date:'', travel_time:'', trip_type:'one-way', return_date:'', return_time:'', passengers_count:1, quote_amount:'', special_notes:'', car_type:'', status:'pending', currency:'SAR' });
+    const [nbFlash, setNbFlash] = useState<Set<string>>(new Set());
+    const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const [newBooking, setNewBooking] = useState<any>(emptyNewBooking);
     const [notes, setNotes] = useState('');
     const [savingEdit, setSavingEdit] = useState(false);
     const [busyId, setBusyId] = useState<string | null>(null);
@@ -264,6 +290,10 @@ function BookingsPageInner() {
     const [quoteModal, setQuoteModal] = useState<BookingRow | null>(null);
     const [quoteForm, setQuoteForm] = useState({ price: '', currency: 'SAR', admin_note: '' });
     const [quoteBusy, setQuoteBusy] = useState<'' | 'shared' | 'sent'>('');
+    // Which booking the quote form / WhatsApp text were last seeded for: the
+    // close guard starts once they are, so the seeding is not "a change".
+    const [quoteSeeded, setQuoteSeeded] = useState<BookingRow | null>(null);
+    const [whatsAppSeeded, setWhatsAppSeeded] = useState<typeof whatsAppModal>(null);
 
     useEffect(() => {
         if (!quoteModal) return;
@@ -273,12 +303,15 @@ function BookingsPageInner() {
             currency: toCurrencyCode(existing?.currency ?? quoteModal.currency ?? 'SAR'),
             admin_note: existing?.admin_note ?? '',
         });
+        setQuoteSeeded(quoteModal);
     }, [quoteModal]);
 
     // Opening the WhatsApp composer seeds it with a factual summary of the
     // booking, which the admin can rewrite before anything is sent.
     useEffect(() => {
-        if (whatsAppModal) setWhatsAppText(bookingMessage(whatsAppModal));
+        if (!whatsAppModal) return;
+        setWhatsAppText(bookingMessage(whatsAppModal));
+        setWhatsAppSeeded(whatsAppModal);
     }, [whatsAppModal]);
 
     const sendWhatsApp = () => {
@@ -393,6 +426,7 @@ function BookingsPageInner() {
                 showToast('success', `Quote emailed to ${b.customer_email}.`);
             }
 
+            quoteGuard.markSaved();
             setQuoteModal(null);
             fetchBookings();
         } catch (err) {
@@ -534,8 +568,14 @@ function BookingsPageInner() {
             ? await supabase.from('invoices').select('*').eq('id', b.invoice_id).maybeSingle()
             : await supabase.from('invoices').select('*').eq('booking_id', b.id).order('created_at', { ascending: true }).limit(1).maybeSingle();
         if (existing) { setInvoiceModal({ ...existing, invoice_db_id: existing.id }); return; }
+        // A company customer's billing details pre-fill the next invoice.
+        let customer: Record<string, unknown> | null = null;
+        if (b.customer_id) {
+            const { data } = await supabase.from('customers').select('*').eq('id', b.customer_id).maybeSingle();
+            customer = data ?? null;
+        }
         setInvoiceFormBooking(b);
-        setInvoiceForm(invoiceFormFromBooking(b));
+        setInvoiceForm(invoiceFormFromBooking(b, customer));
     };
 
     /** Writes the invoice the form describes. */
@@ -585,14 +625,16 @@ function BookingsPageInner() {
                 generateInvoice({ ...b, invoice_id: null });
                 return;
             }
-            showToast('error', 'Failed to create invoice: ' + (error?.message || 'unknown error'));
+            showToast('error', migration015Hint(error) || 'Failed to create invoice: ' + (error?.message || 'unknown error'));
             return;
         }
+        await rememberCompanyOnCustomer(supabase, { customerId: b.customer_id, phone: invoiceForm.customer_phone }, invoiceForm);
         // Keep the booking's own invoice_id pointer in sync so future
         // lookups (and the "already invoiced" branch above) find it without
         // relying on the invoices.booking_id back-reference alone.
         await supabase.from('bookings').update({ invoice_id: invData.id }).eq('id', b.id);
         logActivity('invoice', invData.id, 'created', `Invoice ${invNum} generated for ${invoiceForm.customer_name}`);
+        invoiceFormGuard.markSaved();
         setInvoiceFormBooking(null);
         setInvoiceForm(null);
         await fetchBookings();
@@ -658,6 +700,7 @@ function BookingsPageInner() {
         const { error } = await supabase.from('bookings').update({ internal_notes: notes }).eq('id', notesModal.id);
         if (error) { showToast('error', 'Failed to save notes: ' + error.message); return; }
         showToast('success', 'Notes saved.');
+        notesGuard.markSaved();
         setNotesModal(null); fetchBookings();
     };
 
@@ -703,9 +746,13 @@ function BookingsPageInner() {
             currency: toCurrencyCode(editModal.currency),
             status: nextStatus,
             internal_notes: editModal.internal_notes,
+            // Only written once the column exists (the row came back with
+            // it, migration 015) or when one was entered.
+            ...nationalityColumn(editModal, 'nationality' in editModal),
         }).eq('id', editModal.id);
         setSavingEdit(false);
-        if (error) { showToast('error', 'Failed to save changes: ' + error.message); return; }
+        if (error) { showToast('error', migration015Hint(error) || 'Failed to save changes: ' + error.message); return; }
+        editGuard.markSaved();
         logActivity('booking', editModal.id, 'updated', `Booking details updated for ${editModal.customer_name}`);
         if (nextStatus && nextStatus !== previousStatus) {
             logActivity('booking', editModal.id, 'status_changed', `${editModal.customer_name} marked ${nextStatus}`);
@@ -715,15 +762,31 @@ function BookingsPageInner() {
         if (searchParams.get('edit')) router.replace('/admin/bookings');
     };
 
-    /** One edit to the New Booking form, by hand. */
+    /** One edit to the New Booking form, by hand: the field stops counting
+     *  as auto-filled, so a later paste asks before replacing it. */
     const editNewBooking = (key: string, value: unknown) => {
         setNewBooking((prev: any) => ({ ...prev, [key]: value }));
-        setNbTouched((prev) => new Set(prev).add(key));
         setNbFilled((prev) => { if (!prev.has(key)) return prev; const n = new Set(prev); n.delete(key); return n; });
     };
-    /** Light gold behind a value auto-fill wrote, until the admin edits it. */
-    const filledStyle = (key: string): React.CSSProperties =>
-        nbFilled.has(key) ? { background: 'var(--adm-gold-tint)', borderColor: 'var(--adm-gold)' } : {};
+    /** Auto-fill wrote these: kept as auto-filled, and flashed for a moment. */
+    const onAutofill = (next: Record<string, unknown>, updated: string[]) => {
+        setNewBooking(next);
+        setNbFilled((prev) => new Set([...prev, ...updated]));
+        setNbFlash(new Set(updated));
+        if (flashTimer.current) clearTimeout(flashTimer.current);
+        flashTimer.current = setTimeout(() => setNbFlash(new Set()), 2400);
+    };
+    /** Light gold behind a value auto-fill wrote, until the admin edits it;
+     *  a gold ring on the ones the last paste just changed. */
+    const filledStyle = (key: string): React.CSSProperties => ({
+        ...(nbFilled.has(key) ? { background: 'var(--adm-gold-tint)', borderColor: 'var(--adm-gold)' } : {}),
+        ...(nbFlash.has(key) ? { boxShadow: '0 0 0 3px var(--adm-gold)', transition: 'box-shadow .3s' } : {}),
+    });
+    const resetNewBooking = () => {
+        setNewBooking(emptyNewBooking());
+        setNbFilled(new Set());
+        setNbFlash(new Set());
+    };
 
     const createBooking = async () => {
         // Every one of these is NOT NULL in the bookings table with no
@@ -756,9 +819,10 @@ function BookingsPageInner() {
 
         // The return columns go through returnTripColumns, so a one-way
         // booking saves even before migration 013 has run.
-        const { trip_type, return_date, return_time, ...newBookingRest } = newBooking;
+        const { trip_type, return_date, return_time, nationality, ...newBookingRest } = newBooking;
         const { error } = await supabase.from('bookings').insert({
             ...newBookingRest,
+            ...nationalityColumn({ nationality }, false),
             ...returnTripColumns({ trip_type, return_date, return_time }, false),
             customer_email: emailOrNull(newBooking.customer_email),
             customer_id: custJson.customerId,
@@ -768,14 +832,13 @@ function BookingsPageInner() {
             currency: toCurrencyCode(newBooking.currency),
         });
         if (!error) {
+            newGuard.markSaved();
             setNewBookingModal(false);
-            setNbTouched(new Set());
-            setNbFilled(new Set());
-            setNewBooking({ customer_name:'', customer_phone:'', customer_email:'', service_type:'', pickup_location:'', dropoff_location:'', travel_date:'', travel_time:'', trip_type:'one-way', return_date:'', return_time:'', passengers_count:1, quote_amount:'', special_notes:'', car_type:'', status:'pending', currency:'SAR' });
+            resetNewBooking();
             logActivity('booking', null, 'created', `Booking created for ${newBooking.customer_name} (admin panel)`);
             fetchBookings();
             showToast('success', 'Booking created.');
-        } else { showToast('error', 'Error creating booking: ' + error.message); }
+        } else { showToast('error', migration015Hint(error) || 'Error creating booking: ' + error.message); }
     };
 
     // Deep-linked actions from outside this page — the Dashboard's Recent
@@ -803,7 +866,10 @@ function BookingsPageInner() {
         // click always opens the real booking it refers to, not a generic
         // dashboard link (Admin Portal audit §5).
         if (viewId) {
-            const b = bookings.find((x) => x.id === viewId);
+            // The derived row (payment status, invoice number), as the
+            // list's own View button passes — the raw row has no
+            // payment_status, and the details modal crashed reading it.
+            const b = processedBookings.find((x) => x.id === viewId);
             if (b) setViewModal(b);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -897,12 +963,57 @@ function BookingsPageInner() {
 
     const counts = STATUS_OPTIONS.reduce((acc, s) => { acc[s] = s === 'all' ? processedBookings.length : processedBookings.filter(b => b.status === s).length; return acc; }, {} as Record<string, number>);
 
+    // Item 9: no form closes by accident. Back, Esc, the X, Cancel and the
+    // backdrop all go through requestClose ("Discard changes?" when edited);
+    // Enter moves to the next field; Ctrl+Enter saves; drafts are kept.
+    const closeEdit = () => {
+        setEditModal(null);
+        if (searchParams.get('edit')) router.replace('/admin/bookings');
+    };
+    const closeInvoiceForm = () => { setInvoiceFormBooking(null); setInvoiceForm(null); };
+    const newGuard = useFormGuard({
+        open: newBookingModal, value: newBooking,
+        onClose: () => { setNewBookingModal(false); resetNewBooking(); },
+        onSubmit: () => { void createBooking(); },
+        draftKey: 'booking-new', onRestore: (d) => { setNewBooking(d); setNbFilled(new Set()); },
+    });
+    const editGuard = useFormGuard({
+        open: !!editModal, value: editModal, onClose: closeEdit,
+        onSubmit: () => { void saveEdit(); },
+        draftKey: editModal ? `booking-edit:${editModal.id}` : null, onRestore: (d) => setEditModal(d),
+        busy: savingEdit,
+    });
+    const notesGuard = useFormGuard({
+        open: !!notesModal, value: notes, onClose: () => setNotesModal(null),
+        onSubmit: () => { void saveNotes(); },
+        draftKey: notesModal ? `booking-notes:${notesModal.id}` : null, onRestore: (d) => setNotes(d),
+    });
+    const quoteGuard = useFormGuard({
+        open: !!quoteModal && quoteSeeded === quoteModal, value: quoteForm, onClose: () => setQuoteModal(null),
+        draftKey: quoteModal ? `booking-quote:${quoteModal.id}` : null, onRestore: (d) => setQuoteForm(d),
+        busy: !!quoteBusy,
+    });
+    const whatsAppGuard = useFormGuard({
+        open: !!whatsAppModal && whatsAppSeeded === whatsAppModal, value: whatsAppText, onClose: () => setWhatsAppModal(null),
+        onSubmit: sendWhatsApp,
+    });
+    const invoiceFormGuard = useFormGuard({
+        open: !!(invoiceFormBooking && invoiceForm), value: invoiceForm, onClose: closeInvoiceForm,
+        onSubmit: () => { void saveGeneratedInvoice(); },
+        draftKey: invoiceFormBooking ? `invoice-new:${invoiceFormBooking.id}` : null,
+        onRestore: (d) => { if (d) setInvoiceForm(d); },
+        busy: savingInvoice,
+    });
+    // Read-only: nothing to lose, but Back should still close them.
+    const viewGuard = useFormGuard({ open: !!viewModal, value: null, onClose: () => setViewModal(null) });
+    const invoicePreviewGuard = useFormGuard({ open: !!invoiceModal, value: null, onClose: () => setInvoiceModal(null) });
+
     return (
         <div style={{ paddingBottom: '4rem' }}>
             {/* ── View Details Modal (Deep View) ── */}
             {viewModal && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-                    <div style={{ background: 'var(--adm-surface)', borderRadius: 16, width: '100%', maxWidth: 700, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)' }}>
+                <div className="adm-modal-backdrop" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={(e) => { if (e.target === e.currentTarget) viewGuard.requestClose(); }}>
+                    <div className="adm-modal-sheet" style={{ background: 'var(--adm-surface)', borderRadius: 16, width: '100%', maxWidth: 700, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)' }}>
                         <div style={{ background: '#fff', padding: '1.5rem 2rem', borderBottom: '1px solid var(--adm-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 10 }}>
                             <div>
                                 <div style={{ fontWeight: 800, fontSize: '1.25rem', color: 'var(--adm-navy)' }}>Booking Details</div>
@@ -910,16 +1021,21 @@ function BookingsPageInner() {
                             </div>
                             <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                                 <span className={statusClass(viewModal.status)}>{viewModal.status.toUpperCase()}</span>
-                                <button onClick={() => setViewModal(null)} style={{ background: 'var(--adm-tint)', border: 'none', cursor: 'pointer', padding: '0.5rem', borderRadius: '50%', color: 'var(--adm-muted)' }}><X size={18} /></button>
+                                <button onClick={viewGuard.requestClose} aria-label="Close" className="adm-touch" style={{ background: 'var(--adm-tint)', border: 'none', cursor: 'pointer', padding: '0.5rem', borderRadius: '50%', color: 'var(--adm-muted)' }}><X size={18} /></button>
                             </div>
                         </div>
                         <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                            <div className="adm-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
                                 <div style={{ background: '#fff', padding: '1.25rem', borderRadius: 12, border: '1px solid var(--adm-line)' }}>
                                     <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--adm-faint)', textTransform: 'uppercase', marginBottom: '1rem' }}>Customer Info</div>
                                     <div style={{ fontWeight: 700, color: 'var(--adm-ink)', fontSize: '1.1rem' }}>{viewModal.customer_name}</div>
                                     <div style={{ fontSize: '0.9rem', color: 'var(--adm-text)', marginTop: 8 }}>📞 {viewModal.customer_phone}</div>
                                     <div style={{ fontSize: '0.9rem', color: 'var(--adm-text)', marginTop: 4 }}>✉️ {viewModal.customer_email || 'No email provided'}</div>
+                                    {/* Admin-only (migration 015). */}
+                                    <div style={{ fontSize: '0.85rem', color: 'var(--adm-text)', marginTop: 8 }} data-testid="view-nationality">
+                                        <span style={{ fontSize: '0.7rem', color: 'var(--adm-faint)' }}>Nationality </span>
+                                        <span style={{ fontWeight: 600 }}>{viewModal.nationality || '—'}</span>
+                                    </div>
                                 </div>
                                 <div style={{ background: '#fff', padding: '1.25rem', borderRadius: 12, border: '1px solid var(--adm-line)' }}>
                                     <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--adm-faint)', textTransform: 'uppercase', marginBottom: '1rem' }}>Trip Summary</div>
@@ -939,12 +1055,12 @@ function BookingsPageInner() {
                             
                             <div style={{ background: '#fff', padding: '1.25rem', borderRadius: 12, border: '1px solid var(--adm-line)' }}>
                                 <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--adm-faint)', textTransform: 'uppercase', marginBottom: '1rem' }}>Billing & Service</div>
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
+                                <div className="adm-grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
                                     <div><div style={{ fontSize: '0.7rem', color: 'var(--adm-faint)' }}>Service Type</div><div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{serviceLabel(viewModal.service_type) || 'N/A'}</div></div>
                                     <div><div style={{ fontSize: '0.7rem', color: 'var(--adm-faint)' }}>Quote Amount</div><div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--adm-navy)' }}>{formatMoney(viewModal.quote_amount, viewModal.currency)}</div></div>
                                     <div>
                                         <div style={{ fontSize: '0.7rem', color: 'var(--adm-faint)' }}>Payment Status</div>
-                                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: paymentStatusColor(viewModal.payment_status), textTransform: 'capitalize' }}>{viewModal.payment_status.replace('_', ' ')}</div>
+                                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: paymentStatusColor(viewModal.payment_status), textTransform: 'capitalize' }}>{String(viewModal.payment_status ?? 'no_invoice').replace('_', ' ')}</div>
                                     </div>
                                     <div>
                                         <div style={{ fontSize: '0.7rem', color: 'var(--adm-faint)' }}>Invoice ID</div>
@@ -969,13 +1085,14 @@ function BookingsPageInner() {
 
             {/* ── Edit Modal ── */}
             {editModal && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-                    <div style={{ background: '#fff', borderRadius: 16, padding: '2rem', width: '100%', maxWidth: 600, maxHeight: '90vh', overflowY: 'auto' }}>
+                <div className="adm-modal-backdrop" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={(e) => { if (e.target === e.currentTarget) editGuard.requestClose(); }}>
+                    <div className="adm-modal-sheet" style={{ background: '#fff', borderRadius: 16, padding: 'clamp(1rem, 4vw, 2rem)', width: '100%', maxWidth: 600, maxHeight: '90vh', overflowY: 'auto' }} {...editGuard.rootProps}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                             <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--adm-navy)' }}>Edit Booking</div>
-                            <button onClick={() => setEditModal(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--adm-faint)' }}><X size={20} /></button>
+                            <button onClick={editGuard.requestClose} aria-label="Close" className="adm-touch" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--adm-faint)' }}><X size={20} /></button>
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                        <FormDraftBanner guard={editGuard} />
+                        <div className="adm-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                             {[
                                 { key: 'customer_name', label: 'Customer Name', span: true },
                                 { key: 'customer_phone', label: 'Phone' },
@@ -998,11 +1115,17 @@ function BookingsPageInner() {
                                         value={f.type === 'time' ? toTimeInputValue(editModal[f.key]) : (editModal[f.key] ?? '')}
                                         onChange={e => setEditModal({ ...editModal, [f.key]: e.target.value })}
                                         className="admin-search-input"
-                                        style={{ width: '100%', boxSizing: 'border-box' }}
+                                        style={{ width: '100%', boxSizing: 'border-box', minHeight: 44 }}
                                         disabled={!allowed('bookings.edit')}
+                                        inputMode={f.type === 'number' ? 'decimal' : f.key === 'customer_phone' ? 'tel' : f.key === 'customer_email' ? 'email' : undefined}
                                     />
                                 </div>
                             ))}
+
+                            <div>
+                                <label htmlFor="edit-nationality" style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--adm-muted)', display: 'block', marginBottom: 4 }}>Nationality <span style={{ fontWeight: 400 }}>(optional, admin only)</span></label>
+                                <NationalityInput id="edit-nationality" value={editModal.nationality} onChange={(v) => setEditModal({ ...editModal, nationality: v })} />
+                            </div>
 
                             {/* Currency travels with the amount, so a Dubai or Kuwait job is
                                 never silently reported as riyals. */}
@@ -1049,8 +1172,8 @@ function BookingsPageInner() {
                                 <textarea value={editModal.internal_notes || ''} onChange={e => setEditModal({ ...editModal, internal_notes: e.target.value })} rows={3} className="admin-search-input" style={{ width: '100%', boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }} />
                             </div>
                         </div>
-                        <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', justifyContent: 'flex-end' }}>
-                            <button onClick={() => setEditModal(null)} className="admin-btn-secondary">Cancel</button>
+                        <div className="adm-sticky-actions" style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', justifyContent: 'flex-end' }}>
+                            <button onClick={editGuard.requestClose} className="admin-btn-secondary">Cancel</button>
                             <button onClick={saveEdit} className="admin-btn-primary" disabled={savingEdit || !allowed('bookings.edit')}>
                                 {savingEdit ? 'Saving…' : 'Save Changes'}
                             </button>
@@ -1061,15 +1184,16 @@ function BookingsPageInner() {
 
             {/* ── Notes Modal ── */}
             {notesModal && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-                    <div style={{ background: '#fff', borderRadius: 16, padding: '2rem', width: '100%', maxWidth: 460 }}>
+                <div className="adm-modal-backdrop" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={(e) => { if (e.target === e.currentTarget) notesGuard.requestClose(); }}>
+                    <div className="adm-modal-sheet" style={{ background: '#fff', borderRadius: 16, padding: 'clamp(1rem, 4vw, 2rem)', width: '100%', maxWidth: 460 }} {...notesGuard.rootProps}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                             <div style={{ fontWeight: 700, color: 'var(--adm-navy)' }}>Notes — {notesModal.customer_name}</div>
-                            <button onClick={() => setNotesModal(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--adm-faint)' }}><X size={20} /></button>
+                            <button onClick={notesGuard.requestClose} aria-label="Close" className="adm-touch" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--adm-faint)' }}><X size={20} /></button>
                         </div>
+                        <FormDraftBanner guard={notesGuard} />
                         <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={6} className="admin-search-input" style={{ width: '100%', boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }} placeholder="Add internal notes (not visible to customer)..." />
                         <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1rem', justifyContent: 'flex-end' }}>
-                            <button onClick={() => setNotesModal(null)} className="admin-btn-secondary">Cancel</button>
+                            <button onClick={notesGuard.requestClose} className="admin-btn-secondary">Cancel</button>
                             <button onClick={saveNotes} className="admin-btn-primary">Save Notes</button>
                         </div>
                     </div>
@@ -1077,12 +1201,12 @@ function BookingsPageInner() {
             )}
 
             {/* ── Header ── */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.75rem' }}>
+            <div className="adm-page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.75rem' }}>
                 <div>
                     <h1 className="admin-page-title">Booking Management</h1>
                     <p className="admin-page-sub" style={{ margin: 0 }}>Full control over leads, bookings, and active trips.</p>
                 </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div className="adm-page-actions" style={{ display: 'flex', gap: '0.5rem' }}>
                     <button onClick={() => exportCSV(filteredBookings)} className="admin-btn-secondary"><Download size={15} /> Export CSV</button>
                     <button onClick={fetchBookings} className="admin-btn-secondary"><RefreshCw size={15} /> Refresh</button>
                     {allowed('bookings.create') && (
@@ -1178,7 +1302,7 @@ function BookingsPageInner() {
 
             {/* Table */}
             <div className="admin-table-wrap" style={{ position: 'relative' }}>
-                <table className="admin-table">
+                <table className="admin-table adm-cards">
                     <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--adm-surface)' }}>
                         <tr>
                             <th style={{ width: 40, textAlign: 'center' }}>
@@ -1201,12 +1325,12 @@ function BookingsPageInner() {
                             <tr><td colSpan={9} style={{ padding: '4rem', textAlign: 'center', color: 'var(--adm-faint)' }}><RefreshCw className="animate-spin" style={{ margin: '0 auto', display: 'block', marginBottom: '1rem' }} /> Loading records...</td></tr>
                         ) : paginatedBookings.length > 0 ? paginatedBookings.map(b => (
                             <tr key={b.id} style={{ background: selectedIds.has(b.id) ? 'var(--adm-info-tint)' : 'transparent', transition: 'background 0.2s' }}>
-                                <td style={{ textAlign: 'center' }}>
+                                <td data-cell="select" style={{ textAlign: 'center' }}>
                                     <button onClick={() => handleSelectOne(b.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--adm-muted)' }}>
                                         {selectedIds.has(b.id) ? <CheckSquare size={16} color="#2563EB" /> : <Square size={16} />}
                                     </button>
                                 </td>
-                                <td>
+                                <td data-label="Booking" data-cell="head">
                                     <div style={{ fontSize: '0.72rem', color: 'var(--adm-ink)', fontFamily: 'monospace', fontWeight: 700, letterSpacing: '0.5px' }}>{b.booking_number || b.id.substring(0,8).toUpperCase()}</div>
                                     <div style={{ display: 'flex', gap: '0.3rem', marginTop: 4, alignItems: 'center' }}>
                                         {b.status === 'pending' && (
@@ -1246,21 +1370,21 @@ function BookingsPageInner() {
                                         )}
                                     </div>
                                 </td>
-                                <td>
+                                <td data-label="Customer">
                                     <div style={{ fontWeight: 700, color: 'var(--adm-ink)', fontSize: '0.85rem' }}>{b.customer_name}</div>
                                     <div style={{ fontSize: '0.75rem', color: 'var(--adm-muted)' }}>{b.customer_phone}</div>
                                 </td>
-                                <td style={{ minWidth: 200 }}>
+                                <td data-label="Trip" style={{ minWidth: 200 }}>
                                     <div style={{ fontSize: '0.8rem', lineHeight: 1.3, display: 'flex', alignItems: 'flex-start', gap: 4 }}><span style={{ color: 'var(--adm-success)', fontWeight: 700 }}>↑</span> <span>{b.pickup_location}</span></div>
                                     <div style={{ fontSize: '0.8rem', lineHeight: 1.3, display: 'flex', alignItems: 'flex-start', gap: 4, marginTop: 4 }}><span style={{ color: 'var(--adm-danger)', fontWeight: 700 }}>↓</span> <span>{b.dropoff_location}</span></div>
                                 </td>
-                                <td>
+                                <td data-label="Date and time">
                                     <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--adm-text)' }}>{displayDate(b.travel_date)}</div>
                                     <div style={{ fontSize: '0.75rem', color: 'var(--adm-faint)', marginTop: 2 }}>{displayTime(b.travel_time)}</div>
                                     {isReturnTrip(b) && <div style={{ fontSize: '0.7rem', color: 'var(--adm-navy)', fontWeight: 700, marginTop: 4 }}>↩ Return {returnWhen(b)}</div>}
                                     <div style={{ fontSize: '0.7rem', color: 'var(--adm-info)', fontWeight: 600, marginTop: 4 }}>{serviceLabel(b.service_type)}</div>
                                 </td>
-                                <td>
+                                <td data-label="Billing">
                                     <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--adm-navy)' }}>{formatMoney(b.quote_amount, b.currency)}</div>
                                     <div style={{ fontSize: '0.7rem', fontWeight: 700, color: paymentStatusColor(b.payment_status), textTransform: 'capitalize', marginTop: 2 }}>{b.payment_status.replace('_', ' ')}</div>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3, marginTop: 6 }}>
@@ -1269,7 +1393,7 @@ function BookingsPageInner() {
                                         ))}
                                     </div>
                                 </td>
-                                <td>
+                                <td data-label="Quote">
                                     {(() => {
                                         const q = latestQuote(b.quotes);
                                         const state = bookingQuoteState(q);
@@ -1301,10 +1425,10 @@ function BookingsPageInner() {
                                         );
                                     })()}
                                 </td>
-                                <td>
+                                <td data-label="Status">
                                     <span className={statusClass(b.status)}>{b.status.charAt(0).toUpperCase() + b.status.slice(1)}</span>
                                 </td>
-                                <td style={{ textAlign: 'right' }}>
+                                <td data-cell="actions" style={{ textAlign: 'right' }}>
                                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.4rem', marginBottom: '0.4rem' }}>
                                         <Tooltip label="View booking" text="Open the full booking record, including internal notes.">
                                             <button onClick={() => setViewModal(b)} aria-label="View booking" style={{ background: 'var(--adm-tint)', border: 'none', padding: '0.3rem', borderRadius: 6, cursor: 'pointer', color: 'var(--adm-info)' }}><Eye size={14} /></button>
@@ -1490,9 +1614,10 @@ function BookingsPageInner() {
                 return (
                     <div
                         style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}
-                        onClick={() => setQuoteModal(null)}
+                        onClick={quoteGuard.requestClose}
+                        className="adm-modal-backdrop"
                     >
-                        <div onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 16, padding: '1.75rem', width: '100%', maxWidth: 520, maxHeight: '90vh', overflowY: 'auto' }}>
+                        <div className="adm-modal-sheet" onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 16, padding: 'clamp(1rem, 4vw, 1.75rem)', width: '100%', maxWidth: 520, maxHeight: '90vh', overflowY: 'auto' }} {...quoteGuard.rootProps}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem', gap: '1rem' }}>
                                 <div>
                                     <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--adm-navy)' }}>
@@ -1509,8 +1634,9 @@ function BookingsPageInner() {
                                         </div>
                                     )}
                                 </div>
-                                <button onClick={() => setQuoteModal(null)} aria-label="Close" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--adm-faint)' }}><X size={20} /></button>
+                                <button onClick={quoteGuard.requestClose} aria-label="Close" className="adm-touch" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--adm-faint)' }}><X size={20} /></button>
                             </div>
+                            <FormDraftBanner guard={quoteGuard} />
 
                             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                                 <div style={{ flex: '1 1 200px', minWidth: 0 }}>
@@ -1580,8 +1706,8 @@ function BookingsPageInner() {
                                 </div>
                             )}
 
-                            <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                                <button onClick={() => setQuoteModal(null)} className="admin-btn-secondary" disabled={!!quoteBusy}>Cancel</button>
+                            <div className="adm-sticky-actions" style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+                                <button onClick={quoteGuard.requestClose} className="admin-btn-secondary" disabled={!!quoteBusy}>Cancel</button>
                                 <button
                                     onClick={() => saveQuote('shared')}
                                     className="admin-btn-secondary"
@@ -1609,9 +1735,10 @@ function BookingsPageInner() {
             {whatsAppModal && (
                 <div
                     style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}
-                    onClick={() => setWhatsAppModal(null)}
+                    onClick={whatsAppGuard.requestClose}
+                    className="adm-modal-backdrop"
                 >
-                    <div onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 16, padding: '1.75rem', width: '100%', maxWidth: 520, maxHeight: '90vh', overflowY: 'auto' }}>
+                    <div className="adm-modal-sheet" onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 16, padding: 'clamp(1rem, 4vw, 1.75rem)', width: '100%', maxWidth: 520, maxHeight: '90vh', overflowY: 'auto' }} {...whatsAppGuard.rootProps}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem', gap: '1rem' }}>
                             <div>
                                 <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--adm-navy)' }}>WhatsApp {whatsAppModal.customer_name}</div>
@@ -1619,7 +1746,7 @@ function BookingsPageInner() {
                                     Sending to +{toWhatsAppNumber(whatsAppModal.customer_phone)}
                                 </div>
                             </div>
-                            <button onClick={() => setWhatsAppModal(null)} aria-label="Close" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--adm-faint)' }}><X size={20} /></button>
+                            <button onClick={whatsAppGuard.requestClose} aria-label="Close" className="adm-touch" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--adm-faint)' }}><X size={20} /></button>
                         </div>
                         <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--adm-muted)', display: 'block', marginBottom: 6 }}>Message</label>
                         <textarea
@@ -1632,8 +1759,8 @@ function BookingsPageInner() {
                         <p style={{ fontSize: '0.72rem', color: 'var(--adm-faint)', marginTop: 8 }}>
                             WhatsApp opens in a new tab with this text prefilled. Nothing is sent until you press send there.
                         </p>
-                        <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                            <button onClick={() => setWhatsAppModal(null)} className="admin-btn-secondary">Cancel</button>
+                        <div className="adm-sticky-actions" style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+                            <button onClick={whatsAppGuard.requestClose} className="admin-btn-secondary">Cancel</button>
                             <button onClick={sendWhatsApp} className="admin-btn-primary" disabled={!whatsAppText.trim()}>
                                 <Send size={14} style={{ marginRight: 6 }} /> Open WhatsApp
                             </button>
@@ -1644,7 +1771,7 @@ function BookingsPageInner() {
 
             {/* ── Invoice PDF Modal ── */}
             {invoiceModal && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={() => setInvoiceModal(null)}>
+                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} className="adm-modal-backdrop" onClick={invoicePreviewGuard.requestClose}>
                     <div style={{ background: '#fff', borderRadius: 18, width: '100%', maxWidth: 820, maxHeight: '92vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 30px 60px rgba(0,0,0,0.3)' }} onClick={e => e.stopPropagation()}>
                         {/* Header */}
                         <div style={{ padding: '1.25rem 1.75rem', borderBottom: '1px solid var(--adm-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--adm-navy)' }}>
@@ -1676,7 +1803,7 @@ function BookingsPageInner() {
                                         if (link) window.open(link, '_blank', 'noopener,noreferrer');
                                     }} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '0.5rem 1rem', background: '#25D366', color: '#fff', border: 'none', borderRadius: 8, fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}><Share2 size={14} /> WhatsApp</button>
                                 )}
-                                <button onClick={() => setInvoiceModal(null)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', cursor: 'pointer', padding: '0.5rem', borderRadius: '50%', color: '#fff', display: 'flex' }}><X size={18} /></button>
+                                <button onClick={invoicePreviewGuard.requestClose} aria-label="Close" className="adm-touch" style={{ background: 'rgba(255,255,255,0.1)', border: 'none', cursor: 'pointer', padding: '0.5rem', borderRadius: '50%', color: '#fff', display: 'flex' }}><X size={18} /></button>
                             </div>
                         </div>
                         {/* Invoice Preview — the same component the invoice page
@@ -1695,8 +1822,8 @@ function BookingsPageInner() {
                 type, charges and notes first — prefilled from the booking,
                 so the ordinary case is still just Review → Create. */}
             {invoiceFormBooking && invoiceForm && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', zIndex: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={() => { if (!savingInvoice) { setInvoiceFormBooking(null); setInvoiceForm(null); } }}>
-                    <div style={{ background: 'var(--adm-tint)', borderRadius: 18, width: '100%', maxWidth: 760, maxHeight: '92vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 30px 60px rgba(0,0,0,0.25)' }} onClick={e => e.stopPropagation()}>
+                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', zIndex: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} className="adm-modal-backdrop" onClick={invoiceFormGuard.requestClose}>
+                    <div className="adm-modal-sheet" style={{ background: 'var(--adm-tint)', borderRadius: 18, width: '100%', maxWidth: 760, maxHeight: '92vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 30px 60px rgba(0,0,0,0.25)' }} onClick={e => e.stopPropagation()} {...invoiceFormGuard.rootProps}>
                         <div style={{ background: 'var(--adm-navy)', padding: '1.25rem 1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
                             <div>
                                 <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#fff' }}>Generate Invoice</div>
@@ -1704,13 +1831,14 @@ function BookingsPageInner() {
                                     {invoiceFormBooking.booking_number ? `${invoiceFormBooking.booking_number} · ` : ''}{invoiceFormBooking.customer_name}
                                 </div>
                             </div>
-                            <button onClick={() => { setInvoiceFormBooking(null); setInvoiceForm(null); }} disabled={savingInvoice} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', cursor: 'pointer', padding: '0.5rem', borderRadius: '50%', color: '#fff', display: 'flex' }}><X size={18} /></button>
+                            <button onClick={invoiceFormGuard.requestClose} disabled={savingInvoice} aria-label="Close" className="adm-touch" style={{ background: 'rgba(255,255,255,0.1)', border: 'none', cursor: 'pointer', padding: '0.5rem', borderRadius: '50%', color: '#fff', display: 'flex' }}><X size={18} /></button>
                         </div>
                         <div style={{ flex: 1, overflowY: 'auto', padding: 'clamp(1rem, 3vw, 1.5rem)' }}>
+                            <FormDraftBanner guard={invoiceFormGuard} />
                             <InvoiceForm value={invoiceForm} onChange={setInvoiceForm} />
                         </div>
                         <div style={{ padding: '1rem 1.5rem', borderTop: '1px solid var(--adm-line)', background: '#fff', display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                            <button onClick={() => { setInvoiceFormBooking(null); setInvoiceForm(null); }} disabled={savingInvoice} className="admin-btn-secondary">Cancel</button>
+                            <button onClick={invoiceFormGuard.requestClose} disabled={savingInvoice} className="admin-btn-secondary">Cancel</button>
                             <button onClick={saveGeneratedInvoice} disabled={savingInvoice} className="admin-btn-primary">
                                 <FilePlus size={15} style={{ marginRight: 6 }} />
                                 {savingInvoice ? 'Creating…' : 'Create Invoice'}
@@ -1722,24 +1850,18 @@ function BookingsPageInner() {
 
             {/* ── New Booking Modal ── */}
             {newBookingModal && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', zIndex: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={() => setNewBookingModal(false)}>
-                    <div style={{ background: 'var(--adm-surface)', borderRadius: 18, width: '100%', maxWidth: 680, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 30px 60px rgba(0,0,0,0.25)' }} onClick={e => e.stopPropagation()}>
+                <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', zIndex: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} className="adm-modal-backdrop" onClick={newGuard.requestClose}>
+                    <div className="adm-modal-sheet" style={{ background: 'var(--adm-surface)', borderRadius: 18, width: '100%', maxWidth: 680, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 30px 60px rgba(0,0,0,0.25)' }} onClick={e => e.stopPropagation()} {...newGuard.rootProps} data-testid="new-booking-modal">
                         <div style={{ background: 'var(--adm-navy)', padding: '1.5rem 2rem', borderRadius: '18px 18px 0 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <div>
                                 <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#fff' }}>New Booking</div>
                                 <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.45)', marginTop: 2 }}>Create a booking directly from admin</div>
                             </div>
-                            <button onClick={() => setNewBookingModal(false)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', cursor: 'pointer', padding: '0.5rem', borderRadius: '50%', color: '#fff', display: 'flex' }}><X size={18} /></button>
+                            <button onClick={newGuard.requestClose} aria-label="Close" className="adm-touch" style={{ background: 'rgba(255,255,255,0.1)', border: 'none', cursor: 'pointer', padding: '0.5rem', borderRadius: '50%', color: '#fff', display: 'flex' }}><X size={18} /></button>
                         </div>
                         <div style={{ padding: 'clamp(1rem, 4vw, 2rem)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                            <PasteBookingBox
-                                form={newBooking}
-                                touched={nbTouched}
-                                onFill={(next, filled) => {
-                                    setNewBooking(next);
-                                    setNbFilled((prev) => new Set([...prev, ...filled]));
-                                }}
-                            />
+                            <FormDraftBanner guard={newGuard} />
+                            <PasteBookingBox form={newBooking} autofilled={nbFilled} onFill={onAutofill} />
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
                                 {[
                                     { key: 'customer_name', label: 'Customer Name *', span: true },
@@ -1756,9 +1878,22 @@ function BookingsPageInner() {
                                 ].map(f => (
                                     <div key={f.key} style={{ gridColumn: (f as any).span ? '1/-1' : 'auto' }}>
                                         <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--adm-text)', display: 'block', marginBottom: 5 }}>{f.label}</label>
-                                        <input type={f.type || 'text'} value={newBooking[f.key] || ''} onChange={e => editNewBooking(f.key, e.target.value)} className="admin-search-input" style={{ width: '100%', boxSizing: 'border-box', padding: '0.65rem 1rem', paddingLeft: '1rem', ...filledStyle(f.key) }} />
+                                        <input
+                                            type={f.type || 'text'}
+                                            value={newBooking[f.key] || ''}
+                                            onChange={e => editNewBooking(f.key, e.target.value)}
+                                            className="admin-search-input"
+                                            data-field={f.key}
+                                            data-autofilled={nbFilled.has(f.key) ? '' : undefined}
+                                            inputMode={f.type === 'number' ? 'decimal' : f.key === 'customer_phone' ? 'tel' : f.key === 'customer_email' ? 'email' : undefined}
+                                            style={{ width: '100%', boxSizing: 'border-box', padding: '0.65rem 1rem', paddingLeft: '1rem', minHeight: 44, ...filledStyle(f.key) }}
+                                        />
                                     </div>
                                 ))}
+                                <div>
+                                    <label htmlFor="new-nationality" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--adm-text)', display: 'block', marginBottom: 5 }}>Nationality <span style={{ fontWeight: 400, color: 'var(--adm-muted)' }}>(optional, admin only)</span></label>
+                                    <NationalityInput id="new-nationality" value={newBooking.nationality} onChange={(v) => editNewBooking('nationality', v)} style={{ padding: '0.65rem 1rem', ...filledStyle('nationality') }} />
+                                </div>
                                 <div>
                                     <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--adm-text)', display: 'block', marginBottom: 5 }}>Currency</label>
                                     <select value={toCurrencyCode(newBooking.currency)} onChange={e => editNewBooking('currency', e.target.value)} className="admin-search-input" style={{ width: '100%', boxSizing: 'border-box', padding: '0.65rem 1rem', ...filledStyle('currency') }}>
@@ -1784,8 +1919,8 @@ function BookingsPageInner() {
                                     <textarea value={newBooking.special_notes || ''} onChange={e => editNewBooking('special_notes', e.target.value)} rows={3} className="admin-search-input" style={{ width: '100%', boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit', padding: '0.65rem 1rem', ...filledStyle('special_notes') }} placeholder="Any special requests or notes..." />
                                 </div>
                             </div>
-                            <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', paddingTop: '0.5rem', borderTop: '1px solid var(--adm-line)' }}>
-                                <button onClick={() => setNewBookingModal(false)} className="admin-btn-secondary">Cancel</button>
+                            <div className="adm-sticky-actions" style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', paddingTop: '0.5rem', borderTop: '1px solid var(--adm-line)' }}>
+                                <button onClick={newGuard.requestClose} className="admin-btn-secondary">Cancel</button>
                                 <button onClick={createBooking} className="admin-btn-primary"><FilePlus size={15} /> Create Booking</button>
                             </div>
                         </div>

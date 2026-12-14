@@ -621,3 +621,83 @@
 .badge-completed, .badge-sent { background: var(--adm-info-tint); color: var(--adm-info-ink); }
 .badge-cancelled, .badge-overdue { background: var(--adm-danger-tint); color: var(--adm-danger-ink); }
 .badge-past { background: var(--adm-tint); color: var(--adm-muted); }
+
+/* ── Phone layout for the installable admin app (Dec 2026, item 10) ──────
+   Tested at 360–412px wide. List tables turn into one card per row, the
+   form's main buttons stay in reach at the bottom of the screen, every
+   tap target is at least 44px, and modals use the whole screen. */
+.adm-touch { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+@media (max-width: 640px) {
+    /* Tables → cards. Cells carry data-label; the header row is hidden. */
+    .admin-table-wrap:has(.adm-cards) { overflow: visible; background: transparent; border: 0; box-shadow: none; }
+    .admin-table.adm-cards { min-width: 0; border-collapse: separate; border-spacing: 0; }
+    .admin-table.adm-cards thead { display: none; }
+    .admin-table.adm-cards, .admin-table.adm-cards tbody { display: block; width: 100%; }
+    .admin-table.adm-cards tbody tr {
+        display: grid; grid-template-columns: 1fr auto; column-gap: 0.75rem;
+        background: var(--adm-card, #fff); border: 1px solid var(--adm-line); border-radius: 14px;
+        padding: 0.35rem 0.9rem 0.6rem; margin-bottom: 0.75rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+    .admin-table.adm-cards tbody tr:hover { background: var(--adm-card, #fff); }
+    /* Each cell: its label on a small line, then the value as on desktop. */
+    .admin-table.adm-cards td {
+        display: block; grid-column: 1 / -1; padding: 0.5rem 0 !important; border: 0; border-bottom: 1px dashed var(--adm-line);
+        min-width: 0 !important; text-align: left !important; overflow-wrap: break-word;
+    }
+    .admin-table.adm-cards td[data-label]::before {
+        content: attr(data-label); display: block; margin-bottom: 0.2rem;
+        font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+        color: var(--adm-faint);
+    }
+    /* The first cell is the card's title; the menu sits beside it. */
+    .admin-table.adm-cards td[data-cell="head"] { grid-column: 1; border-bottom: 0; padding-top: 0.6rem !important; }
+    .admin-table.adm-cards td[data-cell="head"]::before { display: none; }
+    .admin-table.adm-cards td[data-cell="select"] { display: none; }
+    .admin-table.adm-cards td[data-cell="actions"] { grid-column: 2; grid-row: 1; border-bottom: 0; text-align: right !important; align-self: start; padding-top: 0.35rem !important; }
+
+    /* Page title, then its buttons on their own row(s) — never off-screen. */
+    .adm-page-head { flex-wrap: wrap; gap: 0.75rem; }
+    .adm-page-actions { flex-wrap: wrap; width: 100%; }
+    .adm-page-actions > * { flex: 1 1 auto; justify-content: center; }
+    .admin-table.adm-cards tbody tr > td:last-of-type:not([data-cell="actions"]) { border-bottom: 0; }
+    .admin-table.adm-cards td[colspan] { display: block; grid-column: 1 / -1; text-align: center !important; border: 0; }
+    .admin-table.adm-cards tbody tr:has(td[colspan]) { display: block; }
+
+    /* Touch targets. */
+    .admin-shell :is(.admin-btn-primary, .admin-btn-secondary, .admin-icon-btn, .admin-filter-select, .admin-search-input, .form-input) { min-height: 44px; }
+    .admin-shell .admin-icon-btn { min-width: 44px; }
+    .admin-shell .dropdown-item { min-height: 44px; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .admin-shell input[type="checkbox"], .admin-shell input[type="radio"] { width: 20px; height: 20px; }
+    /* iOS zooms into any field under 16px. */
+    .admin-shell :is(input, select, textarea) { font-size: 16px; }
+
+    /* Two- and four-column form grids stack. */
+    .adm-grid-2, .adm-grid-4 { grid-template-columns: 1fr !important; }
+    .adm-grid-2 > *, .adm-grid-4 > * { grid-column: auto !important; }
+
+    /* Modals fill the screen like a native sheet. */
+    .adm-modal-backdrop { padding: 0 !important; align-items: stretch !important; }
+    .adm-modal-sheet { max-width: none !important; max-height: none !important; height: 100%; border-radius: 0 !important; overflow-y: auto; }
+
+    /* The form's main buttons stay at the bottom of the screen. */
+    .adm-sticky-actions {
+        position: sticky; bottom: 0; z-index: 5;
+        margin-left: -1rem; margin-right: -1rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.96); border-top: 1px solid var(--adm-line);
+        backdrop-filter: blur(6px);
+    }
+    .adm-sticky-actions > button { flex: 1 1 0; justify-content: center; }
+}
+
+/* Installed app: room for the phone's status bar and gesture area. */
+@media (display-mode: standalone) {
+    .admin-page-bar { padding-top: max(0.65rem, env(safe-area-inset-top)); }
+    .admin-content { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+}
+
+/* A flex item's minimum width is its content's by default, so the wide
+   bookings table pushed the whole page past the window on screens under
+   ~1600px, clipping the header buttons (New Booking, Refresh). The table
+   container already scrolls sideways; the column just has to let it. */
+.admin-main { min-width: 0; }

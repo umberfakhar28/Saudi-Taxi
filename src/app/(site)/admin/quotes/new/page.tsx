@@ -11,6 +11,8 @@ import { useAdminAuth } from '@/components/admin/AdminAuthProvider';
 import { QUOTE_CUSTOMER_NOTE } from '@/lib/contact';
 import ReturnTripFields from '@/components/admin/ReturnTripFields';
 import { returnTripColumns } from '@/lib/returnTrip';
+import { useFormGuard } from '@/components/admin/useFormGuard';
+import FormDraftBanner from '@/components/admin/FormDraftBanner';
 
 const VEHICLES = ['Sedan', 'SUV', 'Luxury', 'Van', 'Minibus'];
 
@@ -46,6 +48,9 @@ function NewQuoteInner() {
     // Set when this quote is being raised against an existing booking.
     const [sourceBooking, setSourceBooking] = useState<any | null>(null);
     const [loadingBooking, setLoadingBooking] = useState(false);
+    // The form counts as "opened" once any booking it is raised from has
+    // been filled in, so that filling is not mistaken for the admin's edits.
+    const [seeded, setSeeded] = useState(() => !searchParams.get('fromBooking'));
     const [form, setForm] = useState({
         customer_name: '', customer_email: '', customer_phone: '',
         pickup_location: '', dropoff_location: '',
@@ -71,6 +76,7 @@ function NewQuoteInner() {
             .then(({ data, error }) => {
                 if (!active) return;
                 setLoadingBooking(false);
+                setSeeded(true);
                 if (error || !data) {
                     showToast('error', 'That booking could not be loaded — start the quote from scratch instead.');
                     return;
@@ -179,6 +185,7 @@ function NewQuoteInner() {
         const { error } = await supabase.from('quotes').insert(quotePayload);
         setSaving(false);
         if (!error) {
+            guard.markSaved();
             showToast('success', status === 'sent'
                 ? `Quote sent to ${form.customer_email}.`
                 : 'Quote saved as a draft.');
@@ -189,6 +196,17 @@ function NewQuoteInner() {
             showToast('error', 'Could not save the quote: ' + error.message);
         }
     };
+
+    // Item 9: a draft is kept while typing and offered back; Enter moves to
+    // the next field; Ctrl+Enter saves a draft; reloading asks first.
+    const guard = useFormGuard({
+        open: seeded, value: form, history: false,
+        onClose: () => router.push('/admin/quotes'),
+        onSubmit: () => { void saveQuote('draft'); },
+        draftKey: `quote-new:${searchParams.get('fromBooking') ?? 'blank'}`,
+        onRestore: (d) => setForm(d),
+        busy: saving,
+    });
 
     // The database refuses the insert for a read-only role regardless; this
     // avoids presenting a form whose Save button cannot work.
@@ -204,7 +222,8 @@ function NewQuoteInner() {
     const input = { className: 'admin-search-input', style: { width: '100%', boxSizing: 'border-box' as const } };
 
     return (
-        <div style={{ maxWidth: 860 }}>
+        <div style={{ maxWidth: 860 }} {...guard.rootProps}>
+            <FormDraftBanner guard={guard} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.25rem', gap: '1rem', flexWrap: 'wrap' }}>
                 <div>
                     <h1 className="admin-page-title">New Quote</h1>
@@ -334,7 +353,7 @@ function NewQuoteInner() {
                     </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <div className="adm-sticky-actions" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                     <button onClick={() => saveQuote('draft')} disabled={saving} className="admin-btn-secondary">
                         <Save size={15} /> Save as Draft
                     </button>

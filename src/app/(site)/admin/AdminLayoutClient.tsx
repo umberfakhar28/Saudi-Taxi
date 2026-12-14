@@ -30,6 +30,7 @@ import AdminFeedbackProvider from '@/components/admin/AdminFeedback';
 import Tooltip from '@/components/admin/Tooltip';
 import NotificationBell from '@/components/NotificationBell';
 import NotificationToast from '@/components/NotificationToast';
+import { clearAllFormDrafts } from '@/components/admin/useFormGuard';
 // Heading face and the Arabic fallback, self-hosted from npm (no build-time
 // fetch from Google). Inter, the body face, is already loaded site-wide.
 import '@fontsource-variable/manrope';
@@ -38,6 +39,14 @@ import './admin.css';
 
 export default function AdminLayoutClient({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
+
+    // The installable GTS Admin app: a minimal service worker scoped to
+    // /admin/ (public/admin-sw.js). It caches only its offline page — never
+    // data — and is separate from the push worker, which is left as it is.
+    useEffect(() => {
+        if (!('serviceWorker' in navigator)) return;
+        navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin/' }).catch(() => { /* not essential */ });
+    }, []);
 
     // The login page must not be wrapped in the portal chrome or the
     // providers — none of them can resolve a role before sign-in.
@@ -65,6 +74,8 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     useEffect(() => { setNavOpen(false); }, [pathname]);
 
     const handleSignOut = async () => {
+        // Unsaved form drafts hold customer details: none stay on the device.
+        clearAllFormDrafts();
         await supabase.auth.signOut();
         router.push('/admin/login');
         router.refresh();

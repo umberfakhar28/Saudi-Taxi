@@ -17,6 +17,8 @@ interface ConfirmOptions {
     body: string;
     /** Label for the confirming button. */
     confirmLabel?: string;
+    /** Label for the declining button (default "Cancel"). */
+    cancelLabel?: string;
     /**
      * 'danger' (default) paints the confirm button red, for deletions.
      * 'primary' is for consequential-but-not-destructive choices, where red
@@ -120,6 +122,7 @@ export default function AdminFeedbackProvider({ children }: { children: React.Re
                     role="dialog"
                     aria-modal="true"
                     aria-label={pending.title}
+                    data-adm-confirm=""
                     onClick={() => settle(false)}
                     onKeyDown={(e) => { if (e.key === 'Escape') settle(false); }}
                 >
@@ -128,7 +131,7 @@ export default function AdminFeedbackProvider({ children }: { children: React.Re
                         <div className={styles.dialogBody}>{pending.body}</div>
                         <div className={styles.dialogActions}>
                             <button type="button" className="admin-btn-secondary" onClick={() => settle(false)}>
-                                Cancel
+                                {pending.cancelLabel ?? 'Cancel'}
                             </button>
                             <button
                                 type="button"

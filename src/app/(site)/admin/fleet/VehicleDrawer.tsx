@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { X, Plus, MapPin, Pencil, Copy, ExternalLink, Car, Route as RouteIcon, User, Images, StickyNote, Loader2 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
@@ -10,6 +10,8 @@ import {
     STATUSES, COST_UNITS, LANGUAGES, coordsFromMapsLink, vehicleTitle, statusLabel, formatCost,
 } from '@/lib/fleetLibrary';
 import MediaManager from './MediaManager';
+import { useFormGuard } from '@/components/admin/useFormGuard';
+import FormDraftBanner from '@/components/admin/FormDraftBanner';
 
 const LocationPicker = dynamic(() => import('./LocationPicker'), {
     ssr: false,
@@ -149,16 +151,19 @@ export default function VehicleDrawer({
     const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((p) => ({ ...p, [k]: v }));
     const dirty = JSON.stringify(d) !== JSON.stringify(saved);
 
-    const close = useCallback(async () => {
-        if (mode === 'edit' && dirty && !(await confirm({ title: 'Discard changes?', body: 'Your edits to this vehicle have not been saved.', confirmLabel: 'Discard' }))) return;
-        onClose();
-    }, [mode, dirty, confirm, onClose]);
-
-    useEffect(() => {
-        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-        window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
-    }, [close]);
+    // Item 9 (Dec 2026): the shared admin form guard replaces this drawer's
+    // own Escape handler. Back (browser or Android gesture), Esc, ✕ and the
+    // backdrop ask "Discard changes?" when edited; Enter moves to the next
+    // field instead of saving; Ctrl+Enter saves; a draft is kept.
+    const guard = useFormGuard({
+        open: true, value: d, isDirty: mode === 'edit' && dirty,
+        onClose,
+        onSubmit: () => { void save({ preventDefault() {} } as React.FormEvent); },
+        draftKey: canEdit ? `vehicle:${initial.id ?? 'new'}` : null,
+        onRestore: (draft) => { setD(draft); setMode('edit'); },
+        busy: saving,
+    });
+    const close = guard.requestClose;
 
     /** Insert or update. Returns the saved row, or null (with the error shown). */
     const persist = async (draft: Draft): Promise<FleetVehicle | null> => {
@@ -186,7 +191,7 @@ export default function VehicleDrawer({
     const save = async (e: React.FormEvent) => {
         e.preventDefault();
         const v = await persist(d);
-        if (v) { showToast('success', `${vehicleTitle(v)} saved.`); onClose(); }
+        if (v) { showToast('success', `${vehicleTitle(v)} saved.`); guard.markSaved(); onClose(); }
     };
 
     /** Media needs a vehicle id: save a new vehicle first, quietly. */
@@ -229,7 +234,7 @@ export default function VehicleDrawer({
 
     return (
         <div className="fleet-drawer-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
-            <aside className="fleet-drawer" role="dialog" aria-modal="true" aria-labelledby="fleet-drawer-title">
+            <aside className="fleet-drawer" role="dialog" aria-modal="true" aria-labelledby="fleet-drawer-title" {...guard.rootProps}>
                 <form onSubmit={save} className="fleet-drawer-form" noValidate>
                     <header className="fleet-drawer-head">
                         <div>
@@ -247,6 +252,7 @@ export default function VehicleDrawer({
                     {error && <div className="fleet-notice is-error" role="alert" style={{ margin: '0 1.5rem' }}>{error}</div>}
 
                     <div className="fleet-drawer-body">
+                        <FormDraftBanner guard={guard} />
                         {/* ── Vehicle ── */}
                         <section className="fleet-sec">
                             <h3><Car size={16} /> Vehicle</h3>

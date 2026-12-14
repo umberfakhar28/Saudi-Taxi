@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gulftripservice.admin",
+      "sha256_cert_fingerprints": [
+        "CA:E1:89:4F:17:4B:97:11:23:7A:73:D1:1C:C3:4D:60:6D:99:E6:48:C5:BE:F9:67:E0:AD:6E:F0:AD:D2:18:4E"
+      ]
+    }
+  }
+]

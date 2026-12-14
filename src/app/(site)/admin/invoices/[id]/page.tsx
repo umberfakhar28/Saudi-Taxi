@@ -12,10 +12,14 @@ import InvoiceDocumentView from '@/components/admin/InvoiceDocumentView';
 import InvoiceForm, {
     invoiceFormFromInvoice,
     invoiceFormToRow,
+    migration015Hint,
+    rememberCompanyOnCustomer,
     type InvoiceFormValues,
 } from '@/components/admin/InvoiceForm';
 import { useAdminAuth } from '@/components/admin/AdminAuthProvider';
 import { useFeedback } from '@/components/admin/AdminFeedback';
+import { useFormGuard } from '@/components/admin/useFormGuard';
+import FormDraftBanner from '@/components/admin/FormDraftBanner';
 
 export default function InvoiceDetailPage() {
     const params = useParams();
@@ -24,6 +28,7 @@ export default function InvoiceDetailPage() {
 
     const [invoice, setInvoice] = useState<any>(null);
     const [bookingNumber, setBookingNumber] = useState<string | null>(null);
+    const [customerId, setCustomerId] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [notFound, setNotFound] = useState(false);
     const [emailing, setEmailing] = useState(false);
@@ -47,8 +52,9 @@ export default function InvoiceDetailPage() {
         if (error || !data) { setNotFound(true); setLoading(false); return; }
         setInvoice(data);
         if (data.booking_id) {
-            const { data: b } = await supabase.from('bookings').select('booking_number').eq('id', data.booking_id).single();
+            const { data: b } = await supabase.from('bookings').select('booking_number, customer_id').eq('id', data.booking_id).single();
             setBookingNumber(b?.booking_number ?? null);
+            setCustomerId(b?.customer_id ?? null);
         }
         setLoading(false);
     }, [id]);
@@ -155,15 +161,29 @@ export default function InvoiceDetailPage() {
     // without a second, divergent screen to maintain.
     const startEditing = () => setForm(invoiceFormFromInvoice(invoice));
 
+    const guard = useFormGuard({
+        open: form !== null,
+        value: form,
+        onClose: () => setForm(null),
+        onSubmit: () => { void saveEdits(); },
+        draftKey: invoice ? `invoice-edit:${invoice.id}` : null,
+        onRestore: (d) => { if (d) setForm(d); },
+        busy: savingEdits,
+    });
+
     const saveEdits = async () => {
         if (!form) return;
         if (!form.customer_name.trim()) { showToast('error', 'The invoice needs a customer name.'); return; }
         setSavingEdits(true);
-        const row = invoiceFormToRow(form);
+        // A row that came back with company_details proves the column
+        // exists (migration 015), so clearing it can be written too.
+        const row = invoiceFormToRow(form, 'company_details' in invoice);
         const { error } = await supabase.from('invoices').update(row).eq('id', invoice.id);
         setSavingEdits(false);
-        if (error) { showToast('error', 'Could not save the invoice: ' + error.message); return; }
+        if (error) { showToast('error', migration015Hint(error) || 'Could not save the invoice: ' + error.message); return; }
+        await rememberCompanyOnCustomer(supabase, { customerId, phone: form.customer_phone }, form);
         setInvoice((prev: any) => ({ ...prev, ...row }));
+        guard.markSaved();
         setForm(null);
         fetch('/api/admin/audit-log', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -232,10 +252,11 @@ export default function InvoiceDetailPage() {
             {/* Editing replaces the document with the same form the Bookings
                 page raises an invoice through — one form, two entry points. */}
             {form ? (
-                <div className="invoice-print-hide" style={{ maxWidth: 760, margin: '0 auto' }}>
+                <div className="invoice-print-hide" style={{ maxWidth: 760, margin: '0 auto' }} {...guard.rootProps}>
+                    <FormDraftBanner guard={guard} />
                     <InvoiceForm value={form} onChange={setForm} />
-                    <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: '0.5rem' }}>
-                        <button onClick={() => setForm(null)} disabled={savingEdits} className="admin-btn-secondary">Cancel</button>
+                    <div className="adm-sticky-actions" style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: '0.5rem' }}>
+                        <button onClick={guard.requestClose} disabled={savingEdits} className="admin-btn-secondary">Cancel</button>
                         <button onClick={saveEdits} disabled={savingEdits} className="admin-btn-primary">
                             {savingEdits ? 'Saving…' : 'Save changes'}
                         </button>

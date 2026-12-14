@@ -10,6 +10,8 @@ import { canWhatsApp, waLinkTo } from '@/lib/whatsapp';
 import { useAdminAuth } from '@/components/admin/AdminAuthProvider';
 import { useFeedback } from '@/components/admin/AdminFeedback';
 import Tooltip from '@/components/admin/Tooltip';
+import { useFormGuard } from '@/components/admin/useFormGuard';
+import FormDraftBanner from '@/components/admin/FormDraftBanner';
 
 /** Item 19: customers are paged on the server, 25 at a time. */
 const PAGE_SIZE = 25;
@@ -217,6 +219,7 @@ function CustomersPageInner() {
                 const json = await res.json().catch(() => ({}));
                 if (!res.ok) throw new Error(json.error || 'The customer could not be saved.');
                 showToast('success', `${form.name.trim()} updated.`);
+                guard.markSaved();
                 setModal(false);
                 setEditingId(null);
                 fetchCustomers();
@@ -239,9 +242,21 @@ function CustomersPageInner() {
         setSaving(false);
         if (error) { setFormError(error.message); return; }
         showToast('success', `${form.name.trim()} added.`);
+        guard.markSaved();
         setModal(false);
         fetchCustomers();
     };
+
+    // Item 9: Back, Esc, ✕, Cancel and the backdrop ask before discarding
+    // edits; Enter moves to the next field (it no longer submits); Ctrl+Enter
+    // saves; a draft is kept.
+    const guard = useFormGuard({
+        open: modal, value: form,
+        onClose: () => { setModal(false); setEditingId(null); },
+        onSubmit: () => { void handleSave({ preventDefault() {} } as React.FormEvent); },
+        draftKey: `customer:${editingId ?? 'new'}`, onRestore: (d) => setForm(d),
+        busy: saving,
+    });
 
     const filtered = customers;
     const firstRow = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
@@ -252,12 +267,12 @@ function CustomersPageInner() {
 
     return (
         <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.75rem' }}>
+            <div className="adm-page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.75rem' }}>
                 <div>
                     <h1 className="admin-page-title">Customers</h1>
                     <p className="admin-page-sub" style={{ margin: 0 }}>Manage client profiles and booking history.</p>
                 </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div className="adm-page-actions" style={{ display: 'flex', gap: '0.5rem' }}>
                     <button onClick={fetchCustomers} className="admin-btn-secondary">
                         <RefreshCw size={15} /> Refresh
                     </button>
@@ -287,7 +302,7 @@ function CustomersPageInner() {
             </div>
 
             <div className="admin-table-wrap">
-                <table className="admin-table">
+                <table className="admin-table adm-cards">
                     <thead>
                         <tr>
                             <th onClick={() => sortBy('name')} style={{ cursor: 'pointer' }} aria-sort={sort === 'name' ? (dir === 'asc' ? 'ascending' : 'descending') : undefined}>Customer Profile{sortMark('name')}</th>
@@ -306,7 +321,7 @@ function CustomersPageInner() {
                             </td></tr>
                         ) : filtered.length > 0 ? filtered.map(c => (
                             <tr key={c.id}>
-                                <td>
+                                <td data-label="Customer" data-cell="head">
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                                         <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--adm-tint)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--adm-muted)' }}>
                                             <User size={18} />
@@ -317,24 +332,24 @@ function CustomersPageInner() {
                                         </div>
                                     </div>
                                 </td>
-                                <td>
+                                <td data-label="Contact">
                                     {c.email && <div style={{ fontSize: '0.75rem', color: 'var(--adm-muted)', display: 'flex', alignItems: 'center', gap: 4 }}><Mail size={12} /> {c.email}</div>}
                                     {c.phone && <div style={{ fontSize: '0.75rem', color: 'var(--adm-muted)', display: 'flex', alignItems: 'center', gap: 4, marginTop: 4 }}><Phone size={12} /> {c.phone}</div>}
                                 </td>
-                                <td>
+                                <td data-label="Bookings">
                                     <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--adm-navy)' }}>{c.total_bookings}</div>
                                 </td>
-                                <td>
+                                <td data-label="Spent">
                                     <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--adm-success)' }}>{formatMoney(c.total_spent, 'SAR')}</div>
                                 </td>
-                                <td>
+                                <td data-label="Last booking">
                                     {c.last_booking_date ? (
                                         <div style={{ fontSize: '0.8rem', color: 'var(--adm-muted)', display: 'flex', alignItems: 'center', gap: 4 }}>
                                             <CalendarIcon size={12} /> {displayDate(c.last_booking_date)}
                                         </div>
                                     ) : <span style={{ color: 'var(--adm-line-strong)', fontSize: '0.8rem' }}>No bookings</span>}
                                 </td>
-                                <td>
+                                <td data-label="Status">
                                     {c.total_bookings > 5 ? (
                                         <span className="badge-confirmed">Loyal</span>
                                     ) : c.total_bookings > 0 ? (
@@ -343,7 +358,7 @@ function CustomersPageInner() {
                                         <span className="badge-pending">New</span>
                                     )}
                                 </td>
-                                <td style={{ textAlign: 'right' }}>
+                                <td data-cell="actions" style={{ textAlign: 'right' }}>
                                     <div style={{ display: 'flex', gap: '0.4rem', justifyContent: 'flex-end' }}>
                                         {allowed('comms.send') && canWhatsApp(c.phone) && (
                                             <Tooltip label="WhatsApp customer" text="Open WhatsApp with this customer's stored number.">
@@ -424,18 +439,19 @@ function CustomersPageInner() {
             </div>
 
             {modal && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200, backdropFilter: 'blur(4px)', padding: '1rem' }}>
-                    <div style={{ background: '#fff', borderRadius: 16, padding: '2rem', maxWidth: 440, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.25)' }}>
+                <div className="adm-modal-backdrop" style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200, backdropFilter: 'blur(4px)', padding: '1rem' }} onClick={(e) => { if (e.target === e.currentTarget) guard.requestClose(); }}>
+                    <div className="adm-modal-sheet" style={{ background: '#fff', borderRadius: 16, padding: 'clamp(1rem, 4vw, 2rem)', maxWidth: 440, width: '100%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.25)' }} {...guard.rootProps}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                             <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--adm-navy)' }}>{editingId ? 'Edit Customer' : 'Add New Customer'}</h2>
-                            <button onClick={() => { setModal(false); setEditingId(null); }} aria-label="Close" style={{ background: 'none', border: 'none', color: 'var(--adm-faint)', cursor: 'pointer', fontSize: '1.25rem' }}>✕</button>
+                            <button onClick={guard.requestClose} aria-label="Close" className="adm-touch" style={{ background: 'none', border: 'none', color: 'var(--adm-faint)', cursor: 'pointer', fontSize: '1.25rem' }}>✕</button>
                         </div>
+                        <FormDraftBanner guard={guard} />
                         <form onSubmit={handleSave}>
                             <div className="form-group">
                                 <label className="form-label">Full Name *</label>
                                 <input type="text" className="form-input" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
                             </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                            <div className="adm-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                                 <div className="form-group">
                                     <label className="form-label">Email</label>
                                     <input type="email" className="form-input" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
@@ -460,8 +476,8 @@ function CustomersPageInner() {
                                     {formError}
                                 </div>
                             )}
-                            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
-                                <button type="button" className="admin-btn-secondary" onClick={() => { setModal(false); setEditingId(null); }}>Cancel</button>
+                            <div className="adm-sticky-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
+                                <button type="button" className="admin-btn-secondary" onClick={guard.requestClose}>Cancel</button>
                                 <button type="submit" className="admin-btn-primary" disabled={saving}>{saving ? 'Saving…' : editingId ? 'Save Changes' : 'Add Customer'}</button>
                             </div>
                         </form>

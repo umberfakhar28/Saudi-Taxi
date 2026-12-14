@@ -40,3 +40,7 @@ next-env.d.ts
 
 # SEO audit output (regenerate with: npm run seo:audit)
 /seo-audit/
+
+# Android signing keys for the GTS Admin app: never in the repo
+*.keystore
+*.jks
