@@ -1,44 +1,31 @@
 import {
-  ArrowRight, BedDouble, Building2, CalendarClock, Car, CircleCheck, Clock, FileCheck2, Flag, Hotel, Info,
+  ArrowLeft, ArrowRight, BedDouble, Building2, CalendarClock, Car, CircleCheck, Clock, FileCheck2, Flag, Hotel, Info,
   Landmark, Luggage, MapPin, Plane, Route, ShieldCheck, Users, Waves,
 } from "lucide-react";
 import HeroSearchBar from "@/components/HeroSearchBar";
-import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import RouteCtaBar from "@/components/RouteCtaBar";
 import VisualTabs from "@/components/VisualTabs";
 import { Wa, plain, rich } from "@/components/pageKit";
 import { faqSchema, jsonLd, serviceSchema } from "@/lib/jsonld";
 import { fleetClasses, formVehicles, modelNames, srcSet, type FleetClass } from "@/lib/pageFleet";
-import {
-  DAMMAM_HOTELS, DAMMAM_SIGHTS, HOTEL_NOTE, KHOBAR_HOTELS, KHOBAR_SIGHTS, type Place,
-} from "@/lib/easternProvincePlaces";
-import {
-  BD_DOCUMENTS, BD_FACTS, BD_FAQS, BD_FROM_VALUE, BD_H1, BD_PATH, BD_PICKUPS, BD_SEDAN_FROM, BD_STEPS, BD_SUB,
-  BD_TO_VALUE, BD_UPDATED,
-} from "@/lib/bahrainDammam";
+import type { Place } from "@/lib/easternProvincePlaces";
+import { BD_EN, BD_SEDAN_FROM, type BDCity, type BDContent } from "@/lib/bahrainDammam";
+import { BD_AR } from "@/lib/ar/bahrainDammamAr";
 import s from "./BahrainDammamPage.module.css";
 
 /**
- * /bahrain-to-dammam-taxi-service (Dec 2026 redesign, "Causeway timeline").
- * Photo hero with the booking form overlapping its foot, the crossing as an
- * animated left-to-right timeline, a real fare table (sedan priced, the rest
- * on WhatsApp), Bahrain pickup chips, a Dammam | Al Khobar arrival guide in
- * tabs, documents, one-line FAQs. Static apart from the form, the tabs and
- * the phone action bar; every chip and "Select" link fills the form.
+ * /bahrain-to-dammam-taxi-service and its Arabic twin (Dec 2026 redesign,
+ * "Causeway timeline"). Photo hero with the booking form overlapping its
+ * foot, the crossing as an animated timeline, a real fare table (sedan
+ * priced, the rest on WhatsApp), Bahrain pickup chips, a Dammam | Al Khobar
+ * arrival guide in tabs, documents, one-line FAQs. Every chip and "Select"
+ * link fills the form. All copy comes from BD_EN / BD_AR.
  */
 
 const I = { size: 18, strokeWidth: 2, "aria-hidden": true } as const;
-const SAR = (n: number) => `${n.toLocaleString("en-US")} SAR`;
 
-const CLASSES = fleetClasses(["sedan", "mpv", "suv", "premium", "van"]);
-const priceOf = (c: FleetClass) => (c.key === "sedan" ? BD_SEDAN_FROM : null);
-
-const rowWa = (c: FleetClass) => {
-  const p = priceOf(c);
-  return p == null
-    ? `Hi, I'd like the fixed price for Bahrain to Dammam in a ${c.label} (${modelNames(c)}).`
-    : `Hi, I want to book Bahrain to Dammam in a ${c.label} (${modelNames(c)}), from ${SAR(p)} per car.`;
-};
+const priceOf = (cl: FleetClass) => (cl.key === "sedan" ? BD_SEDAN_FROM : null);
 
 function Head({ id, kicker, title, intro, dark }: { id: string; kicker: string; title: string; intro?: React.ReactNode; dark?: boolean }) {
   return (
@@ -50,7 +37,7 @@ function Head({ id, kicker, title, intro, dark }: { id: string; kicker: string; 
   );
 }
 
-function PlaceList({ items, icon }: { items: Place[]; icon: "sight" | "hotel" }) {
+function PlaceList({ items, icon, go, Fwd }: { items: Place[]; icon: "sight" | "hotel"; go: string; Fwd: typeof ArrowRight }) {
   return (
     <ul className={s.placeList}>
       {items.map((p) => (
@@ -58,7 +45,7 @@ function PlaceList({ items, icon }: { items: Place[]; icon: "sight" | "hotel" })
           <a href="#book" data-booking-fill data-fill-to={p.fill} className={s.placeBtn}>
             <span className={s.placeIco}>{icon === "hotel" ? <Hotel {...I} size={16} /> : <MapPin {...I} size={16} />}</span>
             <span className={s.placeText}><strong>{p.name}</strong><small>{p.line}</small></span>
-            <span className={s.placeGo}>Drop me here <ArrowRight {...I} size={14} /></span>
+            <span className={s.placeGo}>{go} <Fwd {...I} size={14} /></span>
           </a>
         </li>
       ))}
@@ -66,64 +53,61 @@ function PlaceList({ items, icon }: { items: Place[]; icon: "sight" | "hotel" })
   );
 }
 
-function CityPanel({ city, img, sights, hotels, extra }: {
-  city: string;
-  img: { src: string; srcSet: string; w: number; h: number; alt: string };
-  sights: Place[];
-  hotels: Place[];
-  extra: React.ReactNode;
+function CityPanel({ c, data, img, Fwd }: {
+  c: BDContent;
+  data: BDCity;
+  img: { src: string; srcSet: string; w: number; h: number };
+  Fwd: typeof ArrowRight;
 }) {
   return (
     <div className={s.city}>
       <figure className={s.cityImg}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 899px) calc(100vw - 32px), 380px" width={img.w} height={img.h} alt={img.alt} loading="lazy" decoding="async" />
-        <figcaption>{extra}</figcaption>
+        <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 899px) calc(100vw - 32px), 380px" width={img.w} height={img.h} alt={data.alt} loading="lazy" decoding="async" />
+        <figcaption><MapPin {...I} size={14} /> {data.extra}</figcaption>
       </figure>
       <div className={s.cityCols}>
         <div>
-          <h3 className={s.colTitle}><Landmark {...I} /> Places to see in {city}</h3>
-          <PlaceList items={sights} icon="sight" />
+          <h3 className={s.colTitle}><Landmark {...I} /> {c.guide.sightsTitle(data.city)}</h3>
+          <PlaceList items={data.sights} icon="sight" go={c.guide.dropHere} Fwd={Fwd} />
         </div>
         <div>
-          <h3 className={s.colTitle}><BedDouble {...I} /> Hotels in {city}</h3>
-          <PlaceList items={hotels} icon="hotel" />
+          <h3 className={s.colTitle}><BedDouble {...I} /> {c.guide.hotelsTitle(data.city)}</h3>
+          <PlaceList items={data.hotels} icon="hotel" go={c.guide.dropHere} Fwd={Fwd} />
         </div>
       </div>
     </div>
   );
 }
 
-export default function BahrainDammamPage() {
-  const from = SAR(BD_SEDAN_FROM);
-  const crumbs: Crumb[] = [
-    { name: "Home", path: "/" },
-    { name: "Border Crossing", path: "/border-crossing" },
-    { name: "Bahrain → Dammam", path: BD_PATH },
-  ];
+export default function BahrainDammamPage({ locale = "en" }: { locale?: "en" | "ar" }) {
+  const c = locale === "ar" ? BD_AR : BD_EN;
+  const Fwd = locale === "ar" ? ArrowLeft : ArrowRight;
+  const CLASSES = fleetClasses(["sedan", "mpv", "suv", "premium", "van"], locale);
+  const from = c.sar(BD_SEDAN_FROM);
   const schemas = [
     serviceSchema({
-      name: "Bahrain to Dammam Taxi",
-      description: `${BD_SUB} Sedan starting from ${from} per car, one way.`,
-      url: BD_PATH,
-      areaServed: ["Manama", "Dammam", "Al Khobar", "Dhahran", "Bahrain", "Saudi Arabia"],
+      name: c.schema.name,
+      description: c.schema.description(from),
+      url: c.path,
+      areaServed: c.schema.areaServed,
       airportsServed: [
         { name: "Bahrain International Airport", iataCode: "BAH" },
         { name: "King Fahd International Airport", iataCode: "DMM" },
       ],
-      offers: [{ name: "Bahrain to Dammam: Sedan, one way, per car", price: BD_SEDAN_FROM, priceCurrency: "SAR" }],
+      offers: [{ name: c.schema.offerName, price: BD_SEDAN_FROM, priceCurrency: "SAR" }],
       startingPrice: true,
       image: "/images/bahrain-to-dammam/bahrain-to-dammam-causeway-sunset.webp",
     }),
-    faqSchema(BD_FAQS.map((f) => ({ question: f.q, answer: plain(f.a) }))),
+    faqSchema(c.faq.items.map((f) => ({ question: f.q, answer: plain(f.a) }))),
   ];
-  const waMain = `Hi, I want to book a private car from Bahrain to Dammam (sedan from ${from} per car).`;
+  const waMain = c.waMain(from);
 
   return (
     <main data-page-template="route" data-route="Bahrain-Dammam" className={s.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }} />
 
-      {/* ── Hero: full photo, text bottom-left ── */}
+      {/* ── Hero: full photo, text at the foot ── */}
       <section className={s.hero}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -133,35 +117,34 @@ export default function BahrainDammamPage() {
           sizes="100vw"
           width={1600}
           height={900}
-          alt="Private black SUV on a coastal road at sunset, with the Bahrain skyline across the water, on the way to the King Fahd Causeway"
+          alt={c.heroAlt}
           fetchPriority="high"
           decoding="async"
         />
         <div className={`container ${s.heroInner}`}>
-          <Breadcrumbs crumbs={crumbs} className={s.crumbs} listClassName="" />
-          <p className={s.eyebrow}><Flag {...I} size={14} /> Bahrain <ArrowRight {...I} size={14} /> Saudi Arabia · King Fahd Causeway</p>
-          <h1 className={s.h1}>{BD_H1}</h1>
-          <p className={s.sub}>{BD_SUB}</p>
+          <Breadcrumbs crumbs={c.crumbs} lang={locale} className={s.crumbs} listClassName="" />
+          <p className={s.eyebrow}><Flag {...I} size={14} /> {c.eyebrow.from} <Fwd {...I} size={14} /> {c.eyebrow.to}</p>
+          <h1 className={s.h1}>{c.h1}</h1>
+          <p className={s.sub}>{c.sub}</p>
           <ul className={s.chips}>
-            <li><CircleCheck {...I} size={16} /> Door to door</li>
-            <li><CircleCheck {...I} size={16} /> Same car across the border</li>
-            <li><CircleCheck {...I} size={16} /> 24/7</li>
+            {c.chips.map((t) => <li key={t}><CircleCheck {...I} size={16} /> {t}</li>)}
           </ul>
-          <p className={s.heroPrice}><span>Sedan from</span> <strong>{from}</strong> <small>per car, not per person · one way</small></p>
+          <p className={s.heroPrice}><span>{c.heroPrice.label}</span> <strong>{from}</strong> <small>{c.heroPrice.small}</small></p>
         </div>
       </section>
 
       {/* ── Compact booking form, overlapping the hero ── */}
-      <section id="book" className={s.book} aria-label="Booking form: Bahrain to Dammam">
+      <section id="book" className={s.book} aria-label={c.book.aria}>
         <div className="container">
           <div className={s.bookCard}>
-            <p className={s.bookHead}><Car {...I} /> Book Bahrain → Dammam <span>· reply on WhatsApp, usually within minutes</span></p>
+            <p className={s.bookHead}><Car {...I} /> {c.book.head} <span>{c.book.note}</span></p>
             <HeroSearchBar
+              locale={locale}
               fixedMode="transfers"
-              initialFrom={BD_FROM_VALUE}
-              initialTo={BD_TO_VALUE}
-              vehicles={formVehicles(CLASSES, (c) => (priceOf(c) == null ? "price on WhatsApp" : `from ${SAR(priceOf(c)!)}`))}
-              formLocation="bahrain_dammam_page"
+              initialFrom={c.fromValue}
+              initialTo={c.toValue}
+              vehicles={formVehicles(CLASSES, (cl) => (priceOf(cl) == null ? c.quoteWord.wa : c.quoteWord.from(c.sar(priceOf(cl)!))))}
+              formLocation={locale === "ar" ? "bahrain_dammam_page_ar" : "bahrain_dammam_page"}
               listenForFill
             />
           </div>
@@ -171,12 +154,11 @@ export default function BahrainDammamPage() {
       {/* ── Signature: the crossing timeline ── */}
       <section className={s.timelineSec} aria-labelledby="bd-cross">
         <div className="container">
-          <Head id="bd-cross" kicker="The crossing" title="Manama to Dammam, Step by Step" dark
-            intro={rich(`**${BD_FACTS.distance}** by road, of which **${BD_FACTS.causeway}** is the causeway. Door to door takes ${BD_FACTS.total} to Dammam, Khobar or Dhahran, and ${BD_FACTS.totalAirport}. Step-by-step figures are in the [Bahrain to Dammam distance guide](/distance/bahrain-to-dammam).`)} />
+          <Head id="bd-cross" kicker={c.cross.kicker} title={c.cross.title} dark intro={rich(c.cross.intro)} />
           <ol className={s.timeline}>
-            {BD_STEPS.map((st, i) => (
+            {c.steps.map((st, i) => (
               <li key={st.title} className={s.step} style={{ "--i": i } as React.CSSProperties}>
-                <span className={s.node}>{i === 0 ? <MapPin {...I} size={16} /> : i === BD_STEPS.length - 1 ? <Building2 {...I} size={16} /> : i === 2 ? <Waves {...I} size={16} /> : <Flag {...I} size={16} />}</span>
+                <span className={s.node}>{i === 0 ? <MapPin {...I} size={16} /> : i === c.steps.length - 1 ? <Building2 {...I} size={16} /> : i === 2 ? <Waves {...I} size={16} /> : <Flag {...I} size={16} />}</span>
                 <p className={s.stepNo}>{String(i + 1).padStart(2, "0")} · {st.title}</p>
                 <h3>{st.place}</h3>
                 <p className={s.stepNote}>{st.note}</p>
@@ -184,38 +166,37 @@ export default function BahrainDammamPage() {
               </li>
             ))}
           </ol>
-          <p className={s.timeNote}><Info {...I} size={15} /> Driving times from OpenStreetMap road routing, checked {BD_UPDATED}. Border time varies with the day and hour; Thursday and Friday evenings are the busiest.</p>
+          <p className={s.timeNote}><Info {...I} size={15} /> {c.cross.timeNote}</p>
         </div>
       </section>
 
       {/* ── Fare table ── */}
       <section className={s.sec} aria-labelledby="bd-fares">
         <div className="container">
-          <Head id="bd-fares" kicker="Fares" title="Bahrain to Dammam Taxi Price"
-            intro={rich(`Prices are **per car, not per person**, one way. Fuel, the causeway toll and border fees are included. The return trip is the [Dammam to Bahrain taxi](/dammam-to-bahrain-taxi-service).`)} />
+          <Head id="bd-fares" kicker={c.fares.kicker} title={c.fares.title} intro={rich(c.fares.intro)} />
           <div className={s.tableWrap}>
             <table className={s.fares}>
-              <caption className="sr-only">Bahrain to Dammam fares by vehicle class, per car, one way</caption>
+              <caption className="sr-only">{c.fares.caption}</caption>
               <thead>
-                <tr><th scope="col">Vehicle</th><th scope="col">Passengers</th><th scope="col">Fare, one way</th><th scope="col"><span className="sr-only">Book</span></th></tr>
+                <tr><th scope="col">{c.fares.cols[0]}</th><th scope="col">{c.fares.cols[1]}</th><th scope="col">{c.fares.cols[2]}</th><th scope="col"><span className="sr-only">{c.fares.cols[3]}</span></th></tr>
               </thead>
               <tbody>
-                {CLASSES.map((c) => {
-                  const p = priceOf(c);
+                {CLASSES.map((cl) => {
+                  const p = priceOf(cl);
                   return (
-                    <tr key={c.key} data-vehicle={c.label}>
+                    <tr key={cl.key} data-vehicle={cl.label}>
                       <th scope="row">
                         <span className={s.carThumb}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={c.image.set[0].src} srcSet={srcSet(c.image)} sizes="96px" width={c.image.w} height={c.image.h} alt={c.image.alt.en} loading="lazy" decoding="async" style={{ objectPosition: c.image.pos }} />
+                          <img src={cl.image.set[0].src} srcSet={srcSet(cl.image)} sizes="96px" width={cl.image.w} height={cl.image.h} alt={cl.image.alt[locale]} loading="lazy" decoding="async" style={{ objectPosition: cl.image.pos }} />
                         </span>
-                        <span className={s.carName}><strong>{c.label}</strong><small>{modelNames(c)}</small></span>
+                        <span className={s.carName}><strong>{cl.label}</strong><small>{modelNames(cl)}</small></span>
                       </th>
-                      <td data-label="Passengers"><span className={s.pax}><Users {...I} size={15} /> {c.maxSeats ? `up to ${c.maxSeats}` : "ask us"}</span></td>
-                      <td data-label="Fare">{p == null ? <span className={s.onWa}>Fixed price on WhatsApp</span> : <span className={s.fare}><small>from</small> {SAR(p)}</span>}</td>
+                      <td data-label={c.fares.paxLabel}><span className={s.pax}><Users {...I} size={15} /> {cl.maxSeats ? c.fares.paxUpTo(cl.maxSeats) : c.fares.paxAsk}</span></td>
+                      <td data-label={c.fares.fareLabel}>{p == null ? <span className={s.onWa}>{c.fares.onWa}</span> : <span className={s.fare}><small>{c.fares.from}</small> {c.sar(p)}</span>}</td>
                       <td className={s.rowBtns}>
-                        <Wa text={rowWa(c)} cta="fare-table" label={p == null ? "Get price" : "Book"} className={s.wa} />
-                        <a href="#book" data-booking-fill data-fill-vehicle={c.fill} className={s.ghost}>Select</a>
+                        <Wa text={c.rowWa(cl.label, modelNames(cl), p == null ? null : c.sar(p))} cta="fare-table" label={p == null ? c.fares.getPrice : c.fares.book} className={s.wa} />
+                        <a href="#book" data-booking-fill data-fill-vehicle={cl.fill} className={s.ghost}>{c.fares.select}</a>
                       </td>
                     </tr>
                   );
@@ -223,7 +204,7 @@ export default function BahrainDammamPage() {
               </tbody>
             </table>
           </div>
-          <p className={s.small}><Luggage {...I} size={15} /> Big shopping haul or extra suitcases? Tell us and we send a larger car. Prices may vary by date and availability.</p>
+          <p className={s.small}><Luggage {...I} size={15} /> {c.fares.small}</p>
         </div>
       </section>
 
@@ -231,10 +212,9 @@ export default function BahrainDammamPage() {
       <section className={`${s.sec} ${s.sand}`} aria-labelledby="bd-pickup">
         <div className="container">
           <div className={s.pickupGrid}>
-            <Head id="bd-pickup" kicker="Pickup" title="Pickup Anywhere in Bahrain"
-              intro="Tap a hotel or area and we put it in the form as your pickup. Any other address in Bahrain works too." />
+            <Head id="bd-pickup" kicker={c.pickup.kicker} title={c.pickup.title} intro={c.pickup.intro} />
             <ul className={s.chipList}>
-              {BD_PICKUPS.map((p) => (
+              {c.pickups.map((p) => (
                 <li key={p.name}>
                   <a href="#book" data-booking-fill data-fill-from={p.fill} className={s.chip}>
                     {p.kind === "airport" ? <Plane {...I} size={15} /> : p.kind === "hotel" ? <Hotel {...I} size={15} /> : <MapPin {...I} size={15} />} {p.name}
@@ -243,29 +223,26 @@ export default function BahrainDammamPage() {
               ))}
             </ul>
           </div>
-          <p className={s.note}><Info {...I} size={15} /> {HOTEL_NOTE}</p>
+          <p className={s.note}><Info {...I} size={15} /> {c.hotelNote}</p>
         </div>
       </section>
 
       {/* ── Arrival guide: Dammam | Al Khobar ── */}
       <section className={s.sec} aria-labelledby="bd-guide">
         <div className="container">
-          <Head id="bd-guide" kicker="Arrival guide" title="Arriving in Dammam & Al Khobar"
-            intro={rich(`Where our passengers head after the causeway. Tap a place or hotel and we set it as your drop-off. Flying out instead? See the [Dammam Airport taxi](/dammam-airport-taxi-service).`)} />
+          <Head id="bd-guide" kicker={c.guide.kicker} title={c.guide.title} intro={rich(c.guide.intro)} />
           <VisualTabs
-            label="Arrival city"
+            label={c.guide.tabLabel}
             cls={{ list: s.tabs, tab: s.tab, active: s.tabOn, panel: s.panel }}
-            tabs={[{ id: "dammam", label: "Dammam" }, { id: "khobar", label: "Al Khobar" }]}
+            tabs={[{ id: "dammam", label: c.guide.dammam.tab }, { id: "khobar", label: c.guide.khobar.tab }]}
             panels={[
-              <CityPanel key="d" city="Dammam" sights={DAMMAM_SIGHTS} hotels={DAMMAM_HOTELS}
-                img={{ src: "/images/distance/dammam-800.webp", srcSet: "/images/distance/dammam-800.webp 800w, /images/distance/dammam.webp 1536w", w: 1536, h: 1024, alt: "Palm-lined seafront promenade in the Eastern Province with towers and a water tower on the skyline" }}
-                extra={<><MapPin {...I} size={14} /> Dammam is ~25–35 min from the causeway&apos;s Saudi side</>} />,
-              <CityPanel key="k" city="Al Khobar" sights={KHOBAR_SIGHTS} hotels={KHOBAR_HOTELS}
-                img={{ src: "/images/bahrain-to-dammam/al-khobar-water-tower-promenade-800.webp", srcSet: "/images/bahrain-to-dammam/al-khobar-water-tower-promenade-800.webp 800w, /images/bahrain-to-dammam/al-khobar-water-tower-promenade-1200.webp 1200w", w: 1448, h: 1086, alt: "Black SUV with its door open on the Al Khobar corniche at sunset, the water tower behind" }}
-                extra={<><MapPin {...I} size={14} /> Al Khobar is the first city off the causeway, ~15–20 min</>} />,
+              <CityPanel key="d" c={c} data={c.guide.dammam} Fwd={Fwd}
+                img={{ src: "/images/distance/dammam-800.webp", srcSet: "/images/distance/dammam-800.webp 800w, /images/distance/dammam.webp 1536w", w: 1536, h: 1024 }} />,
+              <CityPanel key="k" c={c} data={c.guide.khobar} Fwd={Fwd}
+                img={{ src: "/images/bahrain-to-dammam/al-khobar-water-tower-promenade-800.webp", srcSet: "/images/bahrain-to-dammam/al-khobar-water-tower-promenade-800.webp 800w, /images/bahrain-to-dammam/al-khobar-water-tower-promenade-1200.webp 1200w", w: 1448, h: 1086 }} />,
             ]}
           />
-          <p className={s.note}><Info {...I} size={15} /> {HOTEL_NOTE}</p>
+          <p className={s.note}><Info {...I} size={15} /> {c.hotelNote}</p>
         </div>
       </section>
 
@@ -274,12 +251,12 @@ export default function BahrainDammamPage() {
         <div className="container">
           <div className={s.docs}>
             <div>
-              <Head id="bd-docs" kicker="Before you go" title="Documents for the Causeway" />
-              <p className={s.text}>Your driver handles the car&apos;s papers, insurance and the toll. Each passenger needs their own documents at both posts.</p>
+              <Head id="bd-docs" kicker={c.docs.kicker} title={c.docs.title} />
+              <p className={s.text}>{c.docs.text}</p>
             </div>
             <ul className={s.checklist}>
-              {BD_DOCUMENTS.map((d) => <li key={d}><FileCheck2 {...I} size={17} /> {d}</li>)}
-              <li className={s.checkWarn}><ShieldCheck {...I} size={17} /> Entry rules change: check the current requirements with the Saudi authorities or your embassy before you travel.</li>
+              {c.docs.items.map((d) => <li key={d}><FileCheck2 {...I} size={17} /> {d}</li>)}
+              <li className={s.checkWarn}><ShieldCheck {...I} size={17} /> {c.docs.warn}</li>
             </ul>
           </div>
         </div>
@@ -288,9 +265,9 @@ export default function BahrainDammamPage() {
       {/* ── FAQ ── */}
       <section className={s.sec} aria-labelledby="bd-faq">
         <div className="container">
-          <Head id="bd-faq" kicker="FAQ" title="Bahrain to Dammam: Quick Answers" />
+          <Head id="bd-faq" kicker={c.faq.kicker} title={c.faq.title} />
           <div className={s.faqs}>
-            {BD_FAQS.map((f, i) => (
+            {c.faq.items.map((f, i) => (
               <details key={f.q} className={s.faq} open={i < 2}>
                 <summary>{f.q}</summary>
                 <p>{rich(f.a)}</p>
@@ -303,10 +280,8 @@ export default function BahrainDammamPage() {
       {/* ── Onward ── */}
       <section className={`${s.sec} ${s.navyBand}`} aria-labelledby="bd-more">
         <div className="container">
-          <Head id="bd-more" kicker="Beyond Dammam" title="Going Further from the Causeway" dark />
-          <p className={s.textDark}>{rich(
-            "Heading on past Dammam? We drive up the coast with the [Bahrain to Jubail taxi](/bahrain-to-jubail-taxi-service), and the [Jubail taxi service](/services/jubail) covers the Industrial City once you are there. Inland, our [Al-Ahsa private driver](/services/al-ahsa) runs oasis day trips from Hofuf. Coming back from the Saudi side, book the [Khobar to Bahrain taxi](/khobar-to-bahrain-taxi-service); travelling from further away, there is the [Qatar to Dammam taxi](/qatar-to-dammam-taxi-service) via Salwa and the [Riyadh to Bahrain taxi](/riyadh-to-bahrain-taxi-service).",
-          )}</p>
+          <Head id="bd-more" kicker={c.more.kicker} title={c.more.title} dark />
+          <p className={s.textDark}>{rich(c.more.text)}</p>
         </div>
       </section>
 
@@ -315,19 +290,19 @@ export default function BahrainDammamPage() {
         <div className="container">
           <div className={s.finalBox}>
             <div>
-              <h2 id="bd-final">Ready to Cross the Causeway?</h2>
-              <p>Sedan from {from} per car, door to door, day or night.</p>
-              <p className={s.updated}><CalendarClock {...I} size={14} /> Last updated {BD_UPDATED}</p>
+              <h2 id="bd-final">{c.final.title}</h2>
+              <p>{c.final.text(from)}</p>
+              <p className={s.updated}><CalendarClock {...I} size={14} /> {c.final.updated} {c.updated}</p>
             </div>
             <div className={s.finalBtns}>
-              <Wa text={waMain} cta="final-cta" label="Book on WhatsApp" className={s.waBig} />
-              <a href="#book" className={s.solid}><Route {...I} size={16} /> Get a quote</a>
+              <Wa text={waMain} cta="final-cta" label={c.final.wa} className={s.waBig} />
+              <a href="#book" className={s.solid}><Route {...I} size={16} /> {c.final.quote}</a>
             </div>
           </div>
         </div>
       </section>
 
-      <RouteCtaBar waText={waMain} />
+      <RouteCtaBar waText={waMain} locale={locale} />
     </main>
   );
 }

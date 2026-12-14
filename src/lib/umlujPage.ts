@@ -17,6 +17,9 @@
  * not in Umluj town, and is shown that way.
  */
 
+import type { Lang } from "./fleetShowcase";
+import type { Crumb } from "@/components/Breadcrumbs";
+
 export const UM_PATH = "/services/umluj";
 export const UM_CITY_VALUE = "Umluj";
 export const UM_UPDATED = "15 December 2026";
@@ -76,3 +79,94 @@ export const UM_FAQS: { q: string; a: string }[] = [
   { q: "Can I hire a car and driver for several days?", a: "Yes, by the day or for a multi-day trip; we send the price on WhatsApp." },
   { q: "Do you arrange the boat to the islands?", a: "No, boats are run by local operators; we drive you to and from the harbour." },
 ];
+
+/* ── Page content, one object per language (Dec 2026, Arabic twin) ───── */
+
+
+export type UMContent = {
+  lang: Lang;
+  path: string;
+  cityValue: string;
+  rsiValue: string;
+  updated: string;
+  h1: string;
+  sub: string;
+  crumbs: Crumb[];
+  tag: string;
+  pickTitle: string;
+  airports: AirportCard[];
+  airportWa: (city: string, code: string) => string;
+  price: string;
+  select: string;
+  heroFoot: string;
+  book: { aria: string; head: string };
+  quote: string;
+  coastHead: { kicker: string; title: string; lede: string; go: string };
+  coast: typeof UM_COAST;
+  daytrip: { kicker: string; name: string; time: string; line: string; waText: string; wa: string };
+  multi: { title: string; text: string; waText: string; wa: string };
+  stays: { kicker: string; title: string; items: typeof UM_STAYS; note: string };
+  fleet: { kicker: string; title: string };
+  tips: { kicker: string; title: string; items: typeof UM_TIPS; text: string };
+  faq: { kicker: string; title: string; items: { q: string; a: string }[] };
+  final: { title: string; text: string; wa: string; quote: string; updated: string };
+  waMain: string;
+  schema: { name: string; areaServed: string[] };
+};
+
+export const UM_EN: UMContent = {
+  lang: "en",
+  path: UM_PATH,
+  cityValue: UM_CITY_VALUE,
+  rsiValue: "Red Sea International Airport (RSI)",
+  updated: UM_UPDATED,
+  h1: UM_H1,
+  sub: UM_SUB,
+  crumbs: [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/our-services" },
+    { name: "Umluj Taxi Service", path: UM_PATH },
+  ],
+  tag: "Often called the Maldives of Saudi Arabia",
+  pickTitle: "Choose your airport",
+  airports: UM_AIRPORTS,
+  airportWa: (city, code) => `Hi, I need a private car from ${city} airport (${code}) to Umluj. Please send the price.`,
+  price: "Price",
+  select: "Select",
+  heroFoot: `Road times from OpenStreetMap routing, ${UM_UPDATED}. Prices per car on WhatsApp.`,
+  book: { aria: "Booking form: Umluj", head: "Book your Umluj transfer" },
+  quote: "price on WhatsApp",
+  coastHead: {
+    kicker: "Beaches & islands",
+    title: "The Umluj Coast by Car",
+    lede: "The beaches sit far apart along the shore, so a car is the practical way between them. Tap a stop and we set it as your drop-off.",
+    go: "Drop me here",
+  },
+  coast: UM_COAST,
+  daytrip: {
+    kicker: "Day trip",
+    name: UM_DAYTRIP.name,
+    time: `${UM_DAYTRIP.time} · ~170 km`,
+    line: UM_DAYTRIP.line,
+    waText: "Hi, I'd like a day trip from Umluj to Al Wajh with a car and driver. Please send the price.",
+    wa: "Price on WhatsApp",
+  },
+  multi: {
+    title: "Car with Driver for Several Days",
+    text: "Airport pickup, the harbour each morning, a day up to Al Wajh and the drive back to your flight, with one driver throughout. Price on WhatsApp for your dates. For longer trips across the country, see [car with driver in Saudi Arabia](/car-with-driver-saudi-arabia).",
+    waText: "Hi, I'd like a car with driver in Umluj for several days. Dates: ",
+    wa: "Ask for a multi-day price",
+  },
+  stays: { kicker: "Stays", title: "Where Our Passengers Stay", items: UM_STAYS, note: "Hotel names are for pickup/drop-off reference; we are not affiliated with these hotels." },
+  fleet: { kicker: "Fleet", title: "Cars for the Coast Road" },
+  tips: {
+    kicker: "Good to know",
+    title: "Before You Travel",
+    items: UM_TIPS,
+    text: "Going further? We drive south to Yanbu with the [Yanbu taxi service](/services/yanbu), north and inland with the [Tabuk taxi service](/services/tabuk), and to the desert heritage of AlUla with the [AlUla taxi service](/services/alula). Read the [Red Sea coast travel guide](/guides/red-sea-coast-travel) and our [long-distance private transfers guide](/guides/long-distance-private-transfers) before a long drive.",
+  },
+  faq: { kicker: "FAQ", title: "Umluj Taxi: Quick Answers", items: UM_FAQS },
+  final: { title: "Land, and We Drive You to the Coast", text: "Tell us your airport and flight time; we reply with a fixed price per car.", wa: "Book on WhatsApp", quote: "Get a quote", updated: "Last updated" },
+  waMain: "Hi, I need a private car in Umluj. Please send the price.",
+  schema: { name: "Umluj Taxi & Private Driver", areaServed: ["Umluj", "Al Wajh", "Yanbu", "Tabuk Province", "Red Sea coast"] },
+};

@@ -19,6 +19,9 @@
  * pickup reference only.
  */
 
+import type { Lang } from "./fleetShowcase";
+import type { Crumb } from "@/components/Breadcrumbs";
+
 export const AA_PATH = "/services/al-ahsa";
 export const AA_CITY_VALUE = "Al-Ahsa (Hofuf)";
 export const AA_UPDATED = "15 December 2026";
@@ -100,3 +103,91 @@ export const AA_FAQS: { q: string; a: string }[] = [
   { q: "Is one day enough for Al-Ahsa?", a: "A full day covers Al Qarah, the souq, Ibrahim Palace, Jawatha and the palm groves." },
   { q: "Do your drivers speak English?", a: "Yes, English- and Arabic-speaking drivers are available; ask when you book." },
 ];
+
+/* ── Page content, one object per language (Dec 2026, Arabic twin) ───── */
+
+
+export type AAContent = {
+  lang: Lang;
+  path: string;
+  cityValue: string;
+  updated: string;
+  h1: string;
+  sub: string;
+  crumbs: Crumb[];
+  heroAlt: string;
+  badge: string;
+  facts: [string, string][];
+  heroWa: string;
+  heroBook: string;
+  book: { aria: string; head: string; note: string };
+  quote: string;
+  plan: { kicker: string; title: string; lede: string; waText: (title: string) => string; wa: string; note: string };
+  plans: typeof AA_PLANS;
+  sightsHead: { kicker: string; title: string; lede: string; go: string };
+  sights: Sight[];
+  conn: { kicker: string; title: string; lede: string; from: string; see: (anchor: string, href: string) => string; waText: (to: string) => string; price: string; select: string; text: string };
+  connections: typeof AA_CONNECTIONS;
+  stay: { kicker: string; title: string; go: string; note: string };
+  hotels: typeof AA_HOTELS;
+  fleet: { kicker: string; title: string; select: string };
+  tips: { kicker: string; title: string; text: string };
+  practical: typeof AA_PRACTICAL;
+  faq: { kicker: string; title: string; items: { q: string; a: string }[] };
+  final: { title: string; text: string; wa: string; quote: string; updated: string };
+  waMain: string;
+  schema: { name: string; areaServed: string[] };
+};
+
+export const AA_EN: AAContent = {
+  lang: "en",
+  path: AA_PATH,
+  cityValue: AA_CITY_VALUE,
+  updated: AA_UPDATED,
+  h1: AA_H1,
+  sub: AA_SUB,
+  crumbs: [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/our-services" },
+    { name: "Al-Ahsa Taxi Service", path: AA_PATH },
+  ],
+  heroAlt: "Rows of date palms in the Al-Ahsa oasis at golden hour, a private car on the road between them",
+  badge: "UNESCO World Heritage oasis",
+  facts: [["Half or full day", "car with driver"], ["KFIA", "about 1.5–2 h"], ["Riyadh, Doha, Bahrain", "door to door"]],
+  heroWa: "Price on WhatsApp",
+  heroBook: "Book online",
+  book: { aria: "Booking form: Al-Ahsa", head: "Book a ride in Al-Ahsa", note: "· pickup in Hofuf or Mubarraz" },
+  quote: "price on WhatsApp",
+  plan: {
+    kicker: "Day planner",
+    title: "Plan Your Day in Al-Ahsa",
+    lede: "Two ready-made plans; your driver adjusts the order to the heat, prayer times and opening hours. Car with driver by the hour or day: price on WhatsApp.",
+    waText: (t) => `Hi, I'd like the "${t}" plan in Al-Ahsa with a car and driver. Please send the price.`,
+    wa: "Book this plan",
+    note: "Times are a guide. Opening hours change, especially on Fridays and in Ramadan; check before you go.",
+  },
+  plans: AA_PLANS,
+  sightsHead: { kicker: "What to see", title: "9 Places Worth the Drive", lede: "Tap a place and we set it as your drop-off in the form.", go: "Take me here" },
+  sights: AA_SIGHTS,
+  conn: {
+    kicker: "Getting in and out",
+    title: "Al-Ahsa Airport & Intercity Transfers",
+    lede: `Driving times from central Hofuf, from OpenStreetMap road routing (${AA_UPDATED}). Prices on WhatsApp.`,
+    from: "Al-Ahsa",
+    see: (a, h) => `See the [${a}](${h}).`,
+    waText: (to) => `Hi, I need a private car from Al-Ahsa to ${to}. Please send the price.`,
+    price: "Price",
+    select: "Select",
+    text: "Crossing to Qatar from the capital? The [Riyadh to Qatar taxi](/riyadh-to-qatar-taxi-service) passes through Al-Ahsa, and the [Qatar to Riyadh taxi](/qatar-to-riyadh-taxi-service) runs the other way; either can include a stop here. From any other Saudi city, see [Saudi Arabia to Qatar by taxi](/saudi-arabia-to-qatar-taxi-service). On the coast, our [Dammam taxi service](/services/dammam) covers the city and Khobar.",
+  },
+  connections: AA_CONNECTIONS,
+  stay: { kicker: "Where to stay", title: "Hotels for Pickup", go: "Pick me up", note: "Hotel names are for pickup/drop-off reference; we are not affiliated with these hotels." },
+  hotels: AA_HOTELS,
+  fleet: { kicker: "Fleet", title: "Cars for Al-Ahsa", select: "Select" },
+  tips: { kicker: "Good to know", title: "Practical Tips", text: "Need a driver for several days or other cities? See [car with driver in Saudi Arabia](/car-with-driver-saudi-arabia)." },
+  practical: AA_PRACTICAL,
+  faq: { kicker: "FAQ", title: "Al-Ahsa Taxi: Quick Answers", items: AA_FAQS },
+  final: { title: "See the Oasis with Your Own Driver", text: "Send your dates and hotel; we reply with a fixed price per car.", wa: "Book on WhatsApp", quote: "Get a quote", updated: "Last updated" },
+  waMain: "Hi, I need a car with driver in Al-Ahsa. Please send the price.",
+  schema: { name: "Al-Ahsa Taxi & Private Driver", areaServed: ["Al-Ahsa", "Hofuf", "Mubarraz", "Eastern Province"] },
+};

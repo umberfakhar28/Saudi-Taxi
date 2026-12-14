@@ -1022,4 +1022,5 @@ export const AR_PAGE_SLUGS: ReadonlySet<string> = new Set([
     ...AR_ROUTES.keys(),
     "dammam-airport-to-bahrain-taxi-service",
     "dammam-airport-to-qatar-taxi-service",
+    "qatar-to-dammam-taxi-service",
 ]);

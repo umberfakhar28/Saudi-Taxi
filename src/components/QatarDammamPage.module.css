@@ -86,7 +86,7 @@
 .branch { margin-inline-start: 34px; }
 .branch::before { content: ""; position: absolute; top: 15px; inset-inline-start: -20px; width: 20px; border-top: 2px dashed var(--qd-gold-light); }
 .branch .dot { border-style: dashed; }
-.branch strong::after { content: "optional"; margin-inline-start: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(245, 242, 234, 0.12); color: var(--qd-gold-light); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 2px; }
+.branch strong::after { content: attr(data-opt); margin-inline-start: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(245, 242, 234, 0.12); color: var(--qd-gold-light); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 2px; }
 .mapFoot { margin: var(--space-5) 0 0; padding-top: var(--space-3); border-top: 1px solid rgba(245, 242, 234, 0.12); color: var(--on-dark-muted); font-size: var(--text-xs); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -206,3 +206,8 @@
   .finalBox { padding: var(--space-8) var(--space-5); }
   .finalBtns > * { flex: 1; }
 }
+
+/* ── Arabic (right to left) ── */
+@keyframes qdInRtl { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+:global([dir="rtl"]) .stop { animation-name: qdInRtl; }
+:global([dir="rtl"]) .hero { background: radial-gradient(120% 90% at 0% 0%, rgba(196, 154, 90, 0.16) 0%, rgba(196, 154, 90, 0) 55%), var(--ivory); }

@@ -17,6 +17,10 @@ export const BILINGUAL_PAGES: { en: string; ar: string; labelEn: string; labelAr
   { en: "/riyadh-to-kuwait-taxi-service", ar: "/ar/riyadh-to-kuwait-taxi-service", labelEn: "Riyadh to Kuwait", labelAr: "الرياض إلى الكويت" },
   { en: "/riyadh-to-bahrain-taxi-service", ar: "/ar/riyadh-to-bahrain-taxi-service", labelEn: "Riyadh to Bahrain", labelAr: "الرياض إلى البحرين" },
   { en: "/fleet", ar: "/ar/fleet", labelEn: "Our Fleet", labelAr: "أسطولنا" },
+  { en: "/qatar-to-dammam-taxi-service", ar: "/ar/qatar-to-dammam-taxi-service", labelEn: "Qatar to Dammam", labelAr: "قطر إلى الدمام" },
+  { en: "/services/al-ahsa", ar: "/ar/services/al-ahsa", labelEn: "Al-Ahsa", labelAr: "الأحساء" },
+  { en: "/services/umluj", ar: "/ar/services/umluj", labelEn: "Umluj", labelAr: "أملج" },
+  { en: "/services/jubail", ar: "/ar/services/jubail", labelEn: "Jubail", labelAr: "الجبيل" },
 ];
 
 export function arabicPathFor(englishPath: string): string {

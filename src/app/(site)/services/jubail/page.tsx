@@ -10,6 +10,7 @@ export const metadata = generatePageMetadata({
   brandSuffix: false,
   description: "Jubail taxi for the Industrial City and city: KFIA in about 1 hour, plant-gate pickups, beaches, and rides to Dammam, Khobar, Bahrain and Riyadh.",
   path: JB_PATH,
+  hreflangPath: JB_PATH,
   keywords: ["Jubail taxi", "Jubail taxi service", "Jubail Industrial City taxi", "Jubail to Dammam Airport taxi", "Jubail to Bahrain taxi"],
   ogImage: "/images/jubail/jubail-coastal-road-industrial-skyline.webp",
   ogImageAlt: "Coastal highway with the Jubail Industrial City skyline at sunset",

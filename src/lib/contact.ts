@@ -67,6 +67,11 @@ const PAGE_WHATSAPP_MESSAGES: Record<string, string> = {
   "/services/jubail": "Hi, I need a taxi in Jubail",
   "/ar/dammam-to-bahrain-taxi-service": "السلام عليكم، أرغب في حجز تاكسي من الدمام إلى البحرين",
   "/ar/riyadh-to-kuwait-taxi-service": "السلام عليكم، أرغب في حجز تاكسي من الرياض إلى الكويت",
+  "/ar/bahrain-to-dammam-taxi-service": "السلام عليكم، أرغب في حجز تاكسي من البحرين إلى الدمام (سيدان من 500 ريال للسيارة)",
+  "/ar/qatar-to-dammam-taxi-service": "السلام عليكم، أرغب في معرفة السعر الثابت من الدوحة إلى الدمام",
+  "/ar/services/al-ahsa": "السلام عليكم، أحتاج سيارة مع سائق في الأحساء",
+  "/ar/services/umluj": "السلام عليكم، أحتاج سيارة خاصة في أملج",
+  "/ar/services/jubail": "السلام عليكم، أحتاج تاكسي في الجبيل",
 };
 
 export function pageWhatsAppMessage(pathname: string | null | undefined): string | undefined {

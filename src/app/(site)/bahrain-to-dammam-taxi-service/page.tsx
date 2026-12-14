@@ -5,8 +5,7 @@ import { BD_PATH } from "@/lib/bahrainDammam";
 // Bespoke page (Dec 2026 redesign, "Causeway timeline"); was
 // RoutePage(bahrainToDammam). The title keeps "Bahrain to Dammam Taxi" at
 // the front, the page's best query pair in Search Console. The Arabic twin
-// (/ar/…) still renders RoutePage with its own data until the owner approves
-// the Arabic update; hreflang stays paired.
+// (/ar/…) renders the same component with BD_AR; hreflang stays paired.
 export const metadata = generatePageMetadata({
   title: "Bahrain to Dammam Taxi from 500 SAR | Door to Door 24/7",
   brandSuffix: false,

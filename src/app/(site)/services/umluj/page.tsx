@@ -10,6 +10,7 @@ export const metadata = generatePageMetadata({
   brandSuffix: false,
   description: "Private car to Umluj from RSI, Yanbu, Madinah or Jeddah airport, plus a car and driver for the islands harbour, beaches and Al Wajh. Price per car.",
   path: UM_PATH,
+  hreflangPath: UM_PATH,
   keywords: ["Umluj taxi", "Umluj private driver", "Red Sea International Airport to Umluj", "Yanbu to Umluj taxi", "Jeddah to Umluj taxi"],
 });
 

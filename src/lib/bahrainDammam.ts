@@ -15,6 +15,10 @@
  * varies (both posts, typically 20–60 minutes), so every figure is a range.
  */
 
+import type { Lang } from "./fleetShowcase";
+import type { Crumb } from "@/components/Breadcrumbs";
+import { DAMMAM_HOTELS, DAMMAM_SIGHTS, HOTEL_NOTE, KHOBAR_HOTELS, KHOBAR_SIGHTS, type Place } from "./easternProvincePlaces";
+
 export const BD_PATH = "/bahrain-to-dammam-taxi-service";
 export const BD_FROM_VALUE = "Manama, Bahrain";
 export const BD_TO_VALUE = "Dammam";
@@ -75,3 +79,143 @@ export const BD_FAQS: { q: string; a: string }[] = [
   { q: "Can you pick me up at Bahrain International Airport?", a: "Yes; send your flight number and we time the pickup to your landing." },
   { q: "Is the causeway open at night?", a: "Yes, it is open 24 hours and so are we; Thursday and Friday evenings are the busiest." },
 ];
+
+/* ── Page content, one object per language (Dec 2026, Arabic twin) ───── */
+
+
+export type BDStep = { title: string; place: string; note: string; leg?: string };
+export type BDPickup = { name: string; fill: string; kind: "hotel" | "area" | "airport" };
+export type BDCity = { tab: string; city: string; sights: Place[]; hotels: Place[]; alt: string; extra: string };
+
+export type BDContent = {
+  lang: Lang;
+  path: string;
+  fromValue: string;
+  toValue: string;
+  updated: string;
+  h1: string;
+  sub: string;
+  crumbs: Crumb[];
+  sar: (n: number) => string;
+  eyebrow: { from: string; to: string };
+  chips: string[];
+  heroPrice: { label: string; small: string };
+  heroAlt: string;
+  book: { aria: string; head: string; note: string };
+  quoteWord: { wa: string; from: (p: string) => string };
+  steps: BDStep[];
+  cross: { kicker: string; title: string; intro: string; timeNote: string };
+  fares: {
+    kicker: string; title: string; intro: string; caption: string;
+    cols: [string, string, string, string];
+    paxUpTo: (n: number) => string; paxAsk: string; paxLabel: string; fareLabel: string;
+    onWa: string; from: string; book: string; getPrice: string; select: string; small: string;
+  };
+  rowWa: (label: string, models: string, price: string | null) => string;
+  pickup: { kicker: string; title: string; intro: string };
+  pickups: BDPickup[];
+  hotelNote: string;
+  guide: {
+    kicker: string; title: string; intro: string; tabLabel: string;
+    sightsTitle: (city: string) => string; hotelsTitle: (city: string) => string; dropHere: string;
+    dammam: BDCity; khobar: BDCity;
+  };
+  docs: { kicker: string; title: string; text: string; items: string[]; warn: string };
+  faq: { kicker: string; title: string; items: { q: string; a: string }[] };
+  more: { kicker: string; title: string; text: string };
+  final: { title: string; text: (from: string) => string; updated: string; wa: string; quote: string };
+  waMain: (from: string) => string;
+  schema: { name: string; description: (from: string) => string; areaServed: string[]; offerName: string };
+};
+
+const SAR_EN = (n: number) => `${n.toLocaleString("en-US")} SAR`;
+
+export const BD_EN: BDContent = {
+  lang: "en",
+  path: BD_PATH,
+  fromValue: BD_FROM_VALUE,
+  toValue: BD_TO_VALUE,
+  updated: BD_UPDATED,
+  h1: BD_H1,
+  sub: BD_SUB,
+  crumbs: [
+    { name: "Home", path: "/" },
+    { name: "Border Crossing", path: "/border-crossing" },
+    { name: "Bahrain → Dammam", path: BD_PATH },
+  ],
+  sar: SAR_EN,
+  eyebrow: { from: "Bahrain", to: "Saudi Arabia · King Fahd Causeway" },
+  chips: ["Door to door", "Same car across the border", "24/7"],
+  heroPrice: { label: "Sedan from", small: "per car, not per person · one way" },
+  heroAlt: "Private black SUV on a coastal road at sunset, with the Bahrain skyline across the water, on the way to the King Fahd Causeway",
+  book: { aria: "Booking form: Bahrain to Dammam", head: "Book Bahrain → Dammam", note: "· reply on WhatsApp, usually within minutes" },
+  quoteWord: { wa: "price on WhatsApp", from: (p) => `from ${p}` },
+  steps: BD_STEPS,
+  cross: {
+    kicker: "The crossing",
+    title: "Manama to Dammam, Step by Step",
+    intro: `**${BD_FACTS.distance}** by road, of which **${BD_FACTS.causeway}** is the causeway. Door to door takes ${BD_FACTS.total} to Dammam, Khobar or Dhahran, and ${BD_FACTS.totalAirport}. Step-by-step figures are in the [Bahrain to Dammam distance guide](/distance/bahrain-to-dammam).`,
+    timeNote: `Driving times from OpenStreetMap road routing, checked ${BD_UPDATED}. Border time varies with the day and hour; Thursday and Friday evenings are the busiest.`,
+  },
+  fares: {
+    kicker: "Fares",
+    title: "Bahrain to Dammam Taxi Price",
+    intro: "Prices are **per car, not per person**, one way. Fuel, the causeway toll and border fees are included. The return trip is the [Dammam to Bahrain taxi](/dammam-to-bahrain-taxi-service).",
+    caption: "Bahrain to Dammam fares by vehicle class, per car, one way",
+    cols: ["Vehicle", "Passengers", "Fare, one way", "Book"],
+    paxUpTo: (n) => `up to ${n}`,
+    paxAsk: "ask us",
+    paxLabel: "Passengers",
+    fareLabel: "Fare",
+    onWa: "Fixed price on WhatsApp",
+    from: "from",
+    book: "Book",
+    getPrice: "Get price",
+    select: "Select",
+    small: "Big shopping haul or extra suitcases? Tell us and we send a larger car. Prices may vary by date and availability.",
+  },
+  rowWa: (label, models, price) => price == null
+    ? `Hi, I'd like the fixed price for Bahrain to Dammam in a ${label} (${models}).`
+    : `Hi, I want to book Bahrain to Dammam in a ${label} (${models}), from ${price} per car.`,
+  pickup: { kicker: "Pickup", title: "Pickup Anywhere in Bahrain", intro: "Tap a hotel or area and we put it in the form as your pickup. Any other address in Bahrain works too." },
+  pickups: BD_PICKUPS,
+  hotelNote: HOTEL_NOTE,
+  guide: {
+    kicker: "Arrival guide",
+    title: "Arriving in Dammam & Al Khobar",
+    intro: "Where our passengers head after the causeway. Tap a place or hotel and we set it as your drop-off. Flying out instead? See the [Dammam Airport taxi](/dammam-airport-taxi-service).",
+    tabLabel: "Arrival city",
+    sightsTitle: (c) => `Places to see in ${c}`,
+    hotelsTitle: (c) => `Hotels in ${c}`,
+    dropHere: "Drop me here",
+    dammam: { tab: "Dammam", city: "Dammam", sights: DAMMAM_SIGHTS, hotels: DAMMAM_HOTELS, alt: "Palm-lined seafront promenade in the Eastern Province with towers and a water tower on the skyline", extra: "Dammam is ~25–35 min from the causeway's Saudi side" },
+    khobar: { tab: "Al Khobar", city: "Al Khobar", sights: KHOBAR_SIGHTS, hotels: KHOBAR_HOTELS, alt: "Black SUV with its door open on the Al Khobar corniche at sunset, the water tower behind", extra: "Al Khobar is the first city off the causeway, ~15–20 min" },
+  },
+  docs: {
+    kicker: "Before you go",
+    title: "Documents for the Causeway",
+    text: "Your driver handles the car's papers, insurance and the toll. Each passenger needs their own documents at both posts.",
+    items: BD_DOCUMENTS,
+    warn: "Entry rules change: check the current requirements with the Saudi authorities or your embassy before you travel.",
+  },
+  faq: { kicker: "FAQ", title: "Bahrain to Dammam: Quick Answers", items: BD_FAQS },
+  more: {
+    kicker: "Beyond Dammam",
+    title: "Going Further from the Causeway",
+    text: "Heading on past Dammam? We drive up the coast with the [Bahrain to Jubail taxi](/bahrain-to-jubail-taxi-service), and the [Jubail taxi service](/services/jubail) covers the Industrial City once you are there. Inland, our [Al-Ahsa private driver](/services/al-ahsa) runs oasis day trips from Hofuf. Coming back from the Saudi side, book the [Khobar to Bahrain taxi](/khobar-to-bahrain-taxi-service); travelling from further away, there is the [Qatar to Dammam taxi](/qatar-to-dammam-taxi-service) via Salwa and the [Riyadh to Bahrain taxi](/riyadh-to-bahrain-taxi-service).",
+  },
+  final: {
+    title: "Ready to Cross the Causeway?",
+    text: (f) => `Sedan from ${f} per car, door to door, day or night.`,
+    updated: "Last updated",
+    wa: "Book on WhatsApp",
+    quote: "Get a quote",
+  },
+  waMain: (f) => `Hi, I want to book a private car from Bahrain to Dammam (sedan from ${f} per car).`,
+  schema: {
+    name: "Bahrain to Dammam Taxi",
+    description: (f) => `${BD_SUB} Sedan starting from ${f} per car, one way.`,
+    areaServed: ["Manama", "Dammam", "Al Khobar", "Dhahran", "Bahrain", "Saudi Arabia"],
+    offerName: "Bahrain to Dammam: Sedan, one way, per car",
+  },
+};

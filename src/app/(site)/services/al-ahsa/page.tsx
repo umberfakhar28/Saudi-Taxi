@@ -10,6 +10,7 @@ export const metadata = generatePageMetadata({
   brandSuffix: false,
   description: "Car with driver in Al-Ahsa: half- or full-day oasis tours, Al Qarah and Hofuf souq, plus transfers to Dammam Airport, Riyadh, Doha and Bahrain.",
   path: AA_PATH,
+  hreflangPath: AA_PATH,
   keywords: ["Al-Ahsa taxi", "Hofuf taxi", "Al-Ahsa private driver", "Al-Ahsa tour", "Al-Ahsa to Dammam Airport taxi"],
   ogImage: "/images/al-ahsa/al-ahsa-oasis-palms-golden-hour.webp",
   ogImageAlt: "Date palms in the Al-Ahsa oasis at golden hour",

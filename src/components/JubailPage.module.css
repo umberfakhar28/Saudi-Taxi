@@ -160,3 +160,6 @@
   .finalBox { padding: var(--space-6) var(--space-5); }
   .finalBtns > * { flex: 1; }
 }
+
+/* ── RTL (Arabic twin) ── */
+:global([dir="rtl"]) .hero::after { background: linear-gradient(260deg, rgba(8, 24, 39, 0.94) 0%, rgba(8, 24, 39, 0.8) 50%, rgba(8, 24, 39, 0.55) 100%); }

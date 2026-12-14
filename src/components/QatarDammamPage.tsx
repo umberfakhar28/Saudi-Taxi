@@ -1,58 +1,46 @@
 import {
-  ArrowDown, ArrowRight, BadgeCheck, CalendarClock, Car, CircleCheck, Flag, Hotel, IdCard, Info, MapPin, Mountain,
-  Plane, Route, ShieldCheck, Store, TreePalm, Users,
+  ArrowDown, ArrowLeft, ArrowRight, BadgeCheck, CalendarClock, Car, CircleCheck, Flag, Hotel, IdCard, Info, MapPin,
+  Mountain, Plane, Route, ShieldCheck, Store, TreePalm, Users,
 } from "lucide-react";
 import HeroSearchBar from "@/components/HeroSearchBar";
-import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import RouteCtaBar from "@/components/RouteCtaBar";
 import { Wa, plain, rich } from "@/components/pageKit";
 import { faqSchema, jsonLd, serviceSchema } from "@/lib/jsonld";
-import { fleetClasses, formVehicles, modelNames, srcSet, type FleetClass } from "@/lib/pageFleet";
-import { HOTEL_NOTE } from "@/lib/easternProvincePlaces";
-import {
-  QD_BORDER_STEPS, QD_DOCUMENTS, QD_DROP_HOTELS, QD_FACTS, QD_FAQS, QD_FROM_VALUE, QD_H1, QD_PATH, QD_PICKUPS,
-  QD_ROUTE, QD_STOPOVER, QD_SUB, QD_TO_VALUE, QD_UPDATED,
-} from "@/lib/qatarDammam";
+import { fleetClasses, formVehicles, modelNames, seatsText, srcSet } from "@/lib/pageFleet";
+import { QD_EN } from "@/lib/qatarDammam";
+import { QD_AR } from "@/lib/ar/qatarDammamAr";
 import s from "./QatarDammamPage.module.css";
 
 /**
- * /qatar-to-dammam-taxi-service (Dec 2026 redesign, "Vertical route map +
- * stopover"). Split hero: copy on the left, the route drawn top to bottom on
- * the right (Doha → Abu Samra → Salwa → optional Al-Ahsa → Dammam). The
- * booking form sits directly under it. No confirmed fare: every price reads
- * "Fixed price on WhatsApp" and the schema has no Offer.
+ * /qatar-to-dammam-taxi-service and its Arabic twin (Dec 2026 redesign,
+ * "Vertical route map + stopover"). Split hero: copy on one side, the route
+ * drawn top to bottom on the other (Doha → Abu Samra → Salwa → optional
+ * Al-Ahsa → Dammam). The booking form sits directly under it. No confirmed
+ * fare: every price reads "Fixed price on WhatsApp" and the schema has no
+ * Offer. All copy comes from QD_EN / QD_AR.
  */
 
 const I = { size: 18, strokeWidth: 2, "aria-hidden": true } as const;
-const CLASSES = fleetClasses(["mpv", "premium", "van"]);
-const BEST: Record<string, string> = {
-  mpv: "Families and small groups with luggage",
-  premium: "Business travel and the most room for a long drive",
-  van: "Groups of up to 15 travelling together",
-};
-const carWa = (c: FleetClass) => `Hi, I'd like the fixed price for Doha to Dammam in a ${c.label} (${modelNames(c)}).`;
 
-export default function QatarDammamPage() {
-  const crumbs: Crumb[] = [
-    { name: "Home", path: "/" },
-    { name: "Border Crossing", path: "/border-crossing" },
-    { name: "Qatar → Dammam", path: QD_PATH },
-  ];
+export default function QatarDammamPage({ locale = "en" }: { locale?: "en" | "ar" }) {
+  const c = locale === "ar" ? QD_AR : QD_EN;
+  const Fwd = locale === "ar" ? ArrowLeft : ArrowRight;
+  const CLASSES = fleetClasses(["mpv", "premium", "van"], locale);
   const schemas = [
     serviceSchema({
-      name: "Qatar to Dammam Taxi",
-      description: `${QD_SUB} ${QD_FACTS.distance} by road, ${QD_FACTS.total}.`,
-      url: QD_PATH,
-      areaServed: ["Doha", "Dammam", "Al Khobar", "Dhahran", "Qatar", "Saudi Arabia"],
+      name: c.schema.name,
+      description: c.schema.description,
+      url: c.path,
+      areaServed: c.schema.areaServed,
       airportsServed: [
         { name: "Hamad International Airport", iataCode: "DOH" },
         { name: "King Fahd International Airport", iataCode: "DMM" },
       ],
       image: "/images/qatar-to-dammam/border-checkpoint-golden-hour.webp",
     }),
-    faqSchema(QD_FAQS.map((f) => ({ question: f.q, answer: plain(f.a) }))),
+    faqSchema(c.faq.items.map((f) => ({ question: f.q, answer: plain(f.a) }))),
   ];
-  const waMain = "Hi, I'd like the fixed price for a private car from Doha to Dammam.";
 
   return (
     <main data-page-template="route" data-route="Qatar-Dammam" className={s.page}>
@@ -62,51 +50,50 @@ export default function QatarDammamPage() {
       <section className={s.hero}>
         <div className={`container ${s.heroGrid}`}>
           <div className={s.heroText}>
-            <Breadcrumbs crumbs={crumbs} className={s.crumbs} listClassName="" />
-            <p className={s.flags}><span>Qatar</span><ArrowRight {...I} size={14} /><span>Saudi Arabia</span></p>
-            <h1 className={s.h1}>{QD_H1}</h1>
-            <p className={s.sub}>{QD_SUB}</p>
+            <Breadcrumbs crumbs={c.crumbs} lang={locale} className={s.crumbs} listClassName="" />
+            <p className={s.flags}><span>{c.flags[0]}</span><Fwd {...I} size={14} /><span>{c.flags[1]}</span></p>
+            <h1 className={s.h1}>{c.h1}</h1>
+            <p className={s.sub}>{c.sub}</p>
             <ul className={s.ticks}>
-              <li><CircleCheck {...I} size={17} /> One car and driver, no change at the border</li>
-              <li><CircleCheck {...I} size={17} /> {QD_FACTS.distance} · {QD_FACTS.total}</li>
-              <li><CircleCheck {...I} size={17} /> Fixed price per car, agreed before you travel</li>
+              {c.ticks.map((t) => <li key={t}><CircleCheck {...I} size={17} /> {t}</li>)}
             </ul>
             <div className={s.heroBtns}>
-              <Wa text={waMain} cta="hero" label="Get the price on WhatsApp" className={s.wa} />
-              <a href="#book" className={s.ghost}>Book online <ArrowDown {...I} size={16} /></a>
+              <Wa text={c.waMain} cta="hero" label={c.heroWa} className={s.wa} />
+              <a href="#book" className={s.ghost}>{c.heroBook} <ArrowDown {...I} size={16} /></a>
             </div>
           </div>
 
           <div className={s.mapCard} aria-labelledby="qd-route">
-            <p id="qd-route" className={s.mapTitle}><Route {...I} size={16} /> Doha → Dammam by road</p>
+            <p id="qd-route" className={s.mapTitle}><Route {...I} size={16} /> {c.map.title}</p>
             <ol className={s.route}>
-              {QD_ROUTE.map((r, i) => (
+              {c.route.map((r, i) => (
                 <li key={r.place} className={`${s.stop} ${r.branch ? s.branch : ""} ${s[r.kind]}`} style={{ "--i": i } as React.CSSProperties}>
                   <span className={s.dot}>{r.kind === "border" ? <Flag {...I} size={13} /> : r.kind === "stop" ? <TreePalm {...I} size={13} /> : <MapPin {...I} size={13} />}</span>
                   <div>
-                    <strong>{r.place}</strong>
+                    <strong data-opt={r.branch ? c.map.optional : undefined}>{r.place}</strong>
                     <small>{r.note}</small>
                     {r.leg && <span className={s.leg}>{r.leg}</span>}
                   </div>
                 </li>
               ))}
             </ol>
-            <p className={s.mapFoot}>Road routing (OpenStreetMap), {QD_UPDATED}. Border times vary.</p>
+            <p className={s.mapFoot}>{c.map.foot}</p>
           </div>
         </div>
       </section>
 
       {/* ── Booking form, directly under the route ── */}
-      <section id="book" className={s.book} aria-label="Booking form: Qatar to Dammam">
+      <section id="book" className={s.book} aria-label={c.book.aria}>
         <div className="container">
           <div className={s.bookPanel}>
-            <p className={s.bookHead}><Car {...I} /> Book Doha → Dammam</p>
+            <p className={s.bookHead}><Car {...I} /> {c.book.head}</p>
             <HeroSearchBar
+              locale={locale}
               fixedMode="transfers"
-              initialFrom={QD_FROM_VALUE}
-              initialTo={QD_TO_VALUE}
-              vehicles={formVehicles(CLASSES, () => "price on WhatsApp")}
-              formLocation="qatar_dammam_page"
+              initialFrom={c.fromValue}
+              initialTo={c.toValue}
+              vehicles={formVehicles(CLASSES, () => c.quote)}
+              formLocation={locale === "ar" ? "qatar_dammam_page_ar" : "qatar_dammam_page"}
               listenForFill
             />
           </div>
@@ -118,38 +105,36 @@ export default function QatarDammamPage() {
         <div className="container">
           <div className={s.priceRow}>
             <div className={s.priceCard}>
-              <p className={s.kicker}>Price</p>
-              <h2 id="qd-price">Doha to Dammam Taxi Price</h2>
-              <p className={s.priceBig}>Fixed price on WhatsApp</p>
+              <p className={s.kicker}>{c.price.kicker}</p>
+              <h2 id="qd-price">{c.price.title}</h2>
+              <p className={s.priceBig}>{c.price.big}</p>
               <ul className={s.priceList}>
-                <li><BadgeCheck {...I} size={16} /> Per car, not per person</li>
-                <li><BadgeCheck {...I} size={16} /> Fuel, tolls and border fees included</li>
-                <li><BadgeCheck {...I} size={16} /> Agreed before you book, no surprises</li>
+                {c.price.list.map((t) => <li key={t}><BadgeCheck {...I} size={16} /> {t}</li>)}
               </ul>
-              <Wa text={waMain} cta="price-block" label="Ask for today's price" className={s.wa} />
+              <Wa text={c.waMain} cta="price-block" label={c.price.wa} className={s.wa} />
             </div>
             <ul className={s.cars}>
-              {CLASSES.map((c) => (
-                <li key={c.key} className={s.car} data-vehicle={c.label}>
+              {CLASSES.map((cl) => (
+                <li key={cl.key} className={s.car} data-vehicle={cl.label}>
                   <div className={s.carImg}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.image.set[Math.min(1, c.image.set.length - 1)].src} srcSet={srcSet(c.image)} sizes="(max-width: 767px) 100vw, 300px" width={c.image.w} height={c.image.h} alt={c.image.alt.en} loading="lazy" decoding="async" style={{ objectPosition: c.image.pos }} />
+                    <img src={cl.image.set[Math.min(1, cl.image.set.length - 1)].src} srcSet={srcSet(cl.image)} sizes="(max-width: 767px) 100vw, 300px" width={cl.image.w} height={cl.image.h} alt={cl.image.alt[locale]} loading="lazy" decoding="async" style={{ objectPosition: cl.image.pos }} />
                   </div>
                   <div className={s.carBody}>
-                    <p className={s.carCat}>{c.label}</p>
-                    <h3>{modelNames(c)}</h3>
-                    <p className={s.carFor}>{BEST[c.key]}</p>
-                    <p className={s.carSeats}><Users {...I} size={15} /> {c.maxSeats ? `Up to ${c.maxSeats} passengers` : "Seats on request"}</p>
+                    <p className={s.carCat}>{cl.label}</p>
+                    <h3>{modelNames(cl)}</h3>
+                    <p className={s.carFor}>{c.best[cl.key]}</p>
+                    <p className={s.carSeats}><Users {...I} size={15} /> {seatsText(cl)}</p>
                     <div className={s.carBtns}>
-                      <Wa text={carWa(c)} cta="vehicle-card" label="Price on WhatsApp" className={s.waSm} />
-                      <a href="#book" data-booking-fill data-fill-vehicle={c.fill} className={s.ghostSm}>Select</a>
+                      <Wa text={c.carWa(cl.label, modelNames(cl))} cta="vehicle-card" label={c.carBtnWa} className={s.waSm} />
+                      <a href="#book" data-booking-fill data-fill-vehicle={cl.fill} className={s.ghostSm}>{c.select}</a>
                     </div>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
-          <p className={s.small}><Info {...I} size={15} /> Travelling with a big group? The Force Urbania van seats up to 15; tell us your headcount and bags.</p>
+          <p className={s.small}><Info {...I} size={15} /> {c.small}</p>
         </div>
       </section>
 
@@ -157,15 +142,15 @@ export default function QatarDammamPage() {
       <section className={`${s.sec} ${s.mist}`} aria-labelledby="qd-ends">
         <div className="container">
           <header className={s.head}>
-            <p className={s.kicker}>Pickup & drop-off</p>
-            <h2 id="qd-ends">From Your Door in Qatar to Your Hotel in Dammam</h2>
-            <p className={s.lede}>{rich("Tap a pickup or a hotel and we fill it in the form. Starting from the Saudi side instead? See the [Dammam Airport to Qatar taxi](/dammam-airport-to-qatar-taxi-service).")}</p>
+            <p className={s.kicker}>{c.ends.kicker}</p>
+            <h2 id="qd-ends">{c.ends.title}</h2>
+            <p className={s.lede}>{rich(c.ends.lede)}</p>
           </header>
           <div className={s.ends}>
             <div className={s.endCol}>
-              <h3><MapPin {...I} /> Pickup in Qatar</h3>
+              <h3><MapPin {...I} /> {c.ends.pickupTitle}</h3>
               <ul className={s.chips}>
-                {QD_PICKUPS.map((p) => (
+                {c.pickups.map((p) => (
                   <li key={p.name}>
                     <a href="#book" data-booking-fill data-fill-from={p.fill} className={s.chip}>
                       {p.airport ? <Plane {...I} size={15} /> : <MapPin {...I} size={15} />} {p.name}
@@ -173,21 +158,21 @@ export default function QatarDammamPage() {
                   </li>
                 ))}
               </ul>
-              <p className={s.endNote}>{rich("New to the city? Our [Doha destination guide](/destinations/doha) covers the districts.")}</p>
+              <p className={s.endNote}>{rich(c.ends.pickupNote)}</p>
             </div>
             <div className={s.endCol}>
-              <h3><Hotel {...I} /> Drop-off hotels in Dammam & Al Khobar</h3>
-              {(["Dammam", "Al Khobar"] as const).map((city) => (
-                <div key={city} className={s.hotelGroup}>
-                  <p className={s.cityTag}>{city}</p>
+              <h3><Hotel {...I} /> {c.ends.dropTitle}</h3>
+              {c.dropGroups.map((g) => (
+                <div key={g.label} className={s.hotelGroup}>
+                  <p className={s.cityTag}>{g.label}</p>
                   <ul className={s.chips}>
-                    {QD_DROP_HOTELS.filter((h) => h.city === city).map((h) => (
+                    {g.items.map((h) => (
                       <li key={h.name}><a href="#book" data-booking-fill data-fill-to={h.fill} className={s.chip}>{h.name}</a></li>
                     ))}
                   </ul>
                 </div>
               ))}
-              <p className={s.endNote}>{HOTEL_NOTE}</p>
+              <p className={s.endNote}>{c.hotelNote}</p>
             </div>
           </div>
         </div>
@@ -198,14 +183,14 @@ export default function QatarDammamPage() {
         <div className="container">
           <div className={s.stopover}>
             <div className={s.stopText}>
-              <p className={s.kicker}>Optional</p>
-              <h2 id="qd-stop">Break the Journey in Al-Ahsa</h2>
-              <p>{rich(`After Salwa you can take the road through Hofuf instead of the direct one: about 80 km more, and a chance to stretch your legs at one of the Gulf's great oases. We plan the stop around your arrival time; see our [Al-Ahsa private driver page](/services/al-ahsa) for a full day there.`)}</p>
-              <p className={s.stopPrice}>Stopover priced on WhatsApp</p>
-              <Wa text="Hi, I want Doha to Dammam with a stop in Al-Ahsa. Please send the price." cta="stopover" label="Add an Al-Ahsa stop" className={s.wa} />
+              <p className={s.kicker}>{c.stop.kicker}</p>
+              <h2 id="qd-stop">{c.stop.title}</h2>
+              <p>{rich(c.stop.text)}</p>
+              <p className={s.stopPrice}>{c.stop.price}</p>
+              <Wa text={c.stop.waText} cta="stopover" label={c.stop.wa} className={s.wa} />
             </div>
             <ul className={s.stopCards}>
-              {QD_STOPOVER.map((p, i) => (
+              {c.stopover.map((p, i) => (
                 <li key={p.name}>
                   <span className={s.stopIco}>{i === 0 ? <TreePalm {...I} /> : i === 1 ? <Mountain {...I} /> : <Store {...I} />}</span>
                   <div><strong>{p.name}</strong><small>{p.line}</small></div>
@@ -222,21 +207,21 @@ export default function QatarDammamPage() {
           <div className={s.borderGrid}>
             <figure className={s.borderImg}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/qatar-to-dammam/border-checkpoint-golden-hour-800.webp" srcSet="/images/qatar-to-dammam/border-checkpoint-golden-hour-800.webp 800w, /images/qatar-to-dammam/border-checkpoint-golden-hour-1200.webp 1200w" sizes="(max-width: 899px) calc(100vw - 32px), 460px" width={1448} height={1086} alt="Private SUV in the lane of a land border checkpoint at golden hour" loading="lazy" decoding="async" />
+              <img src="/images/qatar-to-dammam/border-checkpoint-golden-hour-800.webp" srcSet="/images/qatar-to-dammam/border-checkpoint-golden-hour-800.webp 800w, /images/qatar-to-dammam/border-checkpoint-golden-hour-1200.webp 1200w" sizes="(max-width: 899px) calc(100vw - 32px), 460px" width={1448} height={1086} alt={c.border.alt} loading="lazy" decoding="async" />
             </figure>
             <div>
-              <p className={s.kickerLight}>Border guide</p>
-              <h2 id="qd-border" className={s.h2Light}>Crossing at Abu Samra and Salwa</h2>
+              <p className={s.kickerLight}>{c.border.kicker}</p>
+              <h2 id="qd-border" className={s.h2Light}>{c.border.title}</h2>
               <ol className={s.bsteps}>
-                {QD_BORDER_STEPS.map((b, i) => (
+                {c.border.steps.map((b, i) => (
                   <li key={b.title}><span>{i + 1}</span><div><strong>{b.title}</strong><p>{b.text}</p></div></li>
                 ))}
               </ol>
-              <h3 className={s.docHead}><IdCard {...I} /> What each passenger brings</h3>
+              <h3 className={s.docHead}><IdCard {...I} /> {c.border.docHead}</h3>
               <ul className={s.docs}>
-                {QD_DOCUMENTS.map((d) => <li key={d}>{d}</li>)}
+                {c.border.docs.map((d) => <li key={d}>{d}</li>)}
               </ul>
-              <p className={s.warn}><ShieldCheck {...I} size={16} /> Times at the border vary by day and hour, and entry rules change: check the current requirements with the Saudi authorities or your embassy before you travel.</p>
+              <p className={s.warn}><ShieldCheck {...I} size={16} /> {c.border.warn}</p>
             </div>
           </div>
         </div>
@@ -247,12 +232,12 @@ export default function QatarDammamPage() {
         <div className="container">
           <div className={s.faqGrid}>
             <header className={s.faqHead}>
-              <p className={s.kicker}>FAQ</p>
-              <h2 id="qd-faq">Doha to Dammam: Quick Answers</h2>
-              <p className={s.lede}>{rich("The full kilometre breakdown is in the [Doha to Dammam distance guide](/distance/doha-to-dammam).")}</p>
+              <p className={s.kicker}>{c.faq.kicker}</p>
+              <h2 id="qd-faq">{c.faq.title}</h2>
+              <p className={s.lede}>{rich(c.faq.lede)}</p>
             </header>
             <dl className={s.faqs}>
-              {QD_FAQS.map((f) => (
+              {c.faq.items.map((f) => (
                 <div key={f.q}><dt>{f.q}</dt><dd>{rich(f.a)}</dd></div>
               ))}
             </dl>
@@ -264,12 +249,10 @@ export default function QatarDammamPage() {
       <section className={`${s.sec} ${s.mist}`} aria-labelledby="qd-more">
         <div className="container">
           <header className={s.head}>
-            <p className={s.kicker}>More from Qatar</p>
-            <h2 id="qd-more">Other Trips Across the Salwa Border</h2>
+            <p className={s.kicker}>{c.more.kicker}</p>
+            <h2 id="qd-more">{c.more.title}</h2>
           </header>
-          <p className={s.text}>{rich(
-            "Going to the capital instead? The [Qatar to Riyadh taxi](/qatar-to-riyadh-taxi-service) uses the same border, and the [Riyadh to Qatar taxi](/riyadh-to-qatar-taxi-service) brings you back. For any Saudi city to Doha, see [Saudi Arabia to Qatar by taxi](/saudi-arabia-to-qatar-taxi-service). Once in the Eastern Province, the [Dammam Airport taxi](/dammam-airport-taxi-service) covers flights, and the [Bahrain to Dammam taxi](/bahrain-to-dammam-taxi-service) links you to Bahrain over the causeway.",
-          )}</p>
+          <p className={s.text}>{rich(c.more.text)}</p>
         </div>
       </section>
 
@@ -277,18 +260,18 @@ export default function QatarDammamPage() {
       <section className={s.final} aria-labelledby="qd-final">
         <div className="container">
           <div className={s.finalBox}>
-            <h2 id="qd-final">Doha to Dammam, One Car All the Way</h2>
-            <p>Tell us your date and pickup; we reply with a fixed price per car.</p>
+            <h2 id="qd-final">{c.final.title}</h2>
+            <p>{c.final.text}</p>
             <div className={s.finalBtns}>
-              <Wa text={waMain} cta="final-cta" label="Book on WhatsApp" className={s.wa} />
-              <a href="#book" className={s.light}>Get a quote</a>
+              <Wa text={c.waMain} cta="final-cta" label={c.final.wa} className={s.wa} />
+              <a href="#book" className={s.light}>{c.final.quote}</a>
             </div>
-            <p className={s.updated}><CalendarClock {...I} size={14} /> Last updated {QD_UPDATED}</p>
+            <p className={s.updated}><CalendarClock {...I} size={14} /> {c.final.updated} {c.updated}</p>
           </div>
         </div>
       </section>
 
-      <RouteCtaBar waText={waMain} />
+      <RouteCtaBar waText={c.waMain} locale={locale} />
     </main>
   );
 }

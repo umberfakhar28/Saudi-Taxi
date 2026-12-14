@@ -212,3 +212,13 @@
   .finalBtns { width: 100%; }
   .finalBtns > * { flex: 1; }
 }
+
+/* ── Arabic (right to left) ── */
+:global([dir="rtl"]) .hero::after {
+  background: linear-gradient(270deg, rgba(8, 24, 39, 0.92) 0%, rgba(8, 24, 39, 0.72) 45%, rgba(8, 24, 39, 0.25) 100%),
+              linear-gradient(0deg, rgba(8, 24, 39, 0.85) 0%, rgba(8, 24, 39, 0) 45%);
+}
+:global([dir="rtl"]) .timeline::after { transform-origin: right center; }
+@media (max-width: 1023px) {
+  :global([dir="rtl"]) .timeline::after { transform-origin: center top; }
+}

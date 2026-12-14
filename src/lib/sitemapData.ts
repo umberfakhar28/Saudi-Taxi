@@ -248,6 +248,32 @@ export function buildSitemapEntries(): SitemapEntry[] {
     }),
   }));
 
+  // EN pages with an /ar twin: their EN entries carry the same alternates
+  // as the matching arPages entry, so the pair is declared from both sides.
+  const AR_TWIN_PAGES: { enSlug: string; priority: number }[] = [
+    { enSlug: "", priority: 0.95 },
+    { enSlug: "/border-crossing", priority: 0.75 },
+    { enSlug: "/dammam-airport-to-bahrain-taxi-service", priority: 0.75 },
+    { enSlug: "/dammam-airport-to-qatar-taxi-service", priority: 0.75 },
+    { enSlug: "/contact-us", priority: 0.7 },
+    { enSlug: "/bahrain-to-dammam-taxi-service", priority: 0.8 },
+    { enSlug: "/riyadh-to-qatar-taxi-service", priority: 0.8 },
+    { enSlug: "/qatar-to-riyadh-taxi-service", priority: 0.8 },
+    { enSlug: "/riyadh-to-kuwait-taxi-service", priority: 0.8 },
+    { enSlug: "/riyadh-to-bahrain-taxi-service", priority: 0.8 },
+    { enSlug: "/dammam-to-bahrain-taxi-service", priority: 0.8 },
+    { enSlug: "/fleet", priority: 0.7 },
+    // Dec 2026 redesign twins
+    { enSlug: "/qatar-to-dammam-taxi-service", priority: 0.75 },
+    { enSlug: "/services/al-ahsa", priority: 0.75 },
+    { enSlug: "/services/umluj", priority: 0.75 },
+    { enSlug: "/services/jubail", priority: 0.75 },
+  ];
+  const hasArTwin = new Set(AR_TWIN_PAGES.map((p) => p.enSlug));
+  const twinAlternates = (slug: string) => ({
+    alternates: { en: `${BASE_URL}${slug}`, ar: `${BASE_URL}/ar${slug}`, "x-default": `${BASE_URL}${slug}` },
+  });
+
   const crossBorderRoutePages: SitemapEntry[] = [
     { slug: "/dammam-airport-to-bahrain-taxi-service", priority: 0.8 },
     { slug: "/dammam-airport-to-khafji-taxi-service", priority: 0.75 },
@@ -281,32 +307,17 @@ export function buildSitemapEntries(): SitemapEntry[] {
     // Dec 2026 GSC recovery, Phase 4B
     { slug: "/khobar-to-bahrain-taxi-service", priority: 0.78 },
   ].map(({ slug, priority }) => {
-    const hasArabic = slug === "/dammam-airport-to-bahrain-taxi-service" || slug === "/dammam-airport-to-qatar-taxi-service" || slug === "/dammam-to-bahrain-taxi-service";
     return {
       url: `${BASE_URL}${slug}`,
       lastModified: lastMod(slug),
       changeFrequency: "monthly" as const,
       priority,
-      ...(hasArabic && {
-        alternates: { en: `${BASE_URL}${slug}`, ar: `${BASE_URL}/ar${slug}`, "x-default": `${BASE_URL}${slug}` },
-      }),
+      ...(hasArTwin.has(slug) && twinAlternates(slug)),
     };
   });
 
-  const arPages: SitemapEntry[] = [
-    { slug: "/ar", enSlug: "", priority: 0.95 },
-    { slug: "/ar/border-crossing", enSlug: "/border-crossing", priority: 0.75 },
-    { slug: "/ar/dammam-airport-to-bahrain-taxi-service", enSlug: "/dammam-airport-to-bahrain-taxi-service", priority: 0.75 },
-    { slug: "/ar/dammam-airport-to-qatar-taxi-service", enSlug: "/dammam-airport-to-qatar-taxi-service", priority: 0.75 },
-    { slug: "/ar/contact-us", enSlug: "/contact-us", priority: 0.7 },
-    { slug: "/ar/bahrain-to-dammam-taxi-service", enSlug: "/bahrain-to-dammam-taxi-service", priority: 0.8 },
-    { slug: "/ar/riyadh-to-qatar-taxi-service", enSlug: "/riyadh-to-qatar-taxi-service", priority: 0.8 },
-    { slug: "/ar/qatar-to-riyadh-taxi-service", enSlug: "/qatar-to-riyadh-taxi-service", priority: 0.8 },
-    { slug: "/ar/riyadh-to-kuwait-taxi-service", enSlug: "/riyadh-to-kuwait-taxi-service", priority: 0.8 },
-    { slug: "/ar/riyadh-to-bahrain-taxi-service", enSlug: "/riyadh-to-bahrain-taxi-service", priority: 0.8 },
-    { slug: "/ar/dammam-to-bahrain-taxi-service", enSlug: "/dammam-to-bahrain-taxi-service", priority: 0.8 },
-    { slug: "/ar/fleet", enSlug: "/fleet", priority: 0.7 },
-  ].map(({ slug, enSlug, priority }) => ({
+  const arPages: SitemapEntry[] = AR_TWIN_PAGES.map(({ enSlug, priority }) => ({ slug: enSlug ? `/ar${enSlug}` : "/ar", enSlug, priority }))
+    .map(({ slug, enSlug, priority }) => ({
     url: `${BASE_URL}${slug}`,
     lastModified: lastMod(slug),
     changeFrequency: "monthly" as const,
@@ -377,6 +388,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
     lastModified: lastMod(`/services/${city}`),
     changeFrequency: "monthly" as const,
     priority: 0.80,
+    ...(hasArTwin.has(`/services/${city}`) && twinAlternates(`/services/${city}`)),
   }));
 
   const guidePages: SitemapEntry[] = [

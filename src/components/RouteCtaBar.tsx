@@ -13,9 +13,16 @@ import styles from './RouteCtaBar.module.css';
  * (MobileBottomNav) rather than replacing it, and only shows once the
  * booking form (#book) has scrolled out of view, so it never covers the
  * form or duplicates it on screen. Hidden at 901px and up, like the
- * bottom nav. WhatsApp clicks report as data-wa-cta="route-cta-bar".
+ * bottom nav. Arabic pages have no bottom nav, so there the bar sits on
+ * the screen edge (body.has-bottom-nav decides). WhatsApp clicks report as data-wa-cta="route-cta-bar".
  */
-export default function RouteCtaBar({ waText, formId = 'book' }: { waText: string; formId?: string }) {
+const LABELS = {
+    en: { wa: 'Book on WhatsApp', quote: 'Get a quote' },
+    ar: { wa: 'احجز عبر واتساب', quote: 'اطلب عرض سعر' },
+};
+
+export default function RouteCtaBar({ waText, formId = 'book', locale = 'en' }: { waText: string; formId?: string; locale?: 'en' | 'ar' }) {
+    const t = LABELS[locale];
     const [show, setShow] = useState(false);
 
     useEffect(() => {
@@ -43,10 +50,10 @@ export default function RouteCtaBar({ waText, formId = 'book' }: { waText: strin
                     className={styles.wa}
                     tabIndex={show ? undefined : -1}
                 >
-                    <WhatsAppIcon size={18} /> Book on WhatsApp
+                    <WhatsAppIcon size={18} /> {t.wa}
                 </a>
                 <a href={`#${formId}`} className={styles.quote} tabIndex={show ? undefined : -1}>
-                    <MessageSquareQuote size={18} strokeWidth={2} aria-hidden="true" /> Get a quote
+                    <MessageSquareQuote size={18} strokeWidth={2} aria-hidden="true" /> {t.quote}
                 </a>
             </div>
         </>
