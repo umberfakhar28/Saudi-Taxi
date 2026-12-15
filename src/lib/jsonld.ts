@@ -12,14 +12,15 @@ const BASE_URL = "https://gulftripservice.com";
 const BRAND    = "Gulf Trip Service";
 const PHONE    = PHONE_E164;
 const EMAIL    = CONTACT_EMAIL;
-// City-level only — no verified street address exists in the codebase, and the
-// footer's public-facing NAP is city-level ("Makkah, Saudi Arabia"), so we match
-// that rather than fabricate a street. (Previously this said "Jeddah" with a made
+// City-level only, by the owner's instruction (15 Dec 2026): Riyadh is our hub
+// and no street address is published. The footer says the same ("Riyadh hub").
+// Earlier this said Makkah to match an older footer; before that "Jeddah" with a
+// made-up street. (Previously this said "Jeddah" with a made
 // -up street, which conflicted with the footer's Makkah claim — real NAP bug.)
 const ADDRESS  = {
   "@type":           "PostalAddress",
-  addressLocality:   "Makkah",
-  addressRegion:     "Makkah Province",
+  addressLocality:   "Riyadh",
+  addressRegion:     "Riyadh Province",
   addressCountry:    "SA",
 };
 

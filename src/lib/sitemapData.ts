@@ -100,6 +100,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
       lastModified: lastMod("/about-us"),
       changeFrequency: "monthly",
       priority: 0.8,
+      alternates: { en: `${BASE_URL}/about-us`, ar: `${BASE_URL}/ar/about-us`, "x-default": `${BASE_URL}/about-us` },
     },
     {
       url: `${BASE_URL}/contact-us`,
@@ -132,6 +133,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
       lastModified: lastMod("/testimonials"),
       changeFrequency: "monthly",
       priority: 0.6,
+      alternates: { en: `${BASE_URL}/testimonials`, ar: `${BASE_URL}/ar/testimonials`, "x-default": `${BASE_URL}/testimonials` },
     },
     // /our-gallery and /site-map are noindex (see their page.tsx), so they
     // are left out here: a sitemap should list only pages meant for the index.
@@ -268,6 +270,9 @@ export function buildSitemapEntries(): SitemapEntry[] {
     { enSlug: "/services/al-ahsa", priority: 0.75 },
     { enSlug: "/services/umluj", priority: 0.75 },
     { enSlug: "/services/jubail", priority: 0.75 },
+    // Company pages, Dec 2026 (/ar/our-gallery is noindex, like the EN one)
+    { enSlug: "/about-us", priority: 0.7 },
+    { enSlug: "/testimonials", priority: 0.55 },
   ];
   const hasArTwin = new Set(AR_TWIN_PAGES.map((p) => p.enSlug));
   const twinAlternates = (slug: string) => ({

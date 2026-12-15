@@ -26,8 +26,8 @@ export default function ContactPage() {
                         <p>For bookings, inquiries, or support, please reach out to us using the details below.</p>
 
                         <div className={styles.contactItem}>
-                            <strong>📍 Address:</strong>
-                            <p>King Fahd Road, Olaya District, Riyadh, Saudi Arabia</p>
+                            <strong>📍 Location:</strong>
+                            <p>Riyadh is our hub, serving Saudi Arabia and the GCC</p>
                         </div>
 
                         <div className={styles.contactItem}>

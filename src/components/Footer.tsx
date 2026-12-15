@@ -47,7 +47,7 @@ const Footer = () => {
                         </p>
                         <p className={styles.address}>
                             <MapPinIcon className={styles.contactIcon} size={16} />
-                            Makkah, Makkah Province, Saudi Arabia
+                            Riyadh hub · Across Saudi Arabia and the GCC
                         </p>
                         <div className={styles.socialLinks}>
                             <a data-wa-cta="footer-social" href={WHATSAPP_URL} className={styles.socialLink} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">

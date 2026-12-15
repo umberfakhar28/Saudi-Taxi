@@ -28,7 +28,7 @@ const sections = [
     },
     {
         title: "5. Vehicle & Driver Conduct",
-        content: "All vehicles are licensed, insured, and regularly maintained. All drivers are professionally vetted. If you experience an issue with a vehicle or driver, please contact us immediately so we can resolve it.",
+        content: "All vehicles are regularly maintained. All drivers are professionally vetted. If you experience an issue with a vehicle or driver, please contact us immediately so we can resolve it.",
     },
     {
         title: "6. Liability",

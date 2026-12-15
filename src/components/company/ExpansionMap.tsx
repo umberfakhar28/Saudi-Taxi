@@ -9,7 +9,8 @@ import s from "./about.module.css";
  * (owner, 15 Dec 2026): Riyadh, then Doha, then Kuwait, then Dubai, then the
  * rest of the GCC and Saudi intercity. No dates: none were given.
  *
- * Each line draws once when the map scrolls into view (InView sets
+ * The map is not mirrored on /ar (as on the homepage); only its labels
+ * are Arabic. Each line draws once when the map scrolls into view (InView sets
  * data-inview; CSS runs the animation). Reduced motion shows it drawn.
  */
 
@@ -39,7 +40,7 @@ function badgeAt(lines: MapLine[], step: StepNo): [number, number] {
   return way[Math.round((way.length - 1) * 0.6)];
 }
 
-export default function ExpansionMap({ label }: { label: string }) {
+export default function ExpansionMap({ label, hub, lang = "en" }: { label: string; hub: string; lang?: "en" | "ar" }) {
   const pts = [HUB.at, ...CITIES.map((c) => c.at)];
   const xs = pts.map((p) => p[0]);
   const ys = pts.map((p) => p[1]);
@@ -50,7 +51,7 @@ export default function ExpansionMap({ label }: { label: string }) {
 
   return (
     <InView className={s.mapWrap}>
-      <svg className={s.map} viewBox={`${vx} ${vy} ${vw} ${vh}`} role="img" aria-label={label}>
+      <svg className={s.map} direction="ltr" viewBox={`${vx} ${vy} ${vw} ${vh}`} role="img" aria-label={label}>
         <rect x={vx} y={vy} width={vw} height={vh} fill={NAVY} />
         <path d={OTHER_LAND} fill="#132B3F" />
         <path d={MAIN_LAND} fill="#1B3B55" stroke="#2C506E" strokeWidth="1.2" strokeLinejoin="round" />
@@ -76,7 +77,7 @@ export default function ExpansionMap({ label }: { label: string }) {
             <g key={c.id}>
               <circle cx={x} cy={y} r={c.tier === "main" ? 5.5 : 3.5} fill={GOLD} stroke={NAVY} strokeWidth="1.5" />
               {LABELLED.has(c.id) && (
-                <text className={s.cityLabel} x={x + c.dx * 1.3} y={y + c.dy * 1.2} textAnchor={c.anchor}>{c.en}</text>
+                <text className={s.cityLabel} x={x + c.dx * 1.3} y={y + c.dy * 1.2} textAnchor={c.anchor}>{lang === "ar" ? c.ar : c.en}</text>
               )}
             </g>
           );
@@ -96,7 +97,7 @@ export default function ExpansionMap({ label }: { label: string }) {
           <circle className={s.pulse} cx={HUB.at[0]} cy={HUB.at[1]} r="12" fill="none" stroke={GOLD} strokeWidth="2" />
           <circle cx={HUB.at[0]} cy={HUB.at[1]} r="17" fill={GOLD} stroke="#fff" strokeWidth="3" />
           <text x={HUB.at[0]} y={HUB.at[1] + 6} textAnchor="middle" className={s.badgeNo}>1</text>
-          <text x={HUB.at[0]} y={HUB.at[1] + 44} textAnchor="middle" className={s.hubLabel}>RIYADH</text>
+          <text x={HUB.at[0]} y={HUB.at[1] + 44} textAnchor="middle" className={s.hubLabel}>{hub}</text>
         </g>
       </svg>
     </InView>

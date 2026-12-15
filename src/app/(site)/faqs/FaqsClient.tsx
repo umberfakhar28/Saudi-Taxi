@@ -16,8 +16,8 @@ const faqCategories = [
                 answer: "We provide taxi services across Saudi Arabia with a primary focus on Makkah, Madinah, and Jeddah. We cover all routes between these cities, airports, and holy sites. We also serve other cities like Riyadh, Dammam, and Taif upon request.",
             },
             {
-                question: "Are your drivers licensed and professional?",
-                answer: "Absolutely! All our drivers are licensed by the Saudi Transport Authority, fully background-checked, and trained in customer service. Many of our drivers have been serving pilgrims for over 5 years and are fluent in multiple languages including Arabic, English, and Urdu.",
+                question: "Are your drivers experienced?",
+                answer: "Yes. Our drivers are professional, know the routes and the border crossings, and many speak Arabic, English and Urdu.",
             },
             {
                 question: "What types of vehicles do you offer?",

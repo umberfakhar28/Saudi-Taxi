@@ -45,7 +45,7 @@ const stats = [
 
 
 const whyUs = [
-  "Ministry-licensed fleet — every vehicle fully insured",
+  "One car and one driver, door to door — across borders too",
   "Fixed fares displayed upfront — no surge pricing",
   "English, Arabic & Urdu-speaking drivers",
   "Real-time WhatsApp updates for every booking",

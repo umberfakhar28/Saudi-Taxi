@@ -39,7 +39,7 @@ const ArabicFooter = () => {
                         </p>
                         <p className={styles.address}>
                             <MapPinIcon className={styles.contactIcon} size={16} />
-                            مكة المكرمة، المملكة العربية السعودية
+                            مركزنا الرياض · في السعودية ودول الخليج
                         </p>
                         <div className={styles.socialLinks}>
                             <a data-wa-cta="footer-social" href={WHATSAPP_URL} className={styles.socialLink} aria-label="واتساب" target="_blank" rel="noopener noreferrer">
@@ -114,6 +114,9 @@ const ArabicFooter = () => {
                     </div>
                     <FooterLangSwitch current="ar" />
                     <div className={styles.bottomLinks}>
+                        <Link href="/ar/about-us" className={styles.bottomLink}>من نحن</Link>
+                        <Link href="/ar/testimonials" className={styles.bottomLink}>آراء العملاء</Link>
+                        <Link href="/ar/our-gallery" className={styles.bottomLink}>معرض الصور</Link>
                         <Link href="/ar/contact-us" className={styles.bottomLink}>تواصل معنا</Link>
                         <Link href="/ar/book-online" className={styles.bottomLink}>احجز الآن</Link>
                         <CookieSettingsLink className={styles.bottomLink} label="إعدادات ملفات تعريف الارتباط" />

@@ -103,7 +103,7 @@ const borders = [
 ];
 
 const inclusions = [
-    "Ministry-licensed, fully insured vehicles",
+    "One vehicle and one driver for the whole trip",
     "Experienced drivers familiar with border procedures",
     "Assistance with vehicle documentation at crossings",
     "Sedan, SUV and Van options for all group sizes",
@@ -149,7 +149,7 @@ export default function BorderCrossing() {
                 <div className="container">
                     <p className="lead-intro">
                         Safe, reliable transfer service across Saudi Arabia&apos;s land borders.
-                        Licensed drivers and full journey coordination.
+                        Experienced drivers and full journey coordination.
                     </p>
                 </div>
             </section>
@@ -158,7 +158,7 @@ export default function BorderCrossing() {
             <section style={{ background: 'linear-gradient(135deg, var(--accent-dark), var(--accent))', padding: '1.75rem 0' }}>
                 <div className="container">
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', justifyContent: 'center', alignItems: 'center' }}>
-                        {["Licensed & Insured Fleet", "Document Assistance", "Transparent Quoting", "24/7 Support"].map((item, i) => (
+                        {["Door-to-Door Service", "Document Assistance", "Transparent Quoting", "24/7 Support"].map((item, i) => (
                             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', color: 'var(--accent-on-light)', fontWeight: 700, fontSize: 'var(--text-sm)' }}>
                                 <ShieldIcon size={16} />
                                 {item}

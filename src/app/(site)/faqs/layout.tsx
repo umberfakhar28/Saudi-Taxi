@@ -11,7 +11,7 @@ export const metadata = generatePageMetadata({
 // Representative FAQs for structured data — matches on-page content
 const SCHEMA_FAQS = [
     { question: "What areas do you serve?", answer: "We provide taxi services across Saudi Arabia with a primary focus on Makkah, Madinah, and Jeddah. We cover all routes between these cities, airports, and holy sites. We also serve Riyadh, Dammam, and Taif upon request." },
-    { question: "Are your drivers licensed and professional?", answer: "All our drivers are licensed by the Saudi Transport Authority, fully background-checked, and trained in customer service. Many speak Arabic, English, and Urdu." },
+    { question: "Are your drivers experienced?", answer: "Yes. Our drivers are professional, know the routes and the border crossings, and many speak Arabic, English and Urdu." },
     { question: "Do you operate 24/7?", answer: "Yes, we operate round the clock, 365 days a year. Our customer support team is also available 24/7 on WhatsApp." },
     { question: "How do I book a taxi?", answer: "You can book through our online booking form, WhatsApp, or email. We respond within 30 minutes during business hours." },
     // Must stay word-for-word identical to the same answer in FaqsClient.tsx:

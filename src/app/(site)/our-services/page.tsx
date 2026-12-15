@@ -115,7 +115,7 @@ const services = [
 ];
 
 const whyChooseUs = [
-    { icon: "🛡️", title: "Safe & Licensed", description: "All vehicles are roadworthy, insured and maintained. Drivers are licensed and background-checked." },
+    { icon: "🛡️", title: "Safe & Well Kept", description: "All vehicles are roadworthy and well maintained. Drivers are experienced and professional." },
     { icon: "💎", title: "Premium Fleet", description: "Modern sedans, SUVs and minivans to suit any group size and travel preference." },
     { icon: "💰", title: "Transparent Booking", description: "No hidden fees or unexpected charges. Get a custom quote for your specific journey." },
     { icon: "🌐", title: "Multilingual Support", description: "Arabic, English, Urdu and Hindi — we speak your language." },

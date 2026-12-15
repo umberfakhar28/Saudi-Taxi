@@ -7,7 +7,7 @@ import s from "./company.module.css";
  * one side, a framed photo on the other. Server component; no JS.
  */
 export default function CompanyHero({
-  crumbs, badge, title, sub, stats, image, children,
+  crumbs, badge, title, sub, stats, image, children, lang = "en",
 }: {
   crumbs: Crumb[];
   badge: React.ReactNode;
@@ -16,12 +16,13 @@ export default function CompanyHero({
   stats?: [string, string][];
   image: { src: string; srcSet?: string; alt: string; caption?: React.ReactNode; position?: string };
   children?: React.ReactNode;
+  lang?: "en" | "ar";
 }) {
   return (
     <section className={s.hero}>
       <div className={`container ${s.heroWrap}`}>
         <div className={s.heroText}>
-          <Breadcrumbs crumbs={crumbs} className={s.crumbs} listClassName="" />
+          <Breadcrumbs crumbs={crumbs} lang={lang} className={s.crumbs} listClassName="" />
           <p className={s.badge}>{badge}</p>
           <h1 className={s.h1}>{title}</h1>
           <p className={s.sub}>{sub}</p>

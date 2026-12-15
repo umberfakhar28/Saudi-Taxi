@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from '@/components/IntentLink';
-import { Clock, Mail, ShieldCheck } from 'lucide-react';
+import { Clock, Mail, MapPin } from 'lucide-react';
 import { EMAIL } from '@/lib/contact';
 import styles from './AnnouncementSlider.module.css';
 
@@ -103,8 +103,8 @@ export default function AnnouncementSlider() {
                         24/7 Private Transfers
                     </span>
                     <span className={styles.item}>
-                        <ShieldCheck size={13} strokeWidth={2} aria-hidden="true" />
-                        Licensed Travel Partner
+                        <MapPin size={13} strokeWidth={2} aria-hidden="true" />
+                        Riyadh Hub · Across the GCC
                     </span>
                 </div>
             </div>

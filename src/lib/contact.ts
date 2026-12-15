@@ -31,7 +31,7 @@ export const COMPANY_NAME = "Gulf Trip Service";
  * real NAP bug — and reads from here instead.
  *
  * Deliberately not the same value as lib/jsonld.ts's addressLocality, which
- * stays "Makkah" to match the footer's public NAP for local SEO. A document
+ * is "Riyadh" (the hub) to match the footer's public NAP for local SEO. A document
  * handed to a customer and a schema.org LocalBusiness are answering
  * different questions, so they are allowed to differ in precision.
  */
