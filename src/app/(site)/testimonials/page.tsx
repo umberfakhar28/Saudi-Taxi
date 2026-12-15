@@ -1,140 +1,199 @@
 import Link from "@/components/IntentLink";
+import { ArrowRight, CheckCircle2, MessageCircle, PenLine, Star } from "lucide-react";
 import { generatePageMetadata } from "@/lib/seo";
-import styles from "./testimonials.module.css";
-import { breadcrumbSchema, jsonLd } from "@/lib/jsonld";
+import CompanyHero from "@/components/company/CompanyHero";
+import { Wa } from "@/components/pageKit";
 import { waLink } from "@/lib/contact";
-
-export const metadata = generatePageMetadata({
-    title: "Customer Reviews | Gulf Trip Service",
-    description: "Share your experience of Gulf Trip Service, or read reviews from customers who have travelled with us across Saudi Arabia and the Gulf.",
-    path: "/testimonials",
-    keywords: ["taxi testimonials", "customer reviews Saudi Arabia", "Umrah taxi reviews", "Saudi taxi reviews"],
-});
-
-const schemas = [
-    breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Testimonials", path: "/testimonials" }]),
-];
-
-export interface Testimonial {
-    name: string;
-    location: string;
-    rating: number;
-    service: string;
-    text: string;
-    date: string;
-}
+import {
+  REVIEWS, REVIEW_COUNT, ALL_FIVE_STAR, TRUSTPILOT_PROFILE_URL, TRUSTPILOT_WRITE_URL, trustpilotReviewUrl,
+  type CustomerReview,
+} from "@/content/reviews";
+import co from "@/components/company/company.module.css";
+import s from "./testimonials.module.css";
 
 /**
- * Deliberately empty.
- *
- * Ten testimonials used to sit here, each with a name, a city, a five-star
- * rating and a date. All ten were invented. A stats band above them claimed
- * a 4.9/5 average rating, 15,000+ happy customers and 98% would recommend --
- * none of which was a measurement of anything.
- *
- * The page, its URL and its card markup are kept so genuine reviews can be
- * dropped straight in. While this array is empty the page says so honestly
- * and asks for a review instead of showing an empty grid. Do not seed it
- * with samples: anything in this array is published as a real customer's words.
+ * /testimonials (Dec 2026 redesign): every review from src/content/reviews.ts,
+ * which mirrors the public Trustpilot profile word for word. The longest is
+ * featured, the rest follow newest first, each in full with a link to the
+ * review on Trustpilot. Plain HTML only: NO Review / AggregateRating schema
+ * (owner rule, 11 Dec 2026), and no average score is shown because
+ * Trustpilot's TrustScore is not the same thing as our five-star count.
  */
-const testimonials: Testimonial[] = [];
+
+export const metadata = generatePageMetadata({
+  title: "Customer Reviews from Trustpilot",
+  description: "Read real reviews from travellers who booked Gulf Trip Service for Riyadh–Doha and other GCC trips, copied word for word from Trustpilot. Leave yours too.",
+  path: "/testimonials",
+  keywords: ["Gulf Trip Service reviews", "Riyadh to Doha taxi reviews", "GCC private driver reviews", "Trustpilot Gulf Trip Service"],
+  ogImage: "/images/private-chauffeur-luggage-assistance-saudi-arabia.webp",
+  ogImageAlt: "A Gulf Trip Service driver helping a passenger with luggage",
+});
+
+const I = { size: 18, strokeWidth: 2, "aria-hidden": true } as const;
+const COUNTRIES: Record<CustomerReview["country"], string> = { QA: "Qatar", SA: "Saudi Arabia", DK: "Denmark", GB: "United Kingdom", SE: "Sweden" };
+const ROUTES = {
+  "riyadh-doha": { text: "Riyadh → Doha", href: "/riyadh-to-qatar-taxi-service" },
+  "doha-riyadh": { text: "Doha → Riyadh", href: "/qatar-to-riyadh-taxi-service" },
+  "cross-border": { text: "Cross-border trip", href: undefined },
+} as const;
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const fmt = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+const len = (r: CustomerReview) => r.text.join(" ").length;
+
+function Stars({ n }: { n: number }) {
+  return <span className={s.stars} role="img" aria-label={`Rated ${n} out of 5`}>{"★".repeat(n)}{"☆".repeat(5 - n)}</span>;
+}
+
+function Who({ r, i }: { r: CustomerReview; i: number }) {
+  return (
+    <>
+      <span className={i % 2 ? `${s.avatar} ${s.avatarGold}` : s.avatar} aria-hidden="true">{r.initials}</span>
+      <span className={s.whoText}>
+        <strong>{r.name}</strong>
+        <span>{COUNTRIES[r.country]} · <time dateTime={r.date}>{fmt(r.date)}</time></span>
+      </span>
+    </>
+  );
+}
+
+function RouteChip({ r }: { r: CustomerReview }) {
+  if (!r.route) return null;
+  const ro = ROUTES[r.route];
+  return ro.href ? <Link href={ro.href} className={s.chip}>{ro.text}</Link> : <span className={s.chip}>{ro.text}</span>;
+}
+
+const WA_TEXT = "Hi, I travelled with Gulf Trip Service and would like to share some feedback.";
 
 export default function Testimonials() {
-    return (
-        <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }} />
-        <main>
-            {/* Hero */}
-            <section className="page-hero">
-                <h1>Customer Reviews</h1>
-                <p>
-                    Travelled with us? Tell us how it went — your feedback is read by the people who run the service.
-                </p>
-                <div className="breadcrumb">
-                    <Link href="/">Home</Link> / <span>Testimonials</span>
-                </div>
-            </section>
+  const featured = [...REVIEWS].sort((a, b) => len(b) - len(a))[0];
+  const rest = REVIEWS.filter((r) => r.id !== featured.id);
+  const countries = new Set(REVIEWS.map((r) => r.country)).size;
 
-            {/* A stats band stood here showing "4.9/5 Average Rating", "15,000+
-                Happy Customers", "98% Would Recommend" and "10+ Years of
-                Service". The first three were invented, so the whole band was
-                removed rather than left standing on one true number. */}
+  return (
+    <main className={co.page}>
+      <CompanyHero
+        crumbs={[{ name: "Home", path: "/" }, { name: "Testimonials", path: "/testimonials" }]}
+        badge={<><Star {...I} size={14} /> Real reviews · Trustpilot</>}
+        title={<>What our <em>travellers</em> say</>}
+        sub="Every review here was written by a customer on Trustpilot and is copied word for word. We don't pick, edit or translate them."
+        stats={[
+          [String(REVIEW_COUNT), "Trustpilot reviews"],
+          ...(ALL_FIVE_STAR ? [["5★", "Every review so far"] as [string, string]] : []),
+          [String(countries), "Countries"],
+        ]}
+        image={{
+          src: "/images/private-chauffeur-luggage-assistance-saudi-arabia.webp",
+          alt: "A driver in a suit loading a passenger's suitcase into a black SUV at a hotel entrance",
+          position: "60% center",
+        }}
+      >
+        <a href={TRUSTPILOT_PROFILE_URL} target="_blank" rel="noopener" className={co.gold}>
+          Read them on Trustpilot <span className="sr-only">(opens in a new tab)</span>
+        </a>
+        <a href="#leave-a-review" className={co.ghostLight}>Leave a review</a>
+      </CompanyHero>
 
-            {/* Reviews, when there are real ones. While the testimonials array
-                is empty this renders the invitation below, never an empty grid. */}
-            <section className="section-lg">
-                <div className="container">
-                    {testimonials.length > 0 ? (
-                        <>
-                            <h2 className="section-title">What Our Customers Say</h2>
-                            <p className="section-subtitle">
-                                Reviews left by customers who have travelled with us.
-                            </p>
-                            <div className={styles.testimonialGrid}>
-                                {testimonials.map((testimonial, i) => (
-                                    <div key={i} className={styles.testimonialCard}>
-                                        <div className={styles.cardHeader}>
-                                            <div className={styles.avatar}>
-                                                {testimonial.name.charAt(0)}
-                                            </div>
-                                            <div>
-                                                <h4 className={styles.name}>{testimonial.name}</h4>
-                                                <p className={styles.location}>{testimonial.location}</p>
-                                            </div>
-                                        </div>
-                                        <div className={styles.rating}>
-                                            {Array.from({ length: 5 }, (_, j) => (
-                                                <span key={j} className={j < testimonial.rating ? styles.starFilled : styles.starEmpty}>
-                                                    ★
-                                                </span>
-                                            ))}
-                                        </div>
-                                        <span className={styles.serviceBadge}>{testimonial.service}</span>
-                                        <p className={styles.text}>&quot;{testimonial.text}&quot;</p>
-                                        <p className={styles.date}>{testimonial.date}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </>
-                    ) : (
-                        <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
-                            <h2 className="section-title">Share Your Experience</h2>
-                            <p className="section-subtitle">
-                                We are collecting reviews from customers who have travelled with us,
-                                and we only publish feedback people have actually given us. If you
-                                have used Gulf Trip Service, we would genuinely like to hear how it
-                                went — the good and the bad.
-                            </p>
-                            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '2rem' }}>
-                                <a data-wa-cta="review-request" href={waLink('Hi, I would like to leave a review about my trip.')} className="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
-                                    Leave a Review on WhatsApp
-                                </a>
-                                <Link href="/contact-us" className="btn btn-outline btn-lg">
-                                    Send Us a Message
-                                </Link>
-                            </div>
-                        </div>
-                    )}
-                </div>
-            </section>
+      {/* ── Featured ── */}
+      <section className={`${co.sec} ${co.ivory}`} aria-label="Featured review">
+        <div className="container">
+          <figure className={s.featured}>
+            <blockquote cite={trustpilotReviewUrl(featured.id)}>
+              <Stars n={featured.rating} />
+              <h2 lang="en">{featured.title}</h2>
+              {featured.text.map((p, k) => <p key={k}>{p}</p>)}
+              <div className={s.chipRow}>
+                <RouteChip r={featured} />
+                <a className={s.view} href={trustpilotReviewUrl(featured.id)} target="_blank" rel="noopener">
+                  View on Trustpilot<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            </blockquote>
+            <figcaption className={s.featuredWho}>
+              <Who r={featured} i={0} />
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-            {/* CTA */}
-            <section style={{
-                background: 'linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%)',
-                padding: '5rem 0',
-                textAlign: 'center',
-            }}>
-                <div className="container">
-                    <h2 style={{ color: 'var(--white)', marginBottom: '1rem' }}>Book Your Next Trip</h2>
-                    <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto 2rem' }}>
-                        A price agreed before you travel, and a driver who tracks your flight. Not sure which vehicle fits your group? Check our <Link href="/fleet" style={{ color: 'white', textDecoration: 'underline', fontWeight: 600 }}>fleet</Link> or our <Link href="/faqs" style={{ color: 'white', textDecoration: 'underline', fontWeight: 600 }}>FAQs</Link> first.
-                    </p>
-                    <Link href="/book-online" className="btn btn-primary btn-lg">
-                        Book Your Ride
-                    </Link>
-                </div>
-            </section>
-        </main>
-        </>
-    );
+      {/* ── All reviews ── */}
+      <section className={co.sec} aria-labelledby="t-all">
+        <div className="container">
+          <header className={co.head}>
+            <p className={co.kicker}>All reviews</p>
+            <h2 id="t-all">In their own words</h2>
+            <p className={co.lede}>Newest first. Each one links to the original on Trustpilot.</p>
+          </header>
+          <ul className={s.grid}>
+            {rest.map((r, i) => (
+              <li key={r.id}>
+                <article className={s.card} aria-labelledby={`t-${r.id}`}>
+                  <div className={s.cardTop}>
+                    <Stars n={r.rating} />
+                    <span className={s.source}>Unprompted review · Trustpilot</span>
+                  </div>
+                  <h3 id={`t-${r.id}`}>{r.title}</h3>
+                  {r.text.length > 0 && <div className={s.body}>{r.text.map((p, k) => <p key={k}>{p}</p>)}</div>}
+                  <div className={s.chipRow}>
+                    <RouteChip r={r} />
+                    <a className={s.view} href={trustpilotReviewUrl(r.id)} target="_blank" rel="noopener" aria-label={`View on Trustpilot: review by ${r.name} (opens in a new tab)`}>
+                      View on Trustpilot
+                    </a>
+                  </div>
+                  <div className={s.who}><Who r={r} i={i + 1} /></div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── How we show reviews + leave one ── */}
+      <section id="leave-a-review" className={`${co.sec} ${co.ivory}`} aria-label="Reviews: how we show them and how to leave one">
+        <div className={`container ${s.split}`}>
+          <div className={s.rules}>
+            <p className={co.kicker}>Our review rules</p>
+            <h2>How we show reviews</h2>
+            <ul>
+              <li><CheckCircle2 {...I} /> <span>Only reviews customers posted publicly on Trustpilot.</span></li>
+              <li><CheckCircle2 {...I} /> <span>Copied exactly as written, spelling included. Nothing shortened or reworded.</span></li>
+              <li><CheckCircle2 {...I} /> <span>Every review is shown, and new ones are added, good or bad.</span></li>
+              <li><CheckCircle2 {...I} /> <span>Each card links to the original, so you can check it yourself.</span></li>
+            </ul>
+          </div>
+          <div className={s.leave}>
+            <p className={co.kicker}>Travelled with us?</p>
+            <h2>Tell other travellers how it went</h2>
+            <p>A few lines help someone else plan their trip, and they help us get better.</p>
+            <div className={s.leaveOpts}>
+              <a href={TRUSTPILOT_WRITE_URL} target="_blank" rel="noopener" className={s.leaveOpt}>
+                <span className={s.leaveIco}><PenLine {...I} /></span>
+                <span><strong>Write a review on Trustpilot</strong><small>Public, and shown on this page</small></span>
+                <ArrowRight {...I} />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a href={waLink(WA_TEXT)} data-wa-cta="review-request" target="_blank" rel="noopener noreferrer" className={s.leaveOpt}>
+                <span className={s.leaveIco}><MessageCircle {...I} /></span>
+                <span><strong>Send us private feedback</strong><small>On WhatsApp, straight to our team</small></span>
+                <ArrowRight {...I} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Final ── */}
+      <section className={`${co.final} ${co.ivory}`}>
+        <div className="container">
+          <div className={co.finalBox}>
+            <h2>Plan your trip with us</h2>
+            <p>Tell us your route, date and number of passengers. We&apos;ll reply on WhatsApp with the car and the price.</p>
+            <div className={co.btns}>
+              <Wa text="Hi Gulf Trip Service, I'd like to book a trip." cta="closing-cta" label="Book on WhatsApp" className={co.wa} />
+              <Link href="/fleet" className={co.ghostLight}>See our fleet</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }

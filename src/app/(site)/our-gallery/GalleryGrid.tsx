@@ -1,114 +1,90 @@
 'use client';
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "@/components/IntentLink";
+import { ArrowRight, ChevronLeft, ChevronRight, Expand, ShieldCheck, X } from "lucide-react";
+import type { GalleryPhoto } from "./galleryData";
 import styles from "./gallery.module.css";
 
-export interface GalleryItem {
-    emoji: string;
-    title: string;
-    category: string;
-    caption: string;
-    image?: string;
-    objectPosition?: string;
-}
+const I = { size: 18, strokeWidth: 2, "aria-hidden": true } as const;
 
 /**
- * The category buttons and the grid they filter. The page itself stays a
- * server component (metadata, schema, copy); only this part needs state.
- * Every card is rendered on the server — "All" is the initial state — so the
- * full gallery is in the HTML for crawlers and no-JS visitors.
+ * One album's photo grid plus its lightbox. Every tile, caption and link is
+ * server-rendered (client components render on the server too), so the
+ * page works without JS; the lightbox is an enhancement on top. Native
+ * <dialog>: Escape closes it and focus returns to the tile.
  */
-export default function GalleryGrid({ categories, items }: { categories: string[]; items: GalleryItem[] }) {
-    const [active, setActive] = useState("All");
-    const visible = active === "All" ? items : items.filter((item) => item.category === active);
+export default function GalleryGrid({ photos, albumTitle }: { photos: GalleryPhoto[]; albumTitle: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState<number | null>(null);
 
-    return (
-        <>
-            {/* Category Filters */}
-            <div className={styles.filters} role="group" aria-label="Filter gallery by category">
-                {categories.map((cat) => {
-                    const isActive = cat === active;
-                    const count = cat === "All" ? items.length : items.filter((item) => item.category === cat).length;
-                    return (
-                        <button
-                            key={cat}
-                            type="button"
-                            aria-pressed={isActive}
-                            onClick={() => setActive(cat)}
-                            className={styles.filterBtn}
-                            style={{
-                                border: isActive ? '2px solid var(--secondary)' : '2px solid var(--gray-300)',
-                                background: isActive ? 'linear-gradient(135deg, var(--secondary), var(--secondary-light))' : 'transparent',
-                                color: isActive ? 'var(--primary)' : 'var(--text-muted)',
-                            }}
-                        >
-                            {cat}
-                            <span className={styles.filterCount}>{count}</span>
-                        </button>
-                    );
-                })}
+  const show = (i: number) => { setOpen(i); dialog.current?.showModal(); };
+  const close = () => dialog.current?.close();
+  const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length]);
+
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    const onClose = () => setOpen(null);
+    el.addEventListener("keydown", onKey);
+    el.addEventListener("close", onClose);
+    return () => { el.removeEventListener("keydown", onKey); el.removeEventListener("close", onClose); };
+  }, [step]);
+
+  const p = open === null ? null : photos[open];
+
+  return (
+    <>
+      <ul className={styles.grid}>
+        {photos.map((ph, i) => (
+          <li key={ph.src} className={styles.tile}>
+            <button type="button" className={styles.tileImg} onClick={() => show(i)} aria-label={`Open larger photo: ${ph.title}`}>
+              <Image
+                src={ph.src}
+                alt={`${ph.title}: ${ph.caption}`}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 380px"
+                style={{ objectFit: "cover", objectPosition: ph.position }}
+              />
+              {ph.real && <span className={styles.real}><ShieldCheck {...I} size={13} /> Real photo</span>}
+              <span className={styles.zoom}><Expand {...I} size={16} /></span>
+            </button>
+            <div className={styles.tileText}>
+              <strong>{ph.title}</strong>
+              <small>{ph.caption}</small>
+              <Link href={ph.href} className={styles.tileLink}>{ph.linkLabel} <ArrowRight {...I} size={14} /></Link>
             </div>
+          </li>
+        ))}
+      </ul>
 
-            <p className={styles.srOnly} aria-live="polite">
-                {active === "All" ? `Showing all ${visible.length} gallery items` : `Showing ${visible.length} ${active} items`}
-            </p>
-
-            {/* Gallery Grid */}
-            <div className={styles.grid}>
-                {visible.map((item) => (
-                    <div key={`${item.category}-${item.title}`} className="hover-card gallery-card" style={{
-                        borderRadius: 'var(--radius-lg)',
-                        overflow: 'hidden',
-                        boxShadow: 'var(--shadow-md)',
-                        background: 'var(--white)',
-                        transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                    }}>
-                        <div style={{
-                            height: '200px',
-                            position: 'relative',
-                            overflow: 'hidden',
-                            background: item.image ? 'var(--bg-subtle)' : `linear-gradient(135deg, var(--primary-dark), var(--primary))`,
-                            display: item.image ? undefined : 'flex',
-                            flexDirection: item.image ? undefined : 'column',
-                            alignItems: item.image ? undefined : 'center',
-                            justifyContent: item.image ? undefined : 'center',
-                        }}>
-                            {item.image ? (
-                                <Image
-                                    src={item.image}
-                                    alt={`${item.title} — ${item.caption}`}
-                                    fill
-                                    style={{ objectFit: 'cover', objectPosition: item.objectPosition }}
-                                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
-                                />
-                            ) : (
-                                <>
-                                    <div style={{
-                                        position: 'absolute', inset: 0,
-                                        backgroundImage: 'radial-gradient(var(--secondary) 1px, transparent 1px)',
-                                        backgroundSize: '30px 30px', opacity: 0.06,
-                                    }} />
-                                    <span style={{ fontSize: '4rem', position: 'relative', zIndex: 1 }} aria-hidden="true">{item.emoji}</span>
-                                </>
-                            )}
-                            <div style={{
-                                position: 'absolute', top: '0.75rem', right: '0.75rem',
-                                background: 'rgba(12, 32, 122, 0.9)', color: 'var(--primary)',
-                                padding: '0.2rem 0.7rem', borderRadius: '20px',
-                                fontSize: '0.75rem', fontWeight: 700, zIndex: 1,
-                            }}>
-                                {item.category}
-                            </div>
-                        </div>
-                        {/* Caption */}
-                        <div style={{ padding: '1rem 1.25rem' }}>
-                            <h3 style={{ color: 'var(--primary)', fontSize: '1rem', marginBottom: '0.25rem' }}>{item.title}</h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: 0 }}>{item.caption}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </>
-    );
+      <dialog ref={dialog} className={styles.lightbox} aria-label={`${albumTitle} photos`} onClick={(e) => { if (e.target === dialog.current) close(); }}>
+        {p && (
+          <div className={styles.lbInner}>
+            <button type="button" className={styles.lbClose} onClick={close} aria-label="Close"><X {...I} size={22} /></button>
+            <figure className={styles.lbFig}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.full} alt={`${p.title}: ${p.caption}`} decoding="async" />
+              <figcaption>
+                <span>
+                  <strong>{p.title}</strong>
+                  {p.real && <em> · Real photo</em>}
+                  <small>{p.caption}</small>
+                </span>
+                <span className={styles.lbCount}>{(open ?? 0) + 1} / {photos.length}</span>
+                <Link href={p.href} className={styles.lbLink}>{p.linkLabel} <ArrowRight {...I} size={15} /></Link>
+              </figcaption>
+            </figure>
+            <button type="button" className={`${styles.lbNav} ${styles.lbPrev}`} onClick={() => step(-1)} aria-label="Previous photo"><ChevronLeft {...I} size={26} /></button>
+            <button type="button" className={`${styles.lbNav} ${styles.lbNext}`} onClick={() => step(1)} aria-label="Next photo"><ChevronRight {...I} size={26} /></button>
+          </div>
+        )}
+      </dialog>
+    </>
+  );
 }

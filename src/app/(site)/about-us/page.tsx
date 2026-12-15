@@ -1,298 +1,262 @@
-import Link from "@/components/IntentLink";
 import Image from "next/image";
-import { generatePageMetadata } from "@/lib/seo";
-import AnimatedCounter from "@/components/AnimatedCounter";
+import Link from "@/components/IntentLink";
 import {
-    ShieldIcon, TrendingUpIcon, HeartIcon, CreditCardIcon, GlobeIcon, AwardIcon,
-    TargetIcon, EyeIcon, LandmarkIcon, CheckCircleIcon, LinkedInIcon,
-} from "@/components/Icons";
+  ArrowRight, BadgeCheck, Car, Clock, Languages, MapPinned, MessageCircle, Route, ShieldCheck, Users,
+} from "lucide-react";
+import { generatePageMetadata } from "@/lib/seo";
+import { LinkedInIcon } from "@/components/Icons";
+import CompanyHero from "@/components/company/CompanyHero";
+import ReviewsSection from "@/components/ReviewsSection";
+import { Wa } from "@/components/pageKit";
+import { PANEL_ROUTES, CITIES_SERVED } from "@/content/gcc-map";
+import ExpansionMap from "./ExpansionMap";
+import co from "@/components/company/company.module.css";
+import s from "./about.module.css";
+
+/**
+ * /about-us (Dec 2026 redesign). Owner's brief, 15 Dec 2026: a warm,
+ * personal page — short founder note, then how the company grew from
+ * Riyadh: Riyadh → Doha → Kuwait → Dubai → the whole GCC, plus Saudi
+ * intercity. No dates are shown because none were given; the old
+ * 2014–2025 Makkah timeline was removed (the company started in Riyadh).
+ * Distances and times on the steps come from the homepage route map
+ * (content/gcc-map.ts), so the two never disagree.
+ */
 
 export const metadata = generatePageMetadata({
-    title: "About Us",
-    description: "Learn about Gulf Trip Service — over 10 years of professional, reliable taxi and transport services for Umrah pilgrims, tourists and travelers across Saudi Arabia and the Gulf.",
-    path: "/about-us",
-    ogImage: "/images/gulftripservice-ceo.png",
-    ogImageAlt: "Umber Fakhar, CEO of Gulf Trip Service",
+  title: "About Us | From Riyadh Across the GCC",
+  description: "Gulf Trip Service started in Riyadh, then opened routes to Doha, Kuwait and Dubai. Today: private cars with drivers across the GCC and Saudi intercity.",
+  path: "/about-us",
+  keywords: ["about Gulf Trip Service", "Riyadh private driver company", "GCC cross-border taxi company", "Saudi intercity car with driver"],
+  ogImage: "/images/doha-to-riyadh/kingdom-centre-riyadh.webp",
+  ogImageAlt: "Kingdom Centre in Riyadh, where Gulf Trip Service started",
 });
 
-const values = [
-    { icon: <ShieldIcon size={28} />, title: "Safety First", description: "Your safety is our top priority. All our vehicles are regularly maintained, fully insured, and equipped with modern safety features. Our drivers undergo thorough background checks and safety training." },
-    { icon: <TrendingUpIcon size={28} />, title: "Reliability", description: "When we say we'll be there, we'll be there. Punctuality and dependability are the cornerstones of our service. We track flights, plan for traffic, and always arrive on time." },
-    { icon: <HeartIcon size={28} />, title: "Service with Heart", description: "We understand the spiritual significance of Umrah and Hajj. Our team is trained to serve pilgrims with respect, patience, and genuine care." },
-    { icon: <CreditCardIcon size={28} />, title: "Transparent Pricing", description: "No surprises, no hidden fees. We believe in honest, upfront pricing. The price you're quoted is the price you pay." },
-    { icon: <GlobeIcon size={28} />, title: "Multilingual Support", description: "We serve pilgrims from all over the world. Our team and drivers speak Arabic, English, Urdu, Hindi, Turkish, and more." },
-    { icon: <AwardIcon size={28} />, title: "Excellence", description: "We continuously strive to exceed expectations. From vehicle cleanliness to driver professionalism, every detail matters to us." },
+const I = { size: 20, strokeWidth: 2, "aria-hidden": true } as const;
+const route = (id: string) => PANEL_ROUTES.en.find((r) => r.id === id)!;
+
+const STEPS = [
+  {
+    no: 1, tag: "Where it started", title: "Riyadh",
+    text: "Gulf Trip Service began in Riyadh: private rides with a driver you could rely on, booked with one message. Riyadh is still our home and our hub.",
+    link: { href: "/services/riyadh", label: "Car with driver in Riyadh" },
+  },
+  {
+    no: 2, tag: "First border", title: "Riyadh → Doha, Qatar", r: route("qatar"),
+    text: "Our first cross-border route. Travellers wanted to stay in one car from their door in Riyadh to their hotel in Doha, so we started doing exactly that.",
+    link: { href: "/riyadh-to-qatar-taxi-service", label: "Riyadh to Doha" },
+  },
+  {
+    no: 3, tag: "Then north", title: "Riyadh → Kuwait", r: route("kuwait"),
+    text: "Next came Kuwait: the long drive north along the coast and through Al Khafji, door to door.",
+    link: { href: "/riyadh-to-kuwait-taxi-service", label: "Riyadh to Kuwait" },
+  },
+  {
+    no: 4, tag: "Then east", title: "Riyadh → Dubai", r: route("uae"),
+    text: "Then the UAE: Abu Dhabi and Dubai, through the Al Batha crossing.",
+    link: { href: "/riyadh-to-dubai-taxi-service", label: "Riyadh to Dubai" },
+  },
 ];
 
-/* "15,000+ Happy Customers", "50+ Fleet Vehicles" and "50+ Countries Served"
-   were removed: none is verifiable. Years of experience and round-the-clock
-   availability are confirmed, so they stay. Nothing was invented to fill the
-   gap — a shorter row of true numbers beats a full row of invented ones. */
-const stats = [
-    { number: "10+", label: "Years Experience" },
-    { number: "24/7", label: "Availability" },
+const NOW_LINKS = [
+  { href: "/riyadh-to-bahrain-taxi-service", label: "Riyadh → Bahrain" },
+  { href: "/bahrain-to-dammam-taxi-service", label: "Bahrain → Dammam" },
+  { href: "/dammam-to-dubai-taxi-service", label: "Dammam → Dubai" },
+  { href: "/kuwait-to-dammam-taxi-service", label: "Kuwait → Dammam" },
+  { href: "/riyadh-to-makkah-taxi-service", label: "Riyadh → Makkah" },
+  { href: "/makkah-to-madinah-taxi-service", label: "Makkah → Madinah" },
+  { href: "/dammam-to-riyadh-taxi-service", label: "Dammam → Riyadh" },
 ];
 
-const milestones = [
-    { year: "2014", event: "Founded in Makkah with a small fleet of vehicles dedicated to Umrah service" },
-    { year: "2016", event: "Expanded operations to Madinah, Jeddah and surrounding regions" },
-    { year: "2018", event: "Fleet expanded to include luxury sedan options" },
-    { year: "2019", event: "Launched dedicated airport transfer service from King Abdulaziz International Airport" },
-    { year: "2021", event: "Partnered with major Umrah travel agencies across Pakistan, India and UK" },
-    { year: "2023", event: "Extended cross-border service to the UAE, Qatar, Bahrain, Oman and Kuwait" },
-    { year: "2025", event: "Expanded to AlUla, Taif and Jeddah city tour services" },
+const SERVICES = [
+  { href: "/border-crossing", img: "/hero-slider/gulf-cross-border-chauffeur-service.webp", title: "Cross-border trips", line: "Saudi Arabia to Bahrain, Qatar, the UAE and Kuwait, and back. One car and one driver for the whole trip." },
+  { href: "/routes", img: "/images/home/routes/riyadh-to-kuwait-route-600.webp", title: "City to city in Saudi Arabia", line: "Riyadh, Dammam, Jeddah, Makkah, Madinah and more, door to door." },
+  { href: "/airport-transfers", img: "/images/home/routes/riyadh-airport-taxi-600.webp", title: "Airport transfers", line: "Pickups and drop-offs at Riyadh, Dammam, Jeddah, Madinah and other airports." },
+  { href: "/umrah-taxi-services", img: "/images/home/routes/makkah-to-madinah-route-600.webp", title: "Umrah and Ziyarat", line: "Makkah, Madinah, Jeddah and Taif for pilgrims and families." },
+  { href: "/services", img: "/images/private-chauffeur-luggage-assistance-saudi-arabia.webp", title: "Car with driver by the hour or day", line: "Meetings, shopping, sightseeing or family visits, in your city." },
+  { href: "/corporate-transportation-services", img: "/images/fleet/chevrolet-tahoe-gmc-yukon-lineup-800.webp", title: "Business and groups", line: "Company travel, events and groups, from sedans to vans and buses." },
 ];
 
-const credentials = [
-    { icon: <LandmarkIcon size={28} />, title: "Ministry Licensed", desc: "All vehicles registered with the Saudi Ministry of Transport" },
-    { icon: <ShieldIcon size={28} />, title: "Fully Insured", desc: "Comprehensive third-party insurance on every vehicle in our fleet" },
-    { icon: <CheckCircleIcon size={28} />, title: "Driver Certified", desc: "Every driver holds a valid Saudi professional driving licence" },
-    { icon: <GlobeIcon size={28} />, title: "Multilingual Team", desc: "We communicate with customers in Arabic, English, Urdu and Hindi" },
+const PROMISES = [
+  { Icon: BadgeCheck, title: "Price agreed first", text: "You know the fare before the trip starts. No meter, no surprises at the end." },
+  { Icon: Route, title: "Door to door", text: "One car and one driver from your pickup to your drop-off, across the border too." },
+  { Icon: MessageCircle, title: "A real person on WhatsApp", text: "Book, change or ask anything by message. Any time, day or night." },
+  { Icon: Car, title: "The right car", text: "Sedans, family cars, SUVs, vans and buses, matched to your group and luggage." },
+  { Icon: ShieldCheck, title: "We know the crossings", text: "King Fahd Causeway, Salwa, Al Batha and Al Khafji: we plan the trip around them." },
+  { Icon: Languages, title: "Your language", text: "Arabic, English, Urdu and Hindi." },
 ];
+
+const WA_TEXT = "Hi Gulf Trip Service, I read your About page and would like to plan a trip.";
 
 export default function AboutUs() {
-    return (
-        <main>
-            <section className="page-hero">
-                <h1>About Gulf Trip Service</h1>
-                <p>Premium private transportation across Saudi Arabia and the Gulf — trusted by pilgrims, tourists and business travelers for reliable, comfortable journeys since 2014.</p>
-                <div className="breadcrumb">
-                    <Link href="/">Home</Link> / <span>About Us</span>
-                </div>
-            </section>
+  return (
+    <main className={co.page}>
+      <CompanyHero
+        crumbs={[{ name: "Home", path: "/" }, { name: "About Us", path: "/about-us" }]}
+        badge={<><MapPinned {...I} size={14} /> Riyadh · Across the GCC</>}
+        title={<>From Riyadh to the <em>whole Gulf</em>, one trip at a time</>}
+        sub="We are Gulf Trip Service: private cars with drivers across Saudi Arabia and the GCC. We started in Riyadh, and every route we added came from travellers asking us to take them a little further."
+        stats={[["10+", "Years on the road"], ["5", "GCC countries"], [`${CITIES_SERVED}+`, "Cities served"], ["24/7", "On WhatsApp"]]}
+        image={{
+          src: "/images/doha-to-riyadh/kingdom-centre-riyadh.webp",
+          srcSet: "/images/doha-to-riyadh/kingdom-centre-riyadh-400.webp 400w, /images/doha-to-riyadh/kingdom-centre-riyadh.webp 800w",
+          alt: "Kingdom Centre tower on the Riyadh skyline at dusk",
+          caption: <><MapPinned {...I} size={14} /> Riyadh: where it all started</>,
+        }}
+      >
+        <Wa text={WA_TEXT} cta="about-hero" label="Talk to us on WhatsApp" className={co.wa} />
+        <a href="#our-journey" className={co.ghostLight}>See how we grew</a>
+      </CompanyHero>
 
-            {/* Story + CEO Profile */}
-            <section className="section-lg">
-                <div className="container">
-                    {/* Was `gridTemplateColumns: '1fr 1fr'` with no collapse, so on a
-                        phone the two columns stayed side by side: the CEO card
-                        measured x=268 to 464 inside a 320px viewport and was clipped
-                        by the global overflow-x. `auto-fit` with a 260px floor keeps
-                        the two columns wherever they fit and drops to one below that,
-                        with no new breakpoint. The 4rem gap would also be most of a
-                        small screen's width once stacked, so it tightens there. */}
-                    <div className="about-story-grid" style={{ display: 'grid', alignItems: 'start' }}>
-                        <div>
-                            <h2>Our Story</h2>
-                            <p style={{ color: 'var(--text-muted)', lineHeight: '1.8' }}>
-                                Gulf Trip Service began in Makkah in 2014 with a simple purpose: give pilgrims and travelers arriving in Saudi Arabia a transportation partner they could trust from the moment they landed. What started as a small fleet dedicated to <Link href="/airport-transfer-for-umrah">Umrah transfers</Link> has grown into a private transportation network spanning Saudi Arabia&apos;s major cities, airports and holy sites.
-                            </p>
-                            <p style={{ color: 'var(--text-muted)', lineHeight: '1.8' }}>
-                                That growth has taken us well beyond the Holy Cities. Today we run scheduled meet-and-greet pickups from airports across the Kingdom, intercity transfers connecting Riyadh, Jeddah, Dammam and beyond, and cross-border routes linking Saudi Arabia to the UAE, Qatar, Bahrain, Oman and Kuwait — alongside dedicated Ziyarat and city-tour services for travelers who want to see more of the region they&apos;ve come to visit.
-                            </p>
-                            <p style={{ color: 'var(--text-muted)', lineHeight: '1.8' }}>
-                                None of that scale matters without getting the basics right on every single trip: a driver who shows up on time, a vehicle that&apos;s clean and well maintained, a price agreed before you travel, and a team that speaks your language when it matters most. Those fundamentals — not scripted slogans — are what our drivers are trained on and held to.
-                            </p>
-                            <p style={{ color: 'var(--text-muted)', lineHeight: '1.8' }}>
-                                Our fleet ranges from sedans to minibuses, so the vehicle is matched to the group rather than the other way round. For travel tips and destination guides drawn from that experience, visit our <Link href="/blog" style={{ color: 'var(--accent)', fontWeight: 600 }}>travel blog</Link>.
-                            </p>
-                            <Link href="/book-online" className="btn btn-primary">Book Your Ride</Link>
-                        </div>
+      {/* ── Founder note ── */}
+      <section className={`${co.sec} ${co.ivory}`} aria-labelledby="about-note">
+        <div className={`container ${s.founder}`}>
+          <figure className={s.portrait}>
+            <div className={s.portraitImg}>
+              <Image src="/images/gulftripservice-ceo.png" alt="Umber Fakhar, CEO of Gulf Trip Service" fill sizes="(max-width: 899px) 280px, 300px" style={{ objectFit: "cover", objectPosition: "center 20%" }} />
+            </div>
+            <figcaption>
+              <strong>Umber Fakhar</strong>
+              <span>CEO, Gulf Trip Service</span>
+              <a className={s.linkedin} href="https://www.linkedin.com/in/umber-fakhar-sqa/" target="_blank" rel="noopener noreferrer">
+                <LinkedInIcon size={15} /> LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </figcaption>
+          </figure>
 
-                        {/* Founder / CEO profile card */}
-                        <div style={{
-                            background: 'var(--navy)',
-                            borderRadius: 'var(--radius-lg)',
-                            padding: '2.5rem 2rem',
-                            textAlign: 'center',
-                            color: 'var(--on-dark)',
-                        }}>
-                            <div style={{
-                                position: 'relative',
-                                width: 132,
-                                height: 132,
-                                margin: '0 auto 1.25rem',
-                                borderRadius: '50%',
-                                overflow: 'hidden',
-                                border: '3px solid var(--gold)',
-                                boxShadow: '0 8px 24px rgba(0,0,0,0.25)',
-                            }}>
-                                <Image
-                                    src="/images/gulftripservice-ceo.png"
-                                    alt="Umber Fakhar, CEO of Gulf Trip Service"
-                                    fill
-                                    sizes="132px"
-                                    style={{ objectFit: 'cover' }}
-                                />
-                            </div>
-                            <h3 style={{ color: 'var(--on-dark)', marginBottom: '0.15rem', fontSize: '1.25rem' }}>Umber Fakhar</h3>
-                            <p style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '0.9rem', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '1rem' }}>
-                                CEO, Gulf Trip Service
-                            </p>
-                            <p style={{ color: 'var(--on-dark-muted)', lineHeight: '1.7', fontSize: '0.92rem', marginBottom: '1.5rem' }}>
-                                Leading Gulf Trip Service&apos;s mission to deliver safe, reliable and comfortable private transportation for pilgrims and travelers across Saudi Arabia and the Gulf.
-                            </p>
-                            <a
-                                href="https://www.linkedin.com/in/umber-fakhar-sqa/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Umber Fakhar on LinkedIn (opens in a new tab)"
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    width: 40,
-                                    height: 40,
-                                    borderRadius: '50%',
-                                    background: 'rgba(255,255,255,0.08)',
-                                    border: '1px solid var(--line-dark)',
-                                    color: 'var(--on-dark)',
-                                }}
-                            >
-                                <LinkedInIcon size={18} />
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
+          <div className={s.note}>
+            <span className={s.quoteMark} aria-hidden="true">&ldquo;</span>
+            <p className={co.kicker}>A note from our CEO</p>
+            <h2 id="about-note">Travel should feel easy, even across borders</h2>
+            <p className={s.lead}>
+              When we started in Riyadh, the idea was simple: before your trip begins, you should know who is driving, which car is coming and what it will cost.
+            </p>
+            <p>
+              Then our passengers started asking for more. Could we drive them to Doha? To Kuwait? To Dubai? We said yes, one route at a time, and today we cover the whole GCC and the long roads between Saudi cities.
+            </p>
+            <p>
+              We have grown, but the way we work has not changed: one car, one driver, a price agreed first, and a real person answering your WhatsApp. If something on your trip isn&apos;t right, tell us. We read every message.
+            </p>
+            <div className={s.sign}>
+              <div>
+                <strong>Umber Fakhar</strong>
+                <span> · CEO, Gulf Trip Service</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Stats */}
-            <section style={{ background: 'var(--navy)', padding: '5rem 0' }}>
-                <div className="container">
-                    {/* grid-2, not grid-4: two unverifiable stats were removed, and
-                        four columns holding two items leaves a visibly broken row. */}
-                    <div className="grid-2" style={{ textAlign: 'center' }}>
-                        {stats.map((stat, i) => (
-                            <div key={i}>
-                                <div style={{
-                                    fontSize: '3.2rem',
-                                    fontWeight: 700,
-                                    color: 'var(--gold)',
-                                    fontFamily: 'var(--font-heading)',
-                                    lineHeight: 1,
-                                    marginBottom: '0.75rem',
-                                    textShadow: '0 2px 10px rgba(0,0,0,0.2)'
-                                }}>
-                                    <AnimatedCounter end={stat.number} />
-                                </div>
-                                <div style={{
-                                    color: 'var(--on-dark)',
-                                    fontSize: '1rem',
-                                    textTransform: 'uppercase',
-                                    letterSpacing: '2px',
-                                    fontWeight: 500
-                                }}>
-                                    {stat.label}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+      {/* ── Journey ── */}
+      <section id="our-journey" className={`${co.sec} ${co.dark}`} aria-labelledby="about-journey">
+        <div className="container">
+          <header className={co.head}>
+            <p className={co.kicker}>How we grew</p>
+            <h2 id="about-journey">From one city to the whole GCC</h2>
+            <p className={co.lede}>Every new route started with a traveller asking &ldquo;can you take us there?&rdquo; Here is the road so far.</p>
+          </header>
 
-            {/* Mission & Vision */}
-            <section className="section-lg bg-light">
-                <div className="container">
-                    <div className="grid-2" style={{ maxWidth: '900px', margin: '0 auto' }}>
-                        <div className="card" style={{ textAlign: 'center', padding: '2.5rem' }}>
-                            <div style={{ color: 'var(--accent)', marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}><TargetIcon size={36} /></div>
-                            <h3 style={{ color: 'var(--navy)' }}>Our Mission</h3>
-                            <p style={{ color: 'var(--text-muted)', lineHeight: '1.7' }}>
-                                To provide every pilgrim and traveler in Saudi Arabia and the Gulf with safe, comfortable, and reliable transportation services — removing the stress of travel so they can focus on what brought them here.
-                            </p>
-                        </div>
-                        <div className="card" style={{ textAlign: 'center', padding: '2.5rem' }}>
-                            <div style={{ color: 'var(--accent)', marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}><EyeIcon size={36} /></div>
-                            <h3 style={{ color: 'var(--navy)' }}>Our Vision</h3>
-                            <p style={{ color: 'var(--text-muted)', lineHeight: '1.7' }}>
-                                To be the region&apos;s most trusted private transportation partner — the name pilgrims, tourists and business travelers reach for first, from arrival to departure.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+          <div className={s.journey}>
+            <ExpansionMap label="Map of how Gulf Trip Service grew: 1 Riyadh, 2 Riyadh to Doha, 3 Riyadh to Kuwait, 4 Riyadh to Dubai, 5 the rest of the GCC and Saudi intercity routes. The same steps are listed beside the map." />
 
-            {/* Values */}
-            <section className="section-lg">
-                <div className="container">
-                    <h2 className="section-title">Our Core Values</h2>
-                    <p className="section-subtitle">These values guide everything we do — from how we hire drivers to how we set prices.</p>
-                    <div className="grid-3">
-                        {values.map((value, i) => (
-                            <div key={i} className="card" style={{ textAlign: 'center' }}>
-                                <div style={{ color: 'var(--accent)', marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}>{value.icon}</div>
-                                <h3 style={{ color: 'var(--navy)', fontSize: '1.15rem', marginBottom: '0.75rem' }}>{value.title}</h3>
-                                <p style={{ color: 'var(--text-muted)', lineHeight: '1.7', fontSize: '0.9rem' }}>{value.description}</p>
-                            </div>
-                        ))}
-                    </div>
+            <ol className={s.steps}>
+              {STEPS.map((st) => (
+                <li key={st.no} className={s.step}>
+                  <span className={s.stepNo} aria-hidden="true">{st.no}</span>
+                  <div className={s.stepCard}>
+                    <span className={s.stepTag}>Step {st.no} · {st.tag}</span>
+                    <h3>{st.title}</h3>
+                    <p>{st.text}</p>
+                    {st.r && (
+                      <ul className={s.stepFacts}>
+                        <li><Route {...I} size={15} /> {st.r.distance}</li>
+                        <li><Clock {...I} size={15} /> {st.r.time}</li>
+                      </ul>
+                    )}
+                    <Link href={st.link.href} className={s.stepLink}>{st.link.label} <ArrowRight {...I} size={15} /></Link>
+                  </div>
+                </li>
+              ))}
+              <li className={`${s.step} ${s.stepNow}`}>
+                <span className={s.stepNo} aria-hidden="true">5</span>
+                <div className={s.stepCard}>
+                  <span className={s.stepTag}>Step 5 · Today</span>
+                  <h3>All over the GCC, and city to city in Saudi Arabia</h3>
+                  <p>Bahrain, Qatar, the UAE and Kuwait from Riyadh, Dammam and Al Khobar, plus the long intercity roads: Riyadh, Dammam, Jeddah, Makkah, Madinah and more.</p>
+                  <ul className={s.chips}>
+                    {NOW_LINKS.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
+                  </ul>
                 </div>
-            </section>
+              </li>
+            </ol>
+          </div>
+          <p className={s.mapNote}>Distances and times are approximate and depend on traffic and border queues.</p>
+        </div>
+      </section>
 
-            {/* Timeline */}
-            <section className="section-lg bg-light">
-                <div className="container">
-                    <h2 className="section-title">Our Journey</h2>
-                    <div style={{ maxWidth: '700px', margin: '0 auto', position: 'relative' }}>
-                        <div style={{ position: 'absolute', left: 40, top: 8, bottom: 8, width: 2, background: 'var(--line-strong)' }} aria-hidden="true" />
-                        {milestones.map((milestone, i) => (
-                            <div key={i} style={{ display: 'flex', gap: '2rem', marginBottom: '1.5rem', alignItems: 'flex-start', position: 'relative' }}>
-                                <div style={{
-                                    minWidth: '80px',
-                                    background: 'var(--navy)',
-                                    color: 'var(--on-dark)',
-                                    fontWeight: 700,
-                                    padding: '0.5rem 1rem',
-                                    borderRadius: 'var(--radius-md)',
-                                    textAlign: 'center',
-                                    fontSize: '0.9rem',
-                                }}>
-                                    {milestone.year}
-                                </div>
-                                <div style={{
-                                    background: 'var(--white)',
-                                    borderRadius: 'var(--radius-md)',
-                                    padding: '1rem 1.5rem',
-                                    flex: 1,
-                                    boxShadow: 'var(--shadow-sm)',
-                                    color: 'var(--text-dark)',
-                                    lineHeight: '1.6',
-                                }}>
-                                    {milestone.event}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+      {/* ── What we do today ── */}
+      <section className={co.sec} aria-labelledby="about-today">
+        <div className="container">
+          <header className={co.head}>
+            <p className={co.kicker}>What we do today</p>
+            <h2 id="about-today">Private cars with drivers, wherever you are going</h2>
+            <p className={co.lede}>From a short airport run to a two-country road trip.</p>
+          </header>
+          <ul className={s.services}>
+            {SERVICES.map((sv) => (
+              <li key={sv.href}>
+                <Link href={sv.href} className={s.service}>
+                  <span className={s.serviceImg}>
+                    <Image src={sv.img} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 380px" style={{ objectFit: "cover" }} />
+                  </span>
+                  <span className={s.serviceBody}>
+                    <strong>{sv.title}</strong>
+                    <small>{sv.line}</small>
+                    <span className={s.go}>Learn more <ArrowRight {...I} size={14} /></span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-            {/* E-E-A-T: Certifications & Trust Signals */}
-            <section className="section" style={{ background: 'var(--bg-subtle)' }}>
-                <div className="container">
-                    <div className="section-header centered">
-                        <span className="section-eyebrow">Verified & Trusted</span>
-                        <h2 className="section-title">Certifications & Industry Standing</h2>
-                        <p className="section-subtitle">Our credentials demonstrate the professional standards we uphold for every customer.</p>
-                    </div>
-                    <div className="grid-4" style={{ marginBottom: 'var(--space-16)' }}>
-                        {credentials.map((item, i) => (
-                            <div key={i} className="card" style={{ textAlign: 'center' }}>
-                                <div style={{ color: 'var(--accent)', marginBottom: 'var(--space-4)', display: 'flex', justifyContent: 'center' }}>{item.icon}</div>
-                                <h3 style={{ color: 'var(--accent)', fontSize: 'var(--text-base)', marginBottom: 'var(--space-2)' }}>{item.title}</h3>
-                                <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)', marginBottom: 0 }}>{item.desc}</p>
-                            </div>
-                        ))}
-                    </div>
-                    {/* A 4.9 rating "based on 847+ verified reviews across Google,
-                        TripAdvisor and direct bookings" stood here. There were no
-                        such reviews. Removed rather than restated with a smaller
-                        number, because no number is verifiable today. */}
+      {/* ── How every trip works ── */}
+      <section className={`${co.sec} ${co.ivory}`} aria-labelledby="about-promise">
+        <div className="container">
+          <header className={co.head}>
+            <p className={co.kicker}>How every trip works</p>
+            <h2 id="about-promise">What you can count on</h2>
+          </header>
+          <ul className={s.promises}>
+            {PROMISES.map(({ Icon, title, text }) => (
+              <li key={title} className={s.promise}>
+                <span className={s.promiseIco}><Icon {...I} /></span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
                 </div>
-            </section>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-            {/* CTA */}
-            <section style={{ background: 'var(--navy)', padding: '5rem 0', textAlign: 'center' }}>
-                <div className="container">
-                    <h2 style={{ color: 'var(--on-dark)', marginBottom: '1rem' }}>Book a Ride</h2>
-                    <p style={{ color: 'var(--on-dark-muted)', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto 2rem' }}>
-                        Private transportation across Saudi Arabia and the Gulf, with a price agreed before you travel.
-                    </p>
-                    <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                        <Link href="/book-online" className="btn btn-primary btn-lg">Book a Ride</Link>
-                        <Link href="/contact-us" className="btn btn-outline btn-lg">Contact Us</Link>
-                    </div>
-                </div>
-            </section>
-        </main>
-    );
+      <ReviewsSection id="about-reviews" />
+
+      {/* ── Final ── */}
+      <section className={co.final}>
+        <div className="container">
+          <div className={co.finalBox}>
+            <h2>Where would you like to go?</h2>
+            <p>Tell us your route, date and number of passengers. We&apos;ll reply on WhatsApp with the car and the price.</p>
+            <div className={co.btns}>
+              <Wa text={WA_TEXT} cta="closing-cta" label="Plan my trip on WhatsApp" className={co.wa} />
+              <Link href="/fleet" className={co.ghostLight}><Users {...I} size={17} /> See our fleet</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
