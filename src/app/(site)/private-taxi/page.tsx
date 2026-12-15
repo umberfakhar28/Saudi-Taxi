@@ -8,6 +8,7 @@ export const metadata = generatePageMetadata({
   brandSuffix: false,
   description: PRIVATE_TAXI.description,
   path: PRIVATE_TAXI.path,
+  hreflangPath: "/private-taxi",
   ogImage: PRIVATE_TAXI.hero.image.src,
   ogImageAlt: PRIVATE_TAXI.hero.image.alt,
   keywords: ["private taxi Saudi Arabia", "hire private driver Makkah", "private car hire", "private taxi Makkah"],

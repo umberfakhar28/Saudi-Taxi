@@ -26,6 +26,11 @@ export const BILINGUAL_PAGES: { en: string; ar: string; labelEn: string; labelAr
   { en: "/about-us", ar: "/ar/about-us", labelEn: "About Us", labelAr: "من نحن" },
   { en: "/testimonials", ar: "/ar/testimonials", labelEn: "Testimonials", labelAr: "آراء العملاء" },
   { en: "/our-gallery", ar: "/ar/our-gallery", labelEn: "Gallery", labelAr: "معرض الصور" },
+  { en: "/hotel-transfers", ar: "/ar/hotel-transfers", labelEn: "Hotel Transfers", labelAr: "التوصيل الفندقي" },
+  { en: "/private-taxi", ar: "/ar/private-taxi", labelEn: "Private Taxi", labelAr: "تاكسي خاص" },
+  { en: "/umrah-transport-package", ar: "/ar/umrah-transport-package", labelEn: "Umrah Transport Package", labelAr: "باقة نقل العمرة" },
+  { en: "/ziyarat-services-in-saudi-arabia", ar: "/ar/ziyarat-services-in-saudi-arabia", labelEn: "Ziyarat Services", labelAr: "خدمات الزيارة" },
+  { en: "/corporate-transportation-services", ar: "/ar/corporate-transportation-services", labelEn: "Corporate Transportation", labelAr: "نقل الشركات" },
 ];
 
 export function arabicPathFor(englishPath: string): string {

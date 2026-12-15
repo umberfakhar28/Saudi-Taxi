@@ -7,6 +7,7 @@ export const metadata = generatePageMetadata({
   title: "Corporate Taxi & Transportation Service | Saudi Arabia",
   description: CORPORATE.description,
   path: CORPORATE.path,
+  hreflangPath: "/corporate-transportation-services",
   ogImage: CORPORATE.hero.image.src,
   ogImageAlt: CORPORATE.hero.image.alt,
   keywords: ["corporate transport Saudi Arabia", "executive taxi", "business car hire", "corporate travel Saudi Arabia"],

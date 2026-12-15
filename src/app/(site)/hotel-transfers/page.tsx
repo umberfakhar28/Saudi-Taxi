@@ -7,6 +7,7 @@ export const metadata = generatePageMetadata({
   title: "Hotel Transfer Taxi Service | Makkah, Jeddah, Madinah",
   description: HOTEL_TRANSFERS.description,
   path: HOTEL_TRANSFERS.path,
+  hreflangPath: "/hotel-transfers",
   ogImage: HOTEL_TRANSFERS.hero.image.src,
   ogImageAlt: HOTEL_TRANSFERS.hero.image.alt,
   keywords: ["hotel transfer Makkah", "hotel transfer Madinah", "hotel taxi Saudi Arabia", "door to door transfer Saudi"],

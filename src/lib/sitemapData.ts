@@ -216,40 +216,6 @@ export function buildSitemapEntries(): SitemapEntry[] {
     priority,
   }));
 
-  const servicePages: SitemapEntry[] = [
-    { slug: "/umrah-taxi-services", priority: 0.85 },
-    { slug: "/umrah-transport-package", priority: 0.85 },
-    { slug: "/hotel-transfers", priority: 0.8 },
-    { slug: "/private-taxi", priority: 0.8 },
-    // Dec 2026 GSC recovery, Phase 4A: owner of the "car with driver" searches.
-    { slug: "/car-with-driver-saudi-arabia", priority: 0.85 },
-    { slug: "/corporate-transportation-services", priority: 0.8 },
-    { slug: "/wedding-transportation", priority: 0.75 },
-    { slug: "/school-buses-services", priority: 0.75 },
-    { slug: "/educational-tours-transport", priority: 0.75 },
-  ].map(({ slug, priority }) => ({
-    url: `${BASE_URL}${slug}`,
-    lastModified: lastMod(slug),
-    changeFrequency: "monthly" as const,
-    priority,
-  }));
-
-  const borderCrossingPages: SitemapEntry[] = [
-    { slug: "/border-crossing", priority: 0.8 },
-    { slug: "/saudi-arabia-to-bahrain-taxi-service", priority: 0.8 },
-    { slug: "/saudi-arabia-to-qatar-taxi-service", priority: 0.8 },
-    { slug: "/saudi-arabia-to-uae-taxi-service", priority: 0.8 },
-    { slug: "/saudi-arabia-to-jordan-land-transfer", priority: 0.8 },
-  ].map(({ slug, priority }) => ({
-    url: `${BASE_URL}${slug}`,
-    lastModified: lastMod(slug),
-    changeFrequency: "monthly" as const,
-    priority,
-    ...(slug === "/border-crossing" && {
-      alternates: { en: `${BASE_URL}${slug}`, ar: `${BASE_URL}/ar${slug}`, "x-default": `${BASE_URL}${slug}` },
-    }),
-  }));
-
   // EN pages with an /ar twin: their EN entries carry the same alternates
   // as the matching arPages entry, so the pair is declared from both sides.
   const AR_TWIN_PAGES: { enSlug: string; priority: number }[] = [
@@ -273,11 +239,52 @@ export function buildSitemapEntries(): SitemapEntry[] {
     // Company pages, Dec 2026 (/ar/our-gallery is noindex, like the EN one)
     { enSlug: "/about-us", priority: 0.7 },
     { enSlug: "/testimonials", priority: 0.55 },
+    // Transport Services twins, Dec 2026
+    { enSlug: "/hotel-transfers", priority: 0.7 },
+    { enSlug: "/private-taxi", priority: 0.7 },
+    { enSlug: "/umrah-transport-package", priority: 0.75 },
+    { enSlug: "/ziyarat-services-in-saudi-arabia", priority: 0.7 },
+    { enSlug: "/corporate-transportation-services", priority: 0.65 },
   ];
   const hasArTwin = new Set(AR_TWIN_PAGES.map((p) => p.enSlug));
   const twinAlternates = (slug: string) => ({
     alternates: { en: `${BASE_URL}${slug}`, ar: `${BASE_URL}/ar${slug}`, "x-default": `${BASE_URL}${slug}` },
   });
+
+  const servicePages: SitemapEntry[] = [
+    { slug: "/umrah-taxi-services", priority: 0.85 },
+    { slug: "/umrah-transport-package", priority: 0.85 },
+    { slug: "/hotel-transfers", priority: 0.8 },
+    { slug: "/private-taxi", priority: 0.8 },
+    // Dec 2026 GSC recovery, Phase 4A: owner of the "car with driver" searches.
+    { slug: "/car-with-driver-saudi-arabia", priority: 0.85 },
+    { slug: "/corporate-transportation-services", priority: 0.8 },
+    { slug: "/wedding-transportation", priority: 0.75 },
+    { slug: "/school-buses-services", priority: 0.75 },
+    { slug: "/educational-tours-transport", priority: 0.75 },
+  ].map(({ slug, priority }) => ({
+    url: `${BASE_URL}${slug}`,
+    lastModified: lastMod(slug),
+    changeFrequency: "monthly" as const,
+    priority,
+    ...(hasArTwin.has(slug) && twinAlternates(slug)),
+  }));
+
+  const borderCrossingPages: SitemapEntry[] = [
+    { slug: "/border-crossing", priority: 0.8 },
+    { slug: "/saudi-arabia-to-bahrain-taxi-service", priority: 0.8 },
+    { slug: "/saudi-arabia-to-qatar-taxi-service", priority: 0.8 },
+    { slug: "/saudi-arabia-to-uae-taxi-service", priority: 0.8 },
+    { slug: "/saudi-arabia-to-jordan-land-transfer", priority: 0.8 },
+  ].map(({ slug, priority }) => ({
+    url: `${BASE_URL}${slug}`,
+    lastModified: lastMod(slug),
+    changeFrequency: "monthly" as const,
+    priority,
+    ...(slug === "/border-crossing" && {
+      alternates: { en: `${BASE_URL}${slug}`, ar: `${BASE_URL}/ar${slug}`, "x-default": `${BASE_URL}${slug}` },
+    }),
+  }));
 
   const crossBorderRoutePages: SitemapEntry[] = [
     { slug: "/dammam-airport-to-bahrain-taxi-service", priority: 0.8 },
@@ -358,6 +365,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
     lastModified: lastMod(slug),
     changeFrequency: "monthly" as const,
     priority,
+    ...(hasArTwin.has(slug) && twinAlternates(slug)),
   }));
 
   const longFormGuideSlugs = [

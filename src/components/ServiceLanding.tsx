@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "@/components/IntentLink";
-import { ArrowRight, Building2, ChevronDown, CircleCheck, Info, Landmark, Luggage, Users, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, ChevronDown, CircleCheck, Info, Landmark, Luggage, Users, type LucideIcon } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
 import HeroSearchBar from "@/components/HeroSearchBar";
 import TravelGuidesBlock from "@/components/TravelGuidesBlock";
 import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { waLink } from "@/lib/contact";
 import { FLEET_VEHICLES } from "@/lib/fleetVehicles";
+import { localizedPath } from "@/lib/bilingualPages";
 import s from "@/components/RouteLanding.module.css";
 import x from "@/components/ServiceLanding.module.css";
 
@@ -18,11 +19,18 @@ import x from "@/components/ServiceLanding.module.css";
  *
  * Text fields may hold [label](/path) links; rich() turns them into
  * <Link>s on the page and plain() strips them for the FAQ schema.
+ *
+ * Arabic twins (/ar/...) use the same component with locale "ar" and
+ * content from src/lib/ar/serviceLandingDataAr.ts. Links are written as
+ * English paths and go to the /ar twin where one exists.
  */
 
 type Text = string;
 
+export type Locale = "en" | "ar";
+
 export interface ServiceLandingData {
+  locale?: Locale;
   path: string;
   /** Breadcrumb and schema name. */
   name: string;
@@ -58,14 +66,33 @@ export interface ServiceLandingData {
   areaServed: string[];
 }
 
+const UI = {
+  en: {
+    home: "Home", services: "Services", crumbs: "Breadcrumb", bookWa: "Book on WhatsApp", bookOnline: "Book online",
+    howItWorks: "How it works", getQuote: "Get a quote", vehicles: "Vehicles", chooseCar: "Choose Your Car",
+    carsIntro: "Seats and bags as on our [fleet page](/fleet). Need more room? Ask for a larger van or a second car.",
+    upTo: (n: number) => `Up to ${n} passengers`, bags: (n: number) => `${n} bags`, bagsAsk: "Bags: ask us", askCar: "Ask for this car",
+    whoBooks: "Who books it", readMore: "Read more", goodToKnow: "Good to know", faq: "FAQ", more: "More", viewRoute: "View route",
+    to: "to", guides: "Guides", servicesRow: "Services", bookTransfer: "Book a transfer", hotelLink: "Transfers to this hotel",
+  },
+  ar: {
+    home: "الرئيسية", services: "الخدمات", crumbs: "مسار التنقل", bookWa: "احجز عبر واتساب", bookOnline: "احجز عبر الإنترنت",
+    howItWorks: "طريقة الحجز", getQuote: "اطلب عرض سعر", vehicles: "السيارات", chooseCar: "اختر سيارتك",
+    carsIntro: "المقاعد والحقائب كما في [صفحة أسطولنا](/fleet). تحتاج مساحة أكبر؟ اطلب فانًا أكبر أو سيارة ثانية.",
+    upTo: (n: number) => `حتى ${n} ${n <= 10 ? "ركاب" : "راكبًا"}`, bags: (n: number) => `${n} ${n <= 10 ? "حقائب" : "حقيبة"}`, bagsAsk: "الحقائب: اسألنا", askCar: "اطلب هذه السيارة",
+    whoBooks: "لمن هذه الخدمة", readMore: "اقرأ المزيد", goodToKnow: "معلومات مهمة", faq: "أسئلة شائعة", more: "المزيد", viewRoute: "عرض المسار",
+    to: "إلى", guides: "أدلة", servicesRow: "خدمات", bookTransfer: "احجز التوصيل", hotelLink: "التوصيل إلى هذا الفندق",
+  },
+};
+
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 
-function rich(text: Text): React.ReactNode {
+function rich(text: Text, locale: Locale = "en"): React.ReactNode {
   const out: React.ReactNode[] = [];
   let last = 0;
   for (const m of text.matchAll(LINK)) {
     if (m.index! > last) out.push(text.slice(last, m.index));
-    out.push(<Link key={m.index} href={m[2]}>{m[1]}</Link>);
+    out.push(<Link key={m.index} href={localizedPath(m[2], locale)}>{m[1]}</Link>);
     last = m.index! + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
@@ -82,12 +109,12 @@ function Icon({ icon: Svg, size = 20, chip }: { icon: LucideIcon; size?: number;
   );
 }
 
-function Head({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: Text }) {
+function Head({ eyebrow, title, intro, locale = "en" }: { eyebrow: string; title: string; intro?: Text; locale?: Locale }) {
   return (
     <div className={`${s.head} ${s.headCenter}`}>
       <span className={s.eyebrow}>{eyebrow}</span>
       <h2 className={s.title}>{title}</h2>
-      {intro && <p className={`${s.sub} ${s.inlineLink}`}>{rich(intro)}</p>}
+      {intro && <p className={`${s.sub} ${s.inlineLink}`}>{rich(intro, locale)}</p>}
     </div>
   );
 }
@@ -101,6 +128,12 @@ function WhatsApp({ message, cta, label, className = "" }: { message: string; ct
 }
 
 export default function ServiceLanding({ data: d }: { data: ServiceLandingData }) {
+  const locale: Locale = d.locale ?? "en";
+  const ar = locale === "ar";
+  const t = UI[locale];
+  const Fwd = ar ? ArrowLeft : ArrowRight;
+  const loc = (href: string) => localizedPath(href, locale);
+  const R = (text: Text) => rich(text, locale);
   const vehicles = d.vehicles.items.map((c) => {
     const v = FLEET_VEHICLES.find((x) => x.slug === c.slug);
     if (!v) throw new Error(`${d.path}: no fleet vehicle ${c.slug}`);
@@ -115,8 +148,8 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
     serviceSchema({ name: d.name, description: d.description, url: d.path, areaServed: d.areaServed, image: d.hero.image.src }),
     faqSchema(d.faqs.map((f) => ({ question: f.q, answer: plain(f.a) }))),
     breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Services", path: "/our-services" },
+      { name: t.home, path: ar ? "/ar" : "/" },
+      { name: t.services, path: "/our-services" },
       { name: d.name, path: d.path },
     ]),
   ];
@@ -127,10 +160,10 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
       <main data-page-template="service-landing" className={s.page}>
         <section className={s.hero}>
           <div className="container">
-            <nav aria-label="Breadcrumb" className={`breadcrumb ${s.breadcrumb}`}>
+            <nav aria-label={t.crumbs} className={`breadcrumb ${s.breadcrumb}`}>
               <ol>
-                <li><Link href="/">Home</Link></li>
-                <li><Link href="/our-services">Services</Link></li>
+                <li><Link href={ar ? "/ar" : "/"}>{t.home}</Link></li>
+                <li><Link href="/our-services">{t.services}</Link></li>
                 <li aria-current="page">{d.name}</li>
               </ol>
             </nav>
@@ -138,7 +171,7 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
               <div>
                 <span className={s.heroEyebrow}>{d.hero.eyebrow}</span>
                 <h1 className={s.heroTitle}>{d.hero.title}</h1>
-                <p className={s.heroLead}>{rich(d.hero.lead)}</p>
+                <p className={s.heroLead}>{R(d.hero.lead)}</p>
                 <ul className={s.heroChips}>
                   {d.hero.chips.map((c) => (
                     <li key={c.label} className={s.heroChip}><Icon icon={c.icon} size={16} /> {c.label}</li>
@@ -149,8 +182,8 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
                   <span className={s.priceNote}>{d.hero.priceNote}</span>
                 </div>
                 <div className={s.ctaRow}>
-                  <WhatsApp message={d.waGeneric} cta="hero" label="Book on WhatsApp" className="btn-lg" />
-                  <a href="#booking" className={`btn btn-lg ${s.btnOnDark}`}>Book online</a>
+                  <WhatsApp message={d.waGeneric} cta="hero" label={t.bookWa} className="btn-lg" />
+                  <a href="#booking" className={`btn btn-lg ${s.btnOnDark}`}>{t.bookOnline}</a>
                 </div>
               </div>
               <figure className={s.heroFigure}>
@@ -176,13 +209,13 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
         >
           <div className="container">
             <h2 className="sr-only">{d.booking.heading}</h2>
-            <HeroSearchBar defaultMode={d.booking.mode} formLocation={d.booking.formLocation} />
+            <HeroSearchBar locale={locale} defaultMode={d.booking.mode} formLocation={d.booking.formLocation} />
           </div>
         </section>
 
         <section className={`section ${next()}`}>
           <div className="container">
-            <Head eyebrow="How it works" title={d.steps.title} />
+            <Head locale={locale} eyebrow={t.howItWorks} title={d.steps.title} />
             <ol className={`${s.steps} ${d.steps.items.length === 4 ? x.steps4 : ""}`}>
               {d.steps.items.map((st, i) => (
                 <li key={st.title} className={s.step}>
@@ -198,19 +231,19 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
 
         <section className={`section ${next()}`}>
           <div className="container">
-            <Head eyebrow={d.options.eyebrow} title={d.options.title} intro={d.options.intro} />
+            <Head locale={locale} eyebrow={d.options.eyebrow} title={d.options.title} intro={d.options.intro} />
             <div className={s.methodGrid}>
               {d.options.items.map((o) => (
                 <div key={o.title} className={s.method}>
                   <Icon icon={o.icon} chip />
                   <h3>{o.title}</h3>
-                  <p className={s.inlineLink}>{rich(o.body)}</p>
+                  <p className={s.inlineLink}>{R(o.body)}</p>
                   <ul className={s.checkList}>
                     {o.includes.map((x) => (
                       <li key={x}><span className={s.icon} aria-hidden="true"><CircleCheck size={18} aria-hidden="true" /></span> {x}</li>
                     ))}
                   </ul>
-                  <WhatsApp message={o.message} cta="service-option" label={<>Get a quote<span className="sr-only">: {o.title}</span></>} className="btn-sm" />
+                  <WhatsApp message={o.message} cta="service-option" label={<>{t.getQuote}<span className="sr-only">: {o.title}</span></>} className="btn-sm" />
                 </div>
               ))}
             </div>
@@ -220,7 +253,7 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
         {d.places && (
           <section className={`section ${next()}`}>
             <div className="container">
-              <Head eyebrow={d.places.eyebrow} title={d.places.title} intro={d.places.intro} />
+              <Head locale={locale} eyebrow={d.places.eyebrow} title={d.places.title} intro={d.places.intro} />
               {d.places.groups.map((g) => (
                 <div key={g.title} className={s.carGroup}>
                   <h3 className={s.carGroupTitle}>{g.title}</h3>
@@ -239,7 +272,7 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
                   </ul>
                 </div>
               ))}
-              {d.places.note && <p className={`${s.sectionNote} ${s.inlineLink}`}>{rich(d.places.note)}</p>}
+              {d.places.note && <p className={`${s.sectionNote} ${s.inlineLink}`}>{R(d.places.note)}</p>}
             </div>
           </section>
         )}
@@ -247,15 +280,15 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
         {d.hotels && (
           <section className={`section ${next()}`}>
             <div className="container">
-              <Head eyebrow={d.hotels.eyebrow} title={d.hotels.title} intro={d.hotels.intro} />
+              <Head locale={locale} eyebrow={d.hotels.eyebrow} title={d.hotels.title} intro={d.hotels.intro} />
               <ul className={s.hotelGrid}>
                 {d.hotels.items.map((h) => (
                   <li key={h.name} className={s.hotel}>
                     <span className={s.hotelType}>{h.city}</span>
                     <h3>{h.name}</h3>
                     {h.href && (
-                      <Link href={h.href} className={`${s.guideLink} ${x.hotelLink}`}>
-                        Transfers to this hotel <ArrowRight size={16} strokeWidth={2.25} aria-hidden="true" />
+                      <Link href={loc(h.href)} className={`${s.guideLink} ${x.hotelLink}`}>
+                        {t.hotelLink} <Fwd size={16} strokeWidth={2.25} aria-hidden="true" />
                       </Link>
                     )}
                     <a
@@ -265,19 +298,19 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
                       rel="noopener noreferrer"
                       data-wa-cta="hotel-card"
                     >
-                      <span className={s.icon} aria-hidden="true"><WhatsAppIcon size={14} /></span> Book a transfer<span className="sr-only">: {h.name}</span>
+                      <span className={s.icon} aria-hidden="true"><WhatsAppIcon size={14} /></span> {t.bookTransfer}<span className="sr-only">: {h.name}</span>
                     </a>
                   </li>
                 ))}
               </ul>
-              {d.hotels.note && <p className={`${s.sectionNote} ${s.inlineLink}`}>{rich(d.hotels.note)}</p>}
+              {d.hotels.note && <p className={`${s.sectionNote} ${s.inlineLink}`}>{R(d.hotels.note)}</p>}
             </div>
           </section>
         )}
 
         <section className={`section ${next()}`}>
           <div className="container">
-            <Head eyebrow="Vehicles" title="Choose Your Car" intro={d.vehicles.intro ?? "Seats and bags as on our [fleet page](/fleet). Need more room? Ask for a larger van or a second car."} />
+            <Head locale={locale} eyebrow={t.vehicles} title={t.chooseCar} intro={d.vehicles.intro ?? t.carsIntro} />
             <div className={s.carGrid}>
               {vehicles.map((v) => (
                 <article key={v.slug} className={s.car}>
@@ -289,7 +322,7 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
                       sizes="(max-width: 640px) 140px, (max-width: 1024px) 50vw, 300px"
                       width={800}
                       height={640}
-                      alt={`${v.name}, ${v.label.toLowerCase()}`}
+                      alt={ar ? `${v.name}، ${v.label}` : `${v.name}, ${v.label.toLowerCase()}`}
                       loading="lazy"
                       decoding="async"
                     />
@@ -298,11 +331,11 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
                   <div className={s.carBody}>
                     <h3 className={s.carName}>{v.name}</h3>
                     <ul className={s.carSpecs}>
-                      <li><Icon icon={Users} size={16} /> Up to {v.passengers} passengers</li>
-                      <li><Icon icon={Luggage} size={16} /> {v.luggage ? `${v.luggage} bags` : "Bags: ask us"}</li>
+                      <li><Icon icon={Users} size={16} /> {t.upTo(v.passengers)}</li>
+                      <li><Icon icon={Luggage} size={16} /> {v.luggage ? t.bags(v.luggage) : t.bagsAsk}</li>
                     </ul>
-                    <p className={s.carPrice}><strong>Get a quote</strong></p>
-                    <WhatsApp message={d.vehicles.messageFor(v.name)} cta="vehicle-card" label={<>Ask for this car<span className="sr-only">: {v.name}</span></>} className={s.carCta} />
+                    <p className={s.carPrice}><strong>{t.getQuote}</strong></p>
+                    <WhatsApp message={d.vehicles.messageFor(v.name)} cta="vehicle-card" label={<>{t.askCar}<span className="sr-only">: {v.name}</span></>} className={s.carCta} />
                   </div>
                 </article>
               ))}
@@ -313,7 +346,7 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
         {d.compare && (
           <section className={`section ${next()}`}>
             <div className="container">
-              <Head eyebrow={d.compare.eyebrow} title={d.compare.title} />
+              <Head locale={locale} eyebrow={d.compare.eyebrow} title={d.compare.title} />
               <div className={s.tableWrap}>
                 <table className={s.dataTable}>
                   <thead>
@@ -330,22 +363,22 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
                   </tbody>
                 </table>
               </div>
-              {d.compare.note && <p className={`${s.sectionNote} ${s.inlineLink}`}>{rich(d.compare.note)}</p>}
+              {d.compare.note && <p className={`${s.sectionNote} ${s.inlineLink}`}>{R(d.compare.note)}</p>}
             </div>
           </section>
         )}
 
         <section className={`section ${next()}`}>
           <div className="container">
-            <Head eyebrow={d.cities.eyebrow} title={d.cities.title} intro={d.cities.intro} />
+            <Head locale={locale} eyebrow={d.cities.eyebrow} title={d.cities.title} intro={d.cities.intro} />
             <ul className={s.cityGrid}>
               {d.cities.items.map((c) => (
                 <li key={c.name} className={s.cityCard}>
                   <Icon icon={Building2} chip />
                   <h3>{c.name}</h3>
                   <p>{c.blurb}</p>
-                  <Link href={c.href} className={s.guideLink}>
-                    {c.anchor} <ArrowRight size={16} strokeWidth={2.25} aria-hidden="true" />
+                  <Link href={loc(c.href)} className={s.guideLink}>
+                    {c.anchor} <Fwd size={16} strokeWidth={2.25} aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -355,16 +388,16 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
 
         <section className={`section ${next()}`}>
           <div className="container">
-            <Head eyebrow="Who books it" title={d.audiences.title} />
+            <Head locale={locale} eyebrow={t.whoBooks} title={d.audiences.title} />
             <ul className={s.ideaGrid}>
               {d.audiences.items.map((a) => (
                 <li key={a.title}>
-                  <Link href={a.href} className={`${s.idea} ${s.ideaLink}`}>
+                  <Link href={loc(a.href)} className={`${s.idea} ${s.ideaLink}`}>
                     <Icon icon={a.icon} chip />
                     <span className={s.ideaTag}>{a.tag}</span>
                     <h3>{a.title}</h3>
                     <p>{a.body}</p>
-                    <span className={s.viewLink}>Read more <ArrowRight size={14} aria-hidden="true" /></span>
+                    <span className={s.viewLink}>{t.readMore} <Fwd size={14} aria-hidden="true" /></span>
                   </Link>
                 </li>
               ))}
@@ -374,13 +407,13 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
 
         <section className={`section ${next()}`}>
           <div className="container">
-            <Head eyebrow="Good to know" title={d.goodToKnow.title} />
+            <Head locale={locale} eyebrow={t.goodToKnow} title={d.goodToKnow.title} />
             <div className={s.methodGrid}>
               {d.goodToKnow.items.map((g) => (
                 <div key={g.title} className={s.method}>
                   <Icon icon={g.icon} chip />
                   <h3>{g.title}</h3>
-                  <p className={s.inlineLink}>{rich(g.body)}</p>
+                  <p className={s.inlineLink}>{R(g.body)}</p>
                 </div>
               ))}
             </div>
@@ -389,7 +422,7 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
 
         <section className={`section ${next()}`}>
           <div className="container">
-            <Head eyebrow="FAQ" title={d.faqTitle} />
+            <Head locale={locale} eyebrow={t.faq} title={d.faqTitle} />
             <div className={s.faqList}>
               {d.faqs.map((f, i) => (
                 <details key={f.q} className={s.faq} open={i === 0}>
@@ -397,14 +430,14 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
                     <h3>{f.q}</h3>
                     <span className={`${s.icon} ${s.faqChevron}`} aria-hidden="true"><ChevronDown size={18} aria-hidden="true" /></span>
                   </summary>
-                  <p className={s.inlineLink}>{rich(f.a)}</p>
+                  <p className={s.inlineLink}>{R(f.a)}</p>
                 </details>
               ))}
             </div>
             {d.callout && (
               <p className={`${s.callout} ${s.inlineLink}`} role="note">
                 <span className={s.icon} aria-hidden="true"><Info size={20} aria-hidden="true" /></span>
-                <span>{rich(d.callout)}</span>
+                <span>{R(d.callout)}</span>
               </p>
             )}
           </div>
@@ -412,30 +445,30 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
 
         <section className={`section ${next()}`}>
           <div className="container">
-            <Head eyebrow="More" title={d.related.title} />
+            <Head locale={locale} eyebrow={t.more} title={d.related.title} />
             <div className={s.routeGrid}>
               {d.related.routes.map((r) => (
-                <Link key={r.href} href={r.href} className={s.routeCard}>
+                <Link key={r.href} href={loc(r.href)} className={s.routeCard}>
                   <span className={s.routeTag}>{r.tag}</span>
                   <h3 className={s.routeName}>
-                    {r.from} <ArrowRight size={16} aria-hidden="true" className={s.routeArrow} /><span className="sr-only">to</span> {r.to}
+                    {r.from} <Fwd size={16} aria-hidden="true" className={s.routeArrow} /><span className="sr-only">{t.to}</span> {r.to}
                   </h3>
-                  <span className={s.viewLink}>View route <ArrowRight size={14} aria-hidden="true" /></span>
+                  <span className={s.viewLink}>{t.viewRoute} <Fwd size={14} aria-hidden="true" /></span>
                 </Link>
               ))}
             </div>
             <div className={s.servicesRow}>
-              <h3>Guides</h3>
-              {d.related.guides.map((g) => <Link key={g.href} href={g.href} className="btn btn-outline-gold btn-sm">{g.label}</Link>)}
+              <h3>{t.guides}</h3>
+              {d.related.guides.map((g) => <Link key={g.href} href={loc(g.href)} className="btn btn-outline-gold btn-sm">{g.label}</Link>)}
             </div>
             <div className={s.servicesRow}>
-              <h3>Services</h3>
-              {d.related.services.map((g) => <Link key={g.href} href={g.href} className="btn btn-outline-gold btn-sm">{g.label}</Link>)}
+              <h3>{t.servicesRow}</h3>
+              {d.related.services.map((g) => <Link key={g.href} href={loc(g.href)} className="btn btn-outline-gold btn-sm">{g.label}</Link>)}
             </div>
           </div>
         </section>
 
-        <TravelGuidesBlock path={d.path} />
+        {!ar && <TravelGuidesBlock path={d.path} />}
 
         <section className={s.finalCta}>
           <div className="container">
@@ -444,8 +477,8 @@ export default function ServiceLanding({ data: d }: { data: ServiceLandingData }
               <h2 className={s.finalTitle}>{d.final.title}</h2>
               <p className={s.finalBody}>{d.final.body}</p>
               <div className={`${s.ctaRow} ${s.finalButtons}`}>
-                <WhatsApp message={d.waGeneric} cta="final-cta" label="Book on WhatsApp" className="btn-lg" />
-                <a href="#booking" className={`btn btn-lg ${s.btnOnDark}`}>Book online</a>
+                <WhatsApp message={d.waGeneric} cta="final-cta" label={t.bookWa} className="btn-lg" />
+                <a href="#booking" className={`btn btn-lg ${s.btnOnDark}`}>{t.bookOnline}</a>
               </div>
             </div>
           </div>

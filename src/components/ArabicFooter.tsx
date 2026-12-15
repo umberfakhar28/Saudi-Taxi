@@ -73,8 +73,11 @@ const ArabicFooter = () => {
                     <Column title="خدماتنا">
                         <li className={styles.listItem}><Link href="/ar/border-crossing" className={styles.link}>عبور الحدود</Link></li>
                         <li className={styles.listItem}><Link href="/airport-transfers" className={styles.link}>النقل من المطار</Link></li>
-                        <li className={styles.listItem}><Link href="/umrah-transport-package" className={styles.link}>باقة نقل العمرة</Link></li>
-                        <li className={styles.listItem}><Link href="/hotel-transfers" className={styles.link}>النقل من الفندق</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/umrah-transport-package" className={styles.link}>باقة نقل العمرة</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/hotel-transfers" className={styles.link}>التوصيل الفندقي</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/private-taxi" className={styles.link}>تاكسي خاص</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/ziyarat-services-in-saudi-arabia" className={styles.link}>خدمات الزيارة</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/corporate-transportation-services" className={styles.link}>نقل الشركات</Link></li>
                         <li className={styles.listItem}><Link href="/ar/fleet" className={styles.link}>أسطولنا</Link></li>
                     </Column>
 
