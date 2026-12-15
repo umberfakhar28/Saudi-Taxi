@@ -149,7 +149,7 @@ export default function BorderCrossing() {
                 <div className="container">
                     <p className="lead-intro">
                         Safe, reliable transfer service across Saudi Arabia&apos;s land borders.
-                        Experienced drivers and full journey coordination.
+                        Licensed drivers and full journey coordination.
                     </p>
                 </div>
             </section>

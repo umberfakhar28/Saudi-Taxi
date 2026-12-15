@@ -6,7 +6,7 @@ import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
 
 export const metadata = generatePageMetadata({
   title: "خدمة عبور الحدود بالتاكسي | السعودية",
-  description: "خدمة تاكسي موثوقة لعبور حدود السعودية البرية. رحلات عبر جسر الملك فهد والحدود مع الأردن والإمارات وقطر. سائقون ذوو خبرة وخدمة احترافية.",
+  description: "خدمة تاكسي موثوقة لعبور حدود السعودية البرية. رحلات عبر جسر الملك فهد والحدود مع الأردن والإمارات وقطر. سائقون مرخصون وخدمة احترافية.",
   path: "/ar/border-crossing",
   hreflangPath: "/border-crossing",
 });
