@@ -1,14 +1,17 @@
 import { generatePageMetadata } from "@/lib/seo";
-import CoreServicePage from "@/components/CoreServicePage";
-import { corporateTransportation } from "@/lib/serviceData";
+import ServiceLanding from "@/components/ServiceLanding";
+import { CORPORATE } from "@/lib/serviceLandingData";
 
+// Redesigned Dec 2026 on the car with driver layout; content in serviceLandingData.ts.
 export const metadata = generatePageMetadata({
-    title: "Corporate Taxi & Transportation Service | Saudi Arabia",
-    description: "Corporate transportation service in Saudi Arabia: executive transfers, staff shuttles, event transport. Professional drivers, 24/7. Reserve on WhatsApp today.",
-    path: "/corporate-transportation-services",
-    keywords: ["corporate transport Saudi Arabia", "executive taxi", "business car hire", "corporate travel Saudi Arabia"],
+  title: "Corporate Taxi & Transportation Service | Saudi Arabia",
+  description: CORPORATE.description,
+  path: CORPORATE.path,
+  ogImage: CORPORATE.hero.image.src,
+  ogImageAlt: CORPORATE.hero.image.alt,
+  keywords: ["corporate transport Saudi Arabia", "executive taxi", "business car hire", "corporate travel Saudi Arabia"],
 });
 
 export default function CorporateTransportation() {
-    return <CoreServicePage data={corporateTransportation} />;
+  return <ServiceLanding data={CORPORATE} />;
 }

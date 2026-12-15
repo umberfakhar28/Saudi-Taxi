@@ -1,0 +1,18 @@
+/* Extras for ServiceLanding; everything else comes from RouteLanding.module.css. */
+
+.placeName {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-base);
+    color: var(--rl-primary);
+}
+
+.hotelLink {
+    margin-bottom: var(--space-3);
+}
+
+/* Four steps: the shared grid has five columns, which left a gap. */
+@media (min-width: 1025px) {
+    ol.steps4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}

@@ -1,14 +1,17 @@
 import { generatePageMetadata } from "@/lib/seo";
-import CoreServicePage from "@/components/CoreServicePage";
-import { umrahTransportPackage } from "@/lib/serviceData";
+import ServiceLanding from "@/components/ServiceLanding";
+import { UMRAH_PACKAGE } from "@/lib/serviceLandingData";
 
+// Redesigned Dec 2026 on the car with driver layout; content in serviceLandingData.ts.
 export const metadata = generatePageMetadata({
-    title: "Umrah Taxi & Transport Package | Makkah–Madinah Transfers",
-    description: "Complete Umrah transport package: airport pickup, Makkah and Madinah hotel transfers, guided Ziyarat tours. Licensed drivers, 24/7. Reserve on WhatsApp.",
-    path: "/umrah-transport-package",
-    keywords: ["Umrah transport package", "Umrah taxi package", "Umrah transfer package", "all-inclusive Umrah transport"],
+  title: "Umrah Taxi & Transport Package | Makkah–Madinah Transfers",
+  description: UMRAH_PACKAGE.description,
+  path: UMRAH_PACKAGE.path,
+  ogImage: UMRAH_PACKAGE.hero.image.src,
+  ogImageAlt: UMRAH_PACKAGE.hero.image.alt,
+  keywords: ["Umrah transport package", "Umrah taxi package", "Umrah transfer package", "all-inclusive Umrah transport"],
 });
 
 export default function UmrahTransportPackage() {
-    return <CoreServicePage data={umrahTransportPackage} />;
+  return <ServiceLanding data={UMRAH_PACKAGE} />;
 }
