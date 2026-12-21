@@ -3,7 +3,7 @@
  *
  * Fares (owner brief, per car, one way):
  *   Riyadh → Abu Dhabi   Ertiga from 2,500 SAR · Yukon / Suburban from 3,700 SAR
- *   Abu Dhabi → Riyadh   same figures, NOT YET CONFIRMED → shown as quotes
+ *   Abu Dhabi → Riyadh   same figures (owner confirmed, 21 Dec 2026)
  *   Al-Ahsa → Abu Dhabi  Ertiga 2,000 SAR · SUVs quote
  *   Doha → Dubai         Ertiga 2,200 SAR (owner, 21 Dec 2026; the brief's
  *                        table said 2,000) · SUVs quote
@@ -127,7 +127,7 @@ export const RIYADH_ABU_DHABI: UaePage = {
   updated: "21 December 2026",
 };
 
-/* ── B2 Abu Dhabi → Riyadh (fares pending) ───────────────── */
+/* ── B2 Abu Dhabi → Riyadh ───────────────────────────────── */
 
 export const ABU_DHABI_RIYADH: UaePage = {
   slug: "abu-dhabi-to-riyadh-taxi-service",
@@ -135,8 +135,8 @@ export const ABU_DHABI_RIYADH: UaePage = {
   origin: "Abu Dhabi",
   destination: "Riyadh",
   route: "Abu Dhabi to Riyadh",
-  title: "Abu Dhabi to Riyadh Taxi by Road | Car with Driver",
-  meta: "Car with driver from Abu Dhabi to Riyadh: about 960 km door to door via Al Ghuwaifat and Al Batha in one private car. Quote per car on WhatsApp.",
+  title: "Abu Dhabi to Riyadh Taxi from 2,500 SAR | Car with Driver",
+  meta: "Abu Dhabi to Riyadh by road, about 960 km via Al Ghuwaifat–Al Batha. Car with driver door to door: Ertiga from 2,500 SAR, Yukon or Suburban from 3,700 SAR.",
   h1: "Abu Dhabi to Riyadh Taxi by Road",
   keywords: ["abu dhabi to riyadh taxi", "car with driver from abu dhabi to riyadh", "abu dhabi to riyadh by road", "abu dhabi to riyadh distance", "private transfer", "door to door"],
   ogImage: "/images/doha-to-riyadh/kingdom-centre-riyadh.webp",
@@ -153,8 +153,7 @@ export const ABU_DHABI_RIYADH: UaePage = {
       { label: "Border", value: "Al Ghuwaifat → Al Batha" },
     ],
   },
-  fares: { ertiga: null, yukon: null, suburban: null },
-  faresPending: { ertiga: 2500, yukon: 3700, suburban: 3700 },
+  fares: { ertiga: { amount: 2500, from: true }, yukon: { amount: 3700, from: true }, suburban: { amount: 3700, from: true } },
   facts: {
     km: "~960 km",
     drive: "9.5–10.5 hours",
@@ -181,7 +180,7 @@ export const ABU_DHABI_RIYADH: UaePage = {
     title: "Abu Dhabi to Riyadh, door to door",
     paras: [
       "Going **from Abu Dhabi to Riyadh by road** is a long day, and it is easiest when someone else drives. Your driver collects you from home, a hotel on the Corniche or Yas, or **Zayed International (AUH)**, follows the E11 west through Al Dhafra to **Al Ghuwaifat**, enters Saudi Arabia at **Al Batha**, and continues inland to the capital.",
-      "An early start puts the border in daylight. The fare for this direction is confirmed on WhatsApp for the car you choose. The outbound trip is our [Riyadh to Abu Dhabi taxi](/riyadh-to-abu-dhabi-taxi-service); from Dubai, the same idea is [Dubai to Riyadh](/dubai-to-riyadh-taxi-service), and its outbound twin is the [Riyadh to Dubai taxi](/riyadh-to-dubai-taxi-service).",
+      "An early start puts the border in daylight. The **Suzuki Ertiga** is **from 2,500 SAR per car**, and the **GMC Yukon** or **Chevrolet Suburban** is **from 3,700 SAR per car**, one way. The outbound trip is our [Riyadh to Abu Dhabi taxi](/riyadh-to-abu-dhabi-taxi-service); from Dubai, the same idea is [Dubai to Riyadh](/dubai-to-riyadh-taxi-service), and its outbound twin is the [Riyadh to Dubai taxi](/riyadh-to-dubai-taxi-service).",
       "Catching a flight on arrival? We drop at any terminal of King Khalid International; for later airport runs see our [Riyadh airport taxi](/riyadh-airport-taxi-service). The Eastern Province is closer: [Abu Dhabi to Dammam](/abu-dhabi-to-dammam-taxi-service). All routes are on [Saudi Arabia to UAE taxi](/saudi-arabia-to-uae-taxi-service).",
     ],
   },
@@ -189,12 +188,12 @@ export const ABU_DHABI_RIYADH: UaePage = {
   borderTitle: "Out at Al Ghuwaifat, in at Al Batha",
   borderLead: "Both posts in one stop, in the same car. Our guide to every crossing: [border crossings](/border-crossing).",
   vehiclesTitle: "Cars for Abu Dhabi to Riyadh",
-  vehiclesLead: "Fares for this direction are confirmed per car on WhatsApp.",
+  vehiclesLead: "Starting fares per car, one way. The final fare is confirmed on WhatsApp before you travel.",
   faqTitle: "Abu Dhabi to Riyadh: FAQs",
   faqs: [
     { q: "How far is Abu Dhabi from Riyadh by road?", a: "About **960 km** via Al Ghuwaifat and Al Batha." },
     { q: "How long does it take?", a: "About **9.5–10.5 hours** of driving, plus border time." },
-    { q: "How much is a taxi from Abu Dhabi to Riyadh?", a: "Fares for this direction are confirmed **per car** on WhatsApp." },
+    { q: "How much is a taxi from Abu Dhabi to Riyadh?", a: "From **2,500 SAR per car** in a Suzuki Ertiga, or from **3,700 SAR** in a GMC Yukon or Chevrolet Suburban." },
     { q: "Do I need a Saudi visa?", a: "Yes, unless you are a GCC national or hold an Iqama; check the current rules." },
     { q: "Can I book a car with driver for a family?", a: "Yes; the Yukon and Suburban seat six, with room for luggage." },
     { q: "Where in Riyadh can you drop me?", a: "Any address, any hotel, or King Khalid International Airport." },
@@ -206,7 +205,7 @@ export const ABU_DHABI_RIYADH: UaePage = {
     { href: "/abu-dhabi-to-dammam-taxi-service", label: "Abu Dhabi to Dammam", line: "To the Eastern Province" },
     { href: "/riyadh-to-dubai-taxi-service", label: "Riyadh to Dubai", line: "From 3,000 SAR per car" },
   ],
-  final: { title: "Book Abu Dhabi to Riyadh", text: "Send the pickup, the date and the car you want; we confirm the fare per car on WhatsApp." },
+  final: { title: "Abu Dhabi to Riyadh from 2,500 SAR", text: "Budget Ertiga or premium Yukon / Suburban, one price per car. Send the pickup, the date and the car you want on WhatsApp." },
   order: [
     { k: "intro" },
     { k: "distance", v: "strip" },
