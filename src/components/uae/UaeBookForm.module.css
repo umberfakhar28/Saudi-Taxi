@@ -1,0 +1,55 @@
+/* Compact UAE route form: 2 × 2 + button on phones; "bar" = one row from
+   1100px, "stack" = 2 × 2 everywhere. WhatsApp green #12773c (AA on white). */
+
+.form { --f-wa: #12773c; --f-wa-h: #0e5f30; position: relative; border-radius: 16px; padding: 14px; }
+.light { background: #fff; border: 1px solid rgba(11, 26, 38, 0.1); box-shadow: 0 18px 40px -18px rgba(11, 26, 38, 0.35); }
+.dark { background: rgba(9, 21, 31, 0.72); border: 1px solid rgba(227, 200, 150, 0.28); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+.title { margin: 0 0 10px; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.01em; }
+.light .title { color: #0b1a26; }
+.dark .title { color: #f7f5f0; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.light .label { color: #6e5220; }
+.dark .label { color: #e3c896; }
+
+.input {
+  width: 100%; min-width: 0; height: 44px; padding: 0 10px;
+  border-radius: 10px; font: inherit; font-size: 0.95rem;
+  appearance: none; -webkit-appearance: none;
+}
+select.input {
+  padding-inline-end: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 14px) 19px, calc(100% - 9px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.light .input { background-color: #f7f5f0; color: #0b1a26; border: 1px solid rgba(11, 26, 38, 0.16); }
+.dark .input { background-color: rgba(247, 245, 240, 0.96); color: #0b1a26; border: 1px solid transparent; }
+.input:focus-visible { outline: 2px solid #c49a5a; outline-offset: 1px; }
+
+.btn {
+  grid-column: 1 / -1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 18px; border-radius: 10px;
+  background: var(--f-wa); color: #fff; font-weight: 800; font-size: 1rem; text-decoration: none;
+  transition: background 0.15s ease;
+}
+.btn:hover { background: var(--f-wa-h); color: #fff; }
+
+.note { margin: 8px 0 0; font-size: 0.75rem; text-align: center; }
+.light .note { color: #5b6670; }
+.dark .note { color: rgba(247, 245, 240, 0.78); }
+
+@media (min-width: 1100px) {
+  .bar .grid { grid-template-columns: 1.2fr 1.2fr 0.9fr 1fr auto; align-items: end; }
+  .bar .btn { grid-column: auto; white-space: nowrap; }
+  .bar .note { text-align: start; }
+}
+
+@media (max-width: 380px) {
+  .input { height: 42px; font-size: 0.9rem; }
+}

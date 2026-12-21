@@ -1,14 +1,19 @@
 import { generatePageMetadata } from "@/lib/seo";
-import RoutePage from "@/components/RoutePage";
-import { dubaiToRiyadh } from "@/lib/routeData";
+import UaeRoutePage from "@/components/uae/UaeRoutePage";
+import { DUBAI_RIYADH as P } from "@/lib/uae/pagesA";
 
+// UAE route pages (Dec 2026 brief): section order and copy in lib/uae/pagesA.ts.
+// No Arabic twin yet (English first, owner approves before Arabic).
 export const metadata = generatePageMetadata({
-  title: "Dubai to Riyadh Taxi & Private Car with Driver | 24/7",
-  description: "Book a private car with driver from Dubai to Riyadh. Executive chauffeur, cross-border paperwork handled, 24/7 service. Reserve on WhatsApp.",
-  path: "/dubai-to-riyadh-taxi-service",
-  keywords: ["Dubai to Riyadh taxi", "car with driver Dubai to Riyadh", "UAE to Saudi Arabia transfer", "Ghuwaifat border taxi", "Dubai to Riyadh overland"],
+  title: P.title,
+  brandSuffix: false,
+  description: P.meta,
+  path: P.path,
+  keywords: P.keywords,
+  ogImage: P.ogImage,
+  ogImageAlt: P.ogAlt,
 });
 
 export default function Page() {
-  return <RoutePage data={dubaiToRiyadh} />;
+  return <UaeRoutePage p={P} />;
 }

@@ -4,6 +4,8 @@ import { KUWAIT_HOTELS } from "./kuwaitHotels";
 import { RD_VEHICLES } from "./riyadhDoha";
 import { KK_CURRENCY, KK_FROM, KK_VEHICLES } from "./kuwaitKhafji";
 import { SWITCH_CAR, SWITCH_CAR_FARE } from "./switchCar";
+import { uaeRouteData } from "./uae/routeRecords";
+import { RIYADH_ABU_DHABI, ABU_DHABI_RIYADH, AL_AHSA_ABU_DHABI, DOHA_DUBAI, DOHA_ABU_DHABI } from "./uae/pagesB";
 import {
   CROSS_BORDER_EXCLUSIONS,
   CROSS_BORDER_INCLUSIONS,
@@ -1358,6 +1360,19 @@ export const dammamToAbuDhabi: RouteData = {
   fromSlug: "dammam",
   origin: "Dammam",
   destination: "Abu Dhabi",
+  // Suzuki Ertiga 2,200 SAR per car, one way (owner brief, 21 Dec 2026).
+  // The page itself is UaeRoutePage (lib/uae/pagesA.ts); this feeds the
+  // homepage card, /routes and routeFare. SUVs stay "Quote on WhatsApp".
+  pricing: {
+    currency: "SAR",
+    amount: 2200,
+    basis: "fixed",
+    direction: "one-way",
+    vehicleSlugs: ["suzuki-ertiga"],
+    includes: CROSS_BORDER_INCLUSIONS,
+    excludes: CROSS_BORDER_EXCLUSIONS,
+    confirmedOn: "21 December 2026",
+  },
   isCrossBorder: true,
   borderCrossingName: "Al Batha / Ghuwaifat Border",
   eyebrow: "Long-Distance Border Transfer",
@@ -4237,6 +4252,13 @@ export const khobarToBahrain: RouteData = {
   },
 };
 
+/* ── UAE routes added Dec 2026 (pages: lib/uae/pagesB.ts) ───── */
+export const riyadhToAbuDhabi = uaeRouteData(RIYADH_ABU_DHABI, { reverseSlug: "abu-dhabi-to-riyadh-taxi-service", fromSlug: "riyadh" });
+export const abuDhabiToRiyadh = uaeRouteData(ABU_DHABI_RIYADH, { reverseSlug: "riyadh-to-abu-dhabi-taxi-service", toSlug: "riyadh" });
+export const alAhsaToAbuDhabi = uaeRouteData(AL_AHSA_ABU_DHABI, { reverseSlug: "abu-dhabi-to-dammam-taxi-service", fromSlug: "al-ahsa" });
+export const dohaToDubai = uaeRouteData(DOHA_DUBAI, { reverseSlug: "dubai-to-dammam-taxi-service" });
+export const dohaToAbuDhabi = uaeRouteData(DOHA_ABU_DHABI, { reverseSlug: "abu-dhabi-to-dammam-taxi-service" });
+
 export const allRoutes: RouteData[] = [
   dammamAirportToBahrain,
   dammamAirportToKhafji,
@@ -4281,4 +4303,10 @@ export const allRoutes: RouteData[] = [
   dammamToBahrain,
   // Dec 2026 GSC recovery, Phase 4B
   khobarToBahrain,
+  // UAE brief, Dec 2026 (5 new pages)
+  riyadhToAbuDhabi,
+  abuDhabiToRiyadh,
+  alAhsaToAbuDhabi,
+  dohaToDubai,
+  dohaToAbuDhabi,
 ];

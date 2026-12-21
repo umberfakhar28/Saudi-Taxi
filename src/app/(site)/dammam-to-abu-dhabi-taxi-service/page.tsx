@@ -1,15 +1,19 @@
 import { generatePageMetadata } from "@/lib/seo";
-import RoutePage from "@/components/RoutePage";
-import { dammamToAbuDhabi } from "@/lib/routeData";
+import UaeRoutePage from "@/components/uae/UaeRoutePage";
+import { DAMMAM_ABU_DHABI as P } from "@/lib/uae/pagesA";
 
+// UAE route pages (Dec 2026 brief): section order and copy in lib/uae/pagesA.ts.
+// No Arabic twin yet (English first, owner approves before Arabic).
 export const metadata = generatePageMetadata({
-  title: "Dammam to Abu Dhabi Taxi: Private Car via Batha Border",
+  title: P.title,
   brandSuffix: false,
-  description: "Private taxi from Dammam to Abu Dhabi via Al Batha (Ghuwaifat): ~700 km, 8–9.5 hrs. One car and driver all the way, fare per car. Book on WhatsApp.",
-  path: "/dammam-to-abu-dhabi-taxi-service",
-  keywords: ["Dammam to Abu Dhabi taxi", "Saudi Arabia to Abu Dhabi transfer", "Ghuwaifat border taxi", "Dammam to UAE taxi"],
+  description: P.meta,
+  path: P.path,
+  keywords: P.keywords,
+  ogImage: P.ogImage,
+  ogImageAlt: P.ogAlt,
 });
 
 export default function Page() {
-  return <RoutePage data={dammamToAbuDhabi} />;
+  return <UaeRoutePage p={P} />;
 }

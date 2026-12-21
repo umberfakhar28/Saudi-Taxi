@@ -194,6 +194,12 @@ const TABS_EN: { id: string; label: string; slugs: string[] }[] = [
       "riyadh-to-dubai-taxi-service",
       "dammam-to-abu-dhabi-taxi-service",
       "dammam-to-dubai-taxi-service",
+      // UAE brief, Dec 2026: the new UAE routes (no card photos yet: placeholder)
+      "riyadh-to-abu-dhabi-taxi-service",
+      "abu-dhabi-to-riyadh-taxi-service",
+      "al-ahsa-to-abu-dhabi-taxi-service",
+      "doha-to-dubai-taxi-service",
+      "doha-to-abu-dhabi-taxi-service",
       "riyadh-to-kuwait-taxi-service",
       "kuwait-to-riyadh-taxi-service",
       "khafji-to-kuwait-taxi-service",

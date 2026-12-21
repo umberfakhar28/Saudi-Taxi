@@ -1,14 +1,19 @@
 import { generatePageMetadata } from "@/lib/seo";
-import RoutePage from "@/components/RoutePage";
-import { dammamToDubai } from "@/lib/routeData";
+import UaeRoutePage from "@/components/uae/UaeRoutePage";
+import { DAMMAM_DUBAI as P } from "@/lib/uae/pagesA";
 
+// UAE route pages (Dec 2026 brief): section order and copy in lib/uae/pagesA.ts.
+// No Arabic twin yet (English first, owner approves before Arabic).
 export const metadata = generatePageMetadata({
-  title: "Dammam → Dubai Private Transfer & Chauffeur | Gulf Trip",
-  description: "Reliable Dammam to Dubai taxi & private transfer. Cross-border paperwork handled, licensed drivers, 24/7 service. Book your ride on WhatsApp.",
-  path: "/dammam-to-dubai-taxi-service",
-  keywords: ["Dammam to Dubai taxi", "Saudi Arabia to Dubai transfer", "Ghuwaifat border taxi", "Dammam to UAE taxi"],
+  title: P.title,
+  brandSuffix: false,
+  description: P.meta,
+  path: P.path,
+  keywords: P.keywords,
+  ogImage: P.ogImage,
+  ogImageAlt: P.ogAlt,
 });
 
 export default function Page() {
-  return <RoutePage data={dammamToDubai} />;
+  return <UaeRoutePage p={P} />;
 }
