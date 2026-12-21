@@ -467,7 +467,7 @@ function DestinationSection({ p, id, cls }: { p: UaePage; id: string; cls: strin
         <li key={a.code}>
           <Fill place={a} className={s.airport}>
             <span className={s.code}>{a.code}</span>
-            <span><strong>{a.name}</strong><small>{a.line}</small><em>We can pick up / drop off here</em></span>
+            <span className={s.airportText}><strong>{a.name}</strong><small>{a.line}</small><em>We can pick up / drop off here</em></span>
           </Fill>
         </li>
       ))}

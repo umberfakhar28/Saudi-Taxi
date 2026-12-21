@@ -202,7 +202,7 @@
 .airport { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: var(--navy); color: var(--off); text-decoration: none; }
 .airport:hover { outline: 2px solid var(--gold); }
 .code { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; background: var(--gold); color: var(--navy); font-weight: 900; letter-spacing: 0.04em; }
-.airport span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.airportText { display: flex; flex-direction: column; gap: 2px; }
 .airport small { color: rgba(247, 245, 240, 0.8); line-height: 1.4; }
 .airport em { font-style: normal; font-size: 0.75rem; font-weight: 800; color: var(--gold-l); }
 .sightList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
