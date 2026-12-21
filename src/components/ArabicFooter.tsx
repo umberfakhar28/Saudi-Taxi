@@ -94,6 +94,10 @@ const ArabicFooter = () => {
                         <li className={styles.listItem}><Link href="/ar/qatar-to-riyadh-taxi-service" className={styles.link}>الدوحة ← الرياض</Link></li>
                         <li className={styles.listItem}><Link href="/ar/riyadh-to-bahrain-taxi-service" className={styles.link}>الرياض ← البحرين</Link></li>
                         <li className={styles.listItem}><Link href="/ar/riyadh-to-kuwait-taxi-service" className={styles.link}>الرياض ← الكويت</Link></li>
+                        {/* Arabic UAE route twins, Dec 2026 */}
+                        <li className={styles.listItem}><Link href="/ar/riyadh-to-abu-dhabi-taxi-service" className={styles.link}>الرياض ← أبوظبي</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/dammam-to-abu-dhabi-taxi-service" className={styles.link}>الدمام ← أبوظبي</Link></li>
+                        <li className={styles.listItem}><Link href="/ar/doha-to-dubai-taxi-service" className={styles.link}>الدوحة ← دبي</Link></li>
                     </Column>
 
                     <Column title="معلومات الاتصال">

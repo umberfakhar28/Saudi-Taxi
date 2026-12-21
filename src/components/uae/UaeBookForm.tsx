@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { CalendarDays, Car, MapPin, MapPinned } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
 import { waLink } from "@/lib/contact";
+import { UAE_UI, type UaeLocale } from "@/lib/uae/ui";
 import s from "./UaeBookForm.module.css";
 
 /**
@@ -34,9 +35,11 @@ type Props = {
   /** "bar": one row on wide screens; "stack": 2 × 2. */
   layout?: "bar" | "stack";
   title?: string;
+  locale?: UaeLocale;
 };
 
-export default function UaeBookForm({ route, from: from0, to: to0, vehicles, suggestions, tone = "light", layout = "stack", title }: Props) {
+export default function UaeBookForm({ route, from: from0, to: to0, vehicles, suggestions, tone = "light", layout = "stack", title, locale = "en" }: Props) {
+  const t = UAE_UI[locale];
   const uid = useId();
   const [from, setFrom] = useState(from0);
   const [to, setTo] = useState(to0);
@@ -60,10 +63,10 @@ export default function UaeBookForm({ route, from: from0, to: to0, vehicles, sug
 
   const v = vehicles.find((x) => x.value === vehicle);
   const message = [
-    v ? `Hi, I want to book ${route} in ${v.name} (${v.price ?? "please quote"})` : `Hi, I want a price for ${route}`,
-    from ? `Pickup: ${from}` : null,
-    to ? `Drop-off: ${to}` : null,
-    date ? `Date: ${date}` : null,
+    v ? t.waBook(route, v.name, v.price) : t.waPrice(route),
+    from ? `${t.fLinePickup}: ${from}` : null,
+    to ? `${t.fLineDropoff}: ${to}` : null,
+    date ? `${t.fLineDate}: ${date}` : null,
   ].filter(Boolean).join("\n");
 
   return (
@@ -75,34 +78,34 @@ export default function UaeBookForm({ route, from: from0, to: to0, vehicles, sug
       {title && <p className={s.title}>{title}</p>}
       <div className={s.grid}>
         <label className={s.field}>
-          <span className={s.label}><MapPin size={13} aria-hidden="true" /> Pickup</span>
-          <input className={s.input} value={from} onChange={(e) => setFrom(e.target.value)} list={`${uid}-places`} autoComplete="off" placeholder="City, hotel, airport" />
+          <span className={s.label}><MapPin size={13} aria-hidden="true" /> {t.fPickup}</span>
+          <input className={s.input} value={from} onChange={(e) => setFrom(e.target.value)} list={`${uid}-places`} autoComplete="off" placeholder={t.fPlaceholder} />
         </label>
         <label className={s.field}>
-          <span className={s.label}><MapPinned size={13} aria-hidden="true" /> Drop-off</span>
-          <input className={s.input} value={to} onChange={(e) => setTo(e.target.value)} list={`${uid}-places`} autoComplete="off" placeholder="City, hotel, airport" />
+          <span className={s.label}><MapPinned size={13} aria-hidden="true" /> {t.fDropoff}</span>
+          <input className={s.input} value={to} onChange={(e) => setTo(e.target.value)} list={`${uid}-places`} autoComplete="off" placeholder={t.fPlaceholder} />
         </label>
         <label className={s.field}>
-          <span className={s.label}><CalendarDays size={13} aria-hidden="true" /> Date</span>
+          <span className={s.label}><CalendarDays size={13} aria-hidden="true" /> {t.fDate}</span>
           <input className={s.input} type="date" value={date} min={min} onChange={(e) => setDate(e.target.value)} />
         </label>
         <label className={s.field}>
-          <span className={s.label}><Car size={13} aria-hidden="true" /> Vehicle</span>
+          <span className={s.label}><Car size={13} aria-hidden="true" /> {t.fVehicle}</span>
           <select className={s.input} value={vehicle} onChange={(e) => setVehicle(e.target.value)}>
-            <option value="">Any car</option>
+            <option value="">{t.fAnyCar}</option>
             {vehicles.map((x) => (
-              <option key={x.value} value={x.value}>{x.name} · {x.price ?? "Quote"}</option>
+              <option key={x.value} value={x.value}>{x.name} · {x.price ?? t.fQuote}</option>
             ))}
           </select>
         </label>
         <a href={waLink(message)} target="_blank" rel="noopener noreferrer" data-wa-cta="uae-form" className={s.btn}>
-          <WhatsAppIcon size={18} /> <span>Get price on WhatsApp</span>
+          <WhatsAppIcon size={18} /> <span>{t.fButton}</span>
         </a>
       </div>
       <datalist id={`${uid}-places`}>
         {suggestions.map((x) => <option key={x} value={x} />)}
       </datalist>
-      <p className={s.note}>Per car, not per person · We reply on WhatsApp</p>
+      <p className={s.note}>{t.fNote}</p>
     </form>
   );
 }

@@ -99,7 +99,8 @@ const COUNTRIES: Record<Locale, {
       hub: { href: "/ar/border-crossing", label: "كل رحلات عبور الحدود" },
       links: [
         { href: "/riyadh-to-dubai-taxi-service", label: "الرياض إلى دبي (بالإنجليزية)" },
-        { href: "/dammam-to-abu-dhabi-taxi-service", label: "الدمام إلى أبوظبي (بالإنجليزية)" },
+        { href: "/ar/riyadh-to-abu-dhabi-taxi-service", label: "الرياض إلى أبوظبي" },
+        { href: "/ar/dammam-to-abu-dhabi-taxi-service", label: "الدمام إلى أبوظبي" },
       ],
     },
     {

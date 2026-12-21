@@ -72,6 +72,10 @@ export type Section =
   | { k: "final"; v: "navy" | "gold" | "light" };
 
 export type UaePage = {
+  /** "ar" for the Arabic twins (lib/ar/uaePagesAr); English when absent. */
+  locale?: "en" | "ar";
+  /** Arabic twins: the English page's path, for hreflang. */
+  enPath?: string;
   slug: string;
   path: string;
   origin: string;

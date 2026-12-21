@@ -2,6 +2,7 @@ import { CircleCheck, Clock, Flag, MapPin, Route, ShieldCheck, Users } from "luc
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { HeroImage, UaePage } from "@/lib/uae/types";
 import { fareText } from "@/lib/uae/fleet";
+import { UAE_UI } from "@/lib/uae/ui";
 import h from "./UaeHero.module.css";
 
 /**
@@ -37,9 +38,11 @@ function Img({ img, sizes, className, priority }: { img: HeroImage; sizes: strin
 }
 
 function Crumbs({ p, dark }: { p: UaePage; dark?: boolean }) {
+  const t = UAE_UI[p.locale ?? "en"];
   return (
     <Breadcrumbs
-      crumbs={[{ name: "Home", path: "/" }, { name: "Border Crossing", path: "/border-crossing" }, { name: p.crumb, path: p.path }]}
+      lang={p.locale ?? "en"}
+      crumbs={[t.home, t.borderHub, { name: p.crumb, path: p.path }]}
       className={`${h.crumbs} ${dark ? h.crumbsDark : ""}`}
       listClassName=""
     />
@@ -70,6 +73,8 @@ function Head({ p, dark }: { p: UaePage; dark?: boolean }) {
 
 export default function UaeHero({ p, form }: Props) {
   const [img0, img1, img2] = p.hero.images;
+  const loc = p.locale ?? "en";
+  const t = UAE_UI[loc];
   const F = <div id="book" className={h.form}>{form}</div>;
 
   switch (p.hero.kind) {
@@ -83,8 +88,8 @@ export default function UaeHero({ p, form }: Props) {
             <svg className={h.skyLine} viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0,330 C300,300 420,120 600,170 S920,330 1200,60" />
             </svg>
-            <span className={`${h.skyTag} ${h.skyTagL}`}>Dubai</span>
-            <span className={`${h.skyTag} ${h.skyTagR}`}>Riyadh</span>
+            <span className={`${h.skyTag} ${h.skyTagL}`}>{p.origin}</span>
+            <span className={`${h.skyTag} ${h.skyTagR}`}>{p.destination}</span>
           </div>
           <div className={`container ${h.skyInner}`}>
             <Head p={p} dark />
@@ -130,7 +135,7 @@ export default function UaeHero({ p, form }: Props) {
             {[img0, img1, img2].filter(Boolean).map((im, i) => (
               <figure key={im.src} className={h.frame} style={{ "--r": `${[-2, 1.5, -1][i]}deg` } as React.CSSProperties}>
                 <Img img={im} sizes="(max-width: 899px) 33vw, 300px" priority={false} />
-                <figcaption>{["Dubai pickup", "Al Khobar", "Dammam"][i]}</figcaption>
+                <figcaption>{t.editorialCaps[i]}</figcaption>
               </figure>
             ))}
           </div>
@@ -141,7 +146,7 @@ export default function UaeHero({ p, form }: Props) {
     case "routeMap":
       return (
         <section className={`${h.hero} ${h.mapHero}`}>
-          <svg className={h.mapSvg} viewBox="0 0 620 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <svg className={h.mapSvg} viewBox="0 0 620 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" direction="ltr">
             {/* Gulf water, stylised: east of the road */}
             <path className={h.mapSea} d="M330,0 C350,70 420,100 430,160 C440,215 390,240 400,290 C412,345 470,360 520,345 C570,330 600,350 620,340 L620,0 Z" />
             <path className={h.mapRoad} d="M330,60 C318,140 300,200 270,260 C245,310 250,345 280,368 C330,402 420,430 540,452" />
@@ -149,12 +154,12 @@ export default function UaeHero({ p, form }: Props) {
               <circle cx="330" cy="60" r="10" /><circle cx="280" cy="368" r="8" /><circle cx="330" cy="392" r="8" /><circle cx="540" cy="452" r="10" />
             </g>
             <g className={h.mapLabels}>
-              <text x="350" y="66">Dammam</text>
-              <text x="262" y="362" textAnchor="end">Al Batha</text>
-              <text x="250" y="420">Al Ghuwaifat</text>
-              <text x="540" y="490" textAnchor="middle">Abu Dhabi</text>
-              <text x="190" y="200" className={h.mapKm}>~350 km</text>
-              <text x="410" y="398" className={h.mapKm}>~360 km</text>
+              <text x="350" y="66">{t.map.dammam}</text>
+              <text x="262" y="362" textAnchor="end">{t.map.batha}</text>
+              <text x="250" y="420">{t.map.ghuwaifat}</text>
+              <text x="540" y="490" textAnchor="middle">{t.map.abuDhabi}</text>
+              <text x="190" y="200" className={h.mapKm}>{t.map.km(350)}</text>
+              <text x="410" y="398" className={h.mapKm}>{t.map.km(360)}</text>
             </g>
           </svg>
           <div className={`container ${h.gridLR} ${h.mapGrid}`}>
@@ -186,8 +191,8 @@ export default function UaeHero({ p, form }: Props) {
 
     /* B1: navy, form right, two price chips under the H1. */
     case "premiumDark": {
-      const budget = fareText(p.fares.ertiga);
-      const premium = fareText(p.fares.yukon);
+      const budget = fareText(p.fares.ertiga, loc);
+      const premium = fareText(p.fares.yukon, loc);
       return (
         <section className={`${h.hero} ${h.premium}`}>
           <Img img={img0} sizes="(max-width: 899px) 100vw, 45vw" className={h.premiumImg} priority />
@@ -197,8 +202,8 @@ export default function UaeHero({ p, form }: Props) {
             {F}
             <div className={h.extra}>
               <ul className={h.chips}>
-                <li className={h.chipBudget}><small>Budget friendly · Suzuki Ertiga</small><strong>{budget ?? "Quote on WhatsApp"}</strong></li>
-                <li className={h.chipPremium}><small>Premium service · Yukon / Suburban</small><strong>{premium ?? "Quote on WhatsApp"}</strong></li>
+                <li className={h.chipBudget}><small>{t.chipBudget}</small><strong>{budget ?? t.quoteShort}</strong></li>
+                <li className={h.chipPremium}><small>{t.chipPremium}</small><strong>{premium ?? t.quoteShort}</strong></li>
               </ul>
               <p className={h.subDark}>{p.hero.sub}</p>
               <Stats p={p} className={h.statsDark} />
@@ -230,8 +235,8 @@ export default function UaeHero({ p, form }: Props) {
     case "oasisSplit":
       return (
         <section className={`${h.hero} ${h.oasis}`}>
-          <div className={h.oasisL}><Img img={img0} sizes="(max-width: 899px) 100vw, 30vw" priority /><span>Al-Ahsa</span></div>
-          <div className={h.oasisR}><Img img={img1} sizes="(max-width: 899px) 1px, 30vw" /><span>Abu Dhabi</span></div>
+          <div className={h.oasisL}><Img img={img0} sizes="(max-width: 899px) 100vw, 30vw" priority /><span>{p.origin}</span></div>
+          <div className={h.oasisR}><Img img={img1} sizes="(max-width: 899px) 1px, 30vw" /><span>{p.destination}</span></div>
           <div className={h.oasisMid}>
             <Head p={p} dark />
             {F}
@@ -255,7 +260,7 @@ export default function UaeHero({ p, form }: Props) {
             {F}
             <div className={h.extra}>
               <p className={h.subDark}>{p.hero.sub}</p>
-              <ol className={h.tl} aria-label="Border posts from Doha to Dubai">
+              <ol className={h.tl} aria-label={t.postsAria(p.origin, p.destination)}>
                 {posts.map((c) => (
                   <li key={c.name} className={c.kind === "border" ? h.tlBorder : h.tlCity}>
                     <span className={h.tlDot}>{c.kind === "border" ? <Flag {...I} size={13} /> : <MapPin {...I} size={13} />}</span>
@@ -281,15 +286,15 @@ export default function UaeHero({ p, form }: Props) {
             <div className={h.extra}>
               <div className={h.bigRow}>
                 <p className={h.bigNum}>
-                  <span>{amount?.toLocaleString("en-US")}</span> <small>SAR<br />per car</small>
+                  <span>{amount?.toLocaleString("en-US")}</span> <small>{t.sar}<br />{t.perCar}</small>
                 </p>
                 <figure className={h.bigCar}><Img img={img0} sizes="160px" priority /></figure>
               </div>
               <p className={h.sub}>{p.hero.sub}</p>
               <ul className={h.bigTicks}>
-                <li><ShieldCheck {...I} /> One car through every border</li>
-                <li><Users {...I} /> {p.hero.stats.find((x) => x.label === "Seats")?.value ?? "Up to 6"} passengers</li>
-                <li><Route {...I} /> {p.facts.km} · {p.facts.drive} + borders</li>
+                <li><ShieldCheck {...I} /> {t.oneCarBorders}</li>
+                <li><Users {...I} /> {t.passengers(p.hero.stats[2]?.value ?? "6")}</li>
+                <li><Route {...I} /> {p.facts.km} · {p.facts.drive} {t.plusBorders}</li>
               </ul>
             </div>
           </div>

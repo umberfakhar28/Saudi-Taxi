@@ -31,6 +31,17 @@ export const BILINGUAL_PAGES: { en: string; ar: string; labelEn: string; labelAr
   { en: "/umrah-transport-package", ar: "/ar/umrah-transport-package", labelEn: "Umrah Transport Package", labelAr: "باقة نقل العمرة" },
   { en: "/ziyarat-services-in-saudi-arabia", ar: "/ar/ziyarat-services-in-saudi-arabia", labelEn: "Ziyarat Services", labelAr: "خدمات الزيارة" },
   { en: "/corporate-transportation-services", ar: "/ar/corporate-transportation-services", labelEn: "Corporate Transportation", labelAr: "نقل الشركات" },
+  // UAE route pages, Dec 2026
+  { en: "/dubai-to-riyadh-taxi-service", ar: "/ar/dubai-to-riyadh-taxi-service", labelEn: "Dubai to Riyadh", labelAr: "دبي إلى الرياض" },
+  { en: "/dammam-to-dubai-taxi-service", ar: "/ar/dammam-to-dubai-taxi-service", labelEn: "Dammam to Dubai", labelAr: "الدمام إلى دبي" },
+  { en: "/dubai-to-dammam-taxi-service", ar: "/ar/dubai-to-dammam-taxi-service", labelEn: "Dubai to Dammam", labelAr: "دبي إلى الدمام" },
+  { en: "/dammam-to-abu-dhabi-taxi-service", ar: "/ar/dammam-to-abu-dhabi-taxi-service", labelEn: "Dammam to Abu Dhabi", labelAr: "الدمام إلى أبوظبي" },
+  { en: "/abu-dhabi-to-dammam-taxi-service", ar: "/ar/abu-dhabi-to-dammam-taxi-service", labelEn: "Abu Dhabi to Dammam", labelAr: "أبوظبي إلى الدمام" },
+  { en: "/riyadh-to-abu-dhabi-taxi-service", ar: "/ar/riyadh-to-abu-dhabi-taxi-service", labelEn: "Riyadh to Abu Dhabi", labelAr: "الرياض إلى أبوظبي" },
+  { en: "/abu-dhabi-to-riyadh-taxi-service", ar: "/ar/abu-dhabi-to-riyadh-taxi-service", labelEn: "Abu Dhabi to Riyadh", labelAr: "أبوظبي إلى الرياض" },
+  { en: "/al-ahsa-to-abu-dhabi-taxi-service", ar: "/ar/al-ahsa-to-abu-dhabi-taxi-service", labelEn: "Al-Ahsa to Abu Dhabi", labelAr: "الأحساء إلى أبوظبي" },
+  { en: "/doha-to-dubai-taxi-service", ar: "/ar/doha-to-dubai-taxi-service", labelEn: "Doha to Dubai", labelAr: "الدوحة إلى دبي" },
+  { en: "/doha-to-abu-dhabi-taxi-service", ar: "/ar/doha-to-abu-dhabi-taxi-service", labelEn: "Doha to Abu Dhabi", labelAr: "الدوحة إلى أبوظبي" },
 ];
 
 export function arabicPathFor(englishPath: string): string {

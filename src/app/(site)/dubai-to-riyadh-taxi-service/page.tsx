@@ -3,12 +3,13 @@ import UaeRoutePage from "@/components/uae/UaeRoutePage";
 import { DUBAI_RIYADH as P } from "@/lib/uae/pagesA";
 
 // UAE route pages (Dec 2026 brief): section order and copy in lib/uae/pagesA.ts.
-// No Arabic twin yet (English first, owner approves before Arabic).
+// Arabic twin: /ar + the same path (lib/ar/uaePagesAr.ts).
 export const metadata = generatePageMetadata({
   title: P.title,
   brandSuffix: false,
   description: P.meta,
   path: P.path,
+  hreflangPath: P.path,
   keywords: P.keywords,
   ogImage: P.ogImage,
   ogImageAlt: P.ogAlt,

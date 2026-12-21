@@ -245,6 +245,17 @@ export function buildSitemapEntries(): SitemapEntry[] {
     { enSlug: "/umrah-transport-package", priority: 0.75 },
     { enSlug: "/ziyarat-services-in-saudi-arabia", priority: 0.7 },
     { enSlug: "/corporate-transportation-services", priority: 0.65 },
+    // UAE route twins, Dec 2026
+    { enSlug: "/dubai-to-riyadh-taxi-service", priority: 0.7 },
+    { enSlug: "/dammam-to-dubai-taxi-service", priority: 0.7 },
+    { enSlug: "/dubai-to-dammam-taxi-service", priority: 0.7 },
+    { enSlug: "/dammam-to-abu-dhabi-taxi-service", priority: 0.7 },
+    { enSlug: "/abu-dhabi-to-dammam-taxi-service", priority: 0.7 },
+    { enSlug: "/riyadh-to-abu-dhabi-taxi-service", priority: 0.7 },
+    { enSlug: "/abu-dhabi-to-riyadh-taxi-service", priority: 0.7 },
+    { enSlug: "/al-ahsa-to-abu-dhabi-taxi-service", priority: 0.7 },
+    { enSlug: "/doha-to-dubai-taxi-service", priority: 0.7 },
+    { enSlug: "/doha-to-abu-dhabi-taxi-service", priority: 0.7 },
   ];
   const hasArTwin = new Set(AR_TWIN_PAGES.map((p) => p.enSlug));
   const twinAlternates = (slug: string) => ({
