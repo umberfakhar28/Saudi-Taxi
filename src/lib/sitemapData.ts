@@ -318,6 +318,12 @@ export function buildSitemapEntries(): SitemapEntry[] {
     { slug: "/dammam-to-bahrain-taxi-service", priority: 0.8 },
     // Dec 2026 GSC recovery, Phase 4B
     { slug: "/khobar-to-bahrain-taxi-service", priority: 0.78 },
+    // UAE brief, Dec 2026 (5 new route pages)
+    { slug: "/riyadh-to-abu-dhabi-taxi-service", priority: 0.75 },
+    { slug: "/abu-dhabi-to-riyadh-taxi-service", priority: 0.72 },
+    { slug: "/al-ahsa-to-abu-dhabi-taxi-service", priority: 0.72 },
+    { slug: "/doha-to-dubai-taxi-service", priority: 0.72 },
+    { slug: "/doha-to-abu-dhabi-taxi-service", priority: 0.72 },
   ].map(({ slug, priority }) => {
     return {
       url: `${BASE_URL}${slug}`,
@@ -448,6 +454,10 @@ export function buildSitemapEntries(): SitemapEntry[] {
     "getting-around-riyadh",
     "where-to-stay-in-riyadh",
     "best-time-to-visit-riyadh",
+    // Saudi/Qatar to UAE road guides (21 Dec 2026).
+    "riyadh-to-abu-dhabi-by-road",
+    "doha-to-dubai-abu-dhabi-by-road",
+    "fly-or-drive-saudi-to-uae",
   ];
   const blogPages: SitemapEntry[] = blogSlugs.map((slug) => ({
     url: `${BASE_URL}/blog/${slug}`,

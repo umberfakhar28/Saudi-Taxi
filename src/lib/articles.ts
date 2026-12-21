@@ -92,7 +92,7 @@ export const COVERS = { CAUSEWAY_D2B, CAUSEWAY_BORDER, CHAUFFEUR_LUGGAGE, KUWAIT
 
 export const ARTICLES: ArticleSummary[] = [
   // Events (blog batch 2, Dec 2026): evergreen URLs, refreshed each season.
-  { path: "/blog/upcoming-events-in-uae", kind: "blog", topic: "events", featured: true, updated: "2026-12-01", tag: "Events Guide", minutes: 6,
+  { path: "/blog/upcoming-events-in-uae", kind: "blog", topic: "events", featured: true, updated: "2026-12-21", tag: "Events Guide", minutes: 6,
     title: "UAE events in December 2026 & January 2027",
     excerpt: "The Abu Dhabi Grand Prix, GITEX Global, the Al Dhafra Festival and more, with dates, venues and the drive from Riyadh or Dammam." },
   { path: "/blog/upcoming-events-in-saudi-arabia", kind: "blog", topic: "events", featured: true, updated: "2026-12-01", tag: "Events Guide", minutes: 6,
@@ -177,6 +177,16 @@ export const ARTICLES: ArticleSummary[] = [
   { path: "/blog/vip-transport-saudi", kind: "blog", topic: "driver",
     title: "VIP and executive transport in Saudi Arabia",
     excerpt: "Executive cars and dedicated drivers for VIP arrivals." },
+  // Saudi/Qatar to UAE road guides (21 Dec 2026)
+  { path: "/blog/riyadh-to-abu-dhabi-by-road", kind: "blog", topic: "bahrain", featured: true, updated: "2026-12-21", tag: "Road Guide", minutes: 6,
+    title: "Riyadh to Abu Dhabi by road: the Al Batha–Al Ghuwaifat border",
+    excerpt: "About 960 km in one day: the Saudi stretch, the two border posts, documents, and the last 360 km into Abu Dhabi." },
+  { path: "/blog/doha-to-dubai-abu-dhabi-by-road", kind: "blog", topic: "bahrain", updated: "2026-12-21", tag: "Road Guide", minutes: 6,
+    title: "Doha to Dubai and Abu Dhabi by road through Saudi Arabia",
+    excerpt: "Four border posts, about 600–700 km, and why every passenger must be able to enter or transit Saudi Arabia." },
+  { path: "/blog/fly-or-drive-saudi-to-uae", kind: "blog", topic: "driver", featured: true, updated: "2026-12-21", tag: "Road Guide", minutes: 6,
+    title: "Fly or drive? Riyadh, Dammam and Al-Ahsa to the UAE",
+    excerpt: "Door-to-door time, per-seat airfares against one fare per car, luggage and families: when the road wins." },
   { path: "/blog/safe-travel-tips-saudi", kind: "blog", topic: "driver",
     title: "Safe travel tips for first-time visitors",
     excerpt: "Getting around safely and respecting local customs." },
@@ -238,7 +248,21 @@ export const GUIDE_BACKLINKS: Record<string, string[]> = {
   ],
   // Event guides (blog batch 2): shown as "Upcoming events" on these pages.
   "/blog/upcoming-events-in-uae": [
-    "/riyadh-to-dubai-taxi-service", "/dammam-to-abu-dhabi-taxi-service",
+    "/riyadh-to-dubai-taxi-service", "/dammam-to-abu-dhabi-taxi-service", "/dammam-to-dubai-taxi-service",
+    "/riyadh-to-abu-dhabi-taxi-service", "/al-ahsa-to-abu-dhabi-taxi-service", "/doha-to-dubai-taxi-service",
+    "/doha-to-abu-dhabi-taxi-service",
+  ],
+  // Saudi/Qatar to UAE road guides (21 Dec 2026)
+  "/blog/riyadh-to-abu-dhabi-by-road": [
+    "/riyadh-to-abu-dhabi-taxi-service", "/abu-dhabi-to-riyadh-taxi-service", "/dammam-to-abu-dhabi-taxi-service",
+    "/abu-dhabi-to-dammam-taxi-service",
+  ],
+  "/blog/doha-to-dubai-abu-dhabi-by-road": [
+    "/doha-to-dubai-taxi-service", "/doha-to-abu-dhabi-taxi-service", "/qatar-to-dammam-taxi-service",
+  ],
+  "/blog/fly-or-drive-saudi-to-uae": [
+    "/dubai-to-riyadh-taxi-service", "/riyadh-to-abu-dhabi-taxi-service", "/al-ahsa-to-abu-dhabi-taxi-service",
+    "/dammam-to-dubai-taxi-service", "/dubai-to-dammam-taxi-service",
   ],
   "/blog/upcoming-events-in-saudi-arabia": [
     "/services/riyadh", "/services/khobar", "/bahrain-to-riyadh-taxi-service",
@@ -268,7 +292,7 @@ export function guidesForPage(path: string): ArticleSummary[] {
 
 /* ───────────────────────── Page data ───────────────────────── */
 
-/** Inline text: **bold** and [anchor](/path) are supported. */
+/** Inline text: **bold**, [anchor](/path) and [source](https://…) are supported. */
 export type RichText = string;
 
 export type ArticleBlock =
@@ -389,6 +413,8 @@ export interface ArticleData {
   related: string[];
   /** Short note on where figures come from, shown under the article. */
   sourcesNote?: RichText;
+  /** Byline and schema author; defaults to "Gulf Trip Service travel team". */
+  author?: string;
   /** Travel-guide layout (TravelGuidePage): sidebar and city CTA. */
   travel?: TravelExtras;
 }

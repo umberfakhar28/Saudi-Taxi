@@ -36,9 +36,9 @@ function Icon({ name, size = 20 }: { name: ArticleIcon; size?: number }) {
   return <span className={s.icon} aria-hidden="true"><C size={size} strokeWidth={1.8} /></span>;
 }
 
-/* ── Inline text: **bold** and [anchor](/path) ─────────────────────── */
+/* ── Inline text: **bold**, [anchor](/path) and [source](https://…) ── */
 
-const INLINE = /\*\*(.+?)\*\*|\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+const INLINE = /\*\*(.+?)\*\*|\[([^\]]+)\]\((\/[^)\s]*|https:\/\/[^)\s]+)\)/g;
 
 export function rich(text: string): React.ReactNode {
   const out: React.ReactNode[] = [];
@@ -48,7 +48,9 @@ export function rich(text: string): React.ReactNode {
     if (at > last) out.push(text.slice(last, at));
     out.push(m[1] !== undefined
       ? <strong key={at}>{m[1]}</strong>
-      : <Link key={at} href={m[3]}>{m[2]}</Link>);
+      : m[3].startsWith("https://")
+        ? <a key={at} href={m[3]} target="_blank" rel="noopener noreferrer">{m[2]}</a>
+        : <Link key={at} href={m[3]}>{m[2]}</Link>);
     last = at + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
@@ -199,7 +201,11 @@ export function Block({ b, d }: { b: ArticleBlock; d: ArticleData }) {
     case "image":
       return (
         <figure className={s.figure}>
-          <Image src={b.image.src} alt={b.image.alt} width={b.image.width} height={b.image.height} sizes="(max-width: 820px) 100vw, 760px" />
+          {b.image.srcSet
+            ? /* Pre-sized WebP files: no image transformation at request time. */
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img src={b.image.src} srcSet={b.image.srcSet} sizes={b.image.sizes ?? "(max-width: 820px) 100vw, 760px"} alt={b.image.alt} width={b.image.width} height={b.image.height} loading="lazy" decoding="async" />
+            : <Image src={b.image.src} alt={b.image.alt} width={b.image.width} height={b.image.height} sizes="(max-width: 820px) 100vw, 760px" />}
           {b.caption && <figcaption>{b.caption}</figcaption>}
         </figure>
       );
@@ -261,7 +267,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
       dateModified: d.updated,
       inLanguage: "en",
       articleSection: topic.label,
-      author: { "@type": "Organization", name: "Gulf Trip Service travel team", url: `${base}/about-us` },
+      author: { "@type": "Organization", name: d.author ?? "Gulf Trip Service travel team", url: `${base}/about-us` },
       publisher: { "@type": "Organization", name: SITE_CONFIG.siteName, logo: { "@type": "ImageObject", url: `${base}/logo.svg` } },
     },
     ...(d.faqs.length ? [faqSchema(d.faqs.map((f) => ({ question: f.q, answer: plain(f.a) })))] : []),
@@ -303,7 +309,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
                 <p className={s.byline}>
                   <span><Calendar size={15} aria-hidden="true" /> Updated <time dateTime={d.updated}>{longDate(d.updated)}</time></span>
                   <span><Clock size={15} aria-hidden="true" /> {minutes} min read</span>
-                  <span>By the Gulf Trip Service travel team</span>
+                  <span>By {d.author ?? "the Gulf Trip Service travel team"}</span>
                 </p>
                 <div className={s.btnRow}>
                   <WhatsAppButton message={d.cta.waMessage} cta="blog-hero" onDark />
@@ -312,7 +318,10 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
               </div>
               {d.cover ? (
                 <figure className={s.heroFigure}>
-                  <Image src={d.cover.src} alt={d.cover.alt} width={d.cover.width} height={d.cover.height} priority sizes="(max-width: 1024px) 100vw, 560px" />
+                  {d.cover.srcSet
+                    ? /* eslint-disable-next-line @next/next/no-img-element */
+                      <img src={d.cover.src} srcSet={d.cover.srcSet} sizes="(max-width: 1024px) 100vw, 560px" alt={d.cover.alt} width={d.cover.width} height={d.cover.height} fetchPriority="high" decoding="async" />
+                    : <Image src={d.cover.src} alt={d.cover.alt} width={d.cover.width} height={d.cover.height} priority sizes="(max-width: 1024px) 100vw, 560px" />}
                 </figure>
               ) : (
                 <div className={s.glance}>
@@ -373,7 +382,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
               <footer className={s.author}>
                 <span className={s.authorMark} aria-hidden="true">GTS</span>
                 <div>
-                  <p className={s.authorName}>Gulf Trip Service travel team</p>
+                  <p className={s.authorName}>{d.author ?? "Gulf Trip Service travel team"}</p>
                   <p className={s.authorBio}>
                     We drive private transfers across Saudi Arabia and to Bahrain, Qatar, Kuwait and the UAE every day.
                     This {d.kind === "guide" ? "guide" : "post"} was last checked on {longDate(d.updated)}. <Link href="/about-us">About us</Link>
