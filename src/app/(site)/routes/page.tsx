@@ -5,6 +5,7 @@ import { serviceSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { waLink } from "@/lib/contact";
 import { allRoutes } from "@/lib/routeData";
 import type { RouteData } from "@/components/RoutePage";
+import { routeCardImage } from "@/lib/popularRoutes";
 
 /**
  * Route corridor hub (Execution Brief v3 W8). Reads `allRoutes` directly
@@ -79,9 +80,27 @@ export default function RoutesPage() {
                   <h2 className="section-title">{cluster}</h2>
                 </div>
                 <div className="grid-3">
-                  {routes.map((route) => (
+                  {routes.map((route) => {
+                    // The homepage card photo when the route has one (23 Dec 2026), else the pin icon.
+                    const photo = routeCardImage(route.slug);
+                    return (
                     <div key={route.slug} className="card" style={{ display: "flex", flexDirection: "column" }}>
-                      <div className="card-icon"><MapPinIcon size={22} /></div>
+                      {photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={photo.src}
+                          srcSet={`${photo.src.replace(/\.webp$/, "-400.webp")} 400w, ${photo.src.replace(/\.webp$/, "-600.webp")} 600w, ${photo.src} 800w`}
+                          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px"
+                          width={800}
+                          height={600}
+                          alt={photo.alt}
+                          loading="lazy"
+                          decoding="async"
+                          style={{ display: "block", width: "calc(100% + 2 * var(--space-8))", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", margin: "calc(-1 * var(--space-10)) calc(-1 * var(--space-8)) var(--space-6)", maxWidth: "none" }}
+                        />
+                      ) : (
+                        <div className="card-icon"><MapPinIcon size={22} /></div>
+                      )}
                       <h3>
                         <Link href={`/${route.slug}`} style={{ color: "var(--text-main)" }}>{route.origin} → {route.destination}</Link>
                       </h3>
@@ -92,7 +111,8 @@ export default function RoutesPage() {
                         View route <ChevronRightIcon size={14} />
                       </Link>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </section>

@@ -153,7 +153,7 @@ export const DAMMAM_DUBAI: UaePage = {
     eyebrow: "Dammam · Al Khobar · Dhahran → Dubai",
     sub: "Rent a car with driver for the whole 800 km: one car and one driver from your door in the Eastern Province to your Dubai hotel.",
     images: [
-      { src: "/images/routes/riyadh-to-dubai/riyadh-to-dubai-highway.webp", set: [{ src: "/images/routes/riyadh-to-dubai/riyadh-to-dubai-highway-800.webp", w: 800 }, { src: "/images/routes/riyadh-to-dubai/riyadh-to-dubai-highway.webp", w: 1600 }], w: 1600, h: 900, alt: "Private SUV on the highway into Dubai at dusk, the Burj Khalifa ahead", pos: "50% 60%" },
+      { src: "/images/routes/uae/night-desert-highway.webp", set: [{ src: "/images/routes/uae/night-desert-highway-800.webp", w: 800 }, { src: "/images/routes/uae/night-desert-highway.webp", w: 1600 }], w: 1600, h: 900, alt: "View through the windscreen of a private SUV on a desert highway at night", pos: "50% 60%" },
     ],
     stats: [
       { label: "Distance", value: "~800 km" },
@@ -468,7 +468,7 @@ export const ABU_DHABI_DAMMAM: UaePage = {
     eyebrow: "Abu Dhabi → the Eastern Province",
     sub: "Door-to-door transport from Abu Dhabi to Dammam, Al Khobar or Dhahran: one car, one driver, about 700 km.",
     images: [
-      { src: "/images/routes/uae/abu-dhabi-to-dammam-hero.webp", set: [{ src: "/images/routes/uae/abu-dhabi-to-dammam-hero-800.webp", w: 800 }, { src: "/images/routes/uae/abu-dhabi-to-dammam-hero.webp", w: 1600 }], w: 1600, h: 900, alt: "Black SUV on Yas Island in Abu Dhabi, ready for the drive to Dammam", pos: "42% 50%" },
+      { src: "/images/routes/uae/abu-dhabi-corniche-dusk.webp", set: [{ src: "/images/routes/uae/abu-dhabi-corniche-dusk-800.webp", w: 800 }, { src: "/images/routes/uae/abu-dhabi-corniche-dusk.webp", w: 1600 }], w: 1600, h: 900, alt: "Abu Dhabi Corniche at dusk with palm trees and the city skyline across the water", pos: "62% 50%" },
     ],
     stats: [
       { label: "Distance", value: "~700 km" },

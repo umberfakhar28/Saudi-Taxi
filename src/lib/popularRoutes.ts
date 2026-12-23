@@ -57,6 +57,8 @@ const IMAGES: Partial<Record<string, string>> = {
   "riyadh-to-dubai-taxi-service": R + "riyadh-to-dubai-route.webp",
   "dammam-to-abu-dhabi-taxi-service": R + "dammam-to-abu-dhabi-route.webp",
   "dammam-to-dubai-taxi-service": R + "dammam-to-dubai-route.webp",
+  // UAE route cards (23 Dec 2026): the other four new UAE routes still wait for photos.
+  "riyadh-to-abu-dhabi-taxi-service": R + "riyadh-to-abu-dhabi-route.webp",
   "dammam-airport-to-bahrain-taxi-service": R + "dammam-airport-to-bahrain-route.webp",
   "khafji-to-kuwait-taxi-service": R + "khafji-to-kuwait-route.webp",
   "riyadh-to-kuwait-taxi-service": R + "riyadh-to-kuwait-route.webp",
@@ -87,6 +89,7 @@ const ALT_AR: Partial<Record<string, string>> = {
   "dammam-to-abu-dhabi-taxi-service": "طريق صحراوي من الدمام إلى أبوظبي",
   "riyadh-to-dubai-taxi-service": "أفق دبي عند الغروب، نهاية الرحلة من الرياض إلى دبي",
   "dammam-to-dubai-taxi-service": "مرسى دبي عند الغروب، نهاية الرحلة من الدمام إلى دبي",
+  "riyadh-to-abu-dhabi-taxi-service": "سيارة دفع رباعي خاصة في استراحة صحراوية على الطريق من الرياض إلى أبوظبي",
   "dammam-airport-to-bahrain-taxi-service": "سائق يحمّل الأمتعة عند صالة الوصول في مطار الدمام لرحلة إلى البحرين",
   "khafji-to-kuwait-taxi-service": "سيارة خاصة تقترب من المنفذ الحدودي البري بين السعودية والكويت",
   "riyadh-to-kuwait-taxi-service": "الطريق الصحراوي من الرياض إلى الكويت عند الغروب",
@@ -121,6 +124,7 @@ const ALT: Record<string, string> = {
   "bahrain-to-jubail-taxi-service": "Private car on the Manama waterfront by the World Trade Center, setting off from Bahrain to Jubail",
   "jubail-to-bahrain-taxi-service": "Luggage loaded at the Jubail corniche for a private trip to Bahrain",
   "dammam-to-dubai-taxi-service": "Dubai Marina at dusk, end of the Dammam to Dubai drive",
+  "riyadh-to-abu-dhabi-taxi-service": "Private SUV at a desert rest stop on the road from Riyadh to Abu Dhabi",
   "riyadh-to-kuwait-taxi-service": "Desert highway from Riyadh to Kuwait at sunset",
   "kuwait-to-riyadh-taxi-service": "Kuwait Towers seen from a private car leaving for Riyadh",
   "khafji-to-kuwait-taxi-service": "Private car approaching the land border checkpoint between Saudi Arabia and Kuwait",
@@ -194,7 +198,8 @@ const TABS_EN: { id: string; label: string; slugs: string[] }[] = [
       "riyadh-to-dubai-taxi-service",
       "dammam-to-abu-dhabi-taxi-service",
       "dammam-to-dubai-taxi-service",
-      // UAE brief, Dec 2026: the new UAE routes (no card photos yet: placeholder)
+      // UAE brief, Dec 2026: the new UAE routes (Riyadh → Abu Dhabi has its
+      // photo since 23 Dec; the other four show the placeholder for now)
       "riyadh-to-abu-dhabi-taxi-service",
       "abu-dhabi-to-riyadh-taxi-service",
       "al-ahsa-to-abu-dhabi-taxi-service",
@@ -220,6 +225,13 @@ const TABS_EN: { id: string; label: string; slugs: string[] }[] = [
     ],
   },
 ];
+
+/** The card photo and English alt for a route slug, for other route lists
+ *  (/routes) to reuse; null when the route has no photo yet. */
+export function routeCardImage(slug: string): { src: string; alt: string } | null {
+  const src = IMAGES[slug];
+  return src ? { src, alt: ALT[slug] ?? "" } : null;
+}
 
 /** "6.5 – 7.5 hours (incl. border)" -> "6.5–7.5 hrs"; "~7 h 40 min driving, plus the border" -> "~7 h 40 min". */
 export function shortTime(t: string): string {

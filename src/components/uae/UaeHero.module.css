@@ -81,8 +81,9 @@
 
 /* ── A2 Dark cinematic ── */
 .cinema { background: #05101a; color: var(--off); min-height: min(720px, 100svh); }
-.cinema .bgImg { filter: saturate(0.85) brightness(0.62); }
-.cinemaShade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5, 16, 26, 0.94) 0%, rgba(5, 16, 26, 0.7) 45%, rgba(5, 16, 26, 0.35) 100%), linear-gradient(0deg, rgba(5, 16, 26, 0.85) 0%, rgba(5, 16, 26, 0) 40%); }
+/* The night-highway photo is dark already, so it is barely dimmed (23 Dec 2026). */
+.cinema .bgImg { filter: saturate(1.05) brightness(1.05); }
+.cinemaShade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5, 16, 26, 0.82) 0%, rgba(5, 16, 26, 0.45) 45%, rgba(5, 16, 26, 0.1) 100%), linear-gradient(0deg, rgba(5, 16, 26, 0.6) 0%, rgba(5, 16, 26, 0) 35%); }
 .cinema .h1 { font-size: clamp(1.7rem, 1rem + 2.8vw, 3.3rem); text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4); }
 
 /* ── A3 Light editorial ── */
@@ -148,6 +149,9 @@
 .centerSub { margin: -6px auto 6px; text-align: center; }
 .statsCenter { justify-content: center; }
 .sunrise .stats { padding: 8px 16px; border-radius: 12px; background: rgba(11, 26, 38, 0.66); }
+/* With the photo: the sky behind the H1 is pale, so the top is shaded the most. */
+.sunrisePhoto { background: #0b1a26; }
+.sunriseShade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(11, 26, 38, 0.9) 0%, rgba(11, 26, 38, 0.62) 42%, rgba(11, 26, 38, 0.3) 72%, rgba(11, 26, 38, 0.55) 100%); }
 
 /* ── B3 Oasis split ── */
 .oasis { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(380px, 1.2fr) minmax(0, 0.9fr); padding: 0; background: var(--navy); color: var(--off); }
@@ -169,7 +173,7 @@
 
 /* ── B4 Journey timeline ── */
 .journey { background: var(--navy); color: var(--off); }
-.journey .bgImg { opacity: 0.32; filter: grayscale(0.3); }
+.journey .bgImg { opacity: 0.5; }
 .journeyShade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(11, 26, 38, 0.9) 0%, rgba(11, 26, 38, 0.72) 50%, rgba(11, 26, 38, 0.95) 100%); }
 .journeyInner { position: relative; z-index: 2; display: grid; gap: 14px; grid-template-areas: "head" "form" "extra"; }
 .journeyInner .h1 { font-size: clamp(1.7rem, 1rem + 2.6vw, 3.1rem); }
@@ -187,6 +191,9 @@
 .bigRow { display: flex; align-items: center; gap: 22px; margin: 0 0 8px; }
 .bigNum { display: flex; align-items: flex-start; gap: 10px; margin: 0; line-height: 0.85; }
 .bigNum span { font-size: clamp(4rem, 2rem + 7vw, 8.5rem); font-weight: 900; letter-spacing: -0.05em; color: var(--navy); }
+/* Transparent cut-out: shown whole, no circle crop. */
+.bigCut { flex: none; margin: 0; width: 240px; }
+.bigCut img { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(11, 26, 38, 0.18)); }
 .bigNum small { padding-top: 10px; font-size: 1rem; font-weight: 800; line-height: 1.15; color: var(--brass); text-transform: uppercase; letter-spacing: 0.06em; }
 .bigCar { flex: none; margin: 0; width: 132px; height: 132px; border-radius: 50%; overflow: hidden; border: 4px solid var(--off); box-shadow: 0 0 0 2px var(--gold); }
 .bigCar img { width: 100%; height: 100%; object-fit: cover; }
@@ -257,6 +264,7 @@
   .tl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .bigNum span { font-size: 4rem; }
+  .bigCut { width: 150px; }
   .bigCar { width: 88px; height: 88px; }
 }
 

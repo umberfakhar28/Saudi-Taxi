@@ -31,6 +31,8 @@ export type HeroImage = {
   h: number;
   alt: string;
   pos?: string;
+  /** "contain" for a transparent cut-out (shown whole, never cropped). */
+  fit?: "contain";
 };
 
 export type Hero = {

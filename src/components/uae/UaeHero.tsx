@@ -178,7 +178,8 @@ export default function UaeHero({ p, form }: Props) {
       return (
         <section className={`${h.hero} ${h.vertical}`}>
           <div className={h.vPhoto}>
-            <Img img={img0} sizes="(max-width: 899px) 100vw, 40vw" priority />
+            {/* The tall frame crops a 16:9 photo, so it is drawn wider than 40vw. */}
+            <Img img={img0} sizes="(max-width: 899px) 100vw, 75vw" priority />
           </div>
           <div className={h.vSide}>
             <Head p={p} />
@@ -213,15 +214,24 @@ export default function UaeHero({ p, form }: Props) {
       );
     }
 
-    /* B2: desert sunrise (styled placeholder until the photo exists), form as a search bar. */
+    /* B2: desert sunrise photo (drawn sun and dunes if there is none), form as a search bar. */
     case "sunrise":
       return (
-        <section className={`${h.hero} ${h.sunrise}`}>
-          <div className={h.sun} aria-hidden="true" />
-          <svg className={h.dunes} viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,150 C180,90 330,120 470,140 C640,165 760,70 930,95 C1110,120 1250,170 1440,120 L1440,220 L0,220 Z" fill="rgba(11,26,38,.55)" />
-            <path d="M0,190 C220,150 380,175 560,180 C760,186 900,140 1100,155 C1260,166 1350,190 1440,175 L1440,220 L0,220 Z" fill="#0b1a26" />
-          </svg>
+        <section className={`${h.hero} ${h.sunrise}${img0 ? ` ${h.sunrisePhoto}` : ""}`}>
+          {img0 ? (
+            <>
+              <Img img={img0} sizes="100vw" className={h.bgImg} priority />
+              <div className={h.sunriseShade} aria-hidden="true" />
+            </>
+          ) : (
+            <>
+              <div className={h.sun} aria-hidden="true" />
+              <svg className={h.dunes} viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,150 C180,90 330,120 470,140 C640,165 760,70 930,95 C1110,120 1250,170 1440,120 L1440,220 L0,220 Z" fill="rgba(11,26,38,.55)" />
+                <path d="M0,190 C220,150 380,175 560,180 C760,186 900,140 1100,155 C1260,166 1350,190 1440,175 L1440,220 L0,220 Z" fill="#0b1a26" />
+              </svg>
+            </>
+          )}
           <div className={`container ${h.center}`}>
             <Head p={p} dark />
             <p className={`${h.subDark} ${h.centerSub}`}>{p.hero.sub}</p>
@@ -236,7 +246,7 @@ export default function UaeHero({ p, form }: Props) {
       return (
         <section className={`${h.hero} ${h.oasis}`}>
           <div className={h.oasisL}><Img img={img0} sizes="(max-width: 899px) 100vw, 30vw" priority /><span>{p.origin}</span></div>
-          <div className={h.oasisR}><Img img={img1} sizes="(max-width: 899px) 1px, 30vw" /><span>{p.destination}</span></div>
+          <div className={h.oasisR}><Img img={img1} sizes="(max-width: 899px) 1px, 75vw" /><span>{p.destination}</span></div>
           <div className={h.oasisMid}>
             <Head p={p} dark />
             {F}
@@ -288,7 +298,11 @@ export default function UaeHero({ p, form }: Props) {
                 <p className={h.bigNum}>
                   <span>{amount?.toLocaleString("en-US")}</span> <small>{t.sar}<br />{t.perCar}</small>
                 </p>
-                <figure className={h.bigCar}><Img img={img0} sizes="160px" priority /></figure>
+                {img0?.fit === "contain" ? (
+                  <figure className={h.bigCut}><Img img={img0} sizes="(max-width: 899px) 150px, 240px" priority /></figure>
+                ) : (
+                  <figure className={h.bigCar}><Img img={img0} sizes="160px" priority /></figure>
+                )}
               </div>
               <p className={h.sub}>{p.hero.sub}</p>
               <ul className={h.bigTicks}>

@@ -146,7 +146,9 @@ export const ABU_DHABI_RIYADH: UaePage = {
     kind: "sunrise",
     eyebrow: "Abu Dhabi → Riyadh",
     sub: "An early start, one private car and one driver, all the way to your door in Riyadh: about 960 km.",
-    images: [],
+    images: [
+      { src: "/images/routes/uae/desert-sunrise-highway.webp", set: [{ src: "/images/routes/uae/desert-sunrise-highway-800.webp", w: 800 }, { src: "/images/routes/uae/desert-sunrise-highway.webp", w: 1600 }], w: 1600, h: 900, alt: "Sunrise over sand dunes with an empty desert highway, the road from Saudi Arabia to the UAE", pos: "50% 62%" },
+    ],
     stats: [
       { label: "Distance", value: "~960 km" },
       { label: "Driving", value: "9.5–10.5 h + border" },
@@ -249,7 +251,7 @@ export const AL_AHSA_ABU_DHABI: UaePage = {
     sub: "From the oasis to the UAE capital: one private car from Hofuf or Mubarraz to your Abu Dhabi address, about 640 km.",
     images: [
       { src: "/images/al-ahsa/al-ahsa-oasis-palms-golden-hour.webp", set: [{ src: "/images/al-ahsa/al-ahsa-oasis-palms-golden-hour-480.webp", w: 480 }, { src: "/images/al-ahsa/al-ahsa-oasis-palms-golden-hour-800.webp", w: 800 }, { src: "/images/al-ahsa/al-ahsa-oasis-palms-golden-hour.webp", w: 861 }], w: 861, h: 941, alt: "Black SUV among date palms and mud-brick walls in Al-Ahsa at golden hour", pos: "50% 60%" },
-      { src: "/images/routes/uae/dammam-to-abu-dhabi-hero.webp", set: [{ src: "/images/routes/uae/dammam-to-abu-dhabi-hero-800.webp", w: 800 }, { src: "/images/routes/uae/dammam-to-abu-dhabi-hero.webp", w: 1600 }], w: 1600, h: 900, alt: "Private SUV outside the Louvre Abu Dhabi with the city skyline behind", pos: "62% 50%" },
+      { src: "/images/routes/uae/abu-dhabi-corniche-dusk.webp", set: [{ src: "/images/routes/uae/abu-dhabi-corniche-dusk-800.webp", w: 800 }, { src: "/images/routes/uae/abu-dhabi-corniche-dusk.webp", w: 1600 }], w: 1600, h: 900, alt: "Abu Dhabi Corniche at dusk with palm trees and the city skyline across the water", pos: "70% 50%" },
     ],
     stats: [
       { label: "Distance", value: "~640 km" },
@@ -354,7 +356,7 @@ export const DOHA_DUBAI: UaePage = {
     eyebrow: "Qatar → Saudi Arabia → UAE",
     sub: "One private car from Doha to Dubai through four border posts, the same driver all the way.",
     images: [
-      { src: "/images/routes/uae/dammam-to-dubai-hero.webp", set: [{ src: "/images/routes/uae/dammam-to-dubai-hero-800.webp", w: 800 }, { src: "/images/routes/uae/dammam-to-dubai-hero.webp", w: 1600 }], w: 1600, h: 900, alt: "Black SUV in Downtown Dubai with the Burj Khalifa behind", pos: "50% 40%" },
+      { src: "/images/routes/uae/doha-route-highway.webp", set: [{ src: "/images/routes/uae/doha-route-highway-800.webp", w: 800 }, { src: "/images/routes/uae/doha-route-highway.webp", w: 1600 }], w: 1600, h: 900, alt: "Highway leaving Doha toward the Saudi border, with West Bay towers in the distance", pos: "50% 50%" },
     ],
     stats: [
       { label: "Distance", value: "~700 km" },
@@ -459,7 +461,7 @@ export const DOHA_ABU_DHABI: UaePage = {
     eyebrow: "Private car · door to door",
     sub: "1,800 SAR per car, not per person, from your Doha address to your Abu Dhabi address in a Suzuki Ertiga with driver.",
     images: [
-      { src: "/images/riyadh-to-doha/suzuki-ertiga-riyadh-to-doha-400.webp", set: [{ src: "/images/riyadh-to-doha/suzuki-ertiga-riyadh-to-doha-400.webp", w: 400 }, { src: "/images/riyadh-to-doha/suzuki-ertiga-riyadh-to-doha.webp", w: 800 }], w: 800, h: 600, alt: "Suzuki Ertiga, the car for the 1,800 SAR Doha to Abu Dhabi fare", pos: "50% 55%" },
+      { src: "/images/routes/uae/suzuki-ertiga-cutout.webp", set: [{ src: "/images/routes/uae/suzuki-ertiga-cutout-240.webp", w: 240 }, { src: "/images/routes/uae/suzuki-ertiga-cutout.webp", w: 480 }], w: 480, h: 229, alt: "Suzuki Ertiga MPV, our budget-friendly car for family transfers", fit: "contain" },
     ],
     stats: [
       { label: "Distance", value: "~600 km" },
