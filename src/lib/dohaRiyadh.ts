@@ -332,6 +332,7 @@ export const DR_FAQS: Record<Lang, { q: string; a: string }[]> = {
   en: [
     { q: "How much is a taxi from Doha to Riyadh?", a: "**From 1,500 SAR per car**, one way, in a Suzuki Ertiga or Toyota Veloz; Tahoe or Yukon **from 2,500 SAR**, Urbania van **from 4,500 SAR**." },
     { q: "Is the Qatar to Riyadh taxi fare per person?", a: "No: the **price is per car**, whoever rides in it." },
+    { q: "What does the price include?", a: "Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included." },
     { q: "How far is Doha from Riyadh by road?", a: "About **580 km**, through Abu Samra, Salwa and Al-Ahsa." },
     { q: "How long is the drive from Doha to Riyadh?", a: "**6.5–7.5 hours** door to door, with the **border** off-peak." },
     { q: "Can you pick me up at Hamad International Airport?", a: "Yes: **DOH pickups** with flight tracking and **60 minutes' free waiting**." },
@@ -346,6 +347,7 @@ export const DR_FAQS: Record<Lang, { q: string; a: string }[]> = {
   ar: [
     { q: "كم سعر التاكسي من الدوحة إلى الرياض؟", a: "**من 1,500 ريال للسيارة** ذهاباً، بسيارة سوزوكي إرتيغا أو تويوتا فيلوز؛ وتاهو أو يوكن **من 2,500 ريال**، وحافلة أوربانيا **من 4,500 ريال**." },
     { q: "هل أجرة التاكسي من قطر إلى الرياض للراكب؟", a: "لا، **السعر للسيارة** أياً كان عدد الركاب." },
+    { q: "ماذا يشمل السعر؟", a: "يشمل السعر الوقود ورسوم الطرق والسائق ورسوم عبور المركبة على الحدود. لا يشمل التأشيرات ورسوم الدخول الشخصية." },
     { q: "كم المسافة من الدوحة إلى الرياض براً؟", a: "نحو **580 كم**، عبر أبو سمرة وسلوى والأحساء." },
     { q: "كم تستغرق الرحلة من الدوحة إلى الرياض؟", a: "**6.5 إلى 7.5 ساعات** من الباب إلى الباب، مع **الحدود** خارج أوقات الذروة." },
     { q: "هل تستقبلونني من مطار حمد الدولي؟", a: "نعم: **استقبال من مطار حمد** مع تتبّع الرحلة و**60 دقيقة انتظار مجاناً**." },

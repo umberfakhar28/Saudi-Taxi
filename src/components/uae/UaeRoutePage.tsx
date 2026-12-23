@@ -67,6 +67,8 @@ export default function UaeRoutePage({ p }: { p: UaePage }) {
   const ar = loc === "ar";
   const Fwd = ar ? ArrowLeft : ArrowRight;
   const fareOf = (v: UaeVehicle) => p.fares[v.key];
+  // The page's own FAQs, then the owner's "what the price includes" line.
+  const faqs = [...p.faqs, { q: t.priceIncludesQ, a: t.priceIncludes }];
   const offers = UAE_VEHICLES.flatMap((v) => {
     const f = fareOf(v);
     return f ? [{ name: t.offerName(p.route, vName(v, loc)), price: f.amount, priceCurrency: "SAR" }] : [];
@@ -83,7 +85,7 @@ export default function UaeRoutePage({ p }: { p: UaePage }) {
       startingPrice: anyFrom,
       image: p.ogImage,
     }),
-    faqSchema(p.faqs.map((f) => ({ question: f.q, answer: plain(f.a) }))),
+    faqSchema(faqs.map((f) => ({ question: f.q, answer: plain(f.a) }))),
   ];
 
   const waMain = (() => {
@@ -225,7 +227,7 @@ export default function UaeRoutePage({ p }: { p: UaePage }) {
             <div className={`container ${sec.v === "split" ? s.faqSplit : ""}`}>
               <Head kicker={t.faqKicker} title={p.faqTitle} lead={t.faqLead} id={id} />
               <dl className={sec.v === "cards" ? s.faqCards : s.faqList}>
-                {p.faqs.map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{rich(f.a)}</dd></div>)}
+                {faqs.map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{rich(f.a)}</dd></div>)}
               </dl>
             </div>
           </section>
@@ -395,6 +397,7 @@ function VehiclesSection({ p, v, id, cls }: { p: UaePage; v: "cards" | "rows" | 
             </div>
           </div>
         )}
+        <p className={s.priceIncl}><BadgeCheck {...I} size={18} /> {t.priceIncludes}</p>
         <p className={s.small}><Info {...I} size={15} /> {t.carsNote}{p.faresPending ? t.carsPending : ""}</p>
       </div>
     </section>

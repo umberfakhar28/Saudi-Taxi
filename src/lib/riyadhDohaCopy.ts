@@ -46,8 +46,8 @@ const EN = {
   photoSoon: "Photo coming soon",
   priceNotes: [
     "Prices are per vehicle, one way. Prices may vary by date and availability.",
-    "The fare covers fuel, tolls, your driver for the whole journey, and the vehicle's border fees and insurance for the crossing.",
-    "Visas, meals, extra stops and extra waiting time are not included.",
+    "Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included.",
+    "Meals, extra stops and extra waiting time are not included either.",
   ],
   // Small link to the NADEC ↔ Doha section of the Doha to Riyadh page (7 Dec 2026).
   nadecTeaser: { text: "Travelling from NADEC to Doha Airport?", href: "/qatar-to-riyadh-taxi-service#nadec" },
@@ -173,8 +173,8 @@ const AR: RdCopy = {
   photoSoon: "الصورة قريباً",
   priceNotes: [
     "الأسعار للسيارة، ذهاباً فقط. قد تختلف الأسعار حسب التاريخ والتوفر.",
-    "تشمل الأجرة الوقود ورسوم الطرق والسائق طوال الرحلة، ورسوم عبور المركبة وتأمينها على الحدود.",
-    "لا تشمل التأشيرات والوجبات والتوقفات الإضافية ووقت الانتظار الإضافي.",
+    "يشمل السعر الوقود ورسوم الطرق والسائق ورسوم عبور المركبة على الحدود. لا يشمل التأشيرات ورسوم الدخول الشخصية.",
+    "ولا تشمل كذلك الوجبات والتوقفات الإضافية ووقت الانتظار الإضافي.",
   ],
   nadecTeaser: { text: "مسافر من نادك إلى مطار الدوحة؟", href: "/ar/qatar-to-riyadh-taxi-service#nadec" },
 

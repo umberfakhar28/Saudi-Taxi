@@ -85,6 +85,7 @@ export const QD_DOCUMENTS = [
 
 export const QD_FAQS: { q: string; a: string }[] = [
   { q: "How much is a taxi from Doha to Dammam?", a: "We give you a fixed price per car on WhatsApp before you book, never per person." },
+  { q: "What does the price include?", a: "Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included." },
   { q: "How long does Doha to Dammam take?", a: "About 4.5–5.5 hours door to door on the direct road; border times vary." },
   { q: "How far is Doha from Dammam by road?", a: "337 km on the direct road, about 3 h 50 min of driving plus the border; or about 420 km via Al-Ahsa." },
   { q: "Does one driver take me all the way?", a: "Yes, the same car and driver from Doha to your door in Dammam, Khobar or Dhahran." },
@@ -164,7 +165,7 @@ export const QD_EN: QDContent = {
     kicker: "Price",
     title: "Doha to Dammam Taxi Price",
     big: "Fixed price on WhatsApp",
-    list: ["Per car, not per person", "Fuel, tolls and border fees included", "Agreed before you book, no surprises"],
+    list: ["Per car, not per person", "Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included.", "Agreed before you book, no surprises"],
     wa: "Ask for today's price",
   },
   best: {

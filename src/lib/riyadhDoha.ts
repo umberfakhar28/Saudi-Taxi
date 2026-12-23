@@ -287,6 +287,7 @@ export const RD_FAQS: Record<Lang, { q: string; a: string }[]> = {
   en: [
     { q: "How much is a taxi from Riyadh to Doha?", a: "**From 1,500 SAR per car**, one way, in a Suzuki Ertiga or Toyota Veloz; a Tahoe or Yukon is **from 2,500 SAR**." },
     { q: "Is a Riyadh to Qatar taxi priced per person?", a: "No, the **price is per car**: one fare covers everyone in the vehicle." },
+    { q: "What does the price include?", a: "Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included." },
     { q: "How far is Riyadh from Doha by road?", a: "About **580 km**, through Al-Ahsa and the **Salwa border**." },
     { q: "How long does the drive take?", a: "**6.5–7.5 hours** door to door, including the **border** posts." },
     { q: "Which border do we cross?", a: "**Salwa** on the Saudi side, then **Abu Samra** in Qatar, a short drive apart." },
@@ -301,6 +302,7 @@ export const RD_FAQS: Record<Lang, { q: string; a: string }[]> = {
   ar: [
     { q: "كم سعر التاكسي من الرياض إلى الدوحة؟", a: "**من 1,500 ريال للسيارة** ذهاباً، بسيارة سوزوكي إرتيغا أو تويوتا فيلوز؛ وتاهو أو يوكن **من 2,500 ريال**." },
     { q: "هل سعر التاكسي من الرياض إلى قطر للراكب؟", a: "لا، **السعر للسيارة**: أجرة واحدة تشمل جميع الركاب." },
+    { q: "ماذا يشمل السعر؟", a: "يشمل السعر الوقود ورسوم الطرق والسائق ورسوم عبور المركبة على الحدود. لا يشمل التأشيرات ورسوم الدخول الشخصية." },
     { q: "كم المسافة بين الرياض والدوحة براً؟", a: "نحو **580 كم**، عبر الأحساء و**منفذ سلوى**." },
     { q: "كم تستغرق الرحلة؟", a: "**6.5 إلى 7.5 ساعات** من الباب إلى الباب، شاملة **إجراءات الحدود**." },
     { q: "من أي منفذ نعبر؟", a: "**سلوى** على الجانب السعودي، ثم **أبو سمرة** في قطر، وبينهما مسافة قصيرة." },

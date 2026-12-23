@@ -66,6 +66,9 @@ const en = {
   premium: "Premium service",
   carsNote: "Fares are per car, not per person, one way. Seats and luggage from our fleet list; tell us your bags and we confirm the right car.",
   carsPending: " Fares for this direction are being confirmed; ask on WhatsApp.",
+  // Owner's wording, 23 Dec 2026: shown by the fares and as an FAQ.
+  priceIncludes: "Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included.",
+  priceIncludesQ: "What does the price include?",
 
   borderKickerQatar: "Through Saudi Arabia",
   borderKicker: "Al Batha – Al Ghuwaifat",
@@ -184,6 +187,8 @@ const ar: UaeUi = {
   premium: "فاخرة",
   carsNote: "الأسعار للسيارة لا للشخص، اتجاه واحد. المقاعد والأمتعة حسب قائمة أسطولنا؛ أخبرنا بعدد الحقائب ونؤكد السيارة المناسبة.",
   carsPending: " أسعار هذا الاتجاه قيد التأكيد؛ اسألنا عبر واتساب.",
+  priceIncludes: "يشمل السعر الوقود ورسوم الطرق والسائق ورسوم عبور المركبة على الحدود. لا يشمل التأشيرات ورسوم الدخول الشخصية.",
+  priceIncludesQ: "ماذا يشمل السعر؟",
 
   borderKickerQatar: "عبر السعودية",
   borderKicker: "البطحاء – الغويفات",

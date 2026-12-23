@@ -83,8 +83,8 @@ const EN = {
   bagsLabel: (n: number) => `${n} bags`,
   photoSoon: "Photo coming soon",
   priceNotes: [
-    "**Included:** fuel, tolls, your driver for the whole trip, and the car's border fees and insurance.",
-    "**Not included:** visas, meals, extra stops and long extra waits. Fares can vary with date and availability.",
+    "**Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included.**",
+    "**Also not included:** meals, extra stops and long extra waits. Fares can vary with date and availability.",
     "**Free waiting:** 60 minutes at Hamad Airport after landing, 15 minutes at other pickups.",
     "**Payment:** cash to the driver, bank transfer, or a card payment link (+15% VAT). No advance payment; an invoice is issued.",
   ],
@@ -239,8 +239,8 @@ const AR: DrCopy = {
   bagsLabel: (n: number) => `${n} حقائب`,
   photoSoon: "الصورة قريباً",
   priceNotes: [
-    "**تشمل:** الوقود ورسوم الطرق والسائق طوال الرحلة، ورسوم عبور السيارة وتأمينها على الحدود.",
-    "**لا تشمل:** التأشيرات والوجبات والتوقفات الإضافية والانتظار الطويل. قد تختلف الأسعار حسب التاريخ والتوفر.",
+    "**يشمل السعر الوقود ورسوم الطرق والسائق ورسوم عبور المركبة على الحدود. لا يشمل التأشيرات ورسوم الدخول الشخصية.**",
+    "**ولا تشمل كذلك:** الوجبات والتوقفات الإضافية والانتظار الطويل. قد تختلف الأسعار حسب التاريخ والتوفر.",
     "**انتظار مجاني:** 60 دقيقة في مطار حمد بعد الهبوط، و15 دقيقة في المواقع الأخرى.",
     "**الدفع:** نقداً للسائق، أو حوالة بنكية، أو رابط دفع بالبطاقة (+15% ضريبة). لا دفع مقدَّم، ونُصدر فاتورة.",
   ],

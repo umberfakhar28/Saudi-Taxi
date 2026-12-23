@@ -259,6 +259,7 @@ export const dammamAirportToQatar: RouteData = {
   ],
   faqs: [
     { q: "Does the driver stay with me for the whole trip to Doha?", a: "Yes. Unlike the Bahrain causeway route, our vehicles and drivers are authorized to complete the full journey from DMM Airport into Qatar and to your final Doha address." },
+    { q: "What does the price include?", a: "Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included." },
     { q: "Do I need a Hayya Card for this route?", a: "A Hayya Card is required only if you're attending an event that issues one; otherwise a standard Qatar visa or GCC national ID applies. Check current entry requirements before booking." },
     { q: "How long is the total trip including the border?", a: "Typically 4.5–5.5 hours door-to-door, including the drive from DMM, the Salwa/Abu Samra crossing, and the final leg into Doha." },
     { q: "Is it cheaper than flying DMM to Doha?", a: "For groups of 2 or more, the private taxi is often comparable to or cheaper than multiple flight tickets, plus you avoid layovers and extra airport transfers on both ends." },
@@ -1749,6 +1750,7 @@ export const riyadhToDubai: RouteData = {
   faqs: [
     { q: "How much is a taxi from Riyadh to Dubai?", a: "**Starting from 3,000 SAR** per car, one way, in a GMC Yukon or Chevrolet Tahoe." },
     { q: "Is the price per person or per car?", a: "**Per car.** One fare covers the whole vehicle, however many seats you fill." },
+    { q: "What does the price include?", a: "Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included." },
     { q: "How far is Riyadh to Dubai by road?", a: "About **1,000 km**, via Route 10, the Al Batha border and the E11 through Abu Dhabi." },
     { q: "How long is the drive from Riyadh to Dubai?", a: "**11–12.5 hours** door to door, including the border and rest stops." },
     { q: "Which border do you cross?", a: "**Al Batha** (Saudi exit) and **Al Ghuwaifat** (UAE entry), in the same car." },
@@ -1848,7 +1850,7 @@ export const riyadhToDubai: RouteData = {
         title: "Per car, not per person",
         body: "Six travellers in a GMC Yukon pay the same fare as one. Shared-seat services charge each passenger.",
       },
-      note: "Prices may vary by date, vehicle and availability. Your final fare is confirmed before you book. For larger groups, two cars travel together.",
+      note: "Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included. Prices may vary by date, vehicle and availability. Your final fare is confirmed before you book. For larger groups, two cars travel together.",
     },
     timeline: {
       heading: "Your Journey from Riyadh to Dubai",
