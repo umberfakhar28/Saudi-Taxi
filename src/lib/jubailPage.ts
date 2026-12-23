@@ -20,6 +20,13 @@
  * confirmed: Golden Tulip Al Jubail (may now trade under another name),
  * Jubail Mangrove Park (only planned), a "Jubail Marina". Dareen Beach is
  * not in Jubail and is left out.
+ *
+ * Re-checked 23 Dec 2026 at the owner's request (web search; Google Maps
+ * itself cannot be read from here): Golden Tulip Al Jubail now trades as
+ * "Mena Hotel Al Jubail" on booking sites, so it stays out; the Jubail
+ * mangrove park is still only planned (Ma'aden / Royal Commission MoU; the
+ * well-known "Jubail Mangrove Park" is in Abu Dhabi), so it stays out; the
+ * marina is real as Al Fanateer Marina (Visit Saudi listing), so it is shown.
  */
 
 import type { Lang } from "./fleetShowcase";
@@ -50,6 +57,7 @@ export const JB_BUSINESS_HOTELS: JPlace[] = [
 export const JB_LEISURE: JPlace[] = [
   { name: "Al Nakheel Beach", line: "Public beach on the Jubail coast.", fill: "Al Nakheel Beach, Jubail" },
   { name: "Fanateer Corniche & Beach", line: "Long seafront walk and beach in the Industrial City.", fill: "Fanateer Corniche, Jubail" },
+  { name: "Al Fanateer Marina", line: "Small marina on the Fanateer Corniche, with boat trips along the coast.", fill: "Al Fanateer Marina, Jubail" },
   { name: "Jubail Mall", line: "Shopping mall in Jubail city.", fill: "Jubail Mall" },
   { name: "Al Deffi Park", line: "Family park in the Al Deffi district.", fill: "Al Deffi Park, Jubail" },
 ];
