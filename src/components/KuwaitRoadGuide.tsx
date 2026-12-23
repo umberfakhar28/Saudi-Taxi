@@ -333,7 +333,7 @@ export default function KuwaitRoadGuide() {
             <span className={s.pill}>Kuwait Travel Guide</span>
             <h1 className={s.h1}>{KUWAIT_GUIDE.h1}</h1>
             <p className={s.byline}>
-              <span><Icon name="user" size={15} /> By the <Link href="/about-us">Gulf Trip Service team</Link></span>
+              <span><Icon name="user" size={15} /> By <Link href="/about-us">Gulf Trip Service Team</Link></span>
               <span><Icon name="calendar" size={15} /> Published <time dateTime={KUWAIT_GUIDE.datePublished}>{longDate(KUWAIT_GUIDE.datePublished)}</time></span>
               <span><Icon name="check" size={15} /> Last reviewed <time dateTime={KUWAIT_GUIDE.dateModified}>{longDate(KUWAIT_GUIDE.dateModified)}</time></span>
               <span><Icon name="clock" size={15} /> {minutes} min read</span>

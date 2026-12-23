@@ -267,7 +267,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
       dateModified: d.updated,
       inLanguage: "en",
       articleSection: topic.label,
-      author: { "@type": "Organization", name: d.author ?? "Gulf Trip Service travel team", url: `${base}/about-us` },
+      author: { "@type": "Organization", name: d.author ?? "Gulf Trip Service Team", url: `${base}/about-us` },
       publisher: { "@type": "Organization", name: SITE_CONFIG.siteName, logo: { "@type": "ImageObject", url: `${base}/logo.svg` } },
     },
     ...(d.faqs.length ? [faqSchema(d.faqs.map((f) => ({ question: f.q, answer: plain(f.a) })))] : []),
@@ -309,7 +309,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
                 <p className={s.byline}>
                   <span><Calendar size={15} aria-hidden="true" /> Updated <time dateTime={d.updated}>{longDate(d.updated)}</time></span>
                   <span><Clock size={15} aria-hidden="true" /> {minutes} min read</span>
-                  <span>By {d.author ?? "the Gulf Trip Service travel team"}</span>
+                  <span>By {d.author ?? "Gulf Trip Service Team"}</span>
                 </p>
                 <div className={s.btnRow}>
                   <WhatsAppButton message={d.cta.waMessage} cta="blog-hero" onDark />
@@ -382,7 +382,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
               <footer className={s.author}>
                 <span className={s.authorMark} aria-hidden="true">GTS</span>
                 <div>
-                  <p className={s.authorName}>{d.author ?? "Gulf Trip Service travel team"}</p>
+                  <p className={s.authorName}>{d.author ?? "Gulf Trip Service Team"}</p>
                   <p className={s.authorBio}>
                     We drive private transfers across Saudi Arabia and to Bahrain, Qatar, Kuwait and the UAE every day.
                     This {d.kind === "guide" ? "guide" : "post"} was last checked on {longDate(d.updated)}. <Link href="/about-us">About us</Link>

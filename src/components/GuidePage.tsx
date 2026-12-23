@@ -170,7 +170,7 @@ export default function GuidePage({ data }: { data: GuideData }) {
           <p>{data.subtitle}</p>
           {data.article && (
             <p style={{ fontSize: "var(--text-sm)", marginTop: "var(--space-3)" }}>
-              By the Gulf Trip Service team · Published <time dateTime={data.article.datePublished}>{new Date(data.article.datePublished).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
+              By Gulf Trip Service Team · Published <time dateTime={data.article.datePublished}>{new Date(data.article.datePublished).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
             </p>
           )}
           <Breadcrumbs crumbs={crumbs} />

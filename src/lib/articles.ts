@@ -413,7 +413,7 @@ export interface ArticleData {
   related: string[];
   /** Short note on where figures come from, shown under the article. */
   sourcesNote?: RichText;
-  /** Byline and schema author; defaults to "Gulf Trip Service travel team". */
+  /** Byline and schema author; defaults to "Gulf Trip Service Team". */
   author?: string;
   /** Travel-guide layout (TravelGuidePage): sidebar and city CTA. */
   travel?: TravelExtras;

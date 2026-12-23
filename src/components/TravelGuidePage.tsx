@@ -394,7 +394,7 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
       dateModified: d.updated,
       inLanguage: "en",
       articleSection: topic.label,
-      author: { "@type": "Organization", name: "Gulf Trip Service Travel Team", url: `${base}/about-us` },
+      author: { "@type": "Organization", name: "Gulf Trip Service Team", url: `${base}/about-us` },
       publisher: { "@type": "Organization", name: SITE_CONFIG.siteName, logo: { "@type": "ImageObject", url: `${base}/logo.svg` } },
     },
     ...(d.faqs.length ? [faqSchema(d.faqs.map((f) => ({ question: f.q, answer: plain(f.a) })))] : []),
@@ -422,7 +422,7 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
                 <p className={s.lead}>{rich(d.lead)}</p>
                 <div className={s.metaRow}>
                   <p className={s.meta}>
-                    <span><UserRound size={15} aria-hidden="true" /> Gulf Trip Service Travel Team</span>
+                    <span><UserRound size={15} aria-hidden="true" /> Gulf Trip Service Team</span>
                     {isEvents ? (
                       <>
                         <span><Calendar size={15} aria-hidden="true" /> Published: <time dateTime={d.published}>{longDate(d.published)}</time></span>
@@ -533,7 +533,7 @@ export default function TravelGuidePage({ data: d }: { data: ArticleData }) {
               <footer className={a.author}>
                 <span className={a.authorMark} aria-hidden="true">GTS</span>
                 <div>
-                  <p className={a.authorName}>Gulf Trip Service Travel Team</p>
+                  <p className={a.authorName}>Gulf Trip Service Team</p>
                   <p className={a.authorBio}>
                     We drive pilgrims, families and business travellers across Saudi Arabia and to Bahrain, Qatar, Kuwait
                     and the UAE every day. This guide was last checked on {longDate(d.updated)}. <Link href="/about-us">About us</Link>
