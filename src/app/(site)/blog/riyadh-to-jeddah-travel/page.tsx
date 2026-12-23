@@ -1,5 +1,6 @@
 import { generatePageMetadata } from "@/lib/seo";
-import BlogPost, { type BlogPostData } from "@/components/BlogPost";
+import ArticlePage from "@/components/ArticlePage";
+import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
   title: "Riyadh to Jeddah Travel Options",
@@ -8,83 +9,124 @@ export const metadata = generatePageMetadata({
 });
 
 /*
- * Strengthened from the Search Console report, 7 days to 2026-09-10 —
- * the site's best-ranking blog post (position 8).
- *
- * Corrections, not just additions:
- *   - Drive time said 9–10 hours; /distance/riyadh-to-jeddah says 950–1,000
- *     km and 10–11 hours. Aligned to the distance page so the two agree.
- *   - Named "SATRANS and SAMtrans" as the coach operators. SAMtrans is a
- *     California transit agency; the Saudi intercity operator is SAPTCO.
- *   - The meta description promised a train comparison the article never
- *     made. It now answers the question: there's no direct Riyadh–Jeddah
- *     passenger rail.
- *   - Specific fares ("from SAR 150", "sub-SAR 200") couldn't be verified
- *     and change constantly, so they're replaced with guidance that stays
- *     true.
- * Title and H1 are deliberately unchanged, to avoid disturbing a page that
- * already ranks. The original four options and recommendation are kept.
+ * Blog wave 2 (23 Dec 2026): moved from BlogPost onto ArticlePage. The
+ * site's best-ranking blog post (524 impressions, position 9 in the 28 days
+ * to 23 Dec), so the title, meta, H1 and every fact are unchanged from the
+ * September 2026 rewrite: 950–1,000 km and 10–11 hours (as on
+ * /distance/riyadh-to-jeddah), SAPTCO for the coach, no direct train, no
+ * fares. The Riyadh–Jeddah route page (Phase B) is not live yet, so no
+ * transfer price is quoted here.
  */
 
-const data: BlogPostData = {
+const data: ArticleData = {
   path: "/blog/riyadh-to-jeddah-travel",
-  title: "Riyadh to Jeddah: All Your Travel Options Compared",
-  category: "Transportation",
-  date: "June 2025",
-  lastReviewed: "September 2026",
-  excerpt: "Riyadh and Jeddah are around 950–1,000 km apart — one of Saudi Arabia’s most-travelled corridors. Here’s the honest breakdown of every way to make the trip.",
-  body: [
+  kind: "blog",
+  topic: "destinations",
+  h1: "Riyadh to Jeddah: All Your Travel Options Compared",
+  lead: "**Most people fly: the flight is about an hour and a half, against 10–11 hours of continuous driving.** Driving yourself or taking a private transfer makes sense when you need a vehicle at the other end, are travelling as a group, or are carrying more than an airline allows. The intercity coach is the cheapest option and also the slowest. There is currently no direct passenger train between the two cities.",
+  description: "Riyadh to Jeddah by plane, car, private transfer or coach, compared by time, comfort and who each option suits.",
+  published: "2025-06-01",
+  updated: "2026-12-23",
+  quickAnswer: {
+    stats: [
+      { icon: "plane", label: "Flight", value: "About 1.5 h in the air" },
+      { icon: "car", label: "By road", value: "10–11 h of driving" },
+      { icon: "route", label: "Distance", value: "950–1,000 km" },
+      { icon: "train", label: "Train", value: "No direct line" },
+    ],
+    points: [
+      "**Fly** if you travel alone or on a tight schedule: 4–5 hours door to door.",
+      "**Drive or take a private transfer** for groups, heavy luggage, or a stop in Taif.",
+      "The **SAPTCO coach** is the cheapest, at 12 hours or more.",
+      "The **Haramain railway** links Jeddah with Makkah and Madinah, but not Riyadh.",
+    ],
+  },
+  cta: {
+    heading: "Plan your Riyadh to Jeddah trip",
+    body: "Airport transfers at both ends if you fly, or one car door to door if you go by road. Tell us your dates and group.",
+    waMessage: "Hi, I'm travelling from Riyadh to Jeddah. Date:  Passengers and bags:  Flying or by road:",
+    bookHref: "/book-online",
+    route: "Riyadh-Jeddah",
+  },
+  sections: [
     {
-      heading: "The Short Answer",
-      text: "Most people fly: the flight is about an hour and a half, against 10–11 hours of continuous driving on the road. Driving yourself or taking a private transfer makes sense when you need a vehicle at the other end, are travelling as a group, or are carrying more than an airline allows. The intercity coach is the cheapest option and also the slowest. There is currently no direct passenger train between the two cities.",
-    },
-    {
+      id: "fly",
       heading: "Option 1: Fly (about 1.5 hours in the air)",
-      text: "Saudia, flynas and flyadeal all fly between Riyadh and Jeddah, with frequent departures through the day. Once you add getting to the airport, checking in and reaching your hotel at the other end, the door-to-door time is typically 4–5 hours. Fares vary by date and carrier, and booking early is usually the cheapest way to fly. Best for business travellers, solo travellers and anyone on a tight schedule — with airport transfers at both ends for a smooth end-to-end journey.",
-      cta: { text: "Flying from Riyadh? Arrange your transfer to King Khalid International.", link: "/riyadh-airport-taxi-service" },
+      toc: "Fly",
+      blocks: [
+        { type: "p", text: "Saudia, flynas and flyadeal all fly between Riyadh and Jeddah, with frequent departures through the day. Once you add getting to the airport, checking in and reaching your hotel at the other end, the door-to-door time is typically 4–5 hours. Fares vary by date and carrier, and booking early is usually the cheapest way to fly." },
+        { type: "p", text: "Best for business travellers, solo travellers and anyone on a tight schedule, with airport transfers at both ends: [Riyadh airport (RUH)](/riyadh-airport-taxi-service) and [Jeddah airport (KAIA)](/jeddah-airport-taxi-service)." },
+      ],
     },
     {
-      heading: "Option 2: Drive Yourself (10–11 hours)",
-      text: "The road route runs roughly 950–1,000 km west across the country via Taif, crossing from the central Najd plateau to the Hejaz coast. Allow 10–11 hours of continuous driving — and more in practice once you stop for rest, meals and fuel. Driver fatigue is the real consideration on a trip this long, so many people break it with an overnight stop. Best for travellers who need their own car in Jeddah, road-trip enthusiasts, or anyone moving belongings.",
+      id: "drive",
+      heading: "Option 2: Drive yourself (10–11 hours)",
+      toc: "Drive yourself",
+      blocks: [
+        { type: "p", text: "The road route runs roughly 950–1,000 km west across the country via Taif, crossing from the central Najd plateau to the Hejaz coast. Allow 10–11 hours of continuous driving, and more in practice once you stop for rest, meals and fuel. Driver fatigue is the real consideration on a trip this long, so many people break it with an overnight stop." },
+        { type: "p", text: "Best for travellers who need their own car in Jeddah, road-trip enthusiasts, or anyone moving belongings. Route details: [Riyadh to Jeddah distance and drive time](/distance/riyadh-to-jeddah)." },
+      ],
     },
     {
-      heading: "Option 3: Private Intercity Transfer",
-      text: "A private transfer takes you from your Riyadh address to your Jeddah hotel in one vehicle, with no airport queues, no airline baggage allowances and a departure time you choose. The road time is the same as driving yourself, but the driver handles the navigation and the long day at the wheel. Best for families, groups and executives who value door-to-door travel, or anyone with more luggage than a flight allows.",
+      id: "private",
+      heading: "Option 3: Private intercity transfer",
+      toc: "Private transfer",
+      blocks: [
+        { type: "p", text: "A private transfer takes you from your Riyadh address to your Jeddah hotel in one vehicle, with no airport queues, no airline baggage allowances and a departure time you choose. The road time is the same as driving yourself, but the driver handles the navigation and the long day at the wheel." },
+        { type: "p", text: "Best for families, groups and executives who value door-to-door travel, or anyone with more luggage than a flight allows." },
+      ],
     },
     {
-      heading: "Option 4: Intercity Coach (12+ hours)",
-      text: "SAPTCO, the Saudi Public Transport Company, runs intercity coach services on this route from its bus stations. With stops, the journey takes 12 hours or more. It’s the most affordable way to travel, but also the most time-consuming, and it runs to fixed departure times — not a good fit for business travellers or pilgrims on a tight schedule.",
+      id: "coach",
+      heading: "Option 4: Intercity coach (12+ hours)",
+      toc: "Coach",
+      blocks: [
+        { type: "p", text: "SAPTCO, the Saudi Public Transport Company, runs intercity coach services on this route from its bus stations. With stops, the journey takes 12 hours or more. It's the most affordable way to travel, but also the most time-consuming, and it runs to fixed departure times." },
+      ],
     },
     {
-      heading: "Is There a Train From Riyadh to Jeddah?",
-      text: "Not directly. The Haramain high-speed railway links Jeddah with Makkah and Madinah, but it doesn’t reach Riyadh, and Riyadh’s passenger rail lines run east to Dammam and north toward Qassim rather than west to the Red Sea coast. For now, a Riyadh–Jeddah journey means flying, driving or taking the coach.",
+      id: "train",
+      heading: "Is there a train from Riyadh to Jeddah?",
+      toc: "Train",
+      blocks: [
+        { type: "p", text: "Not directly. The Haramain high-speed railway links Jeddah with Makkah and Madinah, but it doesn't reach Riyadh, and Riyadh's passenger rail lines run east to Dammam and north toward Qassim rather than west to the Red Sea coast. For now, a Riyadh–Jeddah journey means flying, driving or taking the coach." },
+      ],
     },
     {
-      heading: "The Options Side by Side",
-      text: "Here’s how the four options compare on time and on who each one suits best.",
-      table: {
-        headers: ["Option", "Time", "Best for", "Trade-off"],
-        rows: [
+      id: "compared",
+      heading: "The options side by side",
+      toc: "Comparison table",
+      blocks: [
+        { type: "table", head: ["Option", "Time", "Best for", "Trade-off"], rows: [
           ["Flight", "About 1.5 hours in the air; 4–5 hours door to door", "Solo and business travellers, tight schedules", "Airport time at both ends; baggage allowances"],
           ["Drive yourself", "10–11 hours of driving, more with stops", "Travellers who need their own car in Jeddah", "A very long day at the wheel"],
           ["Private transfer", "Same road time, door to door", "Families, groups, heavy luggage", "A long journey — plan rest stops"],
           ["Coach (SAPTCO)", "12+ hours including stops", "The tightest budgets", "The slowest option; fixed departure times"],
-        ],
-      },
-    },
-    {
-      heading: "When a Private Transfer Beats Flying",
-      text: "Flying wins for most single travellers. The balance shifts when the group gets bigger or the luggage gets heavier, because each flight seat is paid for individually while a private vehicle carries the whole group for one booking.",
-      list: [
-        "Groups of four or more, where several flight tickets plus two sets of airport transfers add up",
-        "Travellers moving belongings, equipment or more luggage than an airline allows",
-        "Anyone who would rather avoid airports entirely, or who doesn’t fly",
-        "Trips with a stop along the way — a private transfer can pause in Taif, a flight can’t",
+        ] },
       ],
     },
     {
-      heading: "Our Recommendation",
-      text: "For most travellers, flying is the best option — book early for the best fares and pair the flight with airport transfers at both ends for a seamless journey. For families or groups of four or more, a private intercity transfer becomes cost-competitive and is far more comfortable than the coach.",
+      id: "when-private",
+      heading: "When a private transfer beats flying",
+      toc: "When the road wins",
+      blocks: [
+        { type: "p", text: "Flying wins for most single travellers. The balance shifts when the group gets bigger or the luggage gets heavier, because each flight seat is paid for individually while a private vehicle carries the whole group for one booking." },
+        { type: "list", items: [
+          "Groups of four or more, where several flight tickets plus two sets of airport transfers add up",
+          "Travellers moving belongings, equipment or more luggage than an airline allows",
+          "Anyone who would rather avoid airports entirely, or who doesn't fly",
+          "Trips with a stop along the way — a private transfer can pause in Taif, a flight can't",
+        ] },
+      ],
+    },
+    {
+      id: "recommendation",
+      heading: "Our recommendation",
+      toc: "Recommendation",
+      blocks: [
+        { type: "p", text: "For most travellers, flying is the best option: book early for the best fares and pair the flight with airport transfers at both ends. For families or groups of four or more, a private intercity transfer becomes cost-competitive and is far more comfortable than the coach." },
+        { type: "cta" },
+      ],
     },
   ],
   faqs: [
@@ -94,15 +136,16 @@ const data: BlogPostData = {
     { q: "How far are the airports from the city centres?", a: "King Khalid International is about 35 km north of central Riyadh, and King Abdulaziz International is about 19 km north of central Jeddah — worth allowing for when you compare door-to-door times." },
     { q: "Which bus company runs Riyadh to Jeddah?", a: "SAPTCO, the Saudi Public Transport Company, operates intercity coach services on this route. The journey takes 12 hours or more with stops." },
   ],
-  relatedServiceLinks: [
-    { href: "/distance/riyadh-to-jeddah", label: "Riyadh to Jeddah: Distance & Drive Time", reason: "Road distance, drive time and route details for the full journey." },
-    { href: "/riyadh-airport-taxi-service", label: "Riyadh Airport Transfers", reason: "Getting to King Khalid International, about 35 km north of the centre." },
-    { href: "/jeddah-airport-taxi-service", label: "Jeddah Airport Transfers", reason: "From King Abdulaziz International into Jeddah, about 19 km." },
-    { href: "/services/jeddah", label: "Jeddah Taxi & Chauffeur Service", reason: "Getting around the city once you arrive." },
-    { href: "/fleet", label: "Our Fleet", reason: "Sedans to vans — the right vehicle for a long intercity journey." },
+  routes: [
+    { href: "/distance/riyadh-to-jeddah", title: "Riyadh to Jeddah distance", body: "Road distance, drive time and the route.", icon: "route" },
+    { href: "/riyadh-airport-taxi-service", title: "Riyadh airport taxi", body: "To King Khalid International, about 35 km.", icon: "plane" },
+    { href: "/jeddah-airport-taxi-service", title: "Jeddah airport taxi", body: "From KAIA into Jeddah, about 19 km.", icon: "plane" },
+    { href: "/services/jeddah", title: "Jeddah with a driver", body: "Getting around once you arrive.", icon: "car" },
+    { href: "/fleet", title: "Our vehicles", body: "Sedans to vans for a long journey.", icon: "users" },
   ],
+  related: ["/guides/long-distance-private-transfers", "/blog/getting-around-riyadh", "/guides/king-abdulaziz-airport"],
 };
 
 export default function Post() {
-  return <BlogPost data={data} />;
+  return <ArticlePage data={data} />;
 }

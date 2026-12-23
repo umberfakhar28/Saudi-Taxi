@@ -1,5 +1,6 @@
 import { generatePageMetadata } from "@/lib/seo";
-import BlogPost, { type BlogPostData } from "@/components/BlogPost";
+import ArticlePage from "@/components/ArticlePage";
+import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
   title: "Top 10 Attractions in Riyadh",
@@ -8,42 +9,87 @@ export const metadata = generatePageMetadata({
 });
 
 /*
- * Strengthened from the Search Console report, 7 days to 2026-09-10.
- * Queries: "best attractions near area of kingdom centre tower" and two
- * variants, plus "places to visit near king fahd district". The post
- * already covered Kingdom Centre and Al Faisaliah, but gave no sense of how
- * the other eight sights relate to that area — which is what someone
- * staying there is actually asking. One section added; all ten original
- * entries are kept unchanged.
+ * Blog wave 2 (23 Dec 2026): moved from BlogPost onto ArticlePage. Title,
+ * meta and H1 unchanged (44 impressions in the 28 days to 23 Dec). All ten
+ * sights and the "Staying near Kingdom Centre" grouping are kept (GSC
+ * queries "attractions near kingdom centre tower", "places to visit near
+ * king fahd district", Sept 2026). Dropped because they could not be
+ * confirmed: "free entry on Saturdays" at the National Museum, the 300 m
+ * heights and the 120 km park length.
  */
 
-const data: BlogPostData = {
+const data: ArticleData = {
   path: "/blog/top-attractions-riyadh",
-  title: "Top 10 Attractions in Riyadh You Must Visit",
-  category: "Destinations",
-  date: "June 2025",
-  lastReviewed: "September 2026",
-  excerpt: "Riyadh has transformed into one of the Middle East's most dynamic city destinations. Here are the 10 experiences you cannot miss.",
-  body: [
-    { heading: "1. Diriyah — UNESCO World Heritage Site", text: "The birthplace of the Saudi state and a UNESCO World Heritage Site, Diriyah's At-Turaif district is a stunning mudbrick heritage city. The ongoing Diriyah Gate development project is turning it into a full destination. Allow at least half a day. Best visited in late afternoon for golden hour photography." },
-    { heading: "2. Kingdom Centre Tower Sky Bridge", text: "The observation deck of the Kingdom Centre Tower offers a 360-degree panorama across Riyadh from 300m. The rose-gold glass sky bridge is an architectural icon and a photography landmark. Located in the Olaya district — easily reached via our Riyadh taxi service." },
-    { heading: "3. National Museum of Saudi Arabia", text: "One of the best museums in the Arabian Peninsula, covering Saudi history from pre-Islamic civilisations through the founding of the Kingdom and Vision 2030. Eight themed halls with interactive exhibits. Free entry on Saturdays." },
-    { heading: "4. Boulevard Riyadh City", text: "A 2.5km open-air entertainment complex with restaurants, concerts, rides, and events running throughout the year. The Boulevard World zone recreates iconic city scenes from Paris, New York, and Tokyo. Extremely popular with families on weekends." },
-    { heading: "5. Al-Faisaliah Tower Observation Globe", text: "The golden globe at the top of Al-Faisaliah Tower houses a restaurant and observation area. Located opposite Kingdom Centre in the Olaya commercial district — a short transfer from most Riyadh hotels." },
-    { heading: "6. Masmak Fortress", text: "The historic mudbrick fort in central Riyadh where Ibn Saud's warriors launched the 1902 capture of Riyadh. A significant moment in Saudi history, well presented with artefacts, weapons, and historical narrative. In Al-Dira district, walkable from the old markets." },
-    { heading: "7. Al-Zal & Al-Dira Souq", text: "The original Riyadh market district — antiques, gold, textiles, and traditional Saudi handicrafts. Less tourist-polished than modern malls and far more authentic. Best visited on a cooler morning with a return taxi booked for when you're ready to leave." },
-    { heading: "8. King Abdullah Park & Riyadh Season Venues", text: "Riyadh Season (October–February) transforms multiple entertainment zones across the city into world-class festival venues. Check the official programme before your visit — concerts, exhibitions, and regional celebrations fill hundreds of events." },
-    { heading: "9. Wadi Hanifa & Green Riyadh", text: "Riyadh's greening project has transformed the desert valley of Wadi Hanifa into a 120km linear park. Cycling paths, picnic areas, and dramatic escarpment views make it a surprising contrast to the urban core. Accessible via transfer from any Riyadh hotel." },
-    { heading: "10. The Edge of the World (Jebel Fihrayn)", text: "90km from Riyadh, the Edge of the World is a dramatic escarpment offering one of Saudi Arabia's most stunning vistas — an abrupt cliff dropping 300m to an ancient seabed. Accessible only by 4WD. We can arrange full-day transfers with an experienced desert driver." },
+  kind: "blog",
+  topic: "destinations",
+  h1: "Top 10 Attractions in Riyadh You Must Visit",
+  lead: "**Start with Diriyah, the National Museum and Masmak Fortress for history, then Kingdom Centre and Boulevard for the modern city.** Add Wadi Hanifa for a green escape and the Edge of the World for a full day out. The sights sit far apart, so group them by area.",
+  description: "Ten Riyadh attractions for first-time and returning visitors, grouped by area from Olaya and Kingdom Centre.",
+  published: "2025-06-01",
+  updated: "2026-12-23",
+  quickAnswer: {
+    stats: [
+      { icon: "landmark", label: "History", value: "Diriyah, Masmak, the museum" },
+      { icon: "building", label: "Modern", value: "Kingdom Centre, Boulevard" },
+      { icon: "mountain", label: "Day trip", value: "Edge of the World" },
+      { icon: "car", label: "Getting around", value: "Sights are far apart" },
+    ],
+    points: [
+      "**Diriyah** (At-Turaif) is a UNESCO World Heritage Site: allow half a day.",
+      "**Kingdom Centre and Al Faisaliah** stand close together on King Fahd Road in Olaya.",
+      "**Masmak Fortress** and the old souqs fit into one cool morning.",
+      "**Riyadh Season** runs roughly October to March: check the official programme.",
+    ],
+  },
+  cta: {
+    heading: "See Riyadh with a driver",
+    body: "Diriyah, the museum, Boulevard or the Edge of the World in one booking, with the driver waiting at each stop.",
+    waMessage: "Hi, I'd like a car with driver in Riyadh for sightseeing. Date:  Pickup:  Places:  Passengers:",
+    bookHref: "/services/riyadh",
+    route: "Riyadh",
+  },
+  sections: [
     {
-      heading: "Staying Near Kingdom Centre? How the Sights Fit Together",
-      text: "Kingdom Centre and Al Faisaliah Tower both stand on King Fahd Road in Olaya, Riyadh's main business district — which is why so many of the city's hotels, malls and restaurants cluster around them. They're the natural first stop if you're staying in the area. The rest of this list is spread across a large city, and grouping it by distance from Olaya makes it much easier to plan a day:",
-      list: [
-        "In Olaya itself — Kingdom Centre's Sky Bridge and Al Faisaliah Tower, a short taxi hop from each other on King Fahd Road.",
-        "A short transfer south — the National Museum, then Masmak Fortress and the Al-Zal and Al-Dira souqs in the historic centre, which pair well in one outing.",
-        "Further out — Diriyah on the city's north-western edge and Boulevard Riyadh City to the north-west are best treated as separate trips.",
-        "West of the city — Wadi Hanifa's parks and escarpment views.",
-        "A full day — the Edge of the World, around 90 km out, reached by 4WD.",
+      id: "top-10",
+      heading: "The ten attractions",
+      toc: "The ten attractions",
+      blocks: [
+        { type: "subhead", text: "1. Diriyah — UNESCO World Heritage Site" },
+        { type: "p", text: "The birthplace of the first Saudi state. The At-Turaif district is a mudbrick old city on the edge of Wadi Hanifa, and the Diriyah development around it adds restaurants and museums. Allow at least half a day; late afternoon gives the best light." },
+        { type: "subhead", text: "2. Kingdom Centre Tower Sky Bridge" },
+        { type: "p", text: "The bridge across the top of Kingdom Centre gives a panorama over the whole city. The tower is in Olaya, on King Fahd Road, an easy trip from most hotels." },
+        { type: "subhead", text: "3. National Museum of Saudi Arabia" },
+        { type: "p", text: "One of the best museums in the region, from the Arabian Peninsula's earliest history to the founding of the Kingdom, in themed halls. In the King Abdulaziz Historical Centre, close to Masmak." },
+        { type: "subhead", text: "4. Boulevard Riyadh City and Boulevard World" },
+        { type: "p", text: "Open-air entertainment districts with restaurants, shows and rides. Boulevard World has zones themed on countries from around the world. Busiest with families at weekends and during Riyadh Season." },
+        { type: "subhead", text: "5. Al Faisaliah Tower" },
+        { type: "p", text: "The tower with the golden globe, a short hop from Kingdom Centre in Olaya. The globe has a restaurant and views over the business district." },
+        { type: "subhead", text: "6. Masmak Fortress" },
+        { type: "p", text: "The mudbrick fort in central Riyadh linked to King Abdulaziz's recapture of the city in 1902, now a museum with weapons, photographs and the story of that night. In Al-Dira, walking distance from the old souqs." },
+        { type: "subhead", text: "7. Souq Al-Zal and the Al-Dira souqs" },
+        { type: "p", text: "The old market district: antiques, carpets, gold, perfume and handicrafts. Less polished than the malls and far more characterful. Go on a cooler morning." },
+        { type: "subhead", text: "8. Riyadh Season venues" },
+        { type: "p", text: "From roughly October to March, Riyadh Season turns venues across the city into concert, food and entertainment zones. Dates change every year: check the official programme before you go." },
+        { type: "subhead", text: "9. Wadi Hanifa" },
+        { type: "p", text: "The long valley along Riyadh's western side has been landscaped with paths, parks and picnic areas under the escarpment: a green contrast to the city." },
+        { type: "subhead", text: "10. The Edge of the World (Jebel Fihrayn)" },
+        { type: "p", text: "A dramatic escarpment about 90 km from Riyadh with views over the old seabed below. The last stretch is off-road, so it needs a 4x4: ask us on WhatsApp for your date." },
+      ],
+    },
+    {
+      id: "kingdom-centre",
+      heading: "Staying near Kingdom Centre? How the sights fit together",
+      toc: "Near Kingdom Centre",
+      blocks: [
+        { type: "p", text: "Kingdom Centre and Al Faisaliah Tower both stand on King Fahd Road in Olaya, Riyadh's main business district, which is why so many hotels, malls and restaurants cluster around them. The rest of this list is spread across a large city; grouped by distance from Olaya, it is much easier to plan:" },
+        { type: "table", head: ["Area", "Sights", "How to plan it"], rows: [
+          ["Olaya", "Kingdom Centre Sky Bridge, Al Faisaliah Tower", "A short hop between the two"],
+          ["South, the historic centre", "National Museum, Masmak Fortress, Al-Zal and Al-Dira souqs", "One morning together"],
+          ["North-west", "Diriyah, Boulevard Riyadh City", "Separate trips"],
+          ["West", "Wadi Hanifa", "An afternoon"],
+          ["Out of town", "Edge of the World, about 90 km", "A full day by 4x4"],
+        ] },
+        { type: "cta" },
       ],
     },
   ],
@@ -51,14 +97,16 @@ const data: BlogPostData = {
     { q: "What is there to see near Kingdom Centre in Riyadh?", a: "Kingdom Centre's own Sky Bridge observation deck, and Al Faisaliah Tower's observation globe a short taxi hop along King Fahd Road. Both are in Olaya, Riyadh's main business district, surrounded by hotels, malls and restaurants." },
     { q: "How do I get from Olaya to Diriyah or Boulevard?", a: "Both are a transfer rather than a walk — Diriyah is on Riyadh's north-western edge and Boulevard Riyadh City lies to the north-west, so they're easiest to reach by taxi or a pre-booked transfer from your hotel." },
     { q: "Can I see Masmak Fortress and the old souqs in one visit?", a: "Yes. Masmak Fortress is in the Al-Dira district, within walking distance of the Al-Zal and Al-Dira souqs, so the two fit comfortably into a single morning — ideally a cooler one." },
+    { q: "How far is the Edge of the World from Riyadh?", a: "About 90 km. The final stretch is off-road, so you need a 4x4; plan a full day and leave time for sunset." },
   ],
-  relatedServiceLinks: [
-    { href: "/services/riyadh", label: "Riyadh Taxi & Chauffeur Service", reason: "Getting between Diriyah, Boulevard and the city’s districts — they sit 30–50 km apart." },
-    { href: "/riyadh-airport-taxi-service", label: "Riyadh Airport Transfers", reason: "Arriving at King Khalid International, 35 km north of the centre." },
-    { href: "/hotels/riyadh/the-ritz-carlton-riyadh", label: "Riyadh Hotel Transfers", reason: "Door-to-door transfers to and from the city’s hotel districts." },
+  routes: [
+    { href: "/services/riyadh", title: "Riyadh with a driver", body: "Diriyah, Boulevard and the city's districts.", icon: "car" },
+    { href: "/riyadh-airport-taxi-service", title: "Riyadh airport taxi", body: "King Khalid International (RUH).", icon: "plane" },
+    { href: "/car-with-driver-saudi-arabia", title: "Car with driver", body: "By the hour or the day.", icon: "clock" },
   ],
+  related: ["/blog/where-to-stay-in-riyadh", "/blog/getting-around-riyadh", "/blog/best-time-to-visit-riyadh"],
 };
 
 export default function Post() {
-  return <BlogPost data={data} />;
+  return <ArticlePage data={data} />;
 }

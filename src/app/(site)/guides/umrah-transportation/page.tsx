@@ -1,145 +1,170 @@
 import { generatePageMetadata } from "@/lib/seo";
-import GuidePage, { type GuideData } from "@/components/GuidePage";
+import ArticlePage from "@/components/ArticlePage";
+import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Umrah Transportation Guide | Jeddah, Makkah & Madinah",
-  description: "Complete Umrah transport guide — Jeddah Airport to Makkah, Makkah to Madinah distances and times, Ziyarat tours, hotel transfers, and how to plan pilgrim transport.",
+  title: "Umrah Transportation Guide: Jeddah, Makkah & Madinah",
+  brandSuffix: false,
+  description: "Umrah transport guide: Jeddah Airport to Makkah, Makkah to Madinah distances and times, the Haramain train, Ziyarat, families and how to book.",
   path: "/guides/umrah-transportation",
   keywords: ["Umrah transportation guide", "Umrah transport", "Umrah transfers", "Umrah taxi guide", "Makkah Madinah transfer Umrah", "Jeddah airport to Makkah"],
 });
 
 /*
- * Strengthened rather than replaced (SEO brief §32/§37): this page already
- * owns "Umrah transportation" intent and shows real Search Console
- * impressions ("umrah transport", "umrah transportation", "ummrah
- * transfers"), so a second Umrah article would have cannibalized it. All
- * seven original sections and all four original FAQs are preserved; what's
- * added is a quick-answer summary, a verified distance/time table, section
- * checklists, extra FAQs, contextual CTAs, and a Related Resources network.
- *
- * The link checker also flagged this URL as having ZERO inbound internal
- * links despite ranking — fixed alongside this by adding it to Makkah's and
- * Madinah's city pages and to the Jeddah/Madinah airport pages.
- *
- * Distance/time figures reuse the site's existing verified route data
- * (distanceRouteData.ts) rather than new estimates, so no two pages state
- * conflicting facts about the same corridor.
+ * Blog wave 2 (23 Dec 2026): moved from GuidePage onto ArticlePage. Kept:
+ * the three legs, distances and times (as on the route pages), the Makkah
+ * checkpoint rule, families and booking tips. Removed as unconfirmed:
+ * "daily hotel-to-Haram shuttle service", "drivers permitted inside the
+ * restricted zone in Madinah", "prayer time alerts" and "all prices locked
+ * with no surcharges" (card and payment-link payments add a 15% fee).
+ * KAIA terminals as on /guides/king-abdulaziz-airport.
  */
 
-const data: GuideData = {
+const data: ArticleData = {
   path: "/guides/umrah-transportation",
-  title: "Complete Umrah Transportation Guide",
-  subtitle: "Everything pilgrims need to know about getting around Saudi Arabia for Umrah — from arrival at Jeddah Airport to Makkah, Madinah, and every holy site in between.",
-  eyebrow: "Pilgrim Guide",
-  category: { label: "Umrah Transport", href: "/umrah-transport-package" },
-  keyTakeaways: [
-    "Most Umrah journeys follow the same three legs: airport to Makkah, Makkah to Madinah, then Madinah back to an airport.",
-    "Jeddah Airport (KAIA) to Makkah is roughly 80 km — 60–90 minutes normally, longer during peak Umrah season.",
-    "Makkah to Madinah is about 450 km and takes 4–5 hours via the Haramain Expressway.",
-    "Non-Muslims cannot pass the checkpoints on the Makkah Expressway — all drivers on Makkah routes are Muslim and authorised to enter.",
-    "Book transfers before departure: availability tightens sharply during Ramadan, Shawwal and Dhul Qa'dah.",
-  ],
+  kind: "guide",
+  topic: "umrah",
+  h1: "Complete Umrah Transportation Guide",
+  lead: "**Most Umrah trips are three journeys: airport to Makkah, Makkah to Madinah, and Madinah back to an airport.** Jeddah Airport to Makkah is about 80 km (1 to 1.5 hours); Makkah to Madinah is about 450 km (4 to 5 hours by car). Book every leg before you fly: availability tightens sharply in Ramadan, Shawwal and Dhul Qa'dah.",
+  description: "Getting around for Umrah: Jeddah Airport to Makkah, Makkah to Madinah, the Haramain train, Ziyarat and booking tips.",
+  published: "2026-09-01",
+  updated: "2026-12-23",
+  quickAnswer: {
+    stats: [
+      { icon: "plane", label: "KAIA → Makkah", value: "~80 km, 1–1.5 h" },
+      { icon: "route", label: "Makkah → Madinah", value: "~450 km, 4–5 h" },
+      { icon: "train", label: "Train", value: "Haramain line" },
+      { icon: "calendar", label: "Peak months", value: "Ramadan, Shawwal, Dhul Qa'dah" },
+    ],
+    points: [
+      "Three main legs: **airport → Makkah**, **Makkah → Madinah**, **Madinah → airport**.",
+      "**Only Muslims** may pass the checkpoints into Makkah; drivers on Makkah routes are Muslim.",
+      "The **Haramain train** links Jeddah, Makkah and Madinah stations; a car goes hotel to hotel.",
+      "Book **before you fly**, with hotel names and flight numbers.",
+    ],
+  },
+  cta: {
+    heading: "Book your Umrah transport",
+    body: "Airport arrival, the Makkah to Madinah drive and the trip back, planned together, or booked one leg at a time.",
+    waMessage: "Hi, I need Umrah transport. Arrival airport and date:  Makkah hotel:  Madinah hotel:  Departure:  Passengers and bags:",
+    bookHref: "/umrah-transport-package",
+    route: "Umrah",
+  },
   sections: [
     {
-      heading: "Understanding Umrah Travel Logistics",
-      content: "Umrah requires movement between multiple holy sites across two cities — Makkah and Madinah — with the initial journey from Jeddah Airport. Most pilgrims spend 5–14 days split between the two cities. Planning your transport in advance is as important as your Umrah rituals themselves, particularly during peak Umrah months.",
-    },
-    {
-      heading: "The Three Main Journeys at a Glance",
-      content: "Almost every Umrah itinerary is built from the same handful of legs. These are the road distances and typical driving times for each.",
-      table: {
-        headers: ["Journey", "Distance", "Typical Time"],
-        rows: [
-          ["Jeddah Airport (KAIA) → Makkah", "~80 km", "60–90 min (90–120 in peak season)"],
-          ["Makkah → Madinah", "~450 km", "4–5 hours via Haramain Expressway"],
-          ["Jeddah Airport (KAIA) → Madinah", "~420 km", "~4.5 hours"],
-          ["Madinah Airport → Madinah hotels", "~15 km", "Short city transfer"],
-        ],
-      },
-    },
-    {
-      heading: "Step 1: Jeddah Airport (KAIA) to Makkah",
-      content: "The Umrah journey begins at King Abdulaziz International Airport. From KAIA, Makkah is 80km southeast — approximately 60–90 minutes by car. Non-Muslims are not permitted beyond the checkpoints on the Makkah Expressway. All Gulf Trip Service drivers are Muslim and authorised to enter Makkah. We recommend booking your airport-to-Makkah transfer before you depart your home country.",
-      list: [
-        "Share your flight number so the driver tracks your landing — pilgrim flights frequently arrive overnight",
-        "KAIA has three terminals; confirm which one your flight uses so the driver waits at the right arrivals hall",
-        "If you intend to enter Ihram before landing or at the airport, mention it so the vehicle and timing suit",
-      ],
-      cta: { text: "Arriving at Jeddah Airport for Umrah?", link: "/jeddah-airport-taxi-service" },
-    },
-    {
-      heading: "Step 2: Getting Around Makkah",
-      content: "Makkah's road network is complex, especially the ring roads around the Haram. Our drivers know every hotel's access road, the optimal times to depart for Tawaf, and how to navigate road closures near the Grand Mosque. We offer daily hotel-to-Haram shuttle service — ideal for elderly pilgrims or families with young children.",
-    },
-    {
-      heading: "Step 3: Makkah to Madinah Transfer",
-      content: "After completing Umrah in Makkah, most pilgrims travel to Madinah to visit the Prophet's Mosque. The journey is 450km and takes 4–5 hours. Gulf Trip Service runs this route daily. We recommend an early morning departure (after Fajr) to arrive in Madinah before afternoon heat. Our vehicles are air-conditioned with prayer time alerts.",
-      list: [
-        "An early departure after Fajr is the most common choice and avoids arriving in the afternoon heat",
-        "If you're travelling Madinah → Makkah instead, plan for a Miqat stop to enter Ihram en route",
-        "A single rest stop partway is normal on a 4–5 hour drive — worth requesting in advance with children or elderly travellers",
-      ],
-      cta: { text: "Planning the Makkah to Madinah leg?", link: "/makkah-to-madinah-taxi-service" },
-    },
-    {
-      heading: "Step 4: Getting Around Madinah",
-      content: "Madinah has a restricted zone around the Prophet's Mosque. Our drivers are permitted to operate within this zone and know exactly which roads are open at which times. We offer half-day Madinah Ziyarat tours covering Quba Mosque, Masjid al-Qiblatayn, Uhud mountain, and the Dates Market.",
-    },
-    {
-      heading: "Ziyarat Tours: Makkah & Madinah",
-      content: "Ziyarat (historical site visits) are an integral part of Umrah travel. In Makkah, we cover Jabal al-Noor, Jabal Thawr, Mina, Arafat, and Muzdalifah. In Madinah, we cover Quba, Uhud, Masjid al-Qiblatayn, and the historic cemetery of Al-Baqi. All Ziyarat drivers are briefed on the significance of each site.",
-    },
-    {
-      heading: "Travelling as a Family or Group",
-      content: "Umrah is frequently a family journey, and vehicle size is the detail most often underestimated — particularly on the return legs, when luggage tends to include gifts and Zamzam water. A sedan seats up to 3, an SUV up to 5, and a van up to 9; for larger parties we coordinate multiple vehicles as a single booking rather than splitting it into separate reservations.",
-      list: [
-        "Mention elderly travellers at booking — vehicles with lower entry steps can be arranged",
-        "Child seats are available on request; specify ages and weights",
-        "Allow for extra luggage on departure legs, not just arrival",
+      id: "legs",
+      heading: "The main journeys at a glance",
+      toc: "The journeys",
+      blocks: [
+        { type: "table", head: ["Journey", "Distance", "Typical time", "Book"], rows: [
+          ["Jeddah Airport (KAIA) → Makkah", "~80 km", "1–1.5 hours (longer in peak season)", "[Jeddah to Makkah taxi](/jeddah-to-makkah-taxi-service)"],
+          ["Makkah → Madinah", "~450 km", "4–5 hours", "[Makkah to Madinah taxi](/makkah-to-madinah-taxi-service)"],
+          ["Jeddah Airport (KAIA) → Madinah", "~420 km", "~4.5 hours", "[Jeddah Airport to Madinah](/jeddah-airport-to-madinah-taxi-service)"],
+          ["Madinah Airport → Madinah hotels", "Short city transfer", "", "[Madinah airport taxi](/madina-airport-taxi-service)"],
+        ] },
+        { type: "p", text: "Most pilgrims spend several days to two weeks split between the two cities." },
       ],
     },
     {
-      heading: "Door-to-Door Private Umrah Transport",
-      content: "A private car turns an Umrah itinerary into a handful of direct journeys instead of a chain of connections. The driver collects you at the airport arrivals hall and takes you to your hotel door in Makkah; later, the same kind of booking carries you from that hotel to your hotel in Madinah, and finally back to the airport for your flight home. There is no bus station to reach, no taxi to find with luggage, and no waiting for other passengers.",
-      list: [
-        "Arrival: airport arrivals hall to your Makkah hotel, with your flight tracked",
-        "Between the holy cities: Makkah hotel to Madinah hotel, with a rest stop if you want one",
-        "Departure: your hotel to the airport, timed around your check-in",
-        "One vehicle sized to your family or group, with space for Zamzam water and gifts on the way home",
+      id: "jeddah-makkah",
+      heading: "Step 1: Jeddah Airport to Makkah",
+      toc: "Airport to Makkah",
+      blocks: [
+        { type: "p", text: "Most Umrah journeys begin at King Abdulaziz International Airport. Makkah is about 80 km away, 1 to 1.5 hours by car. Non-Muslims may not pass the checkpoints into Makkah, so drivers on Makkah routes are Muslim. Book the airport-to-Makkah transfer before you leave home." },
+        { type: "list", items: [
+          "Send your flight number: pilgrim flights often land overnight, and the driver follows the landing time.",
+          "KAIA has Terminal 1, Terminal 4 and the Hajj and Umrah Terminal: confirm which one your flight uses. See the [Jeddah airport guide](/guides/king-abdulaziz-airport).",
+          "If you will be in Ihram, mention it so the car and timing suit.",
+        ] },
       ],
     },
     {
-      heading: "Booking Tips for Umrah Transport",
-      content: "Book all transfers before your departure — availability tightens dramatically during Ramadan, Shawwal, and Dhul Qa'dah. Provide your hotel names and full flight details at booking. WhatsApp is the primary communication channel with your driver. Keep the driver's number saved before you land. Always confirm your pickup time the evening before each journey.",
+      id: "makkah",
+      heading: "Step 2: Getting around Makkah",
+      toc: "In Makkah",
+      blocks: [
+        { type: "p", text: "Makkah's roads around the Haram are busy and change with closures, especially in peak season. A driver who knows the hotel districts (the Clock Tower, Ajyad, Aziziyah) gets you to the closest drop-off point your hotel allows. For hotel areas and walking times, see [hotels near Masjid al-Haram](/blog/hotels-near-masjid-al-haram)." },
+      ],
+    },
+    {
+      id: "makkah-madinah",
+      heading: "Step 3: Makkah to Madinah",
+      toc: "Makkah to Madinah",
+      blocks: [
+        { type: "p", text: "After Umrah in Makkah, most pilgrims travel on to Madinah to visit the Prophet's Mosque. By car it is about 450 km and 4 to 5 hours; the Haramain high-speed train is the other option, station to station." },
+        { type: "list", items: [
+          "An early departure after Fajr is the most common choice and avoids arriving in the afternoon heat.",
+          "Going Madinah → Makkah instead? Plan a stop at the Miqat to enter Ihram on the way.",
+          "One rest stop is normal on a 4–5 hour drive; ask for it in advance with children or older travellers.",
+          "Quba Mosque is on the southern side of Madinah, so a stop to pray there fits on the way in.",
+        ] },
+      ],
+    },
+    {
+      id: "madinah",
+      heading: "Step 4: Getting around Madinah",
+      toc: "In Madinah",
+      blocks: [
+        { type: "p", text: "Most hotels are around the Prophet's Mosque, and much of the central area is easy on foot. A car helps for the airport, for Ziyarat and for older pilgrims. Our [Madinah places guide](/blog/places-to-visit-in-madinah) covers Quba, Qiblatayn, Uhud and the Seven Mosques." },
+      ],
+    },
+    {
+      id: "ziyarat",
+      heading: "Ziyarat in Makkah and Madinah",
+      toc: "Ziyarat",
+      blocks: [
+        { type: "p", text: "In Makkah, Ziyarat usually covers Jabal al-Nour, Jabal Thawr, Mina, Muzdalifah and Arafat. In Madinah: Quba, Masjid al-Qiblatayn, Uhud and Jannat al-Baqi. Book a car with driver for half a day on our [Ziyarat services](/ziyarat-services-in-saudi-arabia) page, or read the [Makkah Ziyarat guide](/blog/historic-ziyarat-places-in-makkah)." },
+      ],
+    },
+    {
+      id: "families",
+      heading: "Travelling as a family or group",
+      toc: "Families and groups",
+      blocks: [
+        { type: "p", text: "Umrah is often a family journey, and car size is the detail most often underestimated, especially on the way home, when the luggage includes gifts and Zamzam water. Choose a sedan, SUV or van for your group; larger parties can have several cars as one booking." },
+        { type: "list", items: [
+          "Mention older travellers when you book, so the car is easy to get in and out of.",
+          "Child seats on request: give the children's ages.",
+          "Allow for extra luggage on the departure legs, not just on arrival.",
+        ] },
+      ],
+    },
+    {
+      id: "private",
+      heading: "Door-to-door private Umrah transport",
+      toc: "Door to door",
+      blocks: [
+        { type: "p", text: "A private car turns an Umrah itinerary into a few direct journeys instead of a chain of connections: no bus station to reach, no taxi to find with luggage, no waiting for other passengers." },
+        { type: "list", items: [
+          "**Arrival:** airport arrivals hall to your Makkah hotel, with your flight followed",
+          "**Between the holy cities:** Makkah hotel to Madinah hotel, with a rest stop if you want one",
+          "**Departure:** your hotel to the airport, timed around check-in",
+        ] },
+        { type: "callout", tone: "tip", title: "Booking tips", text: "Book every transfer before you fly, with hotel names and full flight details. Save your driver's WhatsApp number before you land, and confirm each pickup time the evening before." },
+        { type: "cta" },
+      ],
     },
   ],
   faqs: [
-    { q: "How much does a Jeddah to Makkah transfer cost?", a: "Prices vary by vehicle type and season. Request a fixed quote via our website before booking. All prices are locked with no surcharges." },
-    { q: "Can I book all my Umrah transfers as a single package?", a: "Yes — our Umrah Transport Package covers airport arrival, daily Haram transfers in Makkah, the Makkah–Madinah intercity transfer, and Madinah Ziyarat in one booking." },
-    { q: "What if I want to stay longer in Makkah or Madinah than planned?", a: "No problem. Contact us via WhatsApp to adjust your Madinah transfer date. We accommodate changes subject to availability." },
-    { q: "Are your drivers knowledgeable about Umrah rituals?", a: "Yes — our Makkah and Madinah drivers are practising Muslims familiar with pilgrim needs, prayer times, and site significance." },
-    { q: "How long does the Makkah to Madinah journey take?", a: "About 4–5 hours for the roughly 450 km via the Haramain Expressway, plus any rest stop. Traffic on this corridor increases noticeably during Ramadan and the weeks around Hajj, when both cities are at peak pilgrim volume simultaneously." },
-    { q: "Should I fly into Jeddah or Madinah for Umrah?", a: "Both work, and it depends on which city you intend to start in. Jeddah is the main international gateway and is roughly 80 km from Makkah; Madinah's airport is the closer option if you plan to visit the Prophet's Mosque first and travel on to Makkah afterwards." },
-    { q: "Can non-Muslim family members travel with us to Makkah?", a: "No — non-Muslims are not permitted beyond the checkpoints on the Makkah Expressway. Travel plans for a mixed group need to account for this, with non-Muslim travellers staying in Jeddah or another city." },
-    { q: "Is a private car service worth it for Umrah?", a: "For families, groups, older pilgrims and anyone with a lot of luggage, usually yes — a private car goes door to door between the airport and your hotels, runs on your schedule rather than a timetable, and avoids finding transport while tired or in Ihram." },
-    { q: "When should I book Umrah transport?", a: "Before you depart your home country wherever possible. Availability tightens sharply during Ramadan, Shawwal and Dhul Qa'dah, and pre-booking also avoids arranging transport at the airport after a long-haul flight." },
+    { q: "How much does a Jeddah to Makkah transfer cost?", a: "It depends on the car and the season. Ask on WhatsApp for a fixed price before you book. Cash and bank transfer pay that price; card or payment link adds a 15% card / payment link fee." },
+    { q: "Can I book all my Umrah transfers as a single package?", a: "Yes. The [Umrah transport package](/umrah-transport-package) plans the airport arrival, hotel transfers, the Makkah to Madinah drive, Ziyarat days and the return to the airport together." },
+    { q: "What if I want to stay longer in Makkah or Madinah?", a: "Message us on WhatsApp to change the transfer date. Changes are subject to availability." },
+    { q: "How long does the Makkah to Madinah journey take?", a: "About 4–5 hours for the roughly 450 km by car, plus any rest stop. Traffic increases in Ramadan and around Hajj." },
+    { q: "Should I fly into Jeddah or Madinah for Umrah?", a: "Both work. Jeddah is the main gateway, about 80 km from Makkah; Madinah's airport is closer if you want to visit the Prophet's Mosque first and travel on to Makkah afterwards." },
+    { q: "Can non-Muslim family members travel with us to Makkah?", a: "No. Non-Muslims may not pass the checkpoints into Makkah. Mixed groups need to plan for non-Muslim travellers to stay in Jeddah or another city." },
+    { q: "Is a private car worth it for Umrah?", a: "For families, groups, older pilgrims and anyone with a lot of luggage, usually yes: door to door, on your schedule, without finding transport while tired or in Ihram." },
+    { q: "When should I book Umrah transport?", a: "Before you leave home. Availability tightens sharply in Ramadan, Shawwal and Dhul Qa'dah." },
   ],
-  relatedLinks: [
-    { href: "/umrah-transport-package", label: "Umrah Transport Package", reason: "Airport arrival, Haram transfers, the Makkah–Madinah leg and Ziyarat in one booking." },
-    { href: "/jeddah-airport-taxi-service", label: "Jeddah Airport Transfers", reason: "Meet-and-greet at all three KAIA terminals, the first leg of most Umrah trips." },
-    { href: "/makkah-to-madinah-taxi-service", label: "Makkah to Madinah Transfer", reason: "The 450 km intercity leg via the Haramain Expressway." },
-    { href: "/services/makkah", label: "Makkah Transport Service", reason: "Hotel-to-Haram transfers and getting around the Holy City." },
-    { href: "/services/madinah", label: "Madinah Transport Service", reason: "Prophet's Mosque area transfers and Rawdah-timed pickups." },
-    { href: "/ziyarat-services-in-saudi-arabia", label: "Ziyarat Services", reason: "Guided visits to the historical sites in both Holy Cities." },
+  routes: [
+    { href: "/umrah-transport-package", title: "Umrah transport package", body: "Every ride of your trip in one plan.", icon: "moon" },
+    { href: "/umrah-taxi-services", title: "Umrah taxi", body: "Single rides in Makkah and Madinah.", icon: "car" },
+    { href: "/jeddah-airport-taxi-service", title: "Jeddah airport taxi", body: "The first leg of most Umrah trips.", icon: "plane" },
+    { href: "/makkah-to-madinah-taxi-service", title: "Makkah to Madinah taxi", body: "Hotel to hotel, 4–5 hours.", icon: "route" },
+    { href: "/ziyarat-services-in-saudi-arabia", title: "Ziyarat tours", body: "Makkah and Madinah sites with a driver.", icon: "landmark" },
   ],
-  ctaText: "Book Umrah Transport Package",
-  closingHeading: "Ready to Plan Your Umrah Transport?",
-  ctaHelper: "One booking covering your airport arrival, Makkah transfers, the Madinah leg and Ziyarat — arranged before you land.",
-  ctaLink: "/umrah-transport-package",
-  relatedGuide: { href: "/guides/hajj-transportation", label: "Hajj Transportation guide" },
-  lastReviewed: "September 2026",
+  related: ["/blog/umrah-travel-planning", "/guides/hajj-transportation", "/blog/hotels-near-masjid-al-haram"],
 };
 
 export default function UmrahTransportationGuide() {
-  return <GuidePage data={data} />;
+  return <ArticlePage data={data} />;
 }

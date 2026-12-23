@@ -1,106 +1,123 @@
 import { generatePageMetadata } from "@/lib/seo";
-import GuidePage, { type GuideData } from "@/components/GuidePage";
+import ArticlePage from "@/components/ArticlePage";
+import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Private Transfers at Saudi Arabia's Regional Airports",
+  title: "Private Transfers at Saudi Regional Airports",
+  brandSuffix: false,
   description: "What to expect booking a private airport transfer at Saudi Arabia's smaller regional airports — Abha, Taif, Tabuk and Yanbu — versus a standard airport taxi.",
   path: "/guides/regional-airport-transfer-guide",
   keywords: ["regional airport transfer Saudi Arabia", "Abha airport transportation", "Tabuk airport taxi", "Taif airport transfer", "Yanbu airport transfer", "airport transfer vs airport taxi"],
 });
 
 /*
- * Content map (informational-blog brief §29):
- * PRIMARY KEYWORD: private airport transfer Saudi Arabia regional airports
- * SEARCH INTENT: Informational — "what to expect" / "airport transfer vs
- *   airport taxi", not yet a specific-airport booking query.
- * CONTENT GAP: /services/abha, /taif-airport-taxi-service,
- *   /tabuk-airport-taxi-service and /yanbu-airport-taxi-service each cover
- *   their own airport's facts and booking flow (transactional), but none
- *   of them explains the general "how does a private transfer actually
- *   work at a smaller airport" question a first-time visitor has before
- *   picking one. This article answers that once, then routes the reader
- *   to whichever specific airport page matches their trip.
- * PRIMARY COMMERCIAL PAGE: /airport-transfers (the umbrella hub)
- * DOES NOT COMPETE WITH: /services/abha, /taif-airport-taxi-service,
- *   /tabuk-airport-taxi-service, /yanbu-airport-taxi-service — this
- *   article never targets "Abha airport taxi" or any single airport's
- *   own transactional keyword as its primary term.
+ * Blog wave 2 (23 Dec 2026): moved from GuidePage onto ArticlePage.
+ * Distances aligned with the airport pages (airportRoutesData.ts): Abha
+ * ~20 km (was 22), Taif ~34 km (the old links said 30), Tabuk ~8 km, Yanbu
+ * ~18 km (was 15 in the table and 10 in the links). The Abha link now goes
+ * to the Abha airport page.
  */
 
-const data: GuideData = {
+const data: ArticleData = {
   path: "/guides/regional-airport-transfer-guide",
-  eyebrow: "Travel Guide",
-  category: { label: "Airport Transfers", href: "/airport-transfers" },
-  title: "Private Transfers at Saudi Arabia's Regional Airports",
-  subtitle: "How booking a private transfer at a smaller airport like Abha, Taif, Tabuk or Yanbu differs from a major hub like Jeddah or Riyadh — and what to expect on arrival.",
-  keyTakeaways: [
-    "Regional airports (Abha, Taif, Tabuk, Yanbu) are smaller and closer to their cities than major hubs — transfers are typically 15-40 minutes, not an hour-plus.",
-    "A pre-booked private transfer means a driver waiting at arrivals with your name; an airport taxi means joining a rank with no guarantee of vehicle size or fare in advance.",
-    "Book a regional-airport transfer with your flight number so the driver can track a delayed landing — arrivals halls at smaller airports have fewer backup options if a pickup falls through.",
-    "Each airport below has its own dedicated page with distance, drive time and booking details — this guide covers what's common across all of them.",
-  ],
+  kind: "guide",
+  topic: "airports",
+  h1: "Private Transfers at Saudi Arabia's Regional Airports",
+  lead: "**Abha, Taif, Tabuk and Yanbu airports are small and close to their cities, so transfers are short, but there are fewer taxis waiting.** A pre-booked transfer means a driver at arrivals with your name and a car sized for your group, even when several flights land together. Book at least 24 hours ahead, and earlier in each city's peak season.",
+  description: "Booking a private transfer at Abha, Taif, Tabuk and Yanbu airports, and how it differs from a taxi rank or a major hub.",
+  published: "2026-09-01",
+  updated: "2026-12-23",
+  quickAnswer: {
+    stats: [
+      { icon: "plane", label: "Airports", value: "Abha, Taif, Tabuk, Yanbu" },
+      { icon: "clock", label: "To the city", value: "About 10–45 minutes" },
+      { icon: "calendar", label: "Book", value: "24 hours ahead or more" },
+      { icon: "users", label: "Car size", value: "Confirmed before you fly" },
+    ],
+    points: [
+      "Regional airports are **closer to their cities** than Jeddah or Riyadh airport.",
+      "The **taxi rank may have only a few cars** when flights arrive together.",
+      "Send your **flight number** so the driver follows a delayed landing.",
+      "Each airport has its own page with exact drive times: see the links below.",
+    ],
+  },
+  cta: {
+    heading: "Book a regional airport transfer",
+    body: "A driver at arrivals at Abha, Taif, Tabuk or Yanbu, and onward to the city or another city.",
+    waMessage: "Hi, I need an airport transfer. Airport:  Flight number:  Date:  Passengers and bags:  Drop-off:",
+    bookHref: "/airport-transfers",
+    route: "Regional-airports",
+  },
   sections: [
     {
-      heading: "How Regional Airports Differ From Major Hubs",
-      content: "Jeddah's King Abdulaziz and Riyadh's King Khalid airports handle the bulk of international arrivals and have large, well-signed transfer areas. Saudi Arabia's regional airports — Abha, Taif, Tabuk, Yanbu, and others — are considerably smaller, usually serving domestic routes and a handful of regional international connections. That difference matters for transfers: fewer arrivals overall means fewer standing taxis waiting outside, and a smaller terminal makes a pre-arranged pickup much easier to coordinate — there's simply less space to search for your driver in.",
-      table: {
-        headers: ["Airport", "Code", "Distance to City Centre"],
-        rows: [
-          ["Abha International Airport", "AHB", "22 km"],
-          ["Taif Regional Airport", "TIF", "34 km"],
-          ["Tabuk Regional Airport", "TUU", "8 km"],
-          ["Yanbu Airport", "YNB", "15 km"],
-        ],
-      },
-    },
-    {
-      heading: "Airport Taxi vs Private Transfer: What Changes",
-      content: "At a smaller airport, the practical difference between the two options is more pronounced than at a major hub.",
-      list: [
-        "An airport taxi rank at a regional airport may have only a few vehicles waiting — at busy arrival times, that can mean a real wait rather than an instant pickup",
-        "A private transfer is arranged before you land, so vehicle size and driver are already confirmed regardless of how many other flights arrive at the same time",
-        "Regional airports have fewer information desks and rebooking options if a taxi doesn't show — a tracked, pre-booked transfer removes that uncertainty",
+      id: "differ",
+      heading: "How regional airports differ from the major hubs",
+      toc: "Regional vs hub",
+      blocks: [
+        { type: "p", text: "Jeddah's King Abdulaziz and Riyadh's King Khalid airports handle most international arrivals and have large transfer areas. The regional airports are much smaller, mostly serving domestic routes and a few regional international flights. Fewer arrivals means fewer taxis waiting outside, and a smaller terminal makes a pre-arranged pickup easy: there is simply less space to search for your driver in." },
+        { type: "table", head: ["Airport", "Code", "To the city centre", "Airport page"], rows: [
+          ["Abha International Airport", "AHB", "~20 km", "[Abha airport taxi](/abha-airport-taxi-service)"],
+          ["Taif Airport", "TIF", "~34 km", "[Taif airport taxi](/taif-airport-taxi-service)"],
+          ["Tabuk Airport", "TUU", "~8 km", "[Tabuk airport taxi](/tabuk-airport-taxi-service)"],
+          ["Yanbu Airport", "YNB", "~18 km", "[Yanbu airport taxi](/yanbu-airport-taxi-service)"],
+        ] },
       ],
     },
     {
-      heading: "What to Expect When You Land",
-      content: "For a pre-booked private transfer, the process is the same across every regional airport: your driver tracks your flight, waits in the arrivals area (or just outside, depending on the airport's layout) with a name sign, and helps with luggage to the vehicle. At smaller terminals this is often faster than at a major hub simply because there's less distance to cover between the gate and the exit.",
-      cta: { text: "Landing at a regional airport soon? Message us your flight details.", link: "/airport-transfers", isWhatsapp: true },
+      id: "taxi-vs-transfer",
+      heading: "Airport taxi vs private transfer: what changes",
+      toc: "Taxi vs transfer",
+      blocks: [
+        { type: "list", items: [
+          "A regional taxi rank may have only a few cars: when several flights land together, that can mean a real wait.",
+          "A private transfer is arranged before you land, so the car size and driver are confirmed however many flights arrive.",
+          "Smaller airports have fewer information desks if a taxi doesn't turn up; a pre-booked, tracked transfer removes that worry.",
+        ] },
+      ],
     },
     {
-      heading: "Booking Lead Time: How Early to Arrange It",
-      content: "Regional routes are often served by fewer daily flights than major hubs, so drivers plan their day around a smaller number of confirmed pickups. Booking at least 24 hours ahead is the general rule of thumb — for early-morning or late-night arrivals, or during a city's specific peak season (Taif's rose harvest, Abha's summer tourism months), booking a few days ahead is worth doing rather than arranging it the same day.",
+      id: "landing",
+      heading: "What to expect when you land",
+      toc: "When you land",
+      blocks: [
+        { type: "p", text: "The process is the same at every regional airport: your driver follows your flight, waits in the arrivals area (or just outside, depending on the layout) with a name sign, and helps with your luggage to the car. At a small terminal this is often quicker than at a hub, because the walk from the gate to the exit is short." },
+        { type: "cta" },
+      ],
     },
     {
-      heading: "Traveling With Family or Extra Luggage",
-      content: "This is where a pre-booked transfer matters most at a smaller airport. A regional airport's taxi rank can't guarantee a larger vehicle is available for a family with car seats or a group with excess luggage — a private transfer confirms the vehicle size (sedan, SUV, or van) before you even board your flight.",
+      id: "lead-time",
+      heading: "How early to book",
+      toc: "How early to book",
+      blocks: [
+        { type: "p", text: "Regional routes have fewer daily flights, so drivers plan their day around fewer confirmed pickups. Book at least 24 hours ahead. For early-morning or late-night arrivals, or in a city's peak season (Taif's rose harvest, Abha's summer months), book a few days ahead." },
+      ],
     },
     {
-      heading: "Choosing the Right Airport Guide",
-      content: "Each regional airport has its own dedicated page covering exact drive times, pickup points, and city-specific details — this guide is the general overview; the pages below are where to check specifics and book.",
+      id: "families",
+      heading: "Travelling with family or extra luggage",
+      toc: "Families and luggage",
+      blocks: [
+        { type: "p", text: "This is where pre-booking matters most at a small airport. The taxi rank can't promise a larger car for a family with child seats or a group with extra bags; a private transfer confirms the sedan, SUV or van before you board." },
+      ],
     },
   ],
   faqs: [
-    { q: "Is a private transfer available at every Saudi regional airport?", a: "Gulf Trip Service covers Abha, Taif, Tabuk and Yanbu, along with the major hub airports in Jeddah, Riyadh, Madinah and Dammam — each airport's own page has the specific coverage details." },
-    { q: "How much earlier should I book a transfer at a smaller airport compared to a major hub?", a: "The general guidance (24 hours ahead) is the same, but it matters more at a regional airport, since fewer daily flights mean less backup availability if you book last-minute." },
-    { q: "Do regional airport transfers track flight delays?", a: "Yes — flight tracking is standard for pre-booked transfers, which matters even more at smaller airports where there are fewer staff and information points if your flight is delayed." },
-    { q: "Are regional airport transfers more expensive than major-hub transfers?", a: "Pricing depends on the specific route and distance rather than the airport's size — check the relevant airport's own page for route-specific details." },
-    { q: "Can I request a specific vehicle size for a regional airport pickup?", a: "Yes — confirm your group size and luggage when booking so the right vehicle (sedan, SUV or van) is arranged in advance rather than decided on arrival." },
+    { q: "Is a private transfer available at every Saudi regional airport?", a: "We cover Abha, Taif, Tabuk and Yanbu, as well as the major airports in Jeddah, Riyadh, Madinah and Dammam. Each airport's page has the details." },
+    { q: "How much earlier should I book at a smaller airport?", a: "The usual advice is 24 hours ahead, and it matters more at a regional airport, where fewer flights mean fewer cars if you book at the last minute." },
+    { q: "Do regional airport transfers follow flight delays?", a: "Yes. Send your flight number and the driver follows your landing time." },
+    { q: "Are regional airport transfers more expensive than at the major hubs?", a: "The price depends on the route and distance, not the size of the airport. Check the airport's page or ask on WhatsApp." },
+    { q: "Can I ask for a specific car size?", a: "Yes. Tell us your group size and luggage when you book, and the right sedan, SUV or van is arranged in advance." },
   ],
-  relatedLinks: [
-    { href: "/services/abha", label: "Abha Airport Transfers", reason: "22km from Abha city centre — transfers to Al Souda, Abha Lake Park and the wider Asir region." },
-    { href: "/taif-airport-taxi-service", label: "Taif Airport Taxi Service", reason: "30km from Taif — connections to Al-Hada, the rose farms, and onward routes to Makkah." },
-    { href: "/tabuk-airport-taxi-service", label: "Tabuk Airport Taxi Service", reason: "8km from Tabuk — the shortest regional-airport transfer on this list, serving NEOM-bound travelers." },
-    { href: "/yanbu-airport-taxi-service", label: "Yanbu Airport Taxi Service", reason: "10km from Yanbu — Red Sea coast arrivals and connections to nearby industrial sites." },
-    { href: "/guides/rent-a-car-vs-private-driver", label: "Rental, Taxi or Car with Driver?", reason: "How a pre-booked chauffeur compares to an airport taxi rank or a rental." },
-    { href: "/airport-transfers", label: "All Airport Transfer Services", reason: "Every airport Gulf Trip Service covers, including the major international hubs." },
+  routes: [
+    { href: "/abha-airport-taxi-service", title: "Abha airport taxi", body: "To Abha, Khamis Mushait and the Asir mountains.", icon: "mountain" },
+    { href: "/taif-airport-taxi-service", title: "Taif airport taxi", body: "To Taif, Al Hada, Al Shafa and Makkah.", icon: "plane" },
+    { href: "/tabuk-airport-taxi-service", title: "Tabuk airport taxi", body: "The shortest transfer, about 8 km.", icon: "plane" },
+    { href: "/yanbu-airport-taxi-service", title: "Yanbu airport taxi", body: "Red Sea coast arrivals.", icon: "waves" },
+    { href: "/airport-transfers", title: "All airport transfers", body: "Every airport we cover.", icon: "map" },
   ],
-  ctaText: "Book Your Airport Transfer",
-  ctaLink: "/airport-transfers",
-  ctaHelper: "Meet-and-greet pickup with flight tracking at every airport we cover — from the major international hubs to Abha, Taif, Tabuk and Yanbu.",
-  lastReviewed: "September 2026",
+  related: ["/blog/airport-transfer-tips", "/guides/king-abdulaziz-airport", "/guides/king-khalid-airport"],
 };
 
 export default function RegionalAirportTransferGuide() {
-  return <GuidePage data={data} />;
+  return <ArticlePage data={data} />;
 }
