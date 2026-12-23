@@ -385,13 +385,11 @@ export function buildSitemapEntries(): SitemapEntry[] {
     ...(hasArTwin.has(slug) && twinAlternates(slug)),
   }));
 
-  const longFormGuideSlugs = [
-    "/jeddah-to-makkah-guide",
+  const longFormGuideSlugs: string[] = [
     // /jeddah-airport-taxi-guide, /makkah-umrah-taxi-guide, and
     // /madinah-umrah-taxi-guide removed: all 301'd under the D2 guide-
     // consolidation (docs/page-inventory.md, W4) — their content now lives
     // on the pages they redirect to, so they're sitemapped there instead.
-    "/makkah-to-madinah-guide",
   ];
   const longFormGuides: SitemapEntry[] = longFormGuideSlugs.map((slug) => ({
     url: `${BASE_URL}${slug}`,

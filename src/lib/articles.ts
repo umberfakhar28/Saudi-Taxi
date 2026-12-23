@@ -137,9 +137,6 @@ export const ARTICLES: ArticleSummary[] = [
   { path: "/blog/airport-transfer-tips", kind: "blog", topic: "airports",
     title: "Airport transfer tips for Saudi Arabia",
     excerpt: "Small things that make a Saudi airport arrival go smoothly." },
-  { path: "/blog/benefits-private-airport-transfer", kind: "blog", topic: "airports",
-    title: "Why book a private airport transfer",
-    excerpt: "Flight tracking, a fixed price and a driver waiting at arrivals." },
 
   // Umrah & Hajj
   { path: "/blog/historic-ziyarat-places-in-makkah", kind: "blog", topic: "umrah", featured: true, updated: "2026-11-30", tag: "Makkah Guide", minutes: 5,
@@ -174,9 +171,6 @@ export const ARTICLES: ArticleSummary[] = [
   { path: "/guides/long-distance-private-transfers", kind: "guide", topic: "driver",
     title: "Long-distance private transfers",
     excerpt: "What a multi-hour road trip between Saudi cities involves." },
-  { path: "/blog/vip-transport-saudi", kind: "blog", topic: "driver",
-    title: "VIP and executive transport in Saudi Arabia",
-    excerpt: "Executive cars and dedicated drivers for VIP arrivals." },
   // Saudi/Qatar to UAE road guides (21 Dec 2026)
   { path: "/blog/riyadh-to-abu-dhabi-by-road", kind: "blog", topic: "bahrain", featured: true, updated: "2026-12-21", tag: "Road Guide", minutes: 6,
     title: "Riyadh to Abu Dhabi by road: the Al Batha–Al Ghuwaifat border",

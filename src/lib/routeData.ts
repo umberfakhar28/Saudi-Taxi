@@ -2150,8 +2150,8 @@ export const jeddahToMakkah: RouteData = {
     "Confirmed flight number for airport pickups",
     "Makkah hotel name or address",
   ],
-  pickupPoints: ["KAIA Terminal 1 & 2 (Jeddah Airport)", "Jeddah city hotels", "Jeddah Corniche", "Al-Balad district"],
-  dropoffInfo: "Direct drop-off at your Makkah hotel — including the Abraj Al-Bait / Clock Tower district, Ajyad, and Aziziyah — as close to the Haram as your accommodation allows.",
+  pickupPoints: ["Jeddah Airport (KAIA), all terminals", "Jeddah city hotels", "Jeddah Corniche", "Al-Balad district"],
+  dropoffInfo: "Direct drop-off at your Makkah hotel — the Abraj Al-Bait / Clock Tower district, Ajyad, Aziziyah, Al Kakiyyah and the other hotel areas — as close to the Haram as your accommodation allows.",
   vehicleOptions: [
     { name: "Sedan", capacity: "1–3 passengers", note: "Air-conditioned, ideal for solo travelers or couples with standard luggage." },
     { name: "Premium Sedan", capacity: "1–3 passengers", note: "Extra legroom and priority service for a more comfortable ride." },
@@ -2162,12 +2162,16 @@ export const jeddahToMakkah: RouteData = {
     { q: "Can I book a return trip from Makkah to Jeddah?", a: "Yes — many travelers book both their arrival and departure transfers together for convenience. WhatsApp us with both dates and we'll confirm one driver for the round trip where possible." },
     { q: "What if my flight is delayed?", a: "We track all incoming flights, so if yours is delayed your driver's pickup time adjusts automatically at no extra charge." },
     { q: "Do you provide child seats?", a: "Yes, child and booster seats are available on request — just mention your child's age when booking so the right seat is ready." },
+    // From the Jeddah to Makkah guide, merged here with a 301 on 23 Dec 2026.
+    { q: "Which Makkah hotels do you drop off at?", a: "Any hotel in Makkah: the Clock Tower (Abraj Al Bait) hotels such as Fairmont Makkah Clock Royal Tower, Raffles Makkah Palace and Swissôtel Al Maqam, and hotels in Ajyad, Aziziyah and Al Kakiyyah." },
+    { q: "Are the cars Ihram-friendly?", a: "Yes: no music, a clean and modest interior, and room to sit comfortably in Ihram. Tell us if you are bringing Zamzam water home later in the trip." },
+    { q: "Is the Jeddah to Makkah taxi available 24/7?", a: "Yes, day and night, including early-morning and late-night flights. Send your flight number on WhatsApp when you book." },
+    { q: "Can we stop on the way?", a: "Yes. The drive is short, so most people go straight through, but a prayer or rest stop is fine: just tell your driver." },
   ],
   relatedRoutes: [
     { href: "/distance/jeddah-to-makkah", label: "Jeddah to Makkah Distance & Travel Time Guide" },
     { href: "/jeddah-airport-taxi-service", label: "Jeddah Airport (KAIA) Taxi" },
     { href: "/makkah-to-jeddah-taxi-service", label: "Makkah to Jeddah Taxi (Return Trip)" },
-    { href: "/jeddah-to-makkah-guide", label: "Jeddah to Makkah Travel Guide" },
     { href: "/services/jeddah", label: "Jeddah Taxi Services Overview" },
     { href: "/services/makkah", label: "Makkah Taxi Service" },
     { href: "/jeddah-city-tour-services-in-saudi-arabia", label: "Jeddah City Tours" },
@@ -2176,6 +2180,8 @@ export const jeddahToMakkah: RouteData = {
   practicalInfo: [
     { title: "Ihram timing", note: "If you're beginning Ihram at the Jeddah airport Miqat, let your driver know before you land so pickup is planned around it rather than after." },
     { title: "Ramadan and Hajj season", note: "This is the busiest corridor in the Kingdom during Ramadan evenings and the weeks around Hajj — build in extra time on those dates." },
+    { title: "Best times to travel", note: "Early morning and late evening are usually the quickest. Friday midday (Jumu'ah), weekday rush hours, Ramadan evenings and the Hajj season are slower." },
+    { title: "Makkah checkpoint", note: "Every vehicle passes a checkpoint before Makkah. Keep your passport and visa to hand. Only Muslims may enter the city of Makkah." },
   ],
   reviews: [],
 };
@@ -2223,11 +2229,14 @@ export const makkahToMadinah: RouteData = {
     { q: "Can we stop at the Badr battlefield on the way?", a: "Yes — this is a popular optional stop for pilgrims wanting to visit the historic site of the Battle of Badr. Mention it when booking so we can plan the extra time into your journey." },
     { q: "What vehicles are available for this route?", a: "Air-conditioned Sedans, SUVs, and Vans — Toyota Camry, GMC Yukon, and Toyota HiAce class vehicles, chosen based on your group size and luggage." },
     { q: "Do you offer corporate or group accounts for this route?", a: "Yes — WhatsApp us about your travel pattern and we'll set up an account with consolidated billing for regular group bookings." },
+    // From the Makkah to Madinah guide, merged here with a 301 on 23 Dec 2026.
+    { q: "Can we stop at Masjid Quba on the way?", a: "Yes. Quba is on the southern side of Madinah, so it fits on the way in. Tell us when you book and we plan the extra time." },
+    { q: "When is the best time to leave Makkah?", a: "Early morning is the usual choice, so you arrive with the day ahead. In summer, avoid driving in the hottest hours of the afternoon." },
+    { q: "Are the cars Ihram-friendly?", a: "Yes: no music, a clean and modest interior, room to sit comfortably, and stops for prayer when you ask." },
   ],
   relatedRoutes: [
     { href: "/distance/makkah-to-madinah", label: "Makkah to Madinah Distance & Travel Time Guide" },
     { href: "/madina-airport-taxi-service", label: "Madinah Airport (MED) Taxi" },
-    { href: "/makkah-to-madinah-guide", label: "Makkah to Madinah Travel Guide" },
     { href: "/services/makkah", label: "Makkah Taxi Service" },
     { href: "/services/madinah", label: "Madinah Taxi Service" },
     { href: "/umrah-taxi-services", label: "Umrah Taxi Services" },
@@ -2235,6 +2244,10 @@ export const makkahToMadinah: RouteData = {
   ctaText: "Book Your Makkah to Madinah Transfer",
   stops: [
     { name: "Badr Battlefield (optional)", note: "A popular optional stop at the historic site of the Battle of Badr, mentioned when booking so we can plan the extra time in." },
+    { name: "Masjid Quba (optional)", note: "On the southern side of Madinah, on the way in: many pilgrims stop to pray here before checking in. Mention it when booking." },
+  ],
+  practicalInfo: [
+    { title: "Best time to leave", note: "Early morning is the usual choice: you arrive with the day ahead. In summer, avoid the hottest hours of the afternoon." },
   ],
   reviews: [],
 };
@@ -2348,13 +2361,13 @@ export const makkahToJeddah: RouteData = {
   faqs: [
     { q: "How much buffer time should I leave before my flight?", a: "We recommend leaving Makkah at least 3.5 hours before an international departure from KAIA, factoring in the 1–1.5 hour drive plus check-in and security. We'll confirm an exact pickup time once you share your flight details." },
     { q: "Can the driver wait while I finish Tawaf al-Wada?", a: "Yes — let us know when booking and we'll build reasonable waiting time into the pickup plan so your farewell Tawaf isn't rushed." },
-    { q: "Do you drop off directly at the departures terminal?", a: "Yes, straight to KAIA Terminal 1 or 2 departures, matched to your airline." },
+    { q: "Do you drop off directly at the departures terminal?", a: "Yes, straight to the right KAIA departures terminal for your airline." },
     { q: "Can I book this alongside my original Jeddah-to-Makkah arrival transfer?", a: "Yes — many travelers book both legs together at the start of their trip so the return pickup is already arranged before they even land." },
   ],
   relatedRoutes: [
     { href: "/distance/jeddah-to-makkah", label: "Jeddah–Makkah Distance & Travel Time Guide" },
     { href: "/jeddah-airport-taxi-service", label: "Jeddah Airport (KAIA) Taxi" },
-    { href: "/jeddah-to-makkah-guide", label: "Jeddah to Makkah Travel Guide" },
+    { href: "/jeddah-to-makkah-taxi-service", label: "Jeddah to Makkah Taxi" },
     { href: "/services/makkah", label: "Makkah Taxi Service" },
     { href: "/services/jeddah", label: "Jeddah Taxi Services Overview" },
     { href: "/umrah-transport-package", label: "Umrah Transport Package" },
@@ -2413,7 +2426,7 @@ export const madinahToMakkah: RouteData = {
   relatedRoutes: [
     { href: "/distance/makkah-to-madinah", label: "Makkah–Madinah Distance & Travel Time Guide" },
     { href: "/madina-airport-taxi-service", label: "Madinah Airport (MED) Taxi" },
-    { href: "/makkah-to-madinah-guide", label: "Makkah to Madinah Travel Guide" },
+    { href: "/makkah-to-madinah-taxi-service", label: "Makkah to Madinah Taxi" },
     { href: "/services/madinah", label: "Madinah Taxi Service" },
     { href: "/services/makkah", label: "Makkah Taxi Service" },
     { href: "/umrah-taxi-services", label: "Umrah Taxi Services" },
@@ -3449,7 +3462,7 @@ export const madinahToJeddahAirport: RouteData = {
   ],
   faqs: [
     { q: "How much buffer time should I leave before my flight?", a: "We recommend leaving Madinah at least 8 hours before an international departure from KAIA, covering the 4.5-hour drive plus check-in and security. We'll confirm an exact pickup time once you share your flight details." },
-    { q: "Do you drop off directly at the departures terminal?", a: "Yes, straight to KAIA Terminal 1 or 2 departures, matched to your airline." },
+    { q: "Do you drop off directly at the departures terminal?", a: "Yes, straight to the right KAIA departures terminal for your airline." },
     { q: "Can I book this alongside my original arrival transfer?", a: "Yes — many travelers book both legs of their trip together at the start, so the return pickup is already arranged before they even land." },
   ],
   relatedRoutes: [

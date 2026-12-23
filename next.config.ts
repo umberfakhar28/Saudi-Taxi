@@ -49,6 +49,36 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Indexing plan, merges done 23 Dec 2026 (GSC 28 days to 23 Dec: the
+        // guide had 36 impressions, the taxi page none, both with 0 clicks).
+        // The guide's safe content (hotel districts, best times, the Makkah
+        // checkpoint, Ihram-friendly cars) now lives on the taxi page.
+        source: "/jeddah-to-makkah-guide",
+        destination: "/jeddah-to-makkah-taxi-service",
+        permanent: true,
+      },
+      {
+        // Same plan: no GSC impressions; Masjid Quba stop, best time to leave
+        // and Ihram-friendly cars moved to the taxi page.
+        source: "/makkah-to-madinah-guide",
+        destination: "/makkah-to-madinah-taxi-service",
+        permanent: true,
+      },
+      {
+        // Blog wave 2 (docs/seo/content/wave1-report.md §6): flight tracking,
+        // a fixed price and the right car now live in the tips post.
+        source: "/blog/benefits-private-airport-transfer",
+        destination: "/blog/airport-transfer-tips",
+        permanent: true,
+      },
+      {
+        // Blog wave 2: executive cars and VIP arrivals are now a section of
+        // the business travel guide (2 impressions, 0 clicks in 28 days).
+        source: "/blog/vip-transport-saudi",
+        destination: "/guides/business-travel",
+        permanent: true,
+      },
+      {
         // Legacy dead-end booking form (non-functional, never wired to a
         // backend) superseded by /book-online — redirect instead of
         // leaving two pages competing for the same "book a taxi" intent.

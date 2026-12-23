@@ -21,7 +21,6 @@ export default function JeddahPage() {
         links={[
           { href: "/jeddah-airport-taxi-service", label: "Jeddah Airport (KAIA) Taxi" },
           { href: "/jeddah-to-makkah-taxi-service", label: "Jeddah to Makkah Taxi" },
-          { href: "/jeddah-to-makkah-guide", label: "Jeddah to Makkah Travel Guide" },
           { href: "/jeddah-city-tour-services-in-saudi-arabia", label: "Jeddah City Tours" },
           { href: "/distance/jeddah-to-makkah", label: "Jeddah to Makkah Distance & Travel Time" },
           { href: "/distance/jeddah-to-madinah", label: "Jeddah to Madinah Distance & Travel Time" },

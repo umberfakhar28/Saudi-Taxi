@@ -96,10 +96,8 @@ const groups: Group[] = [
         links: [
             { href: "/jeddah-to-makkah-taxi-service", label: "Jeddah to Makkah" },
             { href: "/makkah-to-jeddah-taxi-service", label: "Makkah to Jeddah" },
-            { href: "/jeddah-to-makkah-guide", label: "Jeddah to Makkah Travel Guide" },
             { href: "/makkah-to-madinah-taxi-service", label: "Makkah to Madinah" },
             { href: "/madinah-to-makkah-taxi-service", label: "Madinah to Makkah" },
-            { href: "/makkah-to-madinah-guide", label: "Makkah to Madinah Travel Guide" },
             { href: "/jeddah-airport-to-madinah-taxi-service", label: "Jeddah Airport to Madinah" },
             { href: "/madinah-to-jeddah-airport-taxi-service", label: "Madinah to Jeddah Airport" },
             { href: "/riyadh-to-makkah-taxi-service", label: "Riyadh to Makkah" },

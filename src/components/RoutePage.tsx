@@ -66,8 +66,8 @@ function destinationPageFor(data: RouteData) {
  * with (the Riyadh↔Dammam corridor already has its own guide content
  * migrated directly into RoutePage, so it needs no separate link here). */
 const ROUTE_GUIDE_MAP: Record<string, { href: string; label: string }> = {
-  "jeddah-to-makkah-taxi-service": { href: "/jeddah-to-makkah-guide", label: "Jeddah to Makkah: Full Travel Guide" },
-  "makkah-to-madinah-taxi-service": { href: "/makkah-to-madinah-guide", label: "Makkah to Madinah: Full Travel Guide" },
+  // jeddah-to-makkah and makkah-to-madinah: their guides were merged into
+  // the route pages with a 301 on 23 Dec 2026, so there is nothing to link.
 };
 
 /** Maps a commercial route slug to the /distance/[route] page covering the
