@@ -2352,7 +2352,7 @@ export const makkahToJeddah: RouteData = {
     "Jeddah hotel address, if not going directly to the airport",
   ],
   pickupPoints: ["Abraj Al-Bait / Clock Tower hotels", "Ajyad area hotels", "Aziziyah district", "Makkah city hotels"],
-  dropoffInfo: "Direct drop-off at KAIA Terminal 1 or 2 for departures, or anywhere in Jeddah city — hotels, the Corniche, or Al-Balad.",
+  dropoffInfo: "Direct drop-off at the right KAIA departures terminal for your airline, or anywhere in Jeddah city — hotels, the Corniche, or Al-Balad.",
   vehicleOptions: [
     { name: "Sedan", capacity: "1–3 passengers", note: "Air-conditioned, ideal for solo travelers or couples with standard luggage." },
     { name: "Premium Sedan", capacity: "1–3 passengers", note: "Extra legroom and priority service for a more comfortable ride." },
@@ -2585,7 +2585,7 @@ export const jeddahAirportToMadinah: RouteData = {
     "Confirmed flight number for airport pickup",
     "Madinah hotel name or address",
   ],
-  pickupPoints: ["KAIA Terminal 1 & 2 (Jeddah Airport)"],
+  pickupPoints: ["Jeddah Airport (KAIA), all terminals"],
   dropoffInfo: "Direct drop-off at your Madinah hotel, most commonly in the hotel district around Al-Masjid an-Nabawi.",
   vehicleOptions: [
     { name: "Sedan", capacity: "1–3 passengers", note: "Comfortable for the 4.5-hour highway drive." },
@@ -3454,7 +3454,7 @@ export const madinahToJeddahAirport: RouteData = {
     "Madinah hotel pickup address",
   ],
   pickupPoints: ["Madinah hotel district (near Al-Masjid an-Nabawi)", "Madinah city hotels"],
-  dropoffInfo: "Direct drop-off at KAIA Terminal 1 or 2 departures, matched to your airline.",
+  dropoffInfo: "Direct drop-off at the right KAIA departures terminal for your airline.",
   vehicleOptions: [
     { name: "Sedan", capacity: "1–3 passengers", note: "Comfortable for the 4.5-hour highway drive." },
     { name: "SUV", capacity: "1–5 passengers", note: "Extra luggage space, popular for family Umrah trips." },

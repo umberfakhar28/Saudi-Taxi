@@ -132,7 +132,7 @@ export const jeddah: CityData = {
     { from: "Jeddah Airport (KAIA)", to: "Madinah", time: "~5 hrs" },
     { from: "Jeddah City", to: "Taif", time: "~1.5 hrs" },
   ],
-  pickupPoints: ["KAIA Terminal 1 & 2", "Al-Balad Historic District", "Jeddah Corniche", "Red Sea Mall", "Serafi Megamall", "North Jeddah hotels"],
+  pickupPoints: ["Jeddah Airport (KAIA), all terminals", "Al-Balad Historic District", "Jeddah Corniche", "Red Sea Mall", "Serafi Megamall", "North Jeddah hotels"],
   faqs: [
     { q: "Can you pick me up at Jeddah Airport at 3am?", a: "Yes — we operate 24/7, including overnight arrivals. Your driver will be at arrivals holding your name sign." },
     { q: "How long is the drive from Jeddah to Makkah?", a: "Typically 60–90 minutes depending on traffic. During peak Umrah season allow extra time." },
