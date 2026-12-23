@@ -4,6 +4,7 @@ import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
   title: "10 Airport Transfer Tips for Saudi Arabia",
+  brandSuffix: false,
   description: "Ten tips for a smooth airport arrival in Saudi Arabia: pre-booking, flight numbers, meeting points, Ihram, luggage, peak seasons and your driver's number.",
   path: "/blog/airport-transfer-tips",
   keywords: ["Saudi airport transfer tips", "Riyadh airport taxi tips", "KAIA transfer advice", "why book a private airport transfer"],

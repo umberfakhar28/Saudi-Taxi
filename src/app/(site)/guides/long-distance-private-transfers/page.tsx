@@ -4,7 +4,7 @@ import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
   title: "Long-Distance Private Transfers Guide",
-  description: "How a long-distance private transfer works — door-to-door intercity and cross-border journeys, when a car with a driver beats flying, planning the day, and choosing the right vehicle.",
+  description: "How long-distance private transfers work: door-to-door intercity and cross-border trips, when a car beats flying, planning the day and picking a vehicle.",
   path: "/guides/long-distance-private-transfers",
 });
 

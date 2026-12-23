@@ -4,7 +4,7 @@ import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
   title: "Hajj Transportation Guide",
-  description: "How transport works for Hajj: Jeddah or Madinah airport to Makkah, the official transport between Mina, Arafat and Muzdalifah, and leaving for Madinah after Hajj.",
+  description: "How Hajj transport works: Jeddah or Madinah airport to Makkah, the official transport between Mina, Arafat and Muzdalifah, and on to Madinah after Hajj.",
   path: "/guides/hajj-transportation",
   keywords: ["Hajj transportation guide", "Mina Arafat Muzdalifah transfer", "Hajj taxi service", "group transport Hajj"],
 });

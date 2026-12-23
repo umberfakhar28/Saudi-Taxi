@@ -4,7 +4,7 @@ import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
   title: "Riyadh to Jeddah Travel Options",
-  description: "Fly, drive, take the coach or book a private transfer? Riyadh–Jeddah compared by time, comfort and who each option suits — plus why there’s no direct train.",
+  description: "Fly, drive, take the coach or book a private transfer? Riyadh–Jeddah compared by time, comfort and who each suits — plus why there’s no direct train.",
   path: "/blog/riyadh-to-jeddah-travel",
 });
 

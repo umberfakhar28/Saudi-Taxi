@@ -5,7 +5,7 @@ import type { ArticleData } from "@/lib/articles";
 export const metadata = generatePageMetadata({
   title: "Private Transfers at Saudi Regional Airports",
   brandSuffix: false,
-  description: "What to expect booking a private airport transfer at Saudi Arabia's smaller regional airports — Abha, Taif, Tabuk and Yanbu — versus a standard airport taxi.",
+  description: "What to expect from a private transfer at Saudi Arabia's smaller regional airports (Abha, Taif, Tabuk and Yanbu) versus a standard airport taxi.",
   path: "/guides/regional-airport-transfer-guide",
   keywords: ["regional airport transfer Saudi Arabia", "Abha airport transportation", "Tabuk airport taxi", "Taif airport transfer", "Yanbu airport transfer", "airport transfer vs airport taxi"],
 });
