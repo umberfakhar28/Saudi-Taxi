@@ -168,7 +168,7 @@ export const ABOUT_EN: AboutContent = {
       { href: "/routes", img: "/images/home/routes/riyadh-to-kuwait-route-600.webp", title: "City to city in Saudi Arabia", text: "Riyadh, Dammam, Jeddah, Makkah, Madinah and more, door to door." },
       { href: "/airport-transfers", img: "/images/home/routes/riyadh-airport-taxi-600.webp", title: "Airport transfers", text: "Pickups and drop-offs at Riyadh, Dammam, Jeddah, Madinah and other airports." },
       { href: "/umrah-taxi-services", img: "/images/home/routes/makkah-to-madinah-route-600.webp", title: "Umrah and Ziyarat", text: "Makkah, Madinah, Jeddah and Taif for pilgrims and families." },
-      { href: "/services", img: "/images/private-chauffeur-luggage-assistance-saudi-arabia.webp", title: "Car with driver by the hour or day", text: "Meetings, shopping, sightseeing or family visits, in your city." },
+      { href: "/our-services", img: "/images/private-chauffeur-luggage-assistance-saudi-arabia.webp", title: "Car with driver by the hour or day", text: "Meetings, shopping, sightseeing or family visits, in your city." },
       { href: "/corporate-transportation-services", img: "/images/fleet/chevrolet-tahoe-gmc-yukon-lineup-800.webp", title: "Business and groups", text: "Company travel, events and groups, from sedans to vans and buses." },
     ],
   },

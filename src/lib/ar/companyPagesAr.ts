@@ -87,7 +87,7 @@ export const ABOUT_AR: AboutContent = {
       { href: "/routes", img: "/images/home/routes/riyadh-to-kuwait-route-600.webp", title: "بين مدن السعودية", text: "الرياض والدمام وجدة ومكة المكرمة والمدينة المنورة وغيرها، من الباب إلى الباب." },
       { href: "/airport-transfers", img: "/images/home/routes/riyadh-airport-taxi-600.webp", title: "التوصيل من وإلى المطار", text: "استقبال وتوصيل في مطارات الرياض والدمام وجدة والمدينة المنورة وغيرها." },
       { href: "/umrah-taxi-services", img: "/images/home/routes/makkah-to-madinah-route-600.webp", title: "العمرة والزيارة", text: "مكة المكرمة والمدينة المنورة وجدة والطائف، للمعتمرين والعائلات." },
-      { href: "/services", img: "/images/private-chauffeur-luggage-assistance-saudi-arabia.webp", title: "سيارة مع سائق بالساعة أو باليوم", text: "اجتماعات أو تسوق أو جولات أو زيارات عائلية داخل مدينتك." },
+      { href: "/our-services", img: "/images/private-chauffeur-luggage-assistance-saudi-arabia.webp", title: "سيارة مع سائق بالساعة أو باليوم", text: "اجتماعات أو تسوق أو جولات أو زيارات عائلية داخل مدينتك." },
       { href: "/corporate-transportation-services", img: "/images/fleet/chevrolet-tahoe-gmc-yukon-lineup-800.webp", title: "رحلات الأعمال والمجموعات", text: "تنقلات الشركات والفعاليات والمجموعات، من السيدان إلى الفانات والحافلات." },
     ],
   },

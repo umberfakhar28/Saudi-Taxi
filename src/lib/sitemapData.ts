@@ -443,8 +443,9 @@ export function buildSitemapEntries(): SitemapEntry[] {
   const blogSlugs = [
     "airport-transfer-tips", "umrah-travel-planning",
     "top-attractions-riyadh", "jeddah-hidden-gems", "alula-complete-guide",
-    "benefits-private-airport-transfer",
-    "family-saudi-destinations", "vip-transport-saudi",
+    // benefits-private-airport-transfer and vip-transport-saudi: merged
+    // into airport-transfer-tips and /guides/business-travel (301, 23 Dec).
+    "family-saudi-destinations",
     "riyadh-to-jeddah-travel", "safe-travel-tips-saudi",
     "bahrain-to-dammam-travel-options",
     // New post, 20 Nov 2026.

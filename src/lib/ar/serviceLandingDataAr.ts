@@ -37,9 +37,9 @@ const UMRAH_ROUTES = [
 
 const UMRAH_GUIDES = [
   { href: "/guides/umrah-transportation", label: "دليل النقل للعمرة" },
-  { href: "/makkah-umrah-taxi-guide", label: "دليل تاكسي العمرة في مكة" },
-  { href: "/madinah-umrah-taxi-guide", label: "دليل تاكسي العمرة في المدينة" },
-  { href: "/jeddah-airport-taxi-guide", label: "دليل تاكسي مطار جدة" },
+  { href: "/blog/umrah-travel-planning", label: "تخطيط رحلة العمرة" },
+  { href: "/guides/hajj-transportation", label: "دليل النقل في الحج" },
+  { href: "/blog/airport-transfer-tips", label: "نصائح التوصيل من المطار" },
 ];
 
 const ar = (path: string) => `/ar${path}`;
@@ -158,7 +158,7 @@ export const HOTEL_TRANSFERS_AR: ServiceLandingData = {
       { href: "/blog/hotels-near-masjid-al-haram", label: "فنادق قرب المسجد الحرام" },
       { href: "/blog/where-to-stay-in-riyadh", label: "أين تقيم في الرياض" },
       { href: "/blog/family-saudi-destinations", label: "السفر العائلي في السعودية" },
-      { href: "/jeddah-airport-taxi-guide", label: "دليل تاكسي مطار جدة" },
+      { href: "/blog/airport-transfer-tips", label: "نصائح التوصيل من المطار" },
     ],
     services: [
       { href: "/airport-transfers", label: "التوصيل من المطارات" },
@@ -313,7 +313,7 @@ export const PRIVATE_TAXI_AR: ServiceLandingData = {
       { href: "/guides/rent-a-car-vs-private-driver", label: "استئجار سيارة أم تاكسي أم سائق؟" },
       { href: "/guides/long-distance-private-transfers", label: "التنقل لمسافات طويلة بسيارة خاصة" },
       { href: "/blog/getting-around-riyadh", label: "التنقل في الرياض" },
-      { href: "/jeddah-airport-taxi-guide", label: "دليل تاكسي مطار جدة" },
+      { href: "/blog/airport-transfer-tips", label: "نصائح التوصيل من المطار" },
     ],
     services: [
       { href: "/car-with-driver-saudi-arabia", label: "سيارة مع سائق" },

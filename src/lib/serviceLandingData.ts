@@ -36,9 +36,9 @@ const UMRAH_ROUTES = [
 
 const UMRAH_GUIDES = [
   { href: "/guides/umrah-transportation", label: "Umrah transportation guide" },
-  { href: "/makkah-umrah-taxi-guide", label: "Makkah Umrah taxi guide" },
-  { href: "/madinah-umrah-taxi-guide", label: "Madinah Umrah taxi guide" },
-  { href: "/jeddah-airport-taxi-guide", label: "Jeddah Airport taxi guide" },
+  { href: "/blog/umrah-travel-planning", label: "Umrah travel planning" },
+  { href: "/guides/hajj-transportation", label: "Hajj transportation guide" },
+  { href: "/blog/airport-transfer-tips", label: "Airport transfer tips" },
 ];
 
 /* ── Hotel Transfers ─────────────────────────────────────────────── */
@@ -164,7 +164,7 @@ export const HOTEL_TRANSFERS: ServiceLandingData = {
       { href: "/blog/hotels-near-masjid-al-haram", label: "Hotels near Masjid al-Haram" },
       { href: "/blog/where-to-stay-in-riyadh", label: "Where to stay in Riyadh" },
       { href: "/blog/family-saudi-destinations", label: "Family travel in Saudi Arabia" },
-      { href: "/jeddah-airport-taxi-guide", label: "Jeddah Airport taxi guide" },
+      { href: "/blog/airport-transfer-tips", label: "Airport transfer tips" },
     ],
     services: [
       { href: "/airport-transfers", label: "Airport Transfers" },
@@ -318,7 +318,7 @@ export const PRIVATE_TAXI: ServiceLandingData = {
       { href: "/guides/rent-a-car-vs-private-driver", label: "Rent a car, taxi or driver? Compared" },
       { href: "/guides/long-distance-private-transfers", label: "Long-distance private transfers" },
       { href: "/blog/getting-around-riyadh", label: "Getting around Riyadh" },
-      { href: "/jeddah-airport-taxi-guide", label: "Jeddah Airport taxi guide" },
+      { href: "/blog/airport-transfer-tips", label: "Airport transfer tips" },
     ],
     services: [
       { href: "/car-with-driver-saudi-arabia", label: "Car with Driver" },
