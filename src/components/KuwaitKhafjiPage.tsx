@@ -401,7 +401,7 @@ export default function KuwaitKhafjiPage() {
             <ul>
               <li><Banknote {...ICON} /> Cash to the driver</li>
               <li><Building2 {...ICON} /> Bank transfer</li>
-              <li><CreditCard {...ICON} /> Card or payment link (an additional 15% VAT applies)</li>
+              <li><CreditCard {...ICON} /> Card or payment link (+15% card / payment link fee)</li>
               <li><Receipt {...ICON} /> Invoice issued for every booking</li>
             </ul>
           </div>

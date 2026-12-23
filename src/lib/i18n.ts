@@ -330,7 +330,7 @@ const en: UIStrings = {
     // approved source for how payment is described. Only the FAQ answer’s
     // leading "Yes." is dropped, since this is not answering a question.
     // No term is added, removed or reworded.
-    paymentBody: 'Cash to your driver after drop-off, bank transfer after pickup, or card / payment link. An additional 15% VAT applies to card and payment-link payments, on top of the quoted fare — cash and bank transfer are charged at the quoted price. No advance payment is required.',
+    paymentBody: 'Cash to your driver after drop-off, bank transfer after pickup, or card / payment link. A 15% card / payment link fee is added on top of the quoted fare for card and payment-link payments — cash and bank transfer are charged at the quoted price. No advance payment is required.',
     errServiceRequired: 'Please choose a service.',
     errPickupRequired: 'Pickup location is required.',
     errDropoffRequired: 'Drop-off location is required.',
@@ -528,9 +528,9 @@ const ar: UIStrings = {
     requiredFieldsNote: 'الحقول المعلَّمة بـ * مطلوبة.',
     paymentTitle: 'الدفع',
     // The approved English wording, translated without changing a term:
-    // the three methods, 15% VAT on card and payment link only, and no
+    // the three methods, a 15% card / payment link fee (not VAT) on card and payment link only, and no
     // advance payment.
-    paymentBody: 'نقداً للسائق بعد الوصول، أو حوالة بنكية بعد الانطلاق، أو بالبطاقة عبر رابط دفع. تُضاف ضريبة قيمة مضافة 15% على الدفع بالبطاقة ورابط الدفع، فوق السعر المتفق عليه — أما النقد والحوالة البنكية فيكونان بالسعر المتفق عليه. لا يلزم أي دفع مُقدَّم.',
+    paymentBody: 'نقداً للسائق بعد الوصول، أو حوالة بنكية بعد الانطلاق، أو بالبطاقة عبر رابط دفع. تُضاف رسوم 15% على الدفع بالبطاقة أو رابط الدفع، فوق السعر المتفق عليه — أما النقد والحوالة البنكية فيكونان بالسعر المتفق عليه. لا يلزم أي دفع مُقدَّم.',
     errServiceRequired: 'يرجى اختيار الخدمة.',
     errPickupRequired: 'مكان الانطلاق مطلوب.',
     errDropoffRequired: 'مكان الوصول مطلوب.',

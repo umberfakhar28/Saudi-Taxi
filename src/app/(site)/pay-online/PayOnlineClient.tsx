@@ -7,12 +7,12 @@ import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
 /* Named card networks and wallets (Visa, Mastercard, American Express, STC Pay,
    Mada) were listed here. There is no payment gateway integration behind this
    page, so none of those could be promised — card payment is arranged as a
-   payment link. The 15% VAT that applies to that route is stated, because a
+   payment link. The 15% card / payment link fee (not VAT: the business is not VAT-registered) is stated, because a
    customer should not meet it for the first time on the link itself. */
 const paymentMethods = [
     { icon: "💵", name: "Cash After Drop-Off", description: "Pay the driver in Saudi Riyals once you arrive" },
     { icon: "🏦", name: "Bank Transfer", description: "Transfer after pickup — no advance payment needed" },
-    { icon: "💳", name: "Card / Payment Link", description: "We send a payment link. An additional 15% VAT applies to this method" },
+    { icon: "💳", name: "Card / Payment Link", description: "We send a payment link. A 15% card / payment link fee is added on top of the quoted price" },
 ];
 
 export default function PayOnlineClient() {

@@ -221,7 +221,7 @@ export const AIRPORT_FAQS: { q: string; a: string; airports?: Array<"JED" | "MED
   },
   {
     q: "What payment methods do you accept?",
-    a: "Cash to your driver after drop-off, bank transfer after pickup, or card / payment link. An additional 15% VAT applies to card and payment-link payments, on top of the quoted fare. No advance payment is required to confirm your booking.",
+    a: "Cash to your driver after drop-off, bank transfer after pickup, or card / payment link. A 15% card / payment link fee is added on top of the quoted fare for card and payment-link payments. No advance payment is required to confirm your booking.",
   },
   {
     q: "How far in advance should I book my airport transfer?",

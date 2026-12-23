@@ -65,7 +65,7 @@ const EN = {
   pay: [
     "**Cash** to your driver after drop-off",
     "**Bank transfer** after pickup",
-    "**Payment link** by card (+15% VAT)",
+    "**Payment link** by card (+15% card / payment link fee)",
   ],
   payNote: "No advance payment. An **invoice is issued** for every trip.",
   airportTitle: "Airports",
@@ -191,7 +191,7 @@ const AR: RdCopy = {
   pay: [
     "**نقداً** للسائق بعد الوصول",
     "**حوالة بنكية** بعد الانطلاق",
-    "**رابط دفع** بالبطاقة (+15% ضريبة القيمة المضافة)",
+    "**رابط دفع** بالبطاقة (+15% رسوم الدفع بالبطاقة أو رابط الدفع)",
   ],
   payNote: "لا يلزم أي دفع مُقدَّم. **نُصدر فاتورة** لكل رحلة.",
   airportTitle: "المطارات",

@@ -1790,7 +1790,7 @@ function BookingsPageInner() {
                                     <button onClick={() => {
                                         // The invoice's own total and reference — the
                                         // booking's quote is not what was invoiced once a
-                                        // surcharge, discount or VAT has been applied.
+                                        // surcharge, discount or card / payment link fee has been applied.
                                         const d = buildInvoiceDocument(invoiceModal);
                                         const due = d.totalRows.find((r) => r.kind === 'balance') ?? d.totalRows.find((r) => r.kind === 'total');
                                         const msg = [

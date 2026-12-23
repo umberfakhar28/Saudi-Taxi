@@ -22,8 +22,8 @@ const DEFAULT_CARS = [
   { slug: "toyota-hiace", label: "Van" },
 ];
 
-const PAY_AFTER = "Cash to your driver after drop-off, a bank transfer after pickup, or a card or payment link (+15% VAT). No advance payment.";
-const PAY_FAQ = "Cash to your driver after drop-off, bank transfer after pickup, or card or payment link (+15% VAT). No advance payment is needed for a standard booking, and an invoice is issued.";
+const PAY_AFTER = "Cash to your driver after drop-off, a bank transfer after pickup, or a card or payment link (+15% card / payment link fee). No advance payment.";
+const PAY_FAQ = "Cash to your driver after drop-off, bank transfer after pickup, or card or payment link (+15% card / payment link fee). No advance payment is needed for a standard booking, and an invoice is issued.";
 
 const UMRAH_ROUTES = [
   { href: "/jeddah-to-makkah-taxi-service", from: "Jeddah", to: "Makkah", tag: "Umrah" },
@@ -443,7 +443,7 @@ export const UMRAH_PACKAGE: ServiceLandingData = {
   goodToKnow: {
     title: "Payment, Cancelling and Busy Seasons",
     items: [
-      { icon: Banknote, title: "Payment", body: "Cash to your driver, a bank transfer, or a card or payment link (+15% VAT). Multi-day packages may need a small deposit, usually 20%." },
+      { icon: Banknote, title: "Payment", body: "Cash to your driver, a bank transfer, or a card or payment link (+15% card / payment link fee). Multi-day packages may need a small deposit, usually 20%." },
       { icon: Undo2, title: "Free cancellation", body: "Change or cancel free of charge up to 24 hours before the first pickup; a deposit is refunded in full." },
       { icon: CalendarCheck, title: "Book early for Ramadan", body: "Ramadan and the Hajj season are the busiest weeks of the year, so book as early as you can." },
     ],
@@ -457,7 +457,7 @@ export const UMRAH_PACKAGE: ServiceLandingData = {
     { q: "Which airports do you pick up from?", a: "Jeddah (King Abdulaziz International) and Madinah (Prince Mohammad bin Abdulaziz), for arrivals and departures." },
     { q: "Can I add Taif or a Jeddah city tour?", a: "Yes. Add a [Taif Ziyarat day](/taif-ziyarat-taxi-service) from Makkah or a [Jeddah city tour](/jeddah-city-tour-services-in-saudi-arabia) before or after your Umrah." },
     { q: "Do you provide child seats?", a: "Yes, on request. Mention it when you book." },
-    { q: "How do I pay?", a: "Cash to your driver, bank transfer, or card or payment link (+15% VAT on card and link). Multi-day packages and bookings in the peak Umrah and Hajj season may need a small deposit, usually 20%, refunded in full if you cancel at least 24 hours before pickup." },
+    { q: "How do I pay?", a: "Cash to your driver, bank transfer, or card or payment link (+15% card / payment link fee). Multi-day packages and bookings in the peak Umrah and Hajj season may need a small deposit, usually 20%, refunded in full if you cancel at least 24 hours before pickup." },
   ],
   callout: "Only need the airport pickup? Book an [airport transfer for Umrah](/airport-transfer-for-umrah) on its own.",
   related: { title: "Umrah Routes", routes: UMRAH_ROUTES, guides: UMRAH_GUIDES, services: [
@@ -712,7 +712,7 @@ export const CORPORATE: ServiceLandingData = {
     title: "Invoices, Payment and Drivers",
     items: [
       { icon: Receipt, title: "Invoices and monthly billing", body: "An invoice for every booking. Regular clients can have one monthly invoice and priority booking." },
-      { icon: Banknote, title: "Payment", body: "Bank transfer, card or payment link (+15% VAT), or cash to the driver. No advance payment for standard bookings." },
+      { icon: Banknote, title: "Payment", body: "Bank transfer, card or payment link (+15% card / payment link fee), or cash to the driver. No advance payment for standard bookings." },
       { icon: Languages, title: "Drivers", body: "Licensed, professional drivers who speak Arabic and English and know the business districts." },
     ],
   },
@@ -724,7 +724,7 @@ export const CORPORATE: ServiceLandingData = {
     { q: "What cars do you use for executives?", a: "Premium sedans and SUVs for executives, and vans and minibuses for staff and groups. See the [fleet](/fleet)." },
     { q: "Do you provide regular staff transport?", a: "Yes, on a set schedule with vans or minibuses, billed monthly." },
     { q: "Do you cover business trips to Bahrain and other GCC countries?", a: "Yes. Door to door to [Bahrain, Qatar, the UAE and Kuwait](/border-crossing) by road." },
-    { q: "How do we pay?", a: "Bank transfer, card or payment link (+15% VAT), or cash to the driver. An invoice is issued for every booking." },
+    { q: "How do we pay?", a: "Bank transfer, card or payment link (+15% card / payment link fee), or cash to the driver. An invoice is issued for every booking." },
   ],
   callout: "Planning a work trip to Saudi Arabia? Read our [business travel guide](/guides/business-travel).",
   related: {

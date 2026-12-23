@@ -156,7 +156,7 @@ const FAQS: { q: string; a: React.ReactNode; plain: string }[] = [
   { q: "Can I hire a car with driver for an intercity trip?", plain: "Yes, door to door between Saudi cities, and across the borders to Bahrain, Qatar, the UAE and Kuwait.", a: <>Yes, door to door between Saudi cities, and across the borders to <Link href="/border-crossing">Bahrain, Qatar, the UAE and Kuwait</Link>.</> },
   { q: "Do the drivers speak English?", plain: "Yes. We have English and Arabic speaking drivers; tell us your language when you book.", a: "Yes. We have English and Arabic speaking drivers; tell us your language when you book." },
   { q: "Can I keep the same driver for several days?", plain: "Yes, subject to availability. Ask for it when you book.", a: "Yes, subject to availability. Ask for it when you book." },
-  { q: "How do I pay?", plain: "Cash to your driver after drop-off, bank transfer after pickup, or card or payment link (+15% VAT). No advance payment, and an invoice is issued.", a: "Cash to your driver after drop-off, bank transfer after pickup, or card or payment link (+15% VAT). No advance payment, and an invoice is issued." },
+  { q: "How do I pay?", plain: "Cash to your driver after drop-off, bank transfer after pickup, or card or payment link (+15% card / payment link fee). No advance payment, and an invoice is issued.", a: "Cash to your driver after drop-off, bank transfer after pickup, or card or payment link (+15% card / payment link fee). No advance payment, and an invoice is issued." },
   { q: "Are child seats available?", plain: "Yes, on request when you book.", a: "Yes, on request when you book." },
 ];
 
@@ -412,7 +412,7 @@ export default function CarWithDriverPage() {
               <div className={s.method}>
                 <Icon icon={Banknote} chip />
                 <h3>Pay after the ride</h3>
-                <p>Cash to your driver after drop-off, a bank transfer after pickup, or a card or payment link (+15% VAT). No advance payment.</p>
+                <p>Cash to your driver after drop-off, a bank transfer after pickup, or a card or payment link (+15% card / payment link fee). No advance payment.</p>
               </div>
               <div className={s.method}>
                 <Icon icon={Receipt} chip />

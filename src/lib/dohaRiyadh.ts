@@ -341,7 +341,7 @@ export const DR_FAQS: Record<Lang, { q: string; a: string }[]> = {
     { q: "Who handles the paperwork at the border?", a: "Your driver handles the **car's documents**; you show your own **passport, visa or ID**." },
     { q: "Do you run the NADEC to Doha route?", a: "Yes: **NADEC ↔ Doha / DOH from 1,200 SAR** per car in a Suzuki Ertiga, both directions." },
     { q: "Can I book the return trip as well?", a: "Yes: tick **return trip** in the form, or book a **Riyadh to Doha taxi** on its own." },
-    { q: "How do I pay?", a: "**Cash** to the driver, **bank transfer** or a **payment link** (+15% VAT); an **invoice** is issued." },
+    { q: "How do I pay?", a: "**Cash** to the driver, **bank transfer** or a **payment link** (+15% card / payment link fee); an **invoice** is issued." },
     { q: "Do you drive at night and at weekends?", a: "Yes, **24/7**, every day of the year." },
   ],
   ar: [
@@ -356,7 +356,7 @@ export const DR_FAQS: Record<Lang, { q: string; a: string }[]> = {
     { q: "من يتولى الإجراءات على الحدود؟", a: "يتولى السائق **أوراق السيارة**، وتُبرز أنت **جوازك أو تأشيرتك أو هويتك**." },
     { q: "هل توفرون رحلة نادك إلى الدوحة؟", a: "نعم: **نادك ↔ الدوحة / مطار حمد من 1,200 ريال** للسيارة بسوزوكي إرتيغا، في الاتجاهين." },
     { q: "هل يمكن حجز رحلة العودة أيضاً؟", a: "نعم: فعّل **رحلة العودة** في النموذج، أو احجز **تاكسي من الرياض إلى الدوحة** منفصلاً." },
-    { q: "كيف أدفع؟", a: "**نقداً** للسائق، أو **حوالة بنكية**، أو **رابط دفع** (+15% ضريبة)؛ ونُصدر **فاتورة**." },
+    { q: "كيف أدفع؟", a: "**نقداً** للسائق، أو **حوالة بنكية**، أو **رابط دفع** (+15% رسوم الدفع بالبطاقة أو رابط الدفع)؛ ونُصدر **فاتورة**." },
     { q: "هل تعملون ليلاً وفي عطلة نهاية الأسبوع؟", a: "نعم، **على مدار الساعة** طوال أيام السنة." },
   ],
 };

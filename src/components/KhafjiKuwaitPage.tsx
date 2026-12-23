@@ -329,7 +329,7 @@ export default function KhafjiKuwaitPage() {
               <ul className={s.pay}>
                 <li><Banknote {...I} size={16} /> Cash to the driver</li>
                 <li><Building2 {...I} size={16} /> Bank transfer</li>
-                <li><CreditCard {...I} size={16} /> Card or payment link (+15% VAT)</li>
+                <li><CreditCard {...I} size={16} /> Card or payment link (+15% card / payment link fee)</li>
                 <li><Receipt {...I} size={16} /> Invoice for every booking</li>
               </ul>
             </div>

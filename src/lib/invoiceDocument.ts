@@ -36,6 +36,20 @@ export const PAYMENT_METHODS = [
 
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number]['value'];
 
+/*
+ * Owner, 23 Dec 2026: the business is not VAT-registered, so nothing is
+ * called VAT. Card and payment-link payments carry a 15% "Card / payment
+ * link fee" on top of the quoted amount; cash and bank transfer pay the
+ * quoted price (fee 0). The fee is stored in the old tax_rate / tax_amount
+ * columns, so no migration is needed.
+ */
+export const CARD_FEE_LABEL = 'Card / payment link fee';
+export const CARD_FEE_RATE = 15;
+/** True for the two methods the card / payment link fee applies to. */
+export function isCardFeeMethod(value?: string | null): boolean {
+    return value === 'card' || value === 'online';
+}
+
 /** Matches the invoices_payment_method_check constraint (migration 007). */
 export function paymentMethodLabel(value?: string | null): string {
     if (!value) return '';
@@ -245,7 +259,7 @@ export interface InvoiceDocument {
     /** The billed lines: the fare, then any additional charge. */
     items: ItemRow[];
 
-    /** Subtotal → Discount → VAT → Total amount → Paid → Balance due. */
+    /** Subtotal → Discount → Card / payment link fee → Total amount → Paid → Balance due. */
     totalRows: TotalRow[];
     notes: NoteBlockData[];
 
@@ -326,7 +340,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v.trim() : v == nu
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 /**
- * The amount VAT is charged on: the fare plus any additional charge, less
+ * The amount the card / payment link fee is charged on: the fare plus any additional charge, less
  * the discount. Never negative.
  */
 export function taxableBase(parts: {
@@ -354,7 +368,7 @@ export function computeInvoiceTotal(parts: {
     return round2(taxableBase(parts) + num(parts.tax_amount));
 }
 
-/** VAT from a percentage rate on an amount, rounded to 2 decimals, for the form's live recalculation. */
+/** The card / payment link fee from a percentage rate on an amount, rounded to 2 decimals, for the form's live recalculation. */
 export function taxFromRate(base: number | string | null | undefined, rate: number | string | null | undefined): number {
     return round2((num(base) * num(rate)) / 100);
 }
@@ -366,8 +380,9 @@ export function taxFromRate(base: number | string | null | undefined, rate: numb
  * recorded, leave the line out entirely when it was not. Nothing here
  * invents a default, a zero or a placeholder — an invoice raised before
  * migration 007 is simply a shorter document, not a document full of
- * blanks. The one deliberate exception is VAT, which an invoice always
- * states, as "VAT (0%) SAR 0.00" when none was charged (Dec 2026 brief).
+ * blanks. The one deliberate exception is the card / payment link fee,
+ * which an invoice always states, as "Card / payment link fee (0%) SAR 0.00"
+ * for cash and bank transfer (owner, 23 Dec 2026; it was the VAT row).
  */
 export function buildInvoiceDocument(inv: InvoiceRecord): InvoiceDocument {
     const currency = toCurrencyCode(inv.currency);
@@ -451,12 +466,12 @@ export function buildInvoiceDocument(inv: InvoiceRecord): InvoiceDocument {
         items.push({ description: label, reference: '', quantity: '1', price: money(extra), total: money(extra) });
     }
 
-    // ── Totals: Subtotal → Discount → VAT → Total amount → Paid → Balance due
+    // ── Totals: Subtotal → Discount → Card / payment link fee → Total amount → Paid → Balance due
     const totalRows: TotalRow[] = [{ label: 'Subtotal', value: money(fare + extra), kind: 'line' }];
     if (discount > 0) totalRows.push({ label: 'Discount', value: `−${money(discount)}`, kind: 'credit' });
-    // An invoice always states its VAT; a quotation only when there is some.
+    // An invoice always states the fee (0 for cash); a quotation only when there is some.
     if (!isQuote || tax > 0) {
-        const label = rate > 0 || tax === 0 ? `VAT (${Number(rate.toFixed(2))}%)` : 'VAT';
+        const label = rate > 0 || tax === 0 ? `${CARD_FEE_LABEL} (${Number(rate.toFixed(2))}%)` : CARD_FEE_LABEL;
         totalRows.push({ label, value: money(tax), kind: 'line' });
     }
     totalRows.push({ label: 'Total amount', value: money(total), kind: 'total' });

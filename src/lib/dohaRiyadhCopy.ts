@@ -86,7 +86,7 @@ const EN = {
     "**Price includes fuel, tolls, driver and border vehicle fees. Visas and personal entry fees are not included.**",
     "**Also not included:** meals, extra stops and long extra waits. Fares can vary with date and availability.",
     "**Free waiting:** 60 minutes at Hamad Airport after landing, 15 minutes at other pickups.",
-    "**Payment:** cash to the driver, bank transfer, or a card payment link (+15% VAT). No advance payment; an invoice is issued.",
+    "**Payment:** cash to the driver, bank transfer, or a card payment link (+15% card / payment link fee). No advance payment; an invoice is issued.",
   ],
 
   kkiaTitle: "Doha to Riyadh Airport (KKIA): Distance & Travel Time",
@@ -242,7 +242,7 @@ const AR: DrCopy = {
     "**يشمل السعر الوقود ورسوم الطرق والسائق ورسوم عبور المركبة على الحدود. لا يشمل التأشيرات ورسوم الدخول الشخصية.**",
     "**ولا تشمل كذلك:** الوجبات والتوقفات الإضافية والانتظار الطويل. قد تختلف الأسعار حسب التاريخ والتوفر.",
     "**انتظار مجاني:** 60 دقيقة في مطار حمد بعد الهبوط، و15 دقيقة في المواقع الأخرى.",
-    "**الدفع:** نقداً للسائق، أو حوالة بنكية، أو رابط دفع بالبطاقة (+15% ضريبة). لا دفع مقدَّم، ونُصدر فاتورة.",
+    "**الدفع:** نقداً للسائق، أو حوالة بنكية، أو رابط دفع بالبطاقة (+15% رسوم الدفع بالبطاقة أو رابط الدفع). لا دفع مقدَّم، ونُصدر فاتورة.",
   ],
 
   kkiaTitle: "من الدوحة إلى مطار الرياض (مطار الملك خالد): المسافة ومدة الرحلة",

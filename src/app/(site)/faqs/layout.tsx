@@ -16,7 +16,7 @@ const SCHEMA_FAQS = [
     { question: "How do I book a taxi?", answer: "You can book through our online booking form, WhatsApp, or email. We respond within 30 minutes during business hours." },
     // Must stay word-for-word identical to the same answer in FaqsClient.tsx:
     // FAQ structured data has to match the text a visitor actually sees.
-    { question: "What payment methods do you accept?", answer: "Three ways: cash to your driver after drop-off, bank transfer after pickup, or card / payment link. An additional 15% VAT applies to card and payment-link payments, on top of the quoted fare — cash and bank transfer are charged at the quoted price. No advance payment is required to confirm a booking." },
+    { question: "What payment methods do you accept?", answer: "Three ways: cash to your driver after drop-off, bank transfer after pickup, or card / payment link. A 15% card / payment link fee is added on top of the quoted fare for card and payment-link payments — cash and bank transfer are charged at the quoted price. No advance payment is required to confirm a booking." },
     { question: "What if my flight is delayed?", answer: "We track all incoming flights in real-time. If your flight is delayed, your driver adjusts automatically at no extra charge." },
     { question: "Do you offer special packages for Umrah pilgrims?", answer: "Yes, we offer comprehensive Umrah packages including airport pickup, Makkah–Madinah transfers, hotel-to-Haram transfers, and Ziyarat tours." },
     { question: "Are your prices fixed or metered?", answer: "All prices are fixed and agreed at booking. There are no meters, no surge pricing, and no hidden charges." },

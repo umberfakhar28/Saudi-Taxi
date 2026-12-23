@@ -97,7 +97,7 @@ export const umrahTaxiServices: ServiceData = {
     { q: "Can your taxis accommodate wheelchair users?", a: "Yes — wheelchair-accessible vans with hydraulic ramps and secure anchoring. Mention this when booking." },
     { q: "Are your vehicles genuinely Ihram-friendly?", a: "Yes — no music or entertainment systems, clean and modest interiors, and secure Zamzam water storage separate from your luggage." },
     { q: "Is it safe for solo female travelers?", a: "Yes — drivers are background-checked and GPS-tracked, and a female driver or family-style vehicle can be requested." },
-    { q: "What payment methods do you accept?", a: "Cash to your driver after drop-off, bank transfer after pickup, or card / payment link. An additional 15% VAT applies to card and payment-link payments. No advance payment is required. Corporate accounts with invoiced billing are available for travel agencies and groups." },
+    { q: "What payment methods do you accept?", a: "Cash to your driver after drop-off, bank transfer after pickup, or card / payment link. A 15% card / payment link fee is added on top of the quoted fare for card and payment-link payments. No advance payment is required. Corporate accounts with invoiced billing are available for travel agencies and groups." },
     { q: "Can I add a Jeddah city tour before or after my Umrah?", a: "Yes — many pilgrims add a half or full day in Jeddah on the way through KAIA. See our Jeddah City Tour page for what's covered, and mention it when booking your transport." },
   ],
   relatedServices: [

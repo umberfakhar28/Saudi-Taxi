@@ -136,7 +136,7 @@ export default function CheckoutClient() {
                                         hardcoded literals — the same three numbers for
                                         every visitor, regardless of route, vehicle or
                                         dates, and nothing computed them. It also charged
-                                        VAT on every payment method, when VAT applies only
+                                        a 15% charge on every payment method, when the card / payment link fee applies only
                                         to card and payment-link payments.
 
                                         No calculation was changed, because there was no
@@ -151,7 +151,7 @@ export default function CheckoutClient() {
                                         We confirm the price with you before you travel. Pay cash to
                                         your driver after drop-off, or by bank transfer after pickup,
                                         at the agreed price. If you prefer to pay by card or payment
-                                        link, an additional 15% VAT applies. No advance payment is
+                                        link, a 15% card / payment link fee is added. No advance payment is
                                         required.
                                     </p>
                                 </div>

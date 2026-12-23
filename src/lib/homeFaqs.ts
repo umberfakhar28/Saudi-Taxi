@@ -36,7 +36,7 @@ export const homeFaqs: HomeFaq[] = [
   },
   {
     question: "Can I pay in cash or by card?",
-    answer: "**Cash** to your driver after drop-off, **bank transfer** after pickup, or **card / payment link** (+15% VAT); **no advance payment**.",
+    answer: "**Cash** to your driver after drop-off, **bank transfer** after pickup, or **card / payment link** (+15% card / payment link fee); **no advance payment**.",
   },
   {
     question: "Are child seats available?",
@@ -71,7 +71,7 @@ export const homeFaqsAr: HomeFaq[] = [
   },
   {
     question: "هل يمكنني الدفع نقداً أو بالبطاقة؟",
-    answer: "**نقداً** للسائق بعد الوصول، أو **تحويل بنكي** بعد الانطلاق، أو **بالبطاقة أو رابط دفع** (+15٪ ضريبة)؛ **لا يُطلب دفع مقدم**.",
+    answer: "**نقداً** للسائق بعد الوصول، أو **تحويل بنكي** بعد الانطلاق، أو **بالبطاقة أو رابط دفع** (+15٪ رسوم الدفع بالبطاقة أو رابط الدفع)؛ **لا يُطلب دفع مقدم**.",
   },
   {
     question: "هل تتوفر مقاعد أطفال في السيارات؟",

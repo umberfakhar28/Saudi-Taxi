@@ -296,7 +296,7 @@ export const RD_FAQS: Record<Lang, { q: string; a: string }[]> = {
     { q: "I live in Saudi Arabia. What do I need to come back?", a: "A valid **exit & re-entry visa**, issued through official channels such as Absher or Muqeem." },
     { q: "Can I book a return trip?", a: "Yes: switch on **return trip** in the form, or book a **taxi from Doha to Riyadh** separately." },
     { q: "Can you pick me up at Riyadh airport?", a: "Yes: **airport pickup** at RUH with **flight tracking**, and drop-offs at **Hamad International (DOH)**." },
-    { q: "How do I pay?", a: "**Cash** to the driver, **bank transfer** or a **payment link** (+15% VAT); an **invoice** is issued." },
+    { q: "How do I pay?", a: "**Cash** to the driver, **bank transfer** or a **payment link** (+15% card / payment link fee); an **invoice** is issued." },
     { q: "Do you drive at night and on weekends?", a: "Yes, **24/7**, every day of the year." },
   ],
   ar: [
@@ -311,7 +311,7 @@ export const RD_FAQS: Record<Lang, { q: string; a: string }[]> = {
     { q: "أنا مقيم في السعودية، ماذا أحتاج للعودة؟", a: "**تأشيرة خروج وعودة** سارية، تصدر عبر القنوات الرسمية مثل أبشر أو مقيم." },
     { q: "هل يمكن حجز رحلة العودة؟", a: "نعم: فعّل **رحلة العودة** في النموذج، أو احجز **تاكسي من الدوحة إلى الرياض** منفصلاً." },
     { q: "هل تستقبلونني من مطار الرياض؟", a: "نعم: **استقبال من مطار الملك خالد** مع **تتبّع الرحلة**، والتوصيل إلى **مطار حمد الدولي**." },
-    { q: "كيف أدفع؟", a: "**نقداً** للسائق، أو **حوالة بنكية**، أو **رابط دفع** (+15% ضريبة)؛ ونُصدر **فاتورة**." },
+    { q: "كيف أدفع؟", a: "**نقداً** للسائق، أو **حوالة بنكية**، أو **رابط دفع** (+15% رسوم الدفع بالبطاقة أو رابط الدفع)؛ ونُصدر **فاتورة**." },
     { q: "هل تعملون ليلاً وفي عطلة نهاية الأسبوع؟", a: "نعم، **على مدار الساعة** طوال أيام السنة." },
   ],
 };

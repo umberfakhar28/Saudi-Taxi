@@ -43,7 +43,7 @@ const faqCategories = [
             },
             {
                 question: "What payment methods do you accept?",
-                answer: "Three ways: cash to your driver after drop-off, bank transfer after pickup, or card / payment link. An additional 15% VAT applies to card and payment-link payments, on top of the quoted fare — cash and bank transfer are charged at the quoted price. No advance payment is required to confirm a booking.",
+                answer: "Three ways: cash to your driver after drop-off, bank transfer after pickup, or card / payment link. A 15% card / payment link fee is added on top of the quoted fare for card and payment-link payments — cash and bank transfer are charged at the quoted price. No advance payment is required to confirm a booking.",
             },
             {
                 question: "Do I need to pay a deposit?",

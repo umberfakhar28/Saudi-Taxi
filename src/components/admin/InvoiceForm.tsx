@@ -17,8 +17,10 @@
  * It owns no persistence. The caller passes the current values and receives
  * changes; saving, auditing and toasts stay where they already were.
  *
- * Dec 2026: VAT is a plain percentage (default 0) on every invoice, worked
- * out live; and a "Company invoice" option adds the billing company's name,
+ * Dec 2026: the card / payment link fee (was "VAT"; the business is not
+ * VAT-registered) is a plain percentage on every invoice, worked out live:
+ * 15% is filled in when the payment method is Card or Payment link, 0 for
+ * cash and bank transfer, and the admin can still change it; and a "Company invoice" option adds the billing company's name,
  * licence (CR), address and VAT number, each with its own "Show on invoice"
  * switch. The checkbox itself is admin-only and never printed.
  */
@@ -27,7 +29,10 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { CURRENCY_CODES, formatMoney, toCurrencyCode } from '@/lib/currency';
 import { toStorableTime, toTimeInputValue } from '@/lib/datetime';
 import {
+    CARD_FEE_LABEL,
+    CARD_FEE_RATE,
     COMPANY_FIELD_LABELS,
+    isCardFeeMethod,
     COMPANY_LIMITS,
     INVOICE_STATUSES,
     PAYMENT_METHODS,
@@ -260,7 +265,7 @@ export function invoiceFormTotals(v: InvoiceFormValues) {
     const extra = Number(v.extra_charges) || 0;
     const discount = Number(v.discount_amount) || 0;
     const rate = Math.max(Number(v.tax_rate) || 0, 0);
-    // VAT is charged on the fare plus any additional charge, after discount.
+    // The card / payment link fee is charged on the fare plus any additional charge, after discount.
     const taxAmount = taxFromRate(taxableBase({ subtotal, extra_charges: extra, discount_amount: discount }), rate);
     const total = computeInvoiceTotal({
         subtotal, extra_charges: extra, tax_amount: taxAmount, discount_amount: discount,
@@ -419,7 +424,17 @@ export default function InvoiceForm({ value, onChange, showCustomer = true }: In
                     </Field>
                     <Field label="Payment method">
                         <select style={FIELD} value={value.payment_method}
-                            onChange={(e) => set('payment_method', e.target.value)}>
+                            onChange={(e) => {
+                                // Card / payment link → 15% fee; cash / bank transfer → 0.
+                                // Only an untouched default is replaced, so a rate the
+                                // admin typed by hand is kept.
+                                const m = e.target.value;
+                                const r = Number(value.tax_rate) || 0;
+                                const tax_rate = isCardFeeMethod(m) && r === 0 ? String(CARD_FEE_RATE)
+                                    : !isCardFeeMethod(m) && m !== '' && r === CARD_FEE_RATE ? '0'
+                                    : value.tax_rate;
+                                onChange({ ...value, payment_method: m, tax_rate });
+                            }}>
                             <option value="">Not recorded</option>
                             {PAYMENT_METHODS.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
                         </select>
@@ -575,7 +590,7 @@ export default function InvoiceForm({ value, onChange, showCustomer = true }: In
                         <input style={FIELD} value={value.extra_charges_label} placeholder="Waiting time"
                             onChange={(e) => set('extra_charges_label', e.target.value)} />
                     </Field>
-                    <Field label="VAT %" htmlFor="invoice-vat" hint={`On the subtotal after discount. ${totals.rate > 0 ? `VAT = ${formatMoney(totals.taxAmount, currency)}.` : 'Shown as VAT (0%) on the invoice.'}`}>
+                    <Field label={`${CARD_FEE_LABEL} %`} htmlFor="invoice-vat" hint={`Card or payment link only: ${CARD_FEE_RATE}% on the subtotal after discount. 0 for cash or bank transfer. ${totals.rate > 0 ? `Fee = ${formatMoney(totals.taxAmount, currency)}.` : ''}`}>
                         <input id="invoice-vat" type="number" min={0} max={100} step="0.01" inputMode="decimal" style={FIELD} value={value.tax_rate}
                             onChange={(e) => set('tax_rate', e.target.value)}
                             onBlur={(e) => { if (e.target.value.trim() === '') set('tax_rate', '0'); }} />
@@ -588,7 +603,7 @@ export default function InvoiceForm({ value, onChange, showCustomer = true }: In
                     {[
                         ['Subtotal', formatMoney(totals.subtotal + totals.extra, currency)],
                         totals.discount > 0 ? ['Discount', `−${formatMoney(totals.discount, currency)}`] : null,
-                        [`VAT (${Number(totals.rate.toFixed(2))}%)`, formatMoney(totals.taxAmount, currency)],
+                        [`${CARD_FEE_LABEL} (${Number(totals.rate.toFixed(2))}%)`, formatMoney(totals.taxAmount, currency)],
                     ].filter(Boolean).map((r) => {
                         const [label, amount] = r as string[];
                         return (
