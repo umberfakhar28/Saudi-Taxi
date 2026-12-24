@@ -45,27 +45,3 @@ export default function Breadcrumbs({ crumbs, lang = "en", className = "breadcru
     </>
   );
 }
-
-const esc = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-/**
- * The same trail for the legacy guide pages whose body is an HTML file in
- * content/: the file holds a `<!--breadcrumbs-->` marker where the trail
- * goes. Throws at build time if the marker is missing, so a trail can't
- * silently disappear. Pair it with `breadcrumbJsonLd(crumbs)` on the page.
- */
-export function withBreadcrumbs(html: string, crumbs: Crumb[], lang: "en" | "ar" = "en"): string {
-  const MARKER = "<!--breadcrumbs-->";
-  if (!html.includes(MARKER)) throw new Error("withBreadcrumbs: no <!--breadcrumbs--> marker in the content file");
-  const last = crumbs.length - 1;
-  const items = crumbs
-    .map((c, i) => (i === last ? `<li aria-current="page">${esc(c.name)}</li>` : `<li><a href="${esc(c.path)}">${esc(c.name)}</a></li>`))
-    .join("");
-  return html.replace(MARKER, `<nav class="breadcrumb" aria-label="${LABEL[lang]}"><ol class="crumbs-list">${items}</ol></nav>`);
-}
-
-/** The JSON-LD <script> payload for `withBreadcrumbs` pages. */
-export function breadcrumbJsonLd(crumbs: Crumb[]): string {
-  return jsonLd(breadcrumbSchema(crumbs));
-}
