@@ -44,6 +44,7 @@ const ALL_URLS = [
   `${BASE_URL}/saudi-arabia-to-qatar-taxi-service`,
   `${BASE_URL}/saudi-arabia-to-uae-taxi-service`,
   `${BASE_URL}/saudi-arabia-to-jordan-land-transfer`,
+  `${BASE_URL}/saudi-arabia-to-kuwait-taxi-service`,
   // Phase A route pages (20 Nov 2026) and the pages whose figures or links changed with them
   `${BASE_URL}/jubail-to-bahrain-taxi-service`,
   `${BASE_URL}/dammam-to-bahrain-taxi-service`,

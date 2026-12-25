@@ -14,6 +14,7 @@ import {
   type KkVehicle,
 } from "@/lib/kuwaitKhafji";
 import s from "./KuwaitKhafjiPage.module.css";
+import HubBackLink from "@/components/hub/HubBackLink";
 
 /**
  * /kuwait-to-khafji-taxi-service (redesign brief, 12 Dec 2026). Static
@@ -483,6 +484,8 @@ export default function KuwaitKhafjiPage() {
           </div>
         </div>
       </section>
+    {/* Back to the country hub (Dec 2026); renders nothing on Arabic paths. */}
+    <HubBackLink path={KK_PATH} />
     </main>
   );
 }

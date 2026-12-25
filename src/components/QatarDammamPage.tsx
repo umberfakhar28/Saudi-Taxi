@@ -11,6 +11,7 @@ import { fleetClasses, formVehicles, modelNames, seatsText, srcSet } from "@/lib
 import { QD_EN } from "@/lib/qatarDammam";
 import { QD_AR } from "@/lib/ar/qatarDammamAr";
 import s from "./QatarDammamPage.module.css";
+import HubBackLink from "@/components/hub/HubBackLink";
 
 /**
  * /qatar-to-dammam-taxi-service and its Arabic twin (Dec 2026 redesign,
@@ -271,6 +272,8 @@ export default function QatarDammamPage({ locale = "en" }: { locale?: "en" | "ar
         </div>
       </section>
 
+      {/* Back to the country hub (Dec 2026); renders nothing on Arabic paths. */}
+      {locale === "en" && <HubBackLink path="/qatar-to-dammam-taxi-service" />}
       <RouteCtaBar waText={c.waMain} locale={locale} />
     </main>
   );

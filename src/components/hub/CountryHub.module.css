@@ -1,0 +1,234 @@
+/* Country hubs (Dec 2026): the hub-only section variants. Shared
+   primitives (bands, headings, chips, cars, FAQ, final CTA) come from
+   UaeRoutePage.module.css. Navy #0B1A26, gold #C49A5A, off-white #F7F5F0,
+   darker gold #6E5220 for small text, WhatsApp green #12773c. */
+
+.page { --line: rgba(11, 26, 38, 0.1); }
+
+/* ── Map (SVG) ── */
+.map { display: block; width: 100%; height: 100%; }
+.mapSea { fill: #d7e6ea; }
+.mapOther { fill: #ece7dc; stroke: none; }
+.mapLand { fill: #f7f1e3; stroke: #c8b994; stroke-width: 0.4; }
+.mapBorders { fill: none; stroke: #a8946a; stroke-dasharray: 2 1.5; }
+.mapRoute { fill: none; stroke: #c49a5a; stroke-linecap: round; }
+.mapCity { fill: #0b1a26; stroke: #f7f5f0; }
+.mapDest { fill: #c49a5a; stroke: #0b1a26; }
+.mapBorderPin { fill: #fff; stroke: #6e5220; }
+.mapLabel, .mapLabelDest, .mapLabelBorder { paint-order: stroke; stroke: #f7f5f0; stroke-linejoin: round; font-family: inherit; }
+.mapLabel { fill: #0b1a26; font-weight: 700; }
+.mapLabelDest { fill: #0b1a26; font-weight: 900; }
+.mapLabelBorder { fill: #6e5220; font-weight: 800; }
+.mapFrame { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #d7e6ea; aspect-ratio: 4 / 3; }
+.mapFrameWide { aspect-ratio: 16 / 6; margin-bottom: 14px; }
+.mapSide { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px; align-items: center; }
+.mapStatsCol, .mapStatsRow { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.mapStatsRow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mapStatsCol li, .mapStatsRow li { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); border-inline-start: 4px solid #c49a5a; }
+.mapStatsCol small, .mapStatsRow small { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6e5220; }
+.mapStatsCol strong, .mapStatsRow strong { font-size: 1.1rem; color: #0b1a26; }
+
+/* ── At a glance ── */
+.glanceStrip, .glanceCards { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.glanceStrip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.glanceCards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.glanceStrip li, .glanceCards li { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+.glanceStrip li { border-top: 3px solid #c49a5a; }
+.glanceCards li { padding: 18px 20px; }
+.glanceStrip small, .glanceCards small { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #6e5220; }
+.glanceStrip strong, .glanceCards strong { color: #0b1a26; line-height: 1.35; font-size: 0.98rem; }
+.gIco { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(196, 154, 90, 0.16); color: #6e5220; margin-bottom: 4px; }
+.glanceTable { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.glanceTable div { display: grid; grid-template-columns: minmax(180px, 0.35fr) minmax(0, 1fr); border-top: 1px solid var(--line); }
+.glanceTable div:first-child { border-top: 0; }
+.glanceTable dt { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: #0b1a26; color: #e3c896; font-weight: 800; font-size: 0.9rem; }
+.glanceTable dd { margin: 0; padding: 14px 18px; color: #1c2528; line-height: 1.5; }
+
+/* ── Route grid ── */
+.fare { font-size: 1.05rem; color: #0b1a26; }
+.quote { color: #12773c; font-size: 0.95rem; }
+.go, .goWa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.go { border: 1.5px solid #0b1a26; color: #0b1a26; }
+.go:hover { background: #0b1a26; color: #f7f5f0; }
+.goWa { background: #12773c; color: #fff; }
+.goWa:hover { background: #0e5f30; color: #fff; }
+.via { display: block; margin: 2px 0 0; font-size: 0.75rem; font-weight: 700; color: #6e5220; }
+.rCards, .rScroll { margin: 0; padding: 0; list-style: none; }
+.rCards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+/* Grid counts that would leave one orphan card in the shared 3/4-column grids. */
+ol.steps4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+ul.sights3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1099px) { ol.steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { ol.steps4 { grid-template-columns: minmax(0, 1fr); } ul.sights3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Car photos fill their frame, so the portrait van photo can't stretch a row or card. */
+.rowsFix img { position: absolute; inset: 0; }
+.rScroll { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+.rScroll > li { scroll-snap-align: start; }
+.rCard { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 24px -22px rgba(11, 26, 38, 0.5); }
+.rCard .go, .rCard .goWa { margin-top: auto; }
+.rCard .fare { margin: 4px 0 8px; font-size: 1.25rem; }
+.rFrom { margin: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #6e5220; }
+.rTo { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1.2rem; font-weight: 800; color: #0b1a26; }
+.rTo svg { color: #c49a5a; }
+.rMeta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; color: #4a555a; font-size: 0.86rem; }
+.rMeta span { display: inline-flex; align-items: center; gap: 5px; }
+.rMeta svg { color: #6e5220; }
+.rList { margin: 0; padding: 0; list-style: none; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.rList li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 18px; padding: 16px 20px; border-top: 1px solid var(--line); }
+.rList li:first-child { border-top: 0; }
+.rListRoute { display: flex; flex-direction: column; gap: 3px; }
+.rListRoute strong { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 1.08rem; color: #0b1a26; }
+.rListRoute strong svg { color: #c49a5a; }
+.rListRoute small { color: #4a555a; }
+.rListFare { font-size: 1.2rem; color: #0b1a26; white-space: nowrap; }
+.back { margin-top: 30px; padding: 22px; border-radius: 18px; background: rgba(196, 154, 90, 0.08); border: 1px dashed rgba(196, 154, 90, 0.7); }
+.backLead { margin: -4px 0 14px; color: #4a555a; }
+.flip { transform: scaleX(-1); }
+
+/* ── Border ── */
+.bTimelineGrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 28px; align-items: start; }
+.bTimeline { position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.bTimeline::before { content: ""; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 2px; background: repeating-linear-gradient(180deg, #c49a5a 0 8px, transparent 8px 14px); }
+.bTimeline li { position: relative; display: flex; gap: 14px; align-items: flex-start; }
+.bTimeline li > span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0b1a26; color: #e3c896; border: 3px solid #c49a5a; font-weight: 900; z-index: 1; }
+.bTimeline strong { display: block; font-size: 1.05rem; color: #0b1a26; margin-top: 8px; }
+.bTimeline p { margin: 4px 0 0; color: #4a555a; line-height: 1.5; }
+.bSplit1, .bSplit2 { display: grid; gap: 18px; margin-bottom: 18px; }
+.bSplit1 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; margin-bottom: 0; }
+.bSplit2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bCard { padding: 22px; border-radius: 18px; background: #0b1a26; color: #f7f5f0; }
+.bCard h3 { margin: 6px 0 6px; font-size: 1.25rem; color: #fff; }
+.bPosts { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #e3c896; }
+.bPosts svg { color: #c49a5a; }
+.bLine { margin: 0 0 12px; line-height: 1.5; }
+.bCard .bLine { color: rgba(247, 245, 240, 0.85); }
+.bMini { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; line-height: 1.5; }
+.bCard .bMini strong { color: #e3c896; }
+.gapTop { margin-top: 16px; }
+.accAnswer { margin: 0 0 4px; color: #3c474b; line-height: 1.55; }
+
+/* ── Airports (row) ── */
+.apRow { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.apItem { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: #0b1a26; text-decoration: none; }
+.apItem:hover { border-color: #c49a5a; }
+.apItem span:last-child { display: flex; flex-direction: column; }
+.apItem small { color: #4a555a; font-size: 0.82rem; }
+.apCode { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #0b1a26; color: #e3c896; font-weight: 900; font-size: 0.85rem; }
+
+/* ── Hotels & sights ── */
+.ledger { margin: 0; padding: 0; list-style: none; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.ledger li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 18px; border-top: 1px solid var(--line); }
+.ledger li:first-child { border-top: 0; }
+.ledger li > span { display: flex; flex-direction: column; gap: 2px; }
+.ledger small { color: #4a555a; }
+.chipTag { margin-inline-start: 4px; font-size: 0.72rem; font-weight: 700; color: #6e5220; }
+.numbered { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 32px; }
+.numbered li { display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.num { flex: none; font-size: 1.4rem; font-weight: 900; color: #c49a5a; font-variant-numeric: tabular-nums; }
+.numbered li > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.numLink { color: #0b1a26; font-weight: 800; text-decoration: none; }
+.numLink:hover { text-decoration: underline; }
+.numbered small { color: #4a555a; line-height: 1.45; }
+.hScroll { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 260px); gap: 12px; margin: 0; padding: 0 0 10px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
+.hScroll > li { scroll-snap-align: start; }
+.cards3, .cards4 { display: grid; gap: 12px; margin: 0 0 12px; padding: 0; list-style: none; }
+.cards3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ── Weather ── */
+.wStripWrap { margin-bottom: 12px; }
+.wCity { margin: 0 0 6px; font-weight: 800; color: #0b1a26; }
+.wStrip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.wStrip li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 2px; border-radius: 10px; }
+.wStrip small { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.8; }
+.wStrip strong { font-size: 1rem; }
+.t0 { background: #dbe9ec; color: #0b1a26; }
+.t1 { background: #eef1e4; color: #0b1a26; }
+.t2 { background: #f5e9c9; color: #0b1a26; }
+.t3 { background: #eccb92; color: #0b1a26; }
+.t4 { background: #d99a5c; color: #1d1206; }
+.t5 { background: #b4582f; color: #fff; }
+.wBars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; height: 220px; padding: 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.wBarCol { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; }
+.wBarCol small { font-size: 0.7rem; font-weight: 800; color: #4a555a; }
+.wBarStack { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
+.wBar { position: relative; flex: 1; max-width: 26px; border-radius: 6px 6px 2px 2px; background: #c49a5a; }
+.wBar2 { background: #0b1a26; }
+.wBar em { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 0.66rem; font-weight: 800; color: #0b1a26; white-space: nowrap; }
+.wLegend { display: flex; gap: 18px; margin: 10px 0 0; font-size: 0.85rem; font-weight: 700; color: #0b1a26; }
+.wLegend span { display: inline-flex; align-items: center; gap: 6px; }
+.wKey, .wKey2 { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: #c49a5a; }
+.wKey2 { background: #0b1a26; }
+.seasons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; padding: 0; list-style: none; }
+.seasons li { padding: 16px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+.seasons small { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6e5220; }
+.seasons strong { display: block; margin: 2px 0 4px; font-size: 1.08rem; color: #0b1a26; }
+.seasons p { margin: 0; color: #4a555a; line-height: 1.5; font-size: 0.93rem; }
+.wBest { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-weight: 800; color: #0b1a26; }
+.wBest svg { color: #6e5220; }
+
+/* ── Food ── */
+.foodCards, .foodRow, .foodList { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.foodCards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.foodRow { position: relative; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); overflow-x: auto; padding-bottom: 8px; }
+.foodList { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.foodCards li, .foodRow li { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.foodRow li { flex-direction: row; align-items: flex-start; }
+.foodList li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.foodCards li > span:last-child, .foodRow li > span:last-child, .foodList li > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.foodCards strong, .foodRow strong, .foodList strong { color: #0b1a26; }
+.foodCards small, .foodRow small, .foodList small { color: #4a555a; line-height: 1.45; }
+.foodIco { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(196, 154, 90, 0.16); color: #6e5220; }
+
+/* ── Vehicles ── */
+.carCards4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+
+/* ── Bahrain weekend ── */
+.weekend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 18px; padding: 0; list-style: none; counter-reset: d; }
+.weekend li { padding: 18px; border-radius: 14px; background: rgba(247, 245, 240, 0.06); border: 1px solid rgba(247, 245, 240, 0.16); }
+.weekend small { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #e3c896; }
+.weekend p { margin: 6px 0 0; color: rgba(247, 245, 240, 0.9); line-height: 1.55; }
+.weekendTips { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.weekendTips li { display: flex; gap: 8px; align-items: flex-start; color: rgba(247, 245, 240, 0.9); line-height: 1.5; }
+.weekendTips svg { flex: none; margin-top: 3px; color: #c49a5a; }
+.weekendTips a { color: #e3c896; font-weight: 700; }
+
+/* ── Tablet ── */
+@media (max-width: 1099px) {
+  .glanceStrip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .carCards4, .cards4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── Phones ── */
+@media (max-width: 767px) {
+  .glanceStrip, .glanceCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .glanceTable div { grid-template-columns: minmax(0, 1fr); }
+  .glanceTable dt { padding: 10px 14px; }
+  .mapSide, .bTimelineGrid, .bSplit1, .bSplit2 { grid-template-columns: minmax(0, 1fr); }
+  .mapFrameWide { aspect-ratio: 4 / 3; }
+  .mapStatsRow { grid-template-columns: minmax(0, 1fr); }
+  .rList li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .rList li > :last-child { grid-column: 1 / -1; }
+  .numbered, .foodList { grid-template-columns: minmax(0, 1fr); }
+  .cards3, .cards4, .carCards4 { grid-template-columns: minmax(0, 1fr); }
+  .wStrip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wBars { height: 180px; gap: 3px; padding: 14px 8px; }
+  .wBar em { display: none; }
+  .seasons, .weekend { grid-template-columns: minmax(0, 1fr); }
+  .ledger li { flex-direction: column; align-items: flex-start; }
+  .apItem { border-radius: 16px; }
+}
+
+/* Scroll boxes hold screen-reader-only labels (position: absolute); this keeps
+   them inside the box so they can't widen the page on phones. */
+.contain { position: relative; }
+
+/* Small phones: glance cards in one column, icon beside the text, so long
+   values (airport names, drive times) don't wrap word by word. */
+@media (max-width: 479px) {
+  .glanceCards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .glanceCards li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding: 12px 14px; align-items: start; }
+  .glanceCards li > :first-child { grid-row: 1 / 3; }
+}

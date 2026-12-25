@@ -63,6 +63,7 @@ const groups: Group[] = [
             { href: "/saudi-arabia-to-bahrain-taxi-service", label: "Saudi Arabia to Bahrain" },
             { href: "/saudi-arabia-to-qatar-taxi-service", label: "Saudi Arabia to Qatar" },
             { href: "/saudi-arabia-to-uae-taxi-service", label: "Saudi Arabia to UAE" },
+            { href: "/saudi-arabia-to-kuwait-taxi-service", label: "Saudi Arabia to Kuwait" },
             { href: "/saudi-arabia-to-jordan-land-transfer", label: "Saudi Arabia to Jordan" },
             { href: "/dammam-to-bahrain-taxi-service", label: "Dammam to Bahrain" },
             { href: "/jubail-to-bahrain-taxi-service", label: "Jubail to Bahrain" },

@@ -117,7 +117,7 @@ const NAV_BORDER_ROUTES = [
   "dammam-airport-to-qatar-taxi-service",
 ];
 
-/** Cross Border dropdown — 2 columns: the 4 country hub pages, and the
+/** Cross Border dropdown — 2 columns: the 5 country hub pages, and the
  * popular GCC routes above. */
 export const crossBorderGroups: NavGroup[] = [
   {
@@ -126,6 +126,7 @@ export const crossBorderGroups: NavGroup[] = [
       { href: "/saudi-arabia-to-bahrain-taxi-service", label: "Saudi Arabia → Bahrain" },
       { href: "/saudi-arabia-to-qatar-taxi-service", label: "Saudi Arabia → Qatar" },
       { href: "/saudi-arabia-to-uae-taxi-service", label: "Saudi Arabia → UAE" },
+      { href: "/saudi-arabia-to-kuwait-taxi-service", label: "Saudi Arabia → Kuwait" },
       { href: "/saudi-arabia-to-jordan-land-transfer", label: "Saudi Arabia → Jordan" },
     ],
   },

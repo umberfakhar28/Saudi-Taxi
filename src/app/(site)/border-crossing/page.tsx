@@ -327,7 +327,8 @@ export default function BorderCrossing() {
                                 )}
                                 {border.name.includes("Kuwait") && (
                                     <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-                                        <Link href="/khafji-to-kuwait-taxi-service" className="btn btn-outline-gold btn-sm">More Details</Link>
+                                        <Link href="/saudi-arabia-to-kuwait-taxi-service" className="btn btn-outline-gold btn-sm">More Details</Link>
+                                        <Link href="/khafji-to-kuwait-taxi-service" className="btn btn-outline-gold btn-sm">Khafji to Kuwait taxi</Link>
                                         <Link href="/riyadh-to-kuwait-taxi-service" className="btn btn-outline-gold btn-sm">Riyadh to Kuwait taxi</Link>
                                     </div>
                                 )}
@@ -564,6 +565,7 @@ export default function BorderCrossing() {
                     { href: "/saudi-arabia-to-bahrain-taxi-service", label: "Saudi Arabia to Bahrain" },
                     { href: "/saudi-arabia-to-qatar-taxi-service", label: "Saudi Arabia to Qatar" },
                     { href: "/saudi-arabia-to-uae-taxi-service", label: "Saudi Arabia to UAE" },
+                    { href: "/saudi-arabia-to-kuwait-taxi-service", label: "Saudi Arabia to Kuwait" },
                     { href: "/saudi-arabia-to-jordan-land-transfer", label: "Saudi Arabia to Jordan" },
                 ]}
             />

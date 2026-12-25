@@ -13,6 +13,7 @@ import type { Place } from "@/lib/easternProvincePlaces";
 import { BD_EN, BD_SEDAN_FROM, type BDCity, type BDContent } from "@/lib/bahrainDammam";
 import { BD_AR } from "@/lib/ar/bahrainDammamAr";
 import s from "./BahrainDammamPage.module.css";
+import HubBackLink from "@/components/hub/HubBackLink";
 
 /**
  * /bahrain-to-dammam-taxi-service and its Arabic twin (Dec 2026 redesign,
@@ -302,6 +303,8 @@ export default function BahrainDammamPage({ locale = "en" }: { locale?: "en" | "
         </div>
       </section>
 
+      {/* Back to the country hub (Dec 2026); renders nothing on Arabic paths. */}
+      {locale === "en" && <HubBackLink path="/bahrain-to-dammam-taxi-service" />}
       <RouteCtaBar waText={waMain} locale={locale} />
     </main>
   );

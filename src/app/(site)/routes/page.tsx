@@ -6,6 +6,7 @@ import { waLink } from "@/lib/contact";
 import { allRoutes } from "@/lib/routeData";
 import type { RouteData } from "@/components/RoutePage";
 import { routeCardImage } from "@/lib/popularRoutes";
+import { HUB_LINKS } from "@/lib/hubs/common";
 
 /**
  * Route corridor hub (Execution Brief v3 W8). Reads `allRoutes` directly
@@ -79,6 +80,14 @@ export default function RoutesPage() {
                   <span className="section-eyebrow">{routes.length} Routes</span>
                   <h2 className="section-title">{cluster}</h2>
                 </div>
+                {/* Country hubs (Dec 2026): one page per country with every route to it. */}
+                {cluster === "GCC & Cross-Border Routes" && (
+                  <nav aria-label="Routes by country" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "var(--space-3)", marginBottom: "var(--space-8)" }}>
+                    {HUB_LINKS.map((h) => (
+                      <Link key={h.href} href={h.href} className="btn btn-outline-gold btn-sm">All routes to {h.short}</Link>
+                    ))}
+                  </nav>
+                )}
                 <div className="grid-3">
                   {routes.map((route) => {
                     // The homepage card photo when the route has one (23 Dec 2026), else the pin icon.

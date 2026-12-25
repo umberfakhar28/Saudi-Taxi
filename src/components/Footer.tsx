@@ -104,6 +104,7 @@ const Footer = () => {
                         <li className={styles.listItem}><Link href="/dammam-airport-to-bahrain-taxi-service" className={styles.link}>Dammam Airport → Bahrain</Link></li>
                         <li className={styles.listItem}><Link href="/dammam-airport-to-qatar-taxi-service" className={styles.link}>Dammam Airport → Qatar</Link></li>
                         <li className={styles.listItem}><Link href="/khafji-to-kuwait-taxi-service" className={styles.link}>Khafji → Kuwait</Link></li>
+                        <li className={styles.listItem}><Link href="/saudi-arabia-to-kuwait-taxi-service" className={styles.link}>Saudi Arabia → Kuwait</Link></li>
                         <li className={styles.listItem}><Link href="/riyadh-to-dubai-taxi-service" className={styles.link}>Riyadh → Dubai</Link></li>
                         <li className={styles.listItem}><Link href="/dammam-to-abu-dhabi-taxi-service" className={styles.link}>Dammam → Abu Dhabi</Link></li>
                         {/* Full route list lives on /routes; this column stays a curated sample. */}

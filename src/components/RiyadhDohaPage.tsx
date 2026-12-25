@@ -17,6 +17,7 @@ import {
 import { RD_COPY } from "@/lib/riyadhDohaCopy";
 import ReviewsSection from "./ReviewsSection";
 import s from "./RiyadhDohaPage.module.css";
+import HubBackLink from "@/components/hub/HubBackLink";
 
 /**
  * /riyadh-to-qatar-taxi-service and /ar/riyadh-to-qatar-taxi-service
@@ -401,6 +402,8 @@ export default function RiyadhDohaPage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+    {/* Back to the country hub (Dec 2026); renders nothing on Arabic paths. */}
+    <HubBackLink path={path} />
     </main>
   );
 }

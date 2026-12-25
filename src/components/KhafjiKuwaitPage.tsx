@@ -12,6 +12,7 @@ import { KUWAIT_HOTELS } from "@/lib/kuwaitHotels";
 import { KK_CURRENCY, KK_FROM, KK_VEHICLES, fare, type KkVehicle } from "@/lib/kuwaitKhafji";
 import { KQ_AREAS, KQ_FACTS, KQ_FAQS, KQ_FROM_VALUE, KQ_PATH, KQ_PLACES, KQ_SIGHTS, KQ_TO_VALUE } from "@/lib/khafjiKuwait";
 import s from "./KhafjiKuwaitPage.module.css";
+import HubBackLink from "@/components/hub/HubBackLink";
 
 /**
  * /khafji-to-kuwait-taxi-service (Dec 2026). Same vehicles and fares as
@@ -399,6 +400,8 @@ export default function KhafjiKuwaitPage() {
           </div>
         </div>
       </section>
+    {/* Back to the country hub (Dec 2026); renders nothing on Arabic paths. */}
+    <HubBackLink path={KQ_PATH} />
     </main>
   );
 }

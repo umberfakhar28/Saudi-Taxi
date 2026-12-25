@@ -286,6 +286,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
     { slug: "/saudi-arabia-to-bahrain-taxi-service", priority: 0.8 },
     { slug: "/saudi-arabia-to-qatar-taxi-service", priority: 0.8 },
     { slug: "/saudi-arabia-to-uae-taxi-service", priority: 0.8 },
+    { slug: "/saudi-arabia-to-kuwait-taxi-service", priority: 0.8 },
     { slug: "/saudi-arabia-to-jordan-land-transfer", priority: 0.8 },
   ].map(({ slug, priority }) => ({
     url: `${BASE_URL}${slug}`,

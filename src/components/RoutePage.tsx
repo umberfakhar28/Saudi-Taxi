@@ -36,6 +36,7 @@ import type { RouteLanding } from "@/lib/routeLanding";
 import SwitchCarSection from "@/components/SwitchCarSection";
 import type { SwitchCarData } from "@/lib/switchCar";
 import styles from "./RoutePage.module.css";
+import HubBackLink from "@/components/hub/HubBackLink";
 
 /** Maps a route's non-Saudi endpoint name (as written in RouteData's
  * origin/destination strings) to a real Destination-family slug — explicit
@@ -1575,6 +1576,8 @@ export default function RoutePage({ data, locale = 'en' }: { data: RouteData; lo
             </div>
           </div>
         </section>
+        {/* Back to the country hub (Dec 2026); renders nothing on Arabic paths. */}
+        {showEnglishOnlyLinks && <HubBackLink path={`/${data.slug}`} />}
       </main>
     </>
   );

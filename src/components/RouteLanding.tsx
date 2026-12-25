@@ -23,6 +23,7 @@ import { formatRoutePrice } from "@/lib/routePricing";
 import type { LandingIcon, LandingImage, LandingPlaceCards, LandingSection, LandingVehicle } from "@/lib/routeLanding";
 import SwitchCarSection from "@/components/SwitchCarSection";
 import s from "./RouteLanding.module.css";
+import HubBackLink from "@/components/hub/HubBackLink";
 
 /** The only icons this page bundles: imported by name, so Lucide's other
  *  icons are tree-shaken out. */
@@ -1327,6 +1328,8 @@ export default function RouteLanding({ data, locale = "en" }: { data: RouteData;
         {body}
         {/* Blog posts written for this route (English pages only). */}
         {locale === "en" && <TravelGuidesBlock path={pagePath} />}
+        {/* Back to the country hub (Dec 2026); renders nothing on Arabic paths. */}
+        {locale === "en" && <HubBackLink path={pagePath} />}
       </main>
     </>
   );

@@ -19,6 +19,7 @@ import { UAE_UI, type UaeUi } from "@/lib/uae/ui";
 import UaeBookForm from "./UaeBookForm";
 import UaeHero from "./UaeHero";
 import s from "./UaeRoutePage.module.css";
+import HubBackLink from "@/components/hub/HubBackLink";
 
 /**
  * One component, ten different pages (UAE brief, Dec 2026). The page's
@@ -281,6 +282,8 @@ export default function UaeRoutePage({ p }: { p: UaePage }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }} />
       <UaeHero p={p} form={form} />
       {p.order.map(render)}
+      {/* Back to the country hub (Dec 2026); renders nothing on Arabic paths. */}
+      <HubBackLink path={p.path} />
       <RouteCtaBar waText={waMain} locale={loc} />
     </main>
   );

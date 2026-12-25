@@ -1,0 +1,29 @@
+.strip {
+  background: #F7F5F0;
+  border-top: 1px solid rgba(11, 26, 38, 0.08);
+  padding: 1.25rem 0;
+}
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ico { color: #8A6A35; flex-shrink: 0; }
+.text { color: #0B1A26; font-size: 0.95rem; flex: 1 1 260px; }
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: #0B1A26;
+  border: 1.5px solid #C49A5A;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.link:hover, .link:focus-visible { background: #C49A5A; color: #0B1A26; }

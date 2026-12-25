@@ -1,15 +1,10 @@
-import { generatePageMetadata } from "@/lib/seo";
-import BorderPage from "@/components/BorderPage";
-import { saudiToBahrain } from "@/lib/borderData";
+import CountryHub from "@/components/hub/CountryHub";
+import { BAHRAIN_HUB as P, hubMetadata } from "@/lib/hubs";
 
-export const metadata = generatePageMetadata({
-  title: "Saudi Arabia to Bahrain Taxi: Causeway Car from 500 SAR",
-  brandSuffix: false,
-  description: "Private car over King Fahd Causeway: Dammam to Bahrain from 500 SAR, Riyadh from 1,250 SAR. Same driver door to door, fare per car. Book on WhatsApp.",
-  path: "/saudi-arabia-to-bahrain-taxi-service",
-  keywords: ["Saudi to Bahrain taxi", "King Fahd Causeway transfer", "Bahrain border taxi", "Saudi to Bahrain car"],
-});
+// Country hub (Cross Border → By Country, Dec 2026 brief): hero concept,
+// section order and copy in lib/hubs/bahrain.ts.
+export const metadata = hubMetadata(P);
 
-export default function SaudiToBahrain() {
-  return <BorderPage data={saudiToBahrain} />;
+export default function Page() {
+  return <CountryHub p={P} />;
 }

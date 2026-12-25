@@ -124,6 +124,7 @@ export function serviceSchema({
   description,
   url,
   areaServed,
+  countries,
   offers,
   image,
   airportsServed,
@@ -133,6 +134,8 @@ export function serviceSchema({
   description: string;
   url: string;
   areaServed: string[];
+  /** Countries served, as schema.org Country (the country hub pages). */
+  countries?: string[];
   /** Airports served as well as the cities, as schema.org Airport (a Place). */
   airportsServed?: { name: string; iataCode: string }[];
   /** One Offer per vehicle with a confirmed fare. Must be the same figures
@@ -171,6 +174,7 @@ export function serviceSchema({
     ...(image && { image: `${BASE_URL}${image}` }),
     url: `${BASE_URL}${url}`,
     areaServed: [
+      ...(countries ?? []).map((country) => ({ "@type": "Country", name: country })),
       ...areaServed.map((city) => ({ "@type": "City", name: city })),
       ...(airportsServed ?? []).map((a) => ({ "@type": "Airport", name: a.name, iataCode: a.iataCode })),
     ],
