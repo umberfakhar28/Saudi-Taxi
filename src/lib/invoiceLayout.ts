@@ -314,7 +314,14 @@ export function buildBlocks(book: FontBook, doc: InvoiceDocument): Block[] {
         const BOX = 44;
         const lx = SPLIT + 12;
         const rx = PAGE_W - M - 12;
-        const h = before.length * ROW + (total ? 5 + BOX + 2 : 0) + after.length * ROW + 3;
+        // A label never runs into its amount: it wraps inside the space the
+        // amount leaves, and its row grows by a line for each wrap.
+        const fit = (r: (typeof doc.totalRows)[number], ls: TextStyle, vs: TextStyle) =>
+            wrap(r.label, ls, Math.max(40, rx - lx - measure(r.value, vs) - 12));
+        const rowH = (lines: string[]) => ROW + (lines.length - 1) * LH.body;
+        const beforeFit = before.map((r) => fit(r, st(S.body, { color: MUTED }), S.value));
+        const afterFit = after.map((r) => fit(r, r.kind === 'balance' ? S.strong : st(S.body, { color: MUTED }), r.kind === 'balance' ? S.strong : S.value));
+        const h = beforeFit.reduce((a, l) => a + rowH(l), 0) + (total ? 5 + BOX + 2 : 0) + afterFit.reduce((a, l) => a + rowH(l), 0) + 3;
         blocks.push({
             h, gap: 8,
             draw: (s, y) => {
@@ -323,12 +330,14 @@ export function buildBlocks(book: FontBook, doc: InvoiceDocument): Block[] {
                     s.text(doc.paymentMethod, M + 12, y + 14 + LH.body, S.value);
                 }
                 let ry = y;
-                for (const r of before) {
-                    s.text(r.label, lx, ry + 14, st(S.body, { color: MUTED }));
+                before.forEach((r, i) => {
+                    const lines = beforeFit[i];
+                    lines.forEach((ln, j) => s.text(ln, lx, ry + 14 + j * LH.body, st(S.body, { color: MUTED })));
                     s.text(r.value, rx, ry + 14, st(S.value, { color: r.kind === 'credit' ? GREEN : INK }), 'right');
-                    s.line(SPLIT, ry + ROW - 0.4, PAGE_W - M, ry + ROW - 0.4, LINE, 0.8);
-                    ry += ROW;
-                }
+                    const rh = rowH(lines);
+                    s.line(SPLIT, ry + rh - 0.4, PAGE_W - M, ry + rh - 0.4, LINE, 0.8);
+                    ry += rh;
+                });
                 if (total) {
                     ry += 5;
                     // Label on its own line above the amount, so even a
@@ -338,13 +347,14 @@ export function buildBlocks(book: FontBook, doc: InvoiceDocument): Block[] {
                     s.text(total.value, rx, ry + 36, S.amount, 'right');
                     ry += BOX + 2;
                 }
-                for (const r of after) {
+                after.forEach((r, i) => {
                     const balance = r.kind === 'balance';
-                    s.text(r.label, lx, ry + 14, balance ? S.strong : st(S.body, { color: MUTED }));
+                    const lines = afterFit[i];
+                    lines.forEach((ln, j) => s.text(ln, lx, ry + 14 + j * LH.body, balance ? S.strong : st(S.body, { color: MUTED })));
                     const paidColor = r.kind === 'paid' && r.value.startsWith('−') ? GREEN : INK;
                     s.text(r.value, rx, ry + 14, balance ? S.strong : st(S.value, { color: paidColor }), 'right');
-                    ry += ROW;
-                }
+                    ry += rowH(lines);
+                });
             },
         });
     }

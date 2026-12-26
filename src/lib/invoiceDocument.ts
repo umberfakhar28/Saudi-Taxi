@@ -43,7 +43,7 @@ export type PaymentMethod = (typeof PAYMENT_METHODS)[number]['value'];
  * quoted price (fee 0). The fee is stored in the old tax_rate / tax_amount
  * columns, so no migration is needed.
  */
-export const CARD_FEE_LABEL = 'Card / payment link fee';
+export const CARD_FEE_LABEL = 'VAT';
 export const CARD_FEE_RATE = 15;
 /** True for the two methods the card / payment link fee applies to. */
 export function isCardFeeMethod(value?: string | null): boolean {

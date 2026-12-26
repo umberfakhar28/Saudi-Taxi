@@ -235,9 +235,9 @@ export default function InvoiceDocumentView({ invoice }: { invoice: InvoiceRecor
                     </div>
                     <div>
                         {before.map((r) => (
-                            <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.4rem 1rem', borderBottom: `1px solid ${LINE}` }}>
-                                <span style={{ color: MUTED }}>{r.label}</span>
-                                <span style={{ fontWeight: 500, color: r.kind === 'credit' ? GREEN : INK }}>{r.value}</span>
+                            <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', padding: '0.4rem 1rem', borderBottom: `1px solid ${LINE}` }}>
+                                <span style={{ color: MUTED, minWidth: 0 }}>{r.label}</span>
+                                <span style={{ fontWeight: 500, color: r.kind === 'credit' ? GREEN : INK, whiteSpace: 'nowrap', flexShrink: 0 }}>{r.value}</span>
                             </div>
                         ))}
                         {total && (
@@ -250,9 +250,9 @@ export default function InvoiceDocumentView({ invoice }: { invoice: InvoiceRecor
                             const balance = r.kind === 'balance';
                             const credited = r.kind === 'paid' && r.value.startsWith('−');
                             return (
-                                <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.4rem 1rem' }}>
-                                    <span style={{ color: balance ? INK : MUTED, fontWeight: balance ? 700 : 400 }}>{r.label}</span>
-                                    <span style={{ fontWeight: balance ? 700 : 500, color: credited ? GREEN : INK }}>{r.value}</span>
+                                <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', padding: '0.4rem 1rem' }}>
+                                    <span style={{ color: balance ? INK : MUTED, fontWeight: balance ? 700 : 400, minWidth: 0 }}>{r.label}</span>
+                                    <span style={{ fontWeight: balance ? 700 : 500, color: credited ? GREEN : INK, whiteSpace: 'nowrap', flexShrink: 0 }}>{r.value}</span>
                                 </div>
                             );
                         })}

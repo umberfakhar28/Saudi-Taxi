@@ -590,7 +590,7 @@ export default function InvoiceForm({ value, onChange, showCustomer = true }: In
                         <input style={FIELD} value={value.extra_charges_label} placeholder="Waiting time"
                             onChange={(e) => set('extra_charges_label', e.target.value)} />
                     </Field>
-                    <Field label={`${CARD_FEE_LABEL} %`} htmlFor="invoice-vat" hint={`Card or payment link only: ${CARD_FEE_RATE}% on the subtotal after discount. 0 for cash or bank transfer. ${totals.rate > 0 ? `Fee = ${formatMoney(totals.taxAmount, currency)}.` : ''}`}>
+                    <Field label={`${CARD_FEE_LABEL} %`} htmlFor="invoice-vat" hint={`Card or payment link only: ${CARD_FEE_RATE}% on the subtotal after discount. 0 for cash or bank transfer. ${totals.rate > 0 ? `VAT = ${formatMoney(totals.taxAmount, currency)}.` : ''}`}>
                         <input id="invoice-vat" type="number" min={0} max={100} step="0.01" inputMode="decimal" style={FIELD} value={value.tax_rate}
                             onChange={(e) => set('tax_rate', e.target.value)}
                             onBlur={(e) => { if (e.target.value.trim() === '') set('tax_rate', '0'); }} />
