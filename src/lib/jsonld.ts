@@ -34,8 +34,8 @@ export function localBusinessSchema() {
     "@id": `${BASE_URL}/#organization`,
     name: BRAND,
     url: BASE_URL,
-    logo: `${BASE_URL}/logo.svg`,
-    image: `${BASE_URL}/og/default.jpg`,
+    logo: `${BASE_URL}/brand/logo-v2.png`,
+    image: `${BASE_URL}/og/default-v2.png`,
     description:
       "Premium taxi and chauffeur services across Saudi Arabia — Makkah, Madinah, Jeddah, airport transfers, Umrah transport, intercity routes, and GCC cross-border transfers to Bahrain and Qatar.",
     telephone: PHONE,
@@ -226,7 +226,7 @@ export function blogPostingSchema({
     headline,
     description,
     url: `${BASE_URL}${url}`,
-    image: image ? `${BASE_URL}${image}` : `${BASE_URL}/og/default.jpg`,
+    image: image ? `${BASE_URL}${image}` : `${BASE_URL}/og/default-v2.png`,
     ...(datePublished && { datePublished }),
     author: {
       "@type": "Organization",
@@ -238,7 +238,7 @@ export function blogPostingSchema({
       name: BRAND,
       logo: {
         "@type": "ImageObject",
-        url: `${BASE_URL}/logo.svg`,
+        url: `${BASE_URL}/brand/logo-v2.png`,
       },
     },
   };

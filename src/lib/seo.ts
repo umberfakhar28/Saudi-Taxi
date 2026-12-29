@@ -7,7 +7,9 @@ export const SITE_CONFIG = {
   defaultDescription:
     "Premium taxi service across Saudi Arabia — Makkah, Jeddah, Madinah, Riyadh, Dammam — plus GCC cross-border transfers to Bahrain and Qatar. Book today.",
   locale: "en_US",
-  defaultOgImage: "/og/default.jpg",
+  defaultOgImage: "/og/default-v2.png",
+  /** Square brand mark for structured data (Organization / publisher logo). */
+  logo: "/brand/logo-v2.png",
 } as const;
 
 /**

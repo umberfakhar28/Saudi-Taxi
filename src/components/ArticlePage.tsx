@@ -268,7 +268,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
       inLanguage: "en",
       articleSection: topic.label,
       author: { "@type": "Organization", name: d.author ?? "Gulf Trip Service Team", url: `${base}/about-us` },
-      publisher: { "@type": "Organization", name: SITE_CONFIG.siteName, logo: { "@type": "ImageObject", url: `${base}/logo.svg` } },
+      publisher: { "@type": "Organization", name: SITE_CONFIG.siteName, logo: { "@type": "ImageObject", url: `${base}${SITE_CONFIG.logo}` } },
     },
     ...(d.faqs.length ? [faqSchema(d.faqs.map((f) => ({ question: f.q, answer: plain(f.a) })))] : []),
   ];

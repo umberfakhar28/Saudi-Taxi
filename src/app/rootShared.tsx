@@ -107,7 +107,8 @@ export const siteMetadata: Metadata = {
       url: `${SITE_CONFIG.baseUrl}${SITE_CONFIG.defaultOgImage}`,
       width: 1200,
       height: 630,
-      alt: SITE_CONFIG.siteName,
+      type: "image/png",
+      alt: `${SITE_CONFIG.siteName}: private transfers across Saudi Arabia and the GCC`,
     }],
   },
   twitter: {
@@ -119,13 +120,17 @@ export const siteMetadata: Metadata = {
   // icon, so it gets a 180px PNG. favicon.ico (16/32/48) is src/app's.
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+      // Google Search wants a square favicon in a multiple of 48 px.
+      { url: "/icons/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icons/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
       { url: "/icons/icon-32.png", type: "image/png", sizes: "32x32" },
       { url: "/icons/icon-16.png", type: "image/png", sizes: "16x16" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     other: [
-      { rel: "logo", url: "/logo.svg" },
+      { rel: "logo", url: "/logo.svg?v=2" },
     ],
   },
   verification: {
