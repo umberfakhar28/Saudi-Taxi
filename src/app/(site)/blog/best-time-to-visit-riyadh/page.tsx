@@ -3,9 +3,9 @@ import TravelGuidePage from "@/components/TravelGuidePage";
 import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Best Time to Visit Riyadh: Weather by Month & Events",
+  title: "Best Time to Visit Riyadh 2027: Weather by Month & Events",
   brandSuffix: false,
-  description: "The best time to visit Riyadh is November to February. Weather month by month, Riyadh Season, Ramadan and holidays, and what to pack for each season.",
+  description: "Best time to visit Riyadh in 2027: November to February, 20–27 °C. Weather by month, the Saudi Cup, Ramadan from about 8 Feb, holidays and what to pack.",
   path: "/blog/best-time-to-visit-riyadh",
 });
 
@@ -28,20 +28,25 @@ export const metadata = generatePageMetadata({
  * Ramadan 1448 expected from about 8 Feb 2027, Eid al-Fitr about 9–10 Mar
  * 2027, Eid al-Adha expected mid-May 2027 (astronomical estimates; worded as
  * "expected"). Founding Day 22 Feb, National Day 23 Sep (fixed).
+ *
+ * 29 Dec 2026 refresh for 2027: Saudi Cup dated 5–6 Feb 2027 (Jockey Club
+ * of Saudi Arabia calendar, via Thoroughbred Daily News). Riyadh Season's
+ * ten-week programme from 21 Oct 2026 is over, so it is described as an
+ * October-onwards season (next season's dates not announced yet).
  */
 const data: ArticleData = {
   path: "/blog/best-time-to-visit-riyadh",
   kind: "blog",
   topic: "destinations",
-  h1: "Best Time to Visit Riyadh: Weather by Month & Events",
+  h1: "Best Time to Visit Riyadh in 2027: Weather by Month & Events",
   lead: "The best time to visit Riyadh is **November to February**, when days are about **20–27 °C** and evenings are cool. This is also when **Riyadh Season** fills the city with concerts, sport and festivals. **May to September** is very hot, often **above 43 °C** at midday, so plan indoor sights and short outdoor visits early or late in the day.",
-  description: "The best time to visit Riyadh is November to February. Weather month by month, Riyadh Season, Ramadan and holidays, and what to pack for each season.",
+  description: "Best time to visit Riyadh in 2027: November to February, 20–27 °C. Weather by month, the Saudi Cup, Ramadan from about 8 Feb, holidays and what to pack.",
   published: "2026-12-03",
-  updated: "2026-12-03",
+  updated: "2026-12-29",
   quickAnswer: {
     stats: [
       { icon: "sun", label: "Best months", value: "November to February" },
-      { icon: "ticket", label: "Riyadh Season", value: "From 21 October 2026, about 10 weeks" },
+      { icon: "trophy", label: "Saudi Cup 2027", value: "5–6 February" },
       { icon: "calendar", label: "Hottest", value: "June to August, 43–44 °C" },
       { icon: "moon", label: "Ramadan 2027", value: "Expected from about 8 February" },
     ],
@@ -49,6 +54,7 @@ const data: ArticleData = {
       "**December and January** are the coolest months; bring a jacket for evenings and desert trips.",
       "**March and April** are warm and pleasant, with the odd shower and dusty day.",
       "Summer visits work if you plan around the heat: **museums and malls by day, outdoors after sunset**.",
+      "**Flying in?** Book a [Riyadh airport taxi](/riyadh-airport-taxi-service): a driver waiting at your terminal, day or night.",
     ],
   },
   cta: {
@@ -124,12 +130,13 @@ const data: ArticleData = {
         {
           type: "timeline",
           items: [
-            { when: "From 21 October 2026", title: "Riyadh Season", body: "About ten weeks of concerts, boxing, tennis and family zones across the city. See our [events guide](/blog/upcoming-events-in-saudi-arabia) for what's on." },
-            { when: "February", title: "Saudi Cup and Founding Day", body: "The Saudi Cup horse race is usually held in February; **Founding Day (22 February)** is a public holiday with celebrations across Riyadh." },
+            { when: "5–6 February 2027", title: "The Saudi Cup", body: "One of the world's richest horse races, at King Abdulaziz Racecourse. See our [events guide](/blog/upcoming-events-in-saudi-arabia) for January to March." },
+            { when: "22 February", title: "Founding Day", body: "A public holiday with celebrations across Riyadh, in Ramadan in 2027." },
             { when: "From about 8 February 2027", title: "Ramadan (expected)", body: "Daytime is quiet and most restaurants open at sunset; the city is lively late into the night. Dates depend on the moon sighting." },
             { when: "About 9–10 March 2027", title: "Eid al-Fitr (expected)", body: "A holiday of several days: family visits, events and busy roads." },
             { when: "Mid-May 2027", title: "Eid al-Adha (expected)", body: "Another public holiday; many residents travel, so flights and roads out of Riyadh are busy." },
             { when: "23 September", title: "Saudi National Day", body: "Fireworks, green flags and crowds; roads near the celebrations close in the evening." },
+            { when: "From October", title: "Riyadh Season", body: "The city's big entertainment season: concerts, sport and family zones. The 2026 season opened on 21 October; dates for the 2027 season are announced by the organisers." },
           ],
         },
         {
@@ -138,6 +145,7 @@ const data: ArticleData = {
           title: "Dates to check",
           text: "Islamic holidays follow the moon and are confirmed only days ahead. The Riyadh Season programme is announced in stages. Check before you book flights.",
         },
+        { type: "cta", heading: "A driver for your Riyadh dates", body: "Airport pickup, sightseeing days and event nights, with the driver waiting while you're inside. Price agreed on WhatsApp; no advance payment." },
       ],
     },
     {
@@ -170,7 +178,8 @@ const data: ArticleData = {
   faqs: [
     { q: "What is the best month to visit Riyadh?", a: "**December to February** for cool weather; **November** and **March** are also pleasant." },
     { q: "How hot is Riyadh in summer?", a: "Midday highs of about **43–44 °C** from June to August." },
-    { q: "When is Riyadh Season 2026?", a: "It opened on **21 October 2026** and runs for **about ten weeks**." },
+    { q: "When is Riyadh Season?", a: "From **October**: the 2026 season opened on **21 October**; check the official site for the next one." },
+    { q: "When is the Saudi Cup 2027?", a: "On **5–6 February 2027** at King Abdulaziz Racecourse, Riyadh." },
     { q: "Is it good to visit Riyadh in Ramadan?", a: "**Yes**, if you like late nights: days are quiet, evenings lively. Ramadan 2027 is expected from about **8 February**." },
     { q: "Does it rain in Riyadh?", a: "**Rarely**: about 65 mm a year, mostly between November and April." },
     { q: "What should I wear in Riyadh?", a: "**Modest, light clothes** covering shoulders and knees, plus a jacket for winter evenings." },
@@ -183,7 +192,7 @@ const data: ArticleData = {
     { href: "/riyadh-to-bahrain-taxi-service", title: "Riyadh → Bahrain", body: "~470 km · 4.5–5.5 hrs · from 1,250 SAR", icon: "route" },
   ],
   related: ["/blog/where-to-stay-in-riyadh", "/blog/upcoming-events-in-saudi-arabia", "/blog/top-attractions-riyadh"],
-  sourcesNote: "Climate: long-term averages for Riyadh (rounded). Riyadh Season 2026: General Entertainment Authority announcement. Ramadan and Eid 2027: astronomical estimates, confirmed by moon sighting. Check dates before you book.",
+  sourcesNote: "Climate: long-term averages for Riyadh (rounded). Riyadh Season 2026: General Entertainment Authority announcement. Saudi Cup 2027: [Jockey Club of Saudi Arabia](https://thesaudicup.com.sa/) season calendar. Ramadan and Eid 2027: astronomical estimates, confirmed by moon sighting. Check dates before you book.",
 };
 
 export default function Page() {

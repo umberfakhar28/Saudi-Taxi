@@ -3,7 +3,7 @@ import { generatePageMetadata } from "@/lib/seo";
 import { serviceSchema, faqSchema, jsonLd } from "@/lib/jsonld";
 import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import { CheckCircleIcon, MapPinIcon, CarIcon, ClockIcon, ShieldIcon, MessageIcon, GlobeIcon } from "@/components/Icons";
-import { WHATSAPP_URL, PHONE_DISPLAY, waLink } from "@/lib/contact";
+import { WHATSAPP_URL, waLink } from "@/lib/contact";
 
 // One list for the visible trail and the BreadcrumbList.
 const CRUMBS: Crumb[] = [
@@ -12,17 +12,32 @@ const CRUMBS: Crumb[] = [
   { name: "مطار الدمام ← قطر", path: "/ar/dammam-airport-to-qatar-taxi-service" },
 ];
 
+/*
+ * 29 Dec 2026 (SEO brief D1): "من الدمام إلى قطر بالسياره" (86 impressions).
+ * There is no Dammam-city-to-Qatar page, and this one already picks up in
+ * Dammam and Al Khobar, so it takes the query: title, H1 and a "كم ساعة"
+ * quick answer. Distances: ~350 km from the airport (this page), ~330 km
+ * from Dammam city (Doha–Dammam distance page). Also fixed: the Hayya
+ * wording (Hayya is Qatar's visa platform, not an events-only card), a
+ * "licensed/authorised" claim, the line saying drivers can't cross on the
+ * Bahrain route (they can: same car across the causeway), and an English
+ * link label.
+ */
+
 export const metadata = generatePageMetadata({
-  title: "تاكسي من مطار الدمام إلى قطر",
-  description: "تاكسي مباشر من مطار الملك فهد الدولي (الدمام) إلى الدوحة عبر حدود سلوى / أبو سمرة. سائق واحد للرحلة كاملة. احجز الآن.",
+  title: "من الدمام إلى قطر بالسيارة: تاكسي من الدمام ومطارها",
+  brandSuffix: false,
+  description: "من الدمام إلى قطر بالسيارة نحو 4.5 إلى 5.5 ساعات و330 إلى 350 كم عبر منفذ سلوى وأبو سمرة. سيارة واحدة وسائق واحد من مطار الدمام أو المدينة إلى الدوحة.",
   path: "/ar/dammam-airport-to-qatar-taxi-service",
   hreflangPath: "/dammam-airport-to-qatar-taxi-service",
 });
 
 const faqs = [
-  { q: "هل يبقى السائق معي طوال الرحلة إلى الدوحة؟", a: "نعم. على عكس مسار جسر البحرين، سياراتنا وسائقونا مصرّح لهم بإكمال الرحلة كاملة من مطار الدمام حتى دخول قطر ووصولك إلى عنوانك في الدوحة." },
+  { q: "كم ساعة من الدمام إلى قطر بالسيارة؟", a: "نحو 4.5 إلى 5.5 ساعات من الباب إلى الباب، شاملة منفذ سلوى وأبو سمرة." },
+  { q: "كم المسافة من الدمام إلى الدوحة؟", a: "نحو 330 كم من مدينة الدمام، و350 كم تقريباً من مطار الملك فهد الدولي." },
+  { q: "هل يبقى السائق معي طوال الرحلة إلى الدوحة؟", a: "نعم. السيارة نفسها والسائق نفسه من مطار الدمام حتى عنوانك في الدوحة، دون تبديل عند الحدود." },
   { q: "ماذا يشمل السعر؟", a: "يشمل السعر الوقود ورسوم الطرق والسائق ورسوم عبور المركبة على الحدود. لا يشمل التأشيرات ورسوم الدخول الشخصية." },
-  { q: "هل أحتاج بطاقة حياة لهذه الرحلة؟", a: "بطاقة حياة مطلوبة فقط إذا كنت تحضر فعالية تصدر لها بطاقة حياة؛ بخلاف ذلك تكفي تأشيرة قطر العادية أو الهوية الوطنية الخليجية. تحقق من متطلبات الدخول الحالية قبل الحجز." },
+  { q: "ما المستندات المطلوبة لدخول قطر؟", a: "جواز سفر ساري وتأشيرة قطر عبر منصة هيّا لمن يحتاجها؛ ومواطنو الخليج بالهوية الوطنية." },
   { q: "كم تستغرق الرحلة كاملة شاملة الحدود؟", a: "عادة 4.5–5.5 ساعات من الباب إلى الباب، شاملة الرحلة من مطار الدمام، وعبور حدود سلوى / أبو سمرة، والمسار الأخير إلى الدوحة." },
   { q: "هل هذا أرخص من الطيران بين الدمام والدوحة؟", a: "بالنسبة للمجموعات من شخصين أو أكثر، غالباً ما يكون التاكسي الخاص مماثلاً أو أرخص من تذاكر طيران متعددة، إضافة إلى تجنب التوقفات ونقل المطار الإضافي في الطرفين." },
   { q: "هل يمكن إنزالي في مطار حمد الدولي بدلاً من الفندق؟", a: "نعم، يمكننا توجيه نقطة النزول مباشرة إلى مطار حمد الدولي (DOH) إذا كانت لديك رحلة متابعة." },
@@ -47,7 +62,7 @@ export default function ArabicDammamToQatar() {
       <section className="page-hero">
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
           <span className="section-eyebrow">نقل من المطار إلى الحدود</span>
-          <h1>تاكسي من مطار الدمام إلى قطر</h1>
+          <h1>من الدمام إلى قطر بالسيارة: تاكسي من مطار الدمام والمدينة إلى الدوحة</h1>
           <p>
             نقل بري مباشر من مطار الملك فهد الدولي في الدمام إلى الدوحة، قطر، عبر معبر سلوى (أبو سمرة).
             سيارة واحدة، سائق واحد، من الباب إلى الباب — دون الحاجة لتغيير وسيلة النقل في المنتصف.
@@ -76,6 +91,46 @@ export default function ArabicDammamToQatar() {
         </div>
       </section>
 
+      {/* Quick answer (Dec 2026) */}
+      <section className="section" aria-labelledby="dq-quick">
+        <div className="container" style={{ maxWidth: 860 }}>
+          <div className="card" style={{ padding: "var(--space-8)" }}>
+            <h2 id="dq-quick" className="section-title" style={{ marginBottom: "var(--space-4)" }}>كم ساعة من الدمام إلى قطر بالسيارة؟</h2>
+            <p style={{ color: "var(--text-body)", lineHeight: 1.9, marginBottom: "var(--space-5)" }}>
+              <strong>نحو 4.5 إلى 5.5 ساعات</strong> من الباب إلى الباب. المسافة قرابة <strong>330 كم</strong> من مدينة الدمام
+              و<strong>350 كم</strong> من مطار الملك فهد الدولي، والطريق يمر بالأحساء ثم <strong>منفذ سلوى</strong> (السعودية)
+              و<strong>منفذ أبو سمرة</strong> (قطر).
+            </p>
+            <div style={{ overflowX: "auto" }} role="region" aria-label="مراحل الرحلة" tabIndex={0}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "var(--text-sm)" }}>
+                <thead>
+                  <tr style={{ background: "var(--primary)", color: "var(--white)" }}>
+                    <th scope="col" style={{ padding: "0.75rem 1rem", textAlign: "start" }}>المرحلة</th>
+                    <th scope="col" style={{ padding: "0.75rem 1rem", textAlign: "start" }}>الوقت المعتاد</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["من الدمام أو المطار إلى منفذ سلوى عبر الأحساء", "2.5 إلى 3 ساعات"],
+                    ["منفذا سلوى وأبو سمرة", "يختلف حسب الوقت؛ أطول في الإجازات ونهاية الأسبوع"],
+                    ["من أبو سمرة إلى وسط الدوحة", "نحو ساعة"],
+                    ["الرحلة كاملة", "4.5 إلى 5.5 ساعات"],
+                  ].map(([a, b]) => (
+                    <tr key={a} style={{ borderTop: "1px solid var(--gray-200)" }}>
+                      <th scope="row" style={{ padding: "0.75rem 1rem", textAlign: "start", fontWeight: 700 }}>{a}</th>
+                      <td style={{ padding: "0.75rem 1rem" }}>{b}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={{ color: "var(--text-body)", marginTop: "var(--space-4)", marginBottom: 0, fontSize: "var(--text-sm)" }}>
+              السعر يشمل الوقود ورسوم الطرق والسائق ورسوم المركبة عند المنفذ، ولا يشمل التأشيرات ورسوم الدخول الشخصية. بدون دفع مقدم، والإلغاء مجاني حتى 24 ساعة قبل الموعد.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Overview */}
       <section className="section-lg">
         <div className="container">
@@ -93,7 +148,7 @@ export default function ArabicDammamToQatar() {
                 البري الوحيد بين البلدين، والذي تم تطويره بشكل كبير مؤخراً لاستيعاب أعداد كبيرة من المسافرين بكفاءة.
               </p>
               <p style={{ color: "var(--text-body)", lineHeight: 1.8 }}>
-                بخلاف جسر البحرين، يمكن للمركبات السعودية المصرَّح لها إكمال الرحلة كاملة إلى داخل قطر، مما يعني أن
+                السيارة تعبر الحدود معك، مما يعني أن
                 سائقك يبقى معك من صالة وصول مطار الدمام حتى فندقك أو منزلك في الدوحة أو مطار حمد الدولي.
               </p>
             </div>
@@ -134,7 +189,7 @@ export default function ArabicDammamToQatar() {
               </p>
               <p style={{ color: "var(--text-body)", lineHeight: 1.8 }}>
                 عند نقطة الخروج السعودية، يخضع الركاب لإجراءات جوازات السفر وفحص جمركي عادي للمركبة. عند أبو سمرة من
-                الجانب القطري، يقدّم المسافرون جواز سفر ساري مع بطاقة حياة (لحاملي تذاكر الفعاليات) أو تأشيرة قطر معتمدة
+                الجانب القطري، يقدّم المسافرون جواز سفر ساري مع تأشيرة قطر الصادرة عبر منصة هيّا
                 لغير مواطني الخليج. يعبر مواطنو دول الخليج بالهوية الوطنية فقط.
               </p>
             </div>
@@ -144,7 +199,7 @@ export default function ArabicDammamToQatar() {
               </div>
               <div style={{ padding: "2rem" }}>
                 <ul style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-                  {["جواز سفر ساري (6 أشهر على الأقل)", "بطاقة حياة أو تأشيرة دخول قطر سارية لغير مواطني الخليج", "الهوية الوطنية الخليجية للمواطنين", "تأكيد تفاصيل رحلة الوصول بمطار الدمام", "عنوان النزول في الدوحة أو تأكيد الفندق"].map((item, i) => (
+                  {["جواز سفر ساري (6 أشهر على الأقل)", "تأشيرة قطر عبر منصة هيّا لغير مواطني الخليج (حسب الجنسية)", "الهوية الوطنية الخليجية للمواطنين", "تأكيد تفاصيل رحلة الوصول بمطار الدمام", "عنوان النزول في الدوحة أو تأكيد الفندق"].map((item, i) => (
                     <li key={i} style={{ display: "flex", gap: "1rem", alignItems: "flex-start", fontSize: "0.95rem", color: "var(--text-main)" }}>
                       <CheckCircleIcon size={18} style={{ color: "var(--secondary)", flexShrink: 0, marginTop: "2px" }} />
                       {item}
@@ -185,7 +240,8 @@ export default function ArabicDammamToQatar() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-4)", justifyContent: "center" }}>
             <Link href="/ar/dammam-airport-to-bahrain-taxi-service" className="btn btn-outline-gold">مطار الدمام إلى البحرين</Link>
             <Link href="/ar/border-crossing" className="btn btn-outline-gold">جميع رحلات عبور الحدود</Link>
-            <Link href="/ar/riyadh-to-qatar-taxi-service" className="btn btn-outline-gold">Qatar to Riyadh Taxi</Link>
+            <Link href="/ar/riyadh-to-qatar-taxi-service" className="btn btn-outline-gold">تاكسي من الرياض إلى الدوحة</Link>
+            <Link href="/ar/blog/riyadh-to-qatar-by-car" className="btn btn-outline-gold">من الرياض إلى قطر بالسيارة</Link>
           </div>
         </div>
       </section>

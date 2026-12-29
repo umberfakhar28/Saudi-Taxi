@@ -60,8 +60,31 @@ export function rich(text: string): React.ReactNode {
 /** The same text without markup: JSON-LD and word counts. */
 export const plain = (text: string) => text.replace(INLINE, (_, bold, anchor) => bold ?? anchor);
 
-export const longDate = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export const longDate = (iso: string, lang?: "ar") =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === "ar" ? "ar-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** Interface labels. Arabic posts (Dec 2026) use the second set. */
+const LABELS = {
+  en: {
+    whatsapp: "Book on WhatsApp", book: "Book online", ctaAria: "Book a private car", glance: "At a glance",
+    quick: "Quick answer", toc: "On this page", faq: "Frequently asked questions", updated: "Updated",
+    minRead: (n: number) => `${n} min read`, by: (a: string) => `By ${a}`, author: "Gulf Trip Service Team",
+    bio: "We drive private transfers across Saudi Arabia and to Bahrain, Qatar, Kuwait and the UAE every day.",
+    checked: (kind: string, date: string) => `This ${kind === "guide" ? "guide" : "post"} was last checked on ${date}.`,
+    about: "About us", aboutHref: "/about-us", home: "Home", homeHref: "/",
+    bookTrip: "Book the trip", relatedRoutes: "Related routes and services", keepReading: "Keep reading", relatedGuides: "Related guides",
+  },
+  ar: {
+    whatsapp: "احجز عبر واتساب", book: "احجز أونلاين", ctaAria: "احجز سيارة خاصة", glance: "نظرة سريعة",
+    quick: "الإجابة المختصرة", toc: "في هذه الصفحة", faq: "أسئلة شائعة", updated: "آخر تحديث",
+    minRead: (n: number) => `${n} دقائق قراءة`, by: (a: string) => `بقلم ${a}`, author: "فريق Gulf Trip Service",
+    bio: "ننفّذ يومياً رحلات خاصة داخل السعودية وإلى البحرين وقطر والكويت والإمارات.",
+    checked: (_kind: string, date: string) => `راجعنا هذه المقالة آخر مرة في ${date}.`,
+    about: "من نحن", aboutHref: "/ar/about-us", home: "الرئيسية", homeHref: "/ar",
+    bookTrip: "احجز رحلتك", relatedRoutes: "رحلات وخدمات ذات صلة", keepReading: "اقرأ أيضاً", relatedGuides: "أدلة ذات صلة",
+  },
+};
+const labels = (d: ArticleData) => LABELS[d.lang ?? "en"];
 
 function blockText(b: ArticleBlock): string {
   switch (b.type) {
@@ -86,16 +109,16 @@ export function readingMinutes(d: ArticleData): number {
 
 /* ── Buttons ───────────────────────────────────────────────────────── */
 
-function WhatsAppButton({ message, cta, onDark = false }: { message: string; cta: string; onDark?: boolean }) {
+function WhatsAppButton({ message, cta, onDark = false, label = LABELS.en.whatsapp }: { message: string; cta: string; onDark?: boolean; label?: string }) {
   return (
     <a href={waLink(message)} className={`btn btn-whatsapp ${onDark ? "btn-lg" : ""}`} target="_blank" rel="noopener noreferrer" data-wa-cta={cta}>
-      <WhatsAppIcon size={18} /> Book on WhatsApp
+      <WhatsAppIcon size={18} /> {label}
     </a>
   );
 }
 
-function BookButton({ href, cta, className }: { href: string; cta: string; className: string }) {
-  return <Link href={href} className={className} data-wa-cta={cta}>Book online</Link>;
+function BookButton({ href, cta, className, label = LABELS.en.book }: { href: string; cta: string; className: string; label?: string }) {
+  return <Link href={href} className={className} data-wa-cta={cta}>{label}</Link>;
 }
 
 /* ── Blocks ────────────────────────────────────────────────────────── */
@@ -183,14 +206,14 @@ export function Block({ b, d }: { b: ArticleBlock; d: ArticleData }) {
     }
     case "cta":
       return (
-        <aside className={s.inlineCta} aria-label="Book a private car">
+        <aside className={s.inlineCta} aria-label={labels(d).ctaAria}>
           <div>
             <p className={s.inlineCtaTitle}>{b.heading ?? d.cta.heading}</p>
             <p className={s.inlineCtaBody}>{b.body ?? d.cta.body}</p>
           </div>
           <div className={s.btnRow}>
-            <WhatsAppButton message={d.cta.waMessage} cta="blog-inline" />
-            <BookButton href={d.cta.bookHref} cta="blog-inline" className={`btn ${s.btnOutline}`} />
+            <WhatsAppButton message={d.cta.waMessage} cta="blog-inline" label={labels(d).whatsapp} />
+            <BookButton href={d.cta.bookHref} cta="blog-inline" className={`btn ${s.btnOutline}`} label={labels(d).book} />
           </div>
         </aside>
       );
@@ -246,11 +269,17 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
   const summary = articleByPath(d.path);
   const crumbLabel = summary?.title ?? d.h1;
   // Visible trail and BreadcrumbList from one list (components/Breadcrumbs).
-  const crumbs: Crumb[] = [
-    { name: "Home", path: "/" },
-    { name: indexName, path: indexPath },
-    { name: crumbLabel, path: d.path },
-  ];
+  const L = labels(d);
+  const ar = d.lang === "ar";
+  // Arabic posts have no Arabic blog index yet: Home > post.
+  const crumbs: Crumb[] = ar
+    ? [{ name: L.home, path: L.homeHref }, { name: d.h1, path: d.path }]
+    : [
+        { name: "Home", path: "/" },
+        { name: indexName, path: indexPath },
+        { name: crumbLabel, path: d.path },
+      ];
+  const authorName = d.author ?? L.author;
   const minutes = readingMinutes(d);
   const image = d.ogImage ?? d.cover?.src ?? SITE_CONFIG.defaultOgImage;
 
@@ -265,7 +294,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
       image: `${base}${image}`,
       datePublished: d.published,
       dateModified: d.updated,
-      inLanguage: "en",
+      inLanguage: ar ? "ar" : "en",
       articleSection: topic.label,
       author: { "@type": "Organization", name: d.author ?? "Gulf Trip Service Team", url: `${base}/about-us` },
       publisher: { "@type": "Organization", name: SITE_CONFIG.siteName, logo: { "@type": "ImageObject", url: `${base}${SITE_CONFIG.logo}` } },
@@ -303,17 +332,17 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
             <Breadcrumbs crumbs={crumbs} className={s.breadcrumb} listClassName="" />
             <div className={`${s.heroGrid} ${d.cover ? "" : s.heroGridGlance}`}>
               <div>
-                <span className={s.heroEyebrow}>{d.kind === "guide" ? "Travel guide" : "Blog"} · {topic.label}</span>
+                <span className={s.heroEyebrow}>{d.eyebrow ?? `${d.kind === "guide" ? "Travel guide" : "Blog"} · ${topic.label}`}</span>
                 <h1 className={s.heroTitle}>{d.h1}</h1>
                 <p className={s.heroLead}>{rich(d.lead)}</p>
                 <p className={s.byline}>
-                  <span><Calendar size={15} aria-hidden="true" /> Updated <time dateTime={d.updated}>{longDate(d.updated)}</time></span>
-                  <span><Clock size={15} aria-hidden="true" /> {minutes} min read</span>
-                  <span>By {d.author ?? "Gulf Trip Service Team"}</span>
+                  <span><Calendar size={15} aria-hidden="true" /> {L.updated} <time dateTime={d.updated}>{longDate(d.updated, d.lang)}</time></span>
+                  <span><Clock size={15} aria-hidden="true" /> {L.minRead(minutes)}</span>
+                  <span>{L.by(authorName)}</span>
                 </p>
                 <div className={s.btnRow}>
-                  <WhatsAppButton message={d.cta.waMessage} cta="blog-hero" onDark />
-                  <BookButton href={d.cta.bookHref} cta="blog-hero" className={`btn btn-lg ${s.btnOnDark}`} />
+                  <WhatsAppButton message={d.cta.waMessage} cta="blog-hero" onDark label={L.whatsapp} />
+                  <BookButton href={d.cta.bookHref} cta="blog-hero" className={`btn btn-lg ${s.btnOnDark}`} label={L.book} />
                 </div>
               </div>
               {d.cover ? (
@@ -325,7 +354,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
                 </figure>
               ) : (
                 <div className={s.glance}>
-                  <p className={s.glanceTitle}>At a glance</p>
+                  <p className={s.glanceTitle}>{L.glance}</p>
                   {stats}
                 </div>
               )}
@@ -336,7 +365,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
         <section className={s.quick} aria-labelledby="quick-answer">
           <div className="container">
             <div className={s.quickBox}>
-              <h2 id="quick-answer" className={s.quickTitle}><CircleCheck size={20} aria-hidden="true" /> Quick answer</h2>
+              <h2 id="quick-answer" className={s.quickTitle}><CircleCheck size={20} aria-hidden="true" /> {L.quick}</h2>
               <ul className={s.quickList}>
                 {d.quickAnswer.points.map((p, i) => <li key={i}>{rich(p)}</li>)}
               </ul>
@@ -347,14 +376,14 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
 
         <div className="container">
           <div className={s.layout}>
-            <aside className={s.tocAside} aria-label="On this page">
-              <p className={s.tocTitle}>On this page</p>
+            <aside className={s.tocAside} aria-label={L.toc}>
+              <p className={s.tocTitle}>{L.toc}</p>
               <ol className={s.tocList}>{toc}</ol>
             </aside>
 
             <article className={s.article}>
               <details className={s.tocMobile}>
-                <summary>On this page <ChevronDown size={18} aria-hidden="true" /></summary>
+                <summary>{L.toc} <ChevronDown size={18} aria-hidden="true" /></summary>
                 <ol className={s.tocList}>{toc}</ol>
               </details>
 
@@ -367,7 +396,7 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
 
               {d.faqs.length > 0 && (
                 <section id="faq" className={s.section}>
-                  <h2 className={s.h2}>Frequently asked questions</h2>
+                  <h2 className={s.h2}>{L.faq}</h2>
                   <div className={s.faqList}>
                     {d.faqs.map((f) => (
                       <details key={f.q} className={s.faq}>
@@ -382,10 +411,10 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
               <footer className={s.author}>
                 <span className={s.authorMark} aria-hidden="true">GTS</span>
                 <div>
-                  <p className={s.authorName}>{d.author ?? "Gulf Trip Service Team"}</p>
+                  <p className={s.authorName}>{authorName}</p>
                   <p className={s.authorBio}>
-                    We drive private transfers across Saudi Arabia and to Bahrain, Qatar, Kuwait and the UAE every day.
-                    This {d.kind === "guide" ? "guide" : "post"} was last checked on {longDate(d.updated)}. <Link href="/about-us">About us</Link>
+                    {L.bio}{" "}
+                    {L.checked(d.kind, longDate(d.updated, d.lang))} <Link href={L.aboutHref}>{L.about}</Link>
                   </p>
                   {d.sourcesNote && <p className={s.sources}>{rich(d.sourcesNote)}</p>}
                 </div>
@@ -398,8 +427,8 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
           <section className={s.band}>
             <div className="container">
               <div className={s.bandHead}>
-                <span className={s.eyebrow}>Book the trip</span>
-                <h2 className={s.bandTitle}>Related routes and services</h2>
+                <span className={s.eyebrow}>{L.bookTrip}</span>
+                <h2 className={s.bandTitle}>{L.relatedRoutes}</h2>
               </div>
               <ul className={s.routeGrid}>
                 {d.routes.map((r) => (
@@ -423,8 +452,8 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
           <section className={s.bandPlain}>
             <div className="container">
               <div className={s.bandHead}>
-                <span className={s.eyebrow}>Keep reading</span>
-                <h2 className={s.bandTitle}>Related guides</h2>
+                <span className={s.eyebrow}>{L.keepReading}</span>
+                <h2 className={s.bandTitle}>{L.relatedGuides}</h2>
               </div>
               <div className={s.postGrid}>
                 {related.map((a) => <PostCard key={a.path} a={a} />)}
@@ -439,8 +468,8 @@ export default function ArticlePage({ data: d }: { data: ArticleData }) {
               <h2 className={s.finalTitle}>{d.cta.heading}</h2>
               <p className={s.finalBody}>{d.cta.body}</p>
               <div className={`${s.btnRow} ${s.finalButtons}`}>
-                <WhatsAppButton message={d.cta.waMessage} cta="blog-final" onDark />
-                <BookButton href={d.cta.bookHref} cta="blog-final" className={`btn btn-lg ${s.btnOnDark}`} />
+                <WhatsAppButton message={d.cta.waMessage} cta="blog-final" onDark label={L.whatsapp} />
+                <BookButton href={d.cta.bookHref} cta="blog-final" className={`btn btn-lg ${s.btnOnDark}`} label={L.book} />
               </div>
             </div>
           </div>

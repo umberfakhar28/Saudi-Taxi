@@ -23,6 +23,10 @@ export const metadata = generatePageMetadata({
  * Doha–Taif ~1,370 km, Doha–Abha ~1,525 km. Abha–Jeddah 690 km and
  * Abha–Riyadh 950 km from the distance pages. Elevations rounded.
  * No fares: neither city has a fixed-fare route page.
+ *
+ * 29 Dec 2026: the itinerary query now has its own post,
+ * /blog/abha-family-itinerary (brief C2); this one keeps the comparison and
+ * links there from the Abha plan.
  */
 
 const data: ArticleData = {
@@ -93,6 +97,7 @@ const data: ArticleData = {
           ],
         },
         { type: "callout", tone: "info", text: "Mountain attractions and cable cars sometimes close for weather or works. Check opening on the day; your driver can switch the plan if one is closed." },
+        { type: "p", text: "Want the full day-by-day plan, with a 5-day version and weather by season? See our [Abha itinerary for families with kids](/blog/abha-family-itinerary)." },
         { type: "cta", heading: "Planning Abha with children?", body: "Book an airport pickup and a driver by the day, with child seats fitted." },
       ],
     },

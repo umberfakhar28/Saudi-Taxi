@@ -21,7 +21,7 @@ export default function MonthFilter({ months }: { months: { id: string; label: s
     else article.setAttribute("data-month", id);
   };
 
-  const tabs = [{ id: "all", label: "Both months" }, ...months];
+  const tabs = [{ id: "all", label: months.length > 2 ? "All months" : "Both months" }, ...months];
 
   return (
     <div ref={ref} className={s.monthBar} role="group" aria-label="Show events by month">

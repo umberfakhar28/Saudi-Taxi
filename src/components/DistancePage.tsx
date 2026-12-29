@@ -352,10 +352,10 @@ export default function DistancePage({ data }: { data: DistanceRouteData }) {
                   <a href={waLink(message)} className="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-wa-cta="distance-booking-box">
                     <span className={s.icon} aria-hidden="true"><WhatsAppIcon size={16} /></span> Book on WhatsApp
                   </a>
-                  {/* "See taxi fares" where the route page publishes a fare; where it
-                      does not, the button says what the page does have. */}
+                  {/* "Book this route" (SEO brief D4, 29 Dec 2026; was "See taxi
+                      fares" / "See route & vehicles"): one clear step to the route page. */}
                   {data.routeForward
-                    ? <Link href={data.routeForward.href} className="btn btn-primary">{fare ? "See taxi fares" : "See route & vehicles"}</Link>
+                    ? <Link href={data.routeForward.href} className="btn btn-primary">Book this route</Link>
                     : <Link href={bookHref} className="btn btn-primary">Book Online</Link>}
                 </div>
                 <Link href={reverseHref} className={d.reverseLink}>

@@ -3,9 +3,9 @@ import ArticlePage from "@/components/ArticlePage";
 import { COVERS, type ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Commuting Between Bahrain and Saudi Arabia: Causeway Guide",
+  title: "Bahrain–Saudi Commute 2027: Causeway Times & Documents",
   brandSuffix: false,
-  description: "Crossing the King Fahd Causeway every week: the quietest and busiest times, documents, Riyadh to Bahrain by bus, train or car, and standing arrangements.",
+  description: "Commuting between Bahrain and Saudi Arabia in 2027: King Fahd Causeway quiet and busy times, documents, 65 km Manama–Dammam, Riyadh by bus, train or car.",
   path: "/guides/bahrain-saudi-commuter-guide",
 });
 
@@ -34,7 +34,7 @@ const data: ArticleData = {
   lead: "Bahrain is joined to Saudi Arabia by the **25 km King Fahd Causeway**: Al Khobar and Dammam are about **65 km** from Manama, **1 to 2 hours** door to door. Regular crossers save the most time by going on **weekday mornings**, avoiding **Thursday and Friday evenings**, keeping documents valid, and using **one standing arrangement** instead of booking every trip.",
   description: "A practical guide to crossing the King Fahd Causeway every week: timing, documents, Riyadh to Bahrain by bus, train or car, and regular transfers.",
   published: "2026-09-01",
-  updated: "2026-11-20",
+  updated: "2026-12-29",
   cover: COVERS.CAUSEWAY_BORDER,
   quickAnswer: {
     stats: [
@@ -48,6 +48,7 @@ const data: ArticleData = {
       "**Timing:** weekday mornings are the quickest; Thursday and Friday evenings are the slowest in both directions.",
       "**Documents:** GCC citizens use their national ID. Others need a valid Saudi visa or Iqama with re-entry, and a Bahrain visa where required.",
       "**Riyadh to Bahrain:** about 470 km, 4.5 to 5.5 hours by car with the border. Coaches and the Riyadh–Dammam train are cheaper but slower overall.",
+      "**Crossing by car with a driver?** Book a [Bahrain to Dammam taxi](/bahrain-to-dammam-taxi-service): sedan starting from 500 SAR per car, same car across the causeway.",
     ],
   },
   cta: {
@@ -111,6 +112,7 @@ const data: ArticleData = {
           highlightRow: 3,
         },
         { type: "p", text: "Book the whole trip on our [Riyadh to Bahrain taxi](/riyadh-to-bahrain-taxi-service) page." },
+        { type: "cta", heading: "A regular driver across the causeway", body: "Weekly or daily crossings between Bahrain and Al Khobar, Dammam or Riyadh, with the same car through the border. Price agreed on WhatsApp; no advance payment." },
       ],
     },
     {

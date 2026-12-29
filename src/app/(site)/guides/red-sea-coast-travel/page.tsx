@@ -3,9 +3,9 @@ import ArticlePage from "@/components/ArticlePage";
 import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Saudi Red Sea Coast Travel Guide: Yanbu, Umluj & Al Wajh",
+  title: "Saudi Red Sea Coast Guide 2027: Yanbu, Umluj & Al Wajh",
   brandSuffix: false,
-  description: "How to reach Saudi Arabia's Red Sea coast: which airport for Umluj and the Red Sea Project, Yanbu to Umluj and Al Wajh by road, and luxury trips via AlUla.",
+  description: "Saudi Red Sea coast 2027: which airport for Umluj and the Red Sea Project, Yanbu to Umluj ~150 km (2 h) by road, Al Wajh, AlUla trips, when to go.",
   path: "/guides/red-sea-coast-travel",
 });
 
@@ -35,7 +35,7 @@ const data: ArticleData = {
   lead: "Pick the **airport** first: **Jeddah (JED)** for the south, **Yanbu (YNB)** for the central coast, **Red Sea International (RSI)** for the Red Sea Project and Umluj. Then go by road: **Yanbu to Umluj** is about **150 km** (around 2 hours) and **Umluj to Al Wajh** about **170 km** (2 to 2.5 hours). Public transport is thin, so most visitors use a [car with a driver](/car-with-driver-saudi-arabia).",
   description: "Saudi Arabia's Red Sea coast: which airport to fly into, Yanbu to Umluj and Al Wajh by road, the Red Sea Project, luxury trips via AlUla, and when to go.",
   published: "2026-10-14",
-  updated: "2026-11-20",
+  updated: "2026-12-29",
   quickAnswer: {
     stats: [
       { icon: "plane", label: "Airports", value: "JED · YNB · RSI · MED" },
@@ -48,6 +48,7 @@ const data: ArticleData = {
       "**The Red Sea Project:** fly into RSI. Some resorts are reached by road, island ones by boat or seaplane arranged by the resort.",
       "**Luxury trips from Riyadh:** fly to AlUla, spend a few days, then go on to the coast by car with a driver (about 4 hours to Al Wajh) or by air.",
       "**Fuel and rest stops** thin out north of Yanbu. Start long legs early.",
+      "**Landing in Yanbu?** Book a [Yanbu airport taxi](/yanbu-airport-taxi-service) up the coast to Umluj or Al Wajh; price agreed on WhatsApp.",
     ],
   },
   cta: {
@@ -144,6 +145,7 @@ const data: ArticleData = {
             { when: "The Red Sea", title: "Resort days, then home", body: "Your resort's own transfer for island hotels, a car for mainland ones, then RSI or Jeddah for the flight home." },
           ],
         },
+        { type: "cta", heading: "A driver from AlUla to the Red Sea", body: "An SUV or executive car from AlUla to Al Wajh or Umluj, with stops when you want them. Send your dates on WhatsApp for a price." },
         { type: "p", text: "See [AlUla with a driver](/services/alula), [AlUla Airport taxi](/alula-airport-taxi-service) and our [AlUla travel guide](/blog/alula-complete-guide)." },
       ],
     },

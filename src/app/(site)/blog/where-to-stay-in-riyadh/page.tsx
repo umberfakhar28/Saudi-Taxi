@@ -3,9 +3,9 @@ import TravelGuidePage from "@/components/TravelGuidePage";
 import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Where to Stay in Riyadh: Best Areas for Every Trip",
+  title: "Where to Stay in Riyadh 2027: Best Areas & Hotels by Area",
   brandSuffix: false,
-  description: "Where to stay in Riyadh: Olaya, KAFD, Diriyah, North Riyadh, old Riyadh and the Diplomatic Quarter, who each area suits, and drive times to the airport.",
+  description: "Where to stay in Riyadh in 2027: Olaya, KAFD, Diriyah, Al Malqa or the airport area, example hotels, drive times and getting around from each area.",
   path: "/blog/where-to-stay-in-riyadh",
 });
 
@@ -28,6 +28,13 @@ export const metadata = generatePageMetadata({
  * Metro stations: see riyadh-metro-guide (Blue Line along Olaya Street; KAFD
  * Blue/Yellow/Purple; National Museum Blue/Green; no station in Diriyah or
  * the Diplomatic Quarter).
+ *
+ * Dec 2026 GSC review (pos 15): owner's brief asks for an area-by-area table
+ * with hotel names only, plus "getting around from each area". Hotels are
+ * named examples that are open now (press releases: W Riyadh – KAFD Jul
+ * 2026, Kimpton KAFD Sep 2025, Atheel Sep 2026, Bab Samhan Diriyah), with a
+ * not-affiliated note. Still no prices or star ratings. Regent and
+ * InterContinental KAFD (opening Jan 2027) left out until they open.
  */
 const data: ArticleData = {
   path: "/blog/where-to-stay-in-riyadh",
@@ -37,7 +44,7 @@ const data: ArticleData = {
   lead: "For a first visit, stay in **Olaya**, the central hotel district on the **Blue metro line**. **KAFD** suits business trips and has the **metro to the airport**; **Diriyah** is the quiet, heritage choice; **North Riyadh** (Al Malqa, Hittin) is near **Boulevard City** and the airport; and **old Riyadh** puts you beside the National Museum and the souqs.",
   description: "Where to stay in Riyadh: Olaya, KAFD, Diriyah, North Riyadh, old Riyadh and the Diplomatic Quarter, who each area suits, and drive times to the airport.",
   published: "2026-12-03",
-  updated: "2026-12-03",
+  updated: "2026-12-29",
   quickAnswer: {
     stats: [
       { icon: "hotel", label: "First visit", value: "Olaya" },
@@ -49,6 +56,7 @@ const data: ArticleData = {
       "Riyadh is spread out: pick the area for **what you'll do most**, then use a car for the rest.",
       "**From the airport**: about 30–45 min to KAFD, 35–50 min to Olaya or Diriyah, 25–35 min to Al Malqa.",
       "Hotels in **Diriyah** and the **Diplomatic Quarter** have no metro station nearby.",
+      "**Early flight or one-night stopover?** The airport area, 5–10 minutes from the terminals.",
     ],
   },
   cta: {
@@ -175,10 +183,32 @@ const data: ArticleData = {
             ["North Riyadh", "25–35 min", "None nearby", "Families, Riyadh Season, long stays"],
             ["Old Riyadh", "40–55 min", "Blue, Green", "History, souqs, budget"],
             ["Diplomatic Quarter", "40–55 min", "None", "Embassy visits"],
+            ["Airport area", "5–10 min", "Yellow Line at the airport", "Early flights, one-night stopovers"],
           ],
           caption: "Riyadh areas compared",
           note: "Car times by road (December 2026), widened for normal traffic; add time on weekday rush hours (7–9 am, 4–7 pm). See also [getting around Riyadh](/blog/getting-around-riyadh).",
         },
+      ],
+    },
+    {
+      id: "hotels",
+      heading: "Example hotels in each area, and getting around from there",
+      toc: "Hotels by area",
+      blocks: [
+        {
+          type: "table",
+          head: ["Area", "Example hotels", "Getting around from here"],
+          rows: [
+            ["Olaya", "Four Seasons Hotel Riyadh at Kingdom Centre, Hyatt Regency Riyadh Olaya", "Blue Line along Olaya Street; short rides to malls; 35–50 min to the airport"],
+            ["KAFD", "W Riyadh – KAFD, Kimpton KAFD Riyadh, Atheel KAFD Hotel", "KAFD station (Blue, Yellow, Purple): Yellow Line to the airport; car for Diriyah, about 10 km"],
+            ["Diriyah", "Bab Samhan, a Luxury Collection Hotel", "No metro: plan a car for the city, 20–30 min to Olaya outside rush hour"],
+            ["Al Malqa (North Riyadh)", "Serviced apartments and mid-range hotels such as Topaz Al Malqa Hotel", "No station nearby; car or app to Boulevard City (about 8 km) and the airport (25–35 min)"],
+            ["Airport area", "Riyadh Airport Marriott Hotel", "Minutes to the terminals; 35–50 min by car to Olaya"],
+          ],
+          caption: "Riyadh hotels by area",
+          note: "Hotel names are examples to help you find the area, not recommendations. We are not affiliated with any hotel and don't earn anything from them. Check prices and reviews on the hotel's own site or a booking site.",
+        },
+        { type: "cta", heading: "A driver from the airport to your hotel", body: "Whichever area you choose: a driver waiting at your terminal, then straight to your hotel, and back for your flight. Price agreed on WhatsApp before you fly." },
       ],
     },
     {
@@ -204,7 +234,8 @@ const data: ArticleData = {
     { q: "What is the best area to stay in Riyadh for tourists?", a: "**Olaya** for a first visit: central, on the Blue metro line, with malls and restaurants." },
     { q: "Where should I stay in Riyadh for business?", a: "**KAFD or Olaya**. KAFD has the metro line to the airport." },
     { q: "Is it worth staying in Diriyah?", a: "**Yes**, for heritage and a quieter stay; plan on a car for the city." },
-    { q: "Which area of Riyadh is closest to the airport?", a: "**North Riyadh** (Al Malqa, Hittin), about **25–35 minutes** by car." },
+    { q: "Which area of Riyadh is closest to the airport?", a: "The **airport area** itself, 5–10 minutes away; of the city districts, **North Riyadh** at 25–35 minutes." },
+    { q: "Which hotels are in KAFD?", a: "Among others, **W Riyadh – KAFD**, **Kimpton KAFD Riyadh** and **Atheel KAFD Hotel**, all near the KAFD metro station." },
     { q: "Where should families stay in Riyadh?", a: "**North Riyadh**, near Boulevard City, with family hotels and serviced apartments." },
     { q: "How far is Olaya from the airport?", a: "About **37 km**, **35–50 minutes** outside rush hours." },
     { q: "Is old Riyadh a good place to stay?", a: "**Yes** for history and markets on a budget, beside the National Museum and Masmak." },
@@ -216,7 +247,7 @@ const data: ArticleData = {
     { href: "/car-with-driver-saudi-arabia", title: "Driver by the hour or day", body: "Sightseeing and several stops", icon: "clock" },
   ],
   related: ["/blog/getting-around-riyadh", "/blog/best-time-to-visit-riyadh", "/blog/top-attractions-riyadh"],
-  sourcesNote: "Drive times: our Riyadh airport page and OSRM road routing (December 2026), widened for normal traffic. Metro lines: Riyadh Metro. We don't list hotel names or prices: they change often.",
+  sourcesNote: "Drive times: our Riyadh airport page and OSRM road routing (December 2026), widened for normal traffic. Metro lines: Riyadh Metro. Hotels: opening announcements by the operators and Diriyah Company (2024–2026); names only, no prices, no affiliation.",
 };
 
 export default function Page() {

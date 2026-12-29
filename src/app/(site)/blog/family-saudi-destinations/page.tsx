@@ -220,7 +220,7 @@ const data: ArticleData = {
             { when: "Day 5 · Red Sea or mountains", title: "Choose your last day", body: "A boat trip or a beach club on the Red Sea, or a day trip up to Taif for cooler air. Then the airport." },
           ],
         },
-        { type: "callout", tone: "info", title: "Coming in summer?", text: "Swap Riyadh for Abha or Taif. See [Abha vs Taif for a summer family trip](/blog/abha-vs-taif-summer-family-trip) for 2- and 3-day plans." },
+        { type: "callout", tone: "info", title: "Coming in summer?", text: "Swap Riyadh for Abha or Taif. See [Abha vs Taif for a summer family trip](/blog/abha-vs-taif-summer-family-trip), or the [Abha itinerary for families with kids](/blog/abha-family-itinerary) for 3 and 5-day plans." },
       ],
     },
     {

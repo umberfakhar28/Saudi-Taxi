@@ -95,9 +95,9 @@ export const ARTICLES: ArticleSummary[] = [
   { path: "/blog/upcoming-events-in-uae", kind: "blog", topic: "events", featured: true, updated: "2026-12-21", tag: "Events Guide", minutes: 6,
     title: "UAE events in December 2026 & January 2027",
     excerpt: "The Abu Dhabi Grand Prix, GITEX Global, the Al Dhafra Festival and more, with dates, venues and the drive from Riyadh or Dammam." },
-  { path: "/blog/upcoming-events-in-saudi-arabia", kind: "blog", topic: "events", featured: true, updated: "2026-12-01", tag: "Events Guide", minutes: 6,
-    title: "Saudi Arabia events in December 2026 & January 2027",
-    excerpt: "Riyadh Season, Khobar Season, AlUla's winter calendar and January expos, with the drive in from Bahrain, Qatar and Kuwait." },
+  { path: "/blog/upcoming-events-in-saudi-arabia", kind: "blog", topic: "events", featured: true, updated: "2026-12-29", tag: "Events Guide", minutes: 6,
+    title: "Saudi Arabia events, January to March 2027",
+    excerpt: "The Saudi Cup, the AlUla Arts Festival, Khobar Season and a Riyadh expo, with the drive in from Bahrain, Qatar and Kuwait." },
 
   // Bahrain & cross-border
   { path: "/blog/bahrain-weekend-trip-from-saudi-arabia", kind: "blog", topic: "bahrain", featured: true, updated: "2026-11-30", tag: "Bahrain Guide", minutes: 4,
@@ -106,10 +106,13 @@ export const ARTICLES: ArticleSummary[] = [
   { path: "/blog/doha-travel-guide-from-riyadh", kind: "blog", topic: "bahrain", featured: true, updated: "2026-11-30", tag: "Qatar Guide", minutes: 4,
     title: "Doha travel guide from Riyadh",
     excerpt: "Souq Waqif, the museums, the Corniche, Katara, The Pearl and Lusail, with Salwa–Abu Samra border tips and a 3-day plan." },
-  { path: "/blog/bahrain-to-dammam-travel-options", kind: "blog", topic: "bahrain", featured: true, updated: "2026-11-20", cover: CAUSEWAY_D2B,
-    title: "Bahrain to Dammam: taxi, Uber, bus or private car?",
+  { path: "/blog/bahrain-to-dammam-travel-options", kind: "blog", topic: "bahrain", featured: true, updated: "2026-12-29", cover: CAUSEWAY_D2B,
+    title: "Bahrain to Dammam by road: Uber, bus or private car?",
     excerpt: "Which ways of travelling actually cross the causeway end to end, from the Dammam train station to Janabiya, and what each one suits." },
-  { path: "/guides/bahrain-saudi-commuter-guide", kind: "guide", topic: "bahrain", featured: true, updated: "2026-11-20", cover: CAUSEWAY_BORDER,
+  { path: "/blog/dammam-railway-station-to-bahrain", kind: "blog", topic: "bahrain", updated: "2026-12-29", cover: CAUSEWAY_D2B,
+    title: "Dammam railway station to Bahrain",
+    excerpt: "About 55 km to Janabiya and 68 km to Manama: what crosses the causeway, times to each district, documents and booking." },
+  { path: "/guides/bahrain-saudi-commuter-guide", kind: "guide", topic: "bahrain", featured: true, updated: "2026-12-29", cover: CAUSEWAY_BORDER,
     title: "Commuting between Bahrain and Saudi Arabia",
     excerpt: "Crossing the causeway every week: the quiet and busy hours, documents, the Riyadh bus, and standing arrangements." },
   { path: "/guides/saudi-arabia-to-kuwait-by-road", kind: "guide", topic: "bahrain", updated: "2026-11-19", cover: KUWAIT_ROAD,
@@ -117,18 +120,21 @@ export const ARTICLES: ArticleSummary[] = [
     excerpt: "Routes from Riyadh, Dammam and Khafji, the Al Khafji–Al Nuwaiseeb border, documents and travel time." },
 
   // Family trips
-  { path: "/blog/family-saudi-destinations", kind: "blog", topic: "family", featured: true, updated: "2026-11-20",
-    title: "Best Saudi destinations for a family trip",
-    excerpt: "Where to go first, trips with grandparents, beach and resort stays, a 5-day itinerary and moving between cities." },
+  { path: "/blog/family-saudi-destinations", kind: "blog", topic: "family", featured: true, updated: "2026-12-29",
+    title: "Best Saudi destinations for a first family trip",
+    excerpt: "Where to go first, 3, 5 and 7-day plans, Makkah and Madinah with the family, and tips for trips with grandparents." },
   { path: "/blog/abha-vs-taif-summer-family-trip", kind: "blog", topic: "family", featured: true, updated: "2026-11-20",
     title: "Abha vs Taif for a summer family trip",
     excerpt: "Two cool mountain cities compared for families, with a 3-day Abha plan and a 2-day Taif plan." },
+  { path: "/blog/abha-family-itinerary", kind: "blog", topic: "family", updated: "2026-12-29",
+    title: "Abha itinerary for families with kids",
+    excerpt: "A 3 or 5-day plan: Green Mountain, Al Soudah, Habala, Rijal Almaa and Al Muftaha, with weather by season." },
 
   // Airports
-  { path: "/guides/king-khalid-airport", kind: "guide", topic: "airports", featured: true, updated: "2026-11-20",
+  { path: "/guides/king-khalid-airport", kind: "guide", topic: "airports", featured: true, updated: "2026-12-29",
     title: "Riyadh airport (RUH): terminals and pickups",
-    excerpt: "The five terminals, where your driver waits, late-night arrivals and getting into Riyadh." },
-  { path: "/guides/king-abdulaziz-airport", kind: "guide", topic: "airports", featured: true, updated: "2026-11-20",
+    excerpt: "Terminal 3 and 4 pickups for domestic flights, T1, T2 and T5 for international, late arrivals and getting into Riyadh." },
+  { path: "/guides/king-abdulaziz-airport", kind: "guide", topic: "airports", featured: true, updated: "2026-12-29",
     title: "Jeddah airport (JED): terminals and the Hajj Terminal",
     excerpt: "Terminal 1, the new Terminal 4 and the Hajj and Umrah halls, and the drive to Makkah and Madinah." },
   { path: "/guides/regional-airport-transfer-guide", kind: "guide", topic: "airports", updated: "2026-12-23",
@@ -142,7 +148,7 @@ export const ARTICLES: ArticleSummary[] = [
   { path: "/blog/historic-ziyarat-places-in-makkah", kind: "blog", topic: "umrah", featured: true, updated: "2026-11-30", tag: "Makkah Guide", minutes: 5,
     title: "Historic Ziyarat sites in Makkah",
     excerpt: "Jabal al-Nour and the Cave of Hira, Jabal Thawr, Mina, Muzdalifah, Arafat and Masjid Aisha, with a half-day route." },
-  { path: "/blog/hotels-near-masjid-al-haram", kind: "blog", topic: "umrah", featured: true, updated: "2026-11-30", tag: "Makkah Hotels", minutes: 4,
+  { path: "/blog/hotels-near-masjid-al-haram", kind: "blog", topic: "umrah", featured: true, updated: "2026-12-29", tag: "Makkah Hotels", minutes: 4,
     title: "Hotels near Masjid al-Haram for easy transfers",
     excerpt: "Clock Tower, Jabal Omar, Ajyad and the shuttle areas compared by walking time, with drop-off tips for your transfer." },
   { path: "/blog/places-to-visit-in-madinah", kind: "blog", topic: "umrah", featured: true, updated: "2026-11-30", tag: "Madinah Guide", minutes: 5,
@@ -162,9 +168,9 @@ export const ARTICLES: ArticleSummary[] = [
   { path: "/blog/getting-around-riyadh", kind: "blog", topic: "driver", featured: true, updated: "2026-12-03", tag: "Riyadh Guide", minutes: 4,
     title: "Getting around Riyadh: metro, apps or a driver?",
     excerpt: "Metro, buses, ride-hailing, taxis, rental and a car with a driver compared, with drive times and rush hours." },
-  { path: "/guides/rent-a-car-vs-private-driver", kind: "guide", topic: "driver", featured: true, updated: "2026-11-20", cover: CHAUFFEUR_LUGGAGE,
-    title: "Rent a car, take a taxi, or book a car with driver?",
-    excerpt: "Self-drive rental, taxi and ride-hailing, and a car with a driver compared, with hourly and daily options." },
+  { path: "/guides/rent-a-car-vs-private-driver", kind: "guide", topic: "driver", featured: true, updated: "2026-12-29", cover: CHAUFFEUR_LUGGAGE,
+    title: "Rent a car with driver, self-drive or a taxi app?",
+    excerpt: "What renting a car with driver means in Saudi Arabia, hourly, daily and intercity options, and how it compares with self-drive." },
   { path: "/guides/business-travel", kind: "guide", topic: "driver", updated: "2026-12-23",
     title: "Business travel transport in Saudi Arabia",
     excerpt: "Meetings, airport days and corporate accounts in Riyadh, Jeddah and the Eastern Province." },
@@ -181,27 +187,27 @@ export const ARTICLES: ArticleSummary[] = [
   { path: "/blog/fly-or-drive-saudi-to-uae", kind: "blog", topic: "driver", featured: true, updated: "2026-12-21", tag: "Road Guide", minutes: 6,
     title: "Fly or drive? Riyadh, Dammam and Al-Ahsa to the UAE",
     excerpt: "Door-to-door time, per-seat airfares against one fare per car, luggage and families: when the road wins." },
-  { path: "/blog/safe-travel-tips-saudi", kind: "blog", topic: "driver", updated: "2026-12-23",
-    title: "Safe travel tips for first-time visitors",
-    excerpt: "Getting around safely and respecting local customs." },
+  { path: "/blog/safe-travel-tips-saudi", kind: "blog", topic: "driver", updated: "2026-12-29",
+    title: "Saudi Arabia travel tips for 2027",
+    excerpt: "The eVisa, what to wear, prayer times, cards and cash, a local SIM, getting around, and tips for families and women." },
 
   // Riyadh, Jeddah & beyond
   // Riyadh blogs (3 Dec 2026)
-  { path: "/blog/riyadh-metro-guide", kind: "blog", topic: "destinations", featured: true, updated: "2026-12-03", tag: "Riyadh Guide", minutes: 4,
-    title: "Riyadh Metro guide: lines, fares and the airport",
+  { path: "/blog/riyadh-metro-guide", kind: "blog", topic: "destinations", featured: true, updated: "2026-12-29", tag: "Riyadh Guide", minutes: 4,
+    title: "Riyadh Metro guide 2027: lines, tickets and hours",
     excerpt: "The 6 lines, the 4 SAR two-hour ticket and Darb card, the Yellow Line to the airport, and where a car is easier." },
-  { path: "/blog/where-to-stay-in-riyadh", kind: "blog", topic: "destinations", featured: true, updated: "2026-12-03", tag: "Riyadh Guide", minutes: 4,
-    title: "Where to stay in Riyadh: best areas",
-    excerpt: "Olaya, KAFD, Diriyah, North Riyadh, old Riyadh and the Diplomatic Quarter, with drive times to the airport." },
-  { path: "/blog/best-time-to-visit-riyadh", kind: "blog", topic: "destinations", updated: "2026-12-03", tag: "Riyadh Guide", minutes: 4,
-    title: "Best time to visit Riyadh",
-    excerpt: "Weather month by month, Riyadh Season, Ramadan and holidays, and what to pack." },
-  { path: "/guides/red-sea-coast-travel", kind: "guide", topic: "destinations", featured: true, updated: "2026-11-20",
+  { path: "/blog/where-to-stay-in-riyadh", kind: "blog", topic: "destinations", featured: true, updated: "2026-12-29", tag: "Riyadh Guide", minutes: 4,
+    title: "Where to stay in Riyadh: best areas and hotels",
+    excerpt: "Olaya, KAFD, Diriyah, Al Malqa and the airport area, example hotels in each, and drive times to the airport." },
+  { path: "/blog/best-time-to-visit-riyadh", kind: "blog", topic: "destinations", updated: "2026-12-29", tag: "Riyadh Guide", minutes: 4,
+    title: "Best time to visit Riyadh in 2027",
+    excerpt: "Weather month by month, the Saudi Cup, Ramadan and holidays, and what to pack." },
+  { path: "/guides/red-sea-coast-travel", kind: "guide", topic: "destinations", featured: true, updated: "2026-12-29",
     title: "Travelling Saudi Arabia's Red Sea coast",
     excerpt: "Yanbu, Umluj, Al Wajh and the Red Sea Project: airports, the coast road, and luxury trips via AlUla." },
-  { path: "/blog/riyadh-to-jeddah-travel", kind: "blog", topic: "destinations", updated: "2026-12-23",
-    title: "Riyadh to Jeddah: travel options compared",
-    excerpt: "Fly, drive, the bus or a private car between the two biggest cities." },
+  { path: "/blog/riyadh-to-jeddah-travel", kind: "blog", topic: "destinations", updated: "2026-12-29",
+    title: "Riyadh to Jeddah by road: 950 km and every option",
+    excerpt: "Highway 40 via Taif, stop by stop, compared with flying, the coach and a car with driver; no direct train yet." },
   { path: "/blog/top-attractions-riyadh", kind: "blog", topic: "destinations", updated: "2026-12-23",
     title: "Top attractions in Riyadh",
     excerpt: "Diriyah, Boulevard and the city's best sights." },
@@ -228,6 +234,11 @@ export const GUIDE_BACKLINKS: Record<string, string[]> = {
   "/blog/historic-ziyarat-places-in-makkah": [
     "/jeddah-to-makkah-taxi-service", "/umrah-taxi-services", "/umrah-transport-package",
     "/taif-ziyarat-taxi-service", "/ziyarat-services-in-saudi-arabia",
+  ],
+  // Dec 2026 (brief C3): shown as a guide on the Dammam–Bahrain route pages.
+  "/blog/abha-family-itinerary": ["/abha-airport-taxi-service", "/services/abha", "/services/khamis-mushait"],
+  "/blog/dammam-railway-station-to-bahrain": [
+    "/dammam-to-bahrain-taxi-service", "/bahrain-to-dammam-taxi-service", "/dammam-airport-to-bahrain-taxi-service",
   ],
   "/blog/hotels-near-masjid-al-haram": [
     "/jeddah-to-makkah-taxi-service", "/jeddah-airport-taxi-service", "/hotel-transfers", "/makkah-to-madinah-taxi-service",
@@ -330,7 +341,7 @@ export interface EventItem {
   /** Shown on the card and in the table, e.g. "3–6 December 2026". */
   dates: string;
   /** Which month tabs the event belongs to: "m1" (first month), "m2" (second). */
-  months: ("m1" | "m2")[];
+  months: ("m1" | "m2" | "m3")[];
   venue: string;
   body: RichText;
   source: { href: string; label: string };
@@ -411,6 +422,12 @@ export interface ArticleData {
   author?: string;
   /** Travel-guide layout (TravelGuidePage): sidebar and city CTA. */
   travel?: TravelExtras;
+  /** "ar" for an Arabic post under /ar (ArticlePage only): Arabic labels,
+   *  dates, breadcrumbs and inLanguage. The page sits in the (ar) layout,
+   *  which sets dir="rtl". Default English. */
+  lang?: "ar";
+  /** Hero eyebrow in place of the topic label (Arabic posts). */
+  eyebrow?: string;
 }
 
 export interface TravelExtras {
@@ -433,7 +450,7 @@ export interface TravelExtras {
   /** Event guides (blog batch 2): the events and the month tabs. */
   events?: EventItem[];
   /** Tab labels for "m1" and "m2", e.g. "December 2026", "January 2027". */
-  months?: { id: "m1" | "m2"; label: string }[];
+  months?: { id: "m1" | "m2" | "m3"; label: string }[];
   /** Short vertical video after the intro (muted, controls, preload none). */
   video?: { src: string; poster: string; label: string; width: number; height: number };
 }

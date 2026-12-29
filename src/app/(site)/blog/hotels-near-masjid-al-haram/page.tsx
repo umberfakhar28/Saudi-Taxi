@@ -3,9 +3,9 @@ import TravelGuidePage from "@/components/TravelGuidePage";
 import type { ArticleData, PlaceCard } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Best Hotels Near Masjid al-Haram for Easy Transfers",
+  title: "Hotels Near Masjid al-Haram 2027: Walking Times & Drop-off",
   brandSuffix: false,
-  description: "Hotels near Masjid al-Haram by area: Clock Tower, Jabal Omar, Ajyad and the shuttle districts, with walking times and drop-off tips for your transfer.",
+  description: "Hotels near Masjid al-Haram in 2027 by area: Clock Tower (2–5 min walk), Jabal Omar, Ajyad and the shuttle districts, with drop-off tips for your transfer.",
   path: "/blog/hotels-near-masjid-al-haram",
   ogImage: "/images/blog/hotels-near-masjid-al-haram-og.jpg",
   ogImageAlt: "Best hotels near Masjid al-Haram for easy transfers, by Gulf Trip Service",
@@ -39,7 +39,7 @@ const data: ArticleData = {
   lead: "The closest hotels to Masjid al-Haram are in the **Abraj Al Bait (Clock Tower)** complex, a few minutes' walk from the gates. Next come **Jabal Omar and Ibrahim Al Khalil Road**, then **Ajyad** and **Umm al-Qura Street**, and the value areas of **Kudai and Aziziyah**, which run shuttles. Below: each area's walking time, who it suits and how your transfer reaches it.",
   description: "Hotels near Masjid al-Haram by area: Clock Tower, Jabal Omar, Ajyad and the shuttle districts, with walking times and drop-off tips for your transfer.",
   published: "2026-11-30",
-  updated: "2026-11-30",
+  updated: "2026-12-29",
   ogImage: "/images/blog/hotels-near-masjid-al-haram-og.jpg",
   quickAnswer: {
     stats: [
@@ -52,6 +52,7 @@ const data: ArticleData = {
       "Walking times below are **to the nearest gate**; at prayer times the crowds can double them.",
       "Near the Haram, roads close to cars **around Friday prayer and at busy times**: your driver uses the nearest open drop-off.",
       "We list no prices or ratings and have **no partnership** with these hotels: check rates and reviews when you book.",
+      "**Arriving at Jeddah airport?** Book a [Jeddah to Makkah taxi](/jeddah-to-makkah-taxi-service) to the nearest open drop-off for your hotel.",
     ],
   },
   cta: {
@@ -173,6 +174,7 @@ const data: ArticleData = {
           ],
           note: "Driving times without long stops; allow more in Ramadan and the Hajj season.",
         },
+        { type: "cta", heading: "A car from the airport to your Makkah hotel", body: "A driver at Jeddah arrivals, then straight to your hotel's nearest drop-off point, with room for Zamzam and luggage. Price agreed on WhatsApp before you fly." },
         { type: "p", text: "While you are in Makkah, our guide to the [historic Ziyarat sites](/blog/historic-ziyarat-places-in-makkah) covers Hira, Thawr and Arafat, and the [Madinah guide](/blog/places-to-visit-in-madinah) helps plan the second half of the trip." },
       ],
     },

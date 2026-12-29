@@ -184,7 +184,7 @@ export const AIRPORTS: AirportPageInfo[] = [
     distanceFromCity: "19 km north of Jeddah city centre",
     annualPassengers: "40+ million passengers a year",
     heroImage: "/images/airport-terminal.jpg",
-    intro: "Saudi Arabia's main gateway for Umrah pilgrims and international arrivals, with meet-and-greet pickup from all three terminals.",
+    intro: "A Jeddah airport transfer from all three arrival points, Terminal 1, Terminal 4 and the Hajj and Umrah Terminal, straight to Makkah, Madinah or your Jeddah hotel. It is Saudi Arabia's main gateway for Umrah pilgrims, so most of our pickups here go on to Makkah.",
     pageHref: "/jeddah-airport-taxi-service",
     localDistances: [
       { place: "Haramain railway station (airport)", km: "3 km", time: "~10 min" },

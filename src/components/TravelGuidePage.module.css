@@ -1022,7 +1022,8 @@
 
 /* Month tabs: hide what belongs only to the other month. */
 .main[data-month="m1"] .monthItem:not([data-months~="m1"]),
-.main[data-month="m2"] .monthItem:not([data-months~="m2"]) {
+.main[data-month="m2"] .monthItem:not([data-months~="m2"]),
+.main[data-month="m3"] .monthItem:not([data-months~="m3"]) {
     display: none;
 }
 

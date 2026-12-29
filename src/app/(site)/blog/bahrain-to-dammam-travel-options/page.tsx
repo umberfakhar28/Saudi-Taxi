@@ -32,7 +32,10 @@ export const metadata = generatePageMetadata({
  *   /guides/bahrain-saudi-commuter-guide (crossing every week)
  *
  * Figures: 65 km and 1–2 h door to door (route pages). Dammam station to
- * Janabiya ~65 km, ~50 min driving: OSRM, 20 Nov 2026. Fares are the route
+ * Janabiya: OSRM re-run 29 Dec 2026 from the station's OpenStreetMap point
+ * (26.4097, 50.1263) gives 55 km / 46 min, Manama 68 km / 55 min; the 20 Nov
+ * figures (65 / 80 km) were from a point further west. The full station
+ * guide is /blog/dammam-railway-station-to-bahrain (Dec 2026, brief C3). Fares are the route
  * pages' "starting from" fares, nothing else.
  */
 
@@ -57,7 +60,7 @@ const data: ArticleData = {
     points: [
       "**Crosses end to end:** a pre-booked private car, a scheduled coach, or your own GCC-registered car with cross-border insurance.",
       "**Stops at the border:** Uber, Careem and taxis hailed on the day. Nobody can walk across the causeway.",
-      "**From the Dammam train station to Janabiya** (about 65 km): book a car that crosses, or take an app ride to the coach and check the timetable first.",
+      "**From the Dammam train station to Janabiya** (about 55 km): book a car that crosses, or take an app ride to the coach and check the timetable first.",
       "**Quickest time to cross:** weekday mornings. Thursday and Friday evenings are the busiest.",
       "**Want it booked?** [Book a Bahrain to Dammam taxi](/bahrain-to-dammam-taxi-service): one car across the causeway, sedan starting from 500 SAR per car.",
     ],
@@ -106,7 +109,7 @@ const data: ArticleData = {
       heading: "From the Dammam train station to Janabiya or Manama",
       toc: "Dammam station to Bahrain",
       blocks: [
-        { type: "p", text: "Many people arrive in Dammam by train from Riyadh and then head for Bahrain. The railway station is in the west of Dammam. From there it is about **65 km to Janabiya**, on the Bahrain side just past the causeway, and about **80 km to central Manama**: roughly 50 to 60 minutes of driving, plus the time at the border." },
+        { type: "p", text: "Many people arrive in Dammam by train from Riyadh and then head for Bahrain. The railway station is in the Abdullah Fuad district of Dammam. From there it is about **55 km to Janabiya**, on the Bahrain side just past the causeway, and about **68 km to central Manama**: roughly 45 to 55 minutes of driving, plus the time at the border. Step by step, with every district: [Dammam railway station to Bahrain](/blog/dammam-railway-station-to-bahrain)." },
         {
           type: "cards",
           items: [
@@ -191,7 +194,7 @@ const data: ArticleData = {
   ],
   faqs: [
     { q: "Can I take an Uber or Careem from Bahrain to Dammam?", a: "Not as one trip. Ride-hailing works country by country, so a booking stops at the causeway checkpoint, and you cannot walk across. Use apps on either side, and book the crossing itself as a private car, a coach or your own car." },
-    { q: "How do I get from the Dammam train station to Janabiya in Bahrain?", a: "It is about 65 km, roughly 50 minutes of driving plus the border. The simplest way is a private car booked to meet your train and drive you through the causeway to Janabiya. The cheaper way is an app ride to the coach stop and a scheduled coach, if one runs that day." },
+    { q: "How do I get from the Dammam train station to Janabiya in Bahrain?", a: "It is about 55 km, roughly 45–50 minutes of driving plus the border. The simplest way is a private car booked to meet your train and drive you through the causeway to Janabiya. The cheaper way is an app ride to the coach stop and a scheduled coach, if one runs that day." },
     { q: "Can I walk across the King Fahd Causeway?", a: "No. The causeway is a motorway bridge with no pedestrian crossing." },
     { q: "Do I change cars at the border?", a: "Not with a private car. The same car and driver take you through both posts to your address. App rides and city taxis stop at the border, which is why they don't work for the crossing." },
     { q: "Is there a bus between Bahrain and Dammam?", a: "Scheduled coaches have run across the causeway, including SAPTCO services. Timetables change, so confirm with the operator before you rely on one." },

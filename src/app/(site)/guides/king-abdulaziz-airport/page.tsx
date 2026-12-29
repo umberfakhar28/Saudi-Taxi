@@ -30,6 +30,13 @@ export const metadata = generatePageMetadata({
  * Figures: OSRM 20 Nov 2026 — airport to the Haram ~100 km / ~1.5 h,
  * airport to Madinah ~400 km / ~4.7 h, airport to central Jeddah ~18 km.
  * The route page gives ~420 km / ~4.5 h for Madinah; kept as "about 420 km".
+ *
+ * Dec 2026 GSC review: "haj terminal b taxi" fell from 5.1 to 12.4. The
+ * page never said "Terminal B". Travellers call the Hajj and Umrah halls
+ * "Hajj Terminal B" after the hall codes (B3 in the Sep 2026 airline-move
+ * notices); added that wording to the heading, intro, FAQ and the meeting
+ * point, plus booking links to the airport and Makkah route pages. No
+ * hall-by-hall map: no official source lists B1, B2 and the rest.
  */
 
 const data: ArticleData = {
@@ -40,7 +47,7 @@ const data: ArticleData = {
   lead: "Jeddah airport now has **three passenger areas**: **Terminal 1** (the main terminal), the new **Terminal 4** (opened in stages from September 2026) and the **Hajj and Umrah Terminal**, whose halls carry codes such as **B3**. Airlines are still moving between them, so go by your ticket. From any of them, **Makkah's Haram area is about 100 km**, roughly **1.5 hours** by car.",
   description: "A guide to Jeddah's King Abdulaziz International Airport: Terminal 1, Terminal 4, the Hajj and Umrah Terminal, meeting your driver, and transfers to Makkah and Madinah.",
   published: "2025-06-01",
-  updated: "2026-11-20",
+  updated: "2026-12-29",
   quickAnswer: {
     stats: [
       { icon: "plane", label: "Terminals", value: "T1, T4, Hajj & Umrah Terminal" },
@@ -83,10 +90,16 @@ const data: ArticleData = {
     },
     {
       id: "hajj-terminal",
-      heading: "Taxi from the Hajj Terminal: how pickup works",
-      toc: "Hajj Terminal pickups",
+      heading: "Hajj Terminal (Terminal B) taxi: meeting point and pickup",
+      toc: "Hajj Terminal B pickups",
       blocks: [
-        { type: "p", text: "The Hajj and Umrah Terminal is separate from Terminal 1, with its own halls and its own pickup areas. That is why the hall matters: a driver at the wrong hall is a long way from you." },
+        { type: "p", text: "The Hajj and Umrah Terminal, often called **Hajj Terminal B** after its hall codes (such as B3), is separate from Terminal 1, with its own halls and its own pickup areas. It is busiest in Ramadan and the Hajj season, but some regular flights use it all year. That is why the hall matters: a driver at the wrong hall is a long way from you." },
+        { type: "table", head: ["What", "At the Hajj Terminal"], rows: [
+          ["Meeting point", "The arrivals exit of your hall, driver holding a name board"],
+          ["What to send when you book", "Flight number, plus the hall code if your ticket shows one (for example B3)"],
+          ["Time from landing to exit", "Varies a lot by season; the flight is tracked and the driver waits"],
+          ["Distance to the Haram, Makkah", "About 100 km, roughly 1.5 hours"],
+        ] },
         {
           type: "timeline",
           items: [
@@ -97,7 +110,8 @@ const data: ArticleData = {
           ],
         },
         { type: "callout", tone: "warn", title: "Avoid unofficial drivers", text: "People offering rides inside the halls are not licensed taxis, and the price is set on the spot. Use your pre-booked driver, the official taxi rank, or a ride-hailing app's pickup zone." },
-        { type: "cta" },
+        { type: "p", text: "Book the pickup on our [Jeddah airport taxi](/jeddah-airport-taxi-service) page, or go straight to your hotel with a [Jeddah to Makkah taxi](/jeddah-to-makkah-taxi-service). Pilgrims: see [airport transfer for Umrah](/airport-transfer-for-umrah)." },
+        { type: "cta", heading: "Taxi from Hajj Terminal B", body: "A driver at your hall's arrivals exit with a name board, flight tracked, then straight to Makkah, Madinah or your Jeddah hotel. Price agreed on WhatsApp before you fly." },
       ],
     },
     {
@@ -153,6 +167,7 @@ const data: ArticleData = {
   faqs: [
     { q: "How do I get a taxi from the Hajj Terminal at Jeddah airport?", a: "Pre-book a driver with your flight number and, if you have it, the hall code on your ticket (such as B3). The driver waits at that hall's arrivals exit with a name board. The official taxi rank and ride-hailing pickup zones are the alternatives." },
     { q: "What is Terminal 4 at Jeddah airport?", a: "The rebuilt former South Terminal. It began operating in stages on 27 September 2026, and airlines are moving there in phases. Confirm your terminal with your airline." },
+    { q: "What is Hajj Terminal B at Jeddah airport?", a: "The Hajj and Umrah Terminal; its halls carry codes such as B3, so travellers call it Terminal B." },
     { q: "Is the North Terminal still used?", a: "Flights from the North Terminal were moved to Terminal 4 and the Hajj and Umrah halls from 17 October 2026." },
     { q: "How far is Jeddah airport from Makkah?", a: "About 100 km to the Haram area, roughly 1.5 hours by car, longer in Ramadan and the Hajj season." },
     { q: "Can I take the train from Jeddah airport to Makkah?", a: "Yes, the Haramain train runs from the Terminal 1 station to Makkah. It is station to station, so you need a car from Makkah station to your hotel." },

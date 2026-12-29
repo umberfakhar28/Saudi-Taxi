@@ -10,9 +10,11 @@ export const metadata = generatePageMetadata({
     // Title leads with "Jeddah Airport Taxi" and names the two onward
     // destinations most riders search for (Dec 2026 GSC recovery). The
     // "transfer" phrasing stays in the H1 and body copy.
-    title: "Jeddah Airport Taxi (JED) to Makkah, Madinah & City 24/7",
+    // 29 Dec 2026 (SEO brief D3): "jeddah airport transfer" (93, pos 38)
+    // now in the title too, and in the intro.
+    title: "Jeddah Airport Transfer & Taxi (JED) to Makkah & Madinah",
     brandSuffix: false,
-    description: "Private taxi from Jeddah Airport: Terminal 1, Terminal 4 or the Hajj & Umrah Terminal to Makkah, Madinah or the city. Fixed fare per car. WhatsApp.",
+    description: "Jeddah airport transfer by private car: Terminal 1, Terminal 4 or the Hajj & Umrah Terminal to Makkah (~1.5 h), Madinah or the city. Fixed fare, 24/7.",
     path: "/jeddah-airport-taxi-service",
     keywords: ["Jeddah airport transfer", "Jeddah airport taxi", "airport transfer Jeddah", "KAIA taxi", "King Abdulaziz airport transfer", "Jeddah airport to Makkah"],
 });

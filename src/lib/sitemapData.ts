@@ -449,6 +449,9 @@ export function buildSitemapEntries(): SitemapEntry[] {
     "family-saudi-destinations",
     "riyadh-to-jeddah-travel", "safe-travel-tips-saudi",
     "bahrain-to-dammam-travel-options",
+    // SEO brief batch 2 (29 Dec 2026).
+    "dammam-railway-station-to-bahrain",
+    "abha-family-itinerary",
     // New post, 20 Nov 2026.
     "abha-vs-taif-summer-family-trip",
     // Blog batch 1, travel guides (Dec 2026).
@@ -519,6 +522,13 @@ export function buildSitemapEntries(): SitemapEntry[] {
     { url: `${BASE_URL}/blog`, lastModified: lastMod("/blog"), changeFrequency: "weekly", priority: 0.80 },
     { url: `${BASE_URL}/guides`, lastModified: lastMod("/guides"), changeFrequency: "weekly", priority: 0.80 },
     ...blogPages,
+    // Arabic-only posts (Dec 2026): no English twin, so no alternates.
+    ...["/ar/blog/riyadh-to-qatar-by-car"].map((slug) => ({
+      url: `${BASE_URL}${slug}`,
+      lastModified: lastMod(slug),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...cityPages,
     ...guidePages,
     ...destinationPages,
