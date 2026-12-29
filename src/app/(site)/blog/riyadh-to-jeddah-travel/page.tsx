@@ -3,8 +3,9 @@ import ArticlePage from "@/components/ArticlePage";
 import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Riyadh to Jeddah Travel Options",
-  description: "Fly, drive, take the coach or book a private transfer? Riyadh–Jeddah compared by time, comfort and who each suits — plus why there’s no direct train.",
+  title: "Riyadh to Jeddah by Road: 950 km, Time, Stops & Options",
+  brandSuffix: false,
+  description: "Riyadh to Jeddah is about 950 km by road, 10–11 hours on Highway 40 via Taif. Flight, car with driver, self-drive and coach compared; no direct train yet.",
   path: "/blog/riyadh-to-jeddah-travel",
 });
 
@@ -16,22 +17,28 @@ export const metadata = generatePageMetadata({
  * /distance/riyadh-to-jeddah), SAPTCO for the coach, no direct train, no
  * fares. The Riyadh–Jeddah route page (Phase B) is not live yet, so no
  * transfer price is quoted here.
+ *
+ * Dec 2026 GSC review (498 impressions in December, 0 clicks): owner's
+ * brief asks for numbers in the title and meta. Distance is the distance
+ * page's 950 km (OSRM 955 km on Highway 40). Added: road timeline via
+ * Taif, the official rail links, and two booking links (WhatsApp quote:
+ * no Riyadh–Jeddah route page or fare exists).
  */
 
 const data: ArticleData = {
   path: "/blog/riyadh-to-jeddah-travel",
   kind: "blog",
   topic: "destinations",
-  h1: "Riyadh to Jeddah: All Your Travel Options Compared",
+  h1: "Riyadh to Jeddah: 950 km by Road, Flights and Every Option Compared",
   lead: "**Most people fly: the flight is about an hour and a half, against 10–11 hours of continuous driving.** Driving yourself or taking a private transfer makes sense when you need a vehicle at the other end, are travelling as a group, or are carrying more than an airline allows. The intercity coach is the cheapest option and also the slowest. There is currently no direct passenger train between the two cities.",
-  description: "Riyadh to Jeddah by plane, car, private transfer or coach, compared by time, comfort and who each option suits.",
+  description: "Riyadh to Jeddah is about 950 km by road, 10–11 hours on Highway 40 via Taif. Flight, car with driver, self-drive and coach compared; no direct train yet.",
   published: "2025-06-01",
-  updated: "2026-12-23",
+  updated: "2026-12-29",
   quickAnswer: {
     stats: [
       { icon: "plane", label: "Flight", value: "About 1.5 h in the air" },
       { icon: "car", label: "By road", value: "10–11 h of driving" },
-      { icon: "route", label: "Distance", value: "950–1,000 km" },
+      { icon: "route", label: "Distance", value: "About 950 km (Highway 40)" },
       { icon: "train", label: "Train", value: "No direct line" },
     ],
     points: [
@@ -39,6 +46,7 @@ const data: ArticleData = {
       "**Drive or take a private transfer** for groups, heavy luggage, or a stop in Taif.",
       "The **SAPTCO coach** is the cheapest, at 12 hours or more.",
       "The **Haramain railway** links Jeddah with Makkah and Madinah, but not Riyadh.",
+      "**Going by road with family or luggage?** Book a [car with driver](/car-with-driver-saudi-arabia) from Riyadh to Jeddah: one car door to door, priced on WhatsApp.",
     ],
   },
   cta: {
@@ -63,8 +71,28 @@ const data: ArticleData = {
       heading: "Option 2: Drive yourself (10–11 hours)",
       toc: "Drive yourself",
       blocks: [
-        { type: "p", text: "The road route runs roughly 950–1,000 km west across the country via Taif, crossing from the central Najd plateau to the Hejaz coast. Allow 10–11 hours of continuous driving, and more in practice once you stop for rest, meals and fuel. Driver fatigue is the real consideration on a trip this long, so many people break it with an overnight stop." },
+        { type: "p", text: "The road route runs about 950 km west across the country on Highway 40 via Taif, crossing from the central Najd plateau to the Hejaz coast. Allow 10–11 hours of continuous driving, and more in practice once you stop for rest, meals and fuel. Driver fatigue is the real consideration on a trip this long, so many people break it with an overnight stop." },
         { type: "p", text: "Best for travellers who need their own car in Jeddah, road-trip enthusiasts, or anyone moving belongings. Route details: [Riyadh to Jeddah distance and drive time](/distance/riyadh-to-jeddah)." },
+      ],
+    },
+    {
+      id: "road-timeline",
+      heading: "Riyadh to Jeddah by road, stop by stop",
+      toc: "Road timeline",
+      blocks: [
+        { type: "p", text: "About 950 km and 10–11 hours of driving; with rest stops most travellers spend 11–12 hours on the road. Leave early to reach the mountains around Taif in daylight." },
+        {
+          type: "timeline",
+          items: [
+            { when: "Start · Riyadh", title: "Early-morning pickup", body: "From your home or hotel, west out of the city on Highway 40." },
+            { when: "About 750 km", title: "Across the Najd to Taif", body: "The long straight part of the trip, with two planned rest stops for prayer, food and fuel." },
+            { when: "Taif", title: "The natural break", body: "A mountain city about 2 hours from Jeddah: the place for a long lunch or an overnight stop." },
+            { when: "Down to the coast", title: "Taif to Jeddah", body: "The descent to the Red Sea. Non-Muslims follow the signed road that bypasses Makkah; your driver knows it." },
+            { when: "Arrive · Jeddah", title: "Drop-off at your door", body: "Hotel, home or King Abdulaziz International Airport." },
+          ],
+        },
+        { type: "callout", tone: "tip", title: "Make a two-day trip of it", text: "Stopping overnight in Taif turns a long day into two easy ones, and the mountain air is a bonus in summer. More detail: [Riyadh to Jeddah distance by road](/distance/riyadh-to-jeddah)." },
+        { type: "cta", heading: "Riyadh to Jeddah by car with driver", body: "One car from your door in Riyadh to your address in Jeddah, with rest stops and an optional night in Taif. Send your date and group on WhatsApp for a price." },
       ],
     },
     {
@@ -89,7 +117,8 @@ const data: ArticleData = {
       heading: "Is there a train from Riyadh to Jeddah?",
       toc: "Train",
       blocks: [
-        { type: "p", text: "Not directly. The Haramain high-speed railway links Jeddah with Makkah and Madinah, but it doesn't reach Riyadh, and Riyadh's passenger rail lines run east to Dammam and north toward Qassim rather than west to the Red Sea coast. For now, a Riyadh–Jeddah journey means flying, driving or taking the coach." },
+        { type: "p", text: "Not directly. The [Haramain high-speed railway](https://hhr.sa) links Jeddah with Makkah and Madinah, but it doesn't reach Riyadh, and the passenger lines of [Saudi Arabia Railways (SAR)](https://www.sar.com.sa) run from Riyadh east to Dammam and north toward Qassim rather than west to the Red Sea coast. For now, a Riyadh–Jeddah journey means flying, driving or taking the coach." },
+        { type: "callout", tone: "info", title: "A Riyadh–Jeddah railway is planned", text: "The Saudi Landbridge line between Riyadh and Jeddah is planned, and Saudi Railways has said it will be delivered in phases by 2034. Until then, there is no passenger train on this route." },
       ],
     },
     {
@@ -130,6 +159,7 @@ const data: ArticleData = {
     },
   ],
   faqs: [
+    { q: "How far is Riyadh to Jeddah by road?", a: "About 950 km on Highway 40 via Taif, 10–11 hours of driving plus rest stops." },
     { q: "Is there a train from Riyadh to Jeddah?", a: "Not directly. The Haramain high-speed railway connects Jeddah with Makkah and Madinah but doesn’t reach Riyadh, so the practical options are flying, driving or taking the coach." },
     { q: "Is it cheaper to fly or drive for a family?", a: "It depends on the size of the group. Each flight seat is paid for individually, while a private vehicle carries the whole group for one booking — so for four or more travellers a private transfer often compares well, especially once airport transfers at both ends are counted." },
     { q: "Can I break the drive with an overnight stop?", a: "Yes, and on a 10–11 hour drive many people do. The route passes Taif, which is a natural place to break the journey. A private transfer can be arranged with a stop built in." },
@@ -144,6 +174,7 @@ const data: ArticleData = {
     { href: "/fleet", title: "Our vehicles", body: "Sedans to vans for a long journey.", icon: "users" },
   ],
   related: ["/guides/long-distance-private-transfers", "/blog/getting-around-riyadh", "/guides/king-abdulaziz-airport"],
+  sourcesNote: "Road distance: our [distance page](/distance/riyadh-to-jeddah) (OSRM road routing, 955 km on Highway 40, checked 20 November 2026). Rail: [Haramain High Speed Railway](https://hhr.sa) and [Saudi Arabia Railways](https://www.sar.com.sa); Landbridge timing as reported by Saudi Railways (Saudi Gazette, 2025). Coach: [SAPTCO](https://www.saptco.com.sa).",
 };
 
 export default function Post() {

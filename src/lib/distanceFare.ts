@@ -66,17 +66,20 @@ function shortDrive(drive: string): string {
 }
 
 /**
- * "{A} to {B} Distance by Road: {X} km, {T} hrs + Taxi Fare" (Dec 2026 GSC
- * recovery brief), built from the record's own figures so the title can
- * never disagree with the page. "+ Taxi Fare" only where the page shows a
- * confirmed fare; elsewhere "+ Taxi", so the result never promises a price
- * the page does not give.
+ * "{A} to {B} Distance by Road: {X} km, {T} hrs", built from the record's
+ * own figures so the title can never disagree with the page. {T} is the
+ * door-to-door time with the border where the pair crosses one.
+ *
+ * No "Taxi" in the title (Dec 2026 GSC review): "+ Taxi Fare" was added on
+ * 4 Dec and the route pages then lost their "… taxi" rankings to these
+ * pages. Distance pages answer "how far / how long"; "taxi" belongs to the
+ * route page each one links to. The November titles had no "Taxi" either.
  *
  * Titles over 60 characters drop "by Road" so Google doesn't cut off the
- * km, time and fare at the end (Riyadh–Dubai, Bahrain–Riyadh and others).
+ * km and time at the end.
  */
 export function distanceTitle(d: DistanceRouteData): string {
-  const tail = `${d.km.toLocaleString("en-US")} km, ${shortDrive(d.drive)} + ${distanceFare(d) ? "Taxi Fare" : "Taxi"}`;
+  const tail = `${d.km.toLocaleString("en-US")} km, ${shortDrive(d.withBorder ?? d.drive)}`;
   const full = `${d.origin} to ${d.destination} Distance by Road: ${tail}`;
   return full.length <= 60 ? full : `${d.origin} to ${d.destination} Distance: ${tail}`;
 }

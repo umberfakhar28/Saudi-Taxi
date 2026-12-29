@@ -11,6 +11,7 @@ import { generatePageMetadata } from "@/lib/seo";
 import { serviceSchema, faqSchema, breadcrumbSchema, jsonLd } from "@/lib/jsonld";
 import { waLink } from "@/lib/contact";
 import { FLEET_VEHICLES } from "@/lib/fleetVehicles";
+import { routeFare } from "@/lib/distanceFare";
 import s from "@/components/RouteLanding.module.css";
 
 /*
@@ -26,6 +27,11 @@ import s from "@/components/RouteLanding.module.css";
  * (searchBarConfig), waiting times and payment terms from the FAQs, seats
  * and bags from FLEET_VEHICLES. No hourly or daily price is published, so
  * every price reads "Get a quote" and the schema carries no Offer.
+ *
+ * Intercity starting fares (Dec 2026 GSC review, "rent a car with driver"
+ * cluster): read with routeFare() from each route page's own price data,
+ * so this table can never quote a different number. Routes without a
+ * confirmed fare are left out.
  * Server component; the only client JavaScript is the booking form.
  */
 
@@ -146,8 +152,22 @@ const AUDIENCES: { icon: LucideIcon; tag: string; title: string; body: string; h
 ];
 
 /** One-line answers; between them they cover the cluster's searches. */
+/** Intercity trips by car with driver, with the route page's own "from" fare. */
+const INTERCITY = [
+  { slug: "dammam-to-bahrain-taxi-service", label: "Dammam to Bahrain" },
+  { slug: "riyadh-to-bahrain-taxi-service", label: "Riyadh to Bahrain" },
+  { slug: "riyadh-to-qatar-taxi-service", label: "Riyadh to Doha" },
+  { slug: "riyadh-to-kuwait-taxi-service", label: "Riyadh to Kuwait" },
+  { slug: "riyadh-to-dubai-taxi-service", label: "Riyadh to Dubai" },
+  { slug: "doha-to-dubai-taxi-service", label: "Doha to Dubai" },
+].flatMap((r) => {
+  const fare = routeFare(r.slug);
+  return fare ? [{ ...r, fare: fare.en }] : [];
+});
+
 const FAQS: { q: string; a: React.ReactNode; plain: string }[] = [
   { q: "Can I rent a car with driver in Saudi Arabia?", plain: "Yes. Your own car and driver by the hour, the day, several days or one journey, with fuel included.", a: "Yes. Your own car and driver by the hour, the day, several days or one journey, with fuel included." },
+  { q: "What does rent a car with driver mean in Saudi Arabia?", plain: "A private car that comes with its own professional driver, booked by the hour, the day or the trip; you never drive it yourself.", a: "A private car that comes with its own professional driver, booked by the hour, the day or the trip; you never drive it yourself." },
   { q: "How is car rental with driver different from self-drive?", plain: "You need no licence, and fuel, navigation and parking are the driver's job; you only choose the stops.", a: "You need no licence, and fuel, navigation and parking are the driver's job; you only choose the stops." },
   { q: "How much is a car with driver per hour?", plain: "It depends on the car, the city and the hours. Send your plan on WhatsApp and we confirm a fixed price before you book.", a: "It depends on the car, the city and the hours. Send your plan on WhatsApp and we confirm a fixed price before you book." },
   { q: "What is the minimum booking for hourly hire?", plain: "Hourly hire starts at 2 hours; 4, 6, 8 and 12 hours and full days are also available.", a: "Hourly hire starts at 2 hours; 4, 6, 8 and 12 hours and full days are also available." },
@@ -158,6 +178,7 @@ const FAQS: { q: string; a: React.ReactNode; plain: string }[] = [
   { q: "Can I keep the same driver for several days?", plain: "Yes, subject to availability. Ask for it when you book.", a: "Yes, subject to availability. Ask for it when you book." },
   { q: "How do I pay?", plain: "Cash to your driver after drop-off, bank transfer after pickup, or card or payment link (+15% card / payment link fee). No advance payment, and an invoice is issued.", a: "Cash to your driver after drop-off, bank transfer after pickup, or card or payment link (+15% card / payment link fee). No advance payment, and an invoice is issued." },
   { q: "Are child seats available?", plain: "Yes, on request when you book.", a: "Yes, on request when you book." },
+  { q: "How do I book a car with driver for rent?", plain: "Send the city, date, hours and passengers on WhatsApp or use the booking form; we confirm a fixed price before you book.", a: <>Send the city, date, hours and passengers on WhatsApp or use the <a href="#booking">booking form</a>; we confirm a fixed price before you book.</> },
 ];
 
 const RELATED_ROUTES = [
@@ -212,8 +233,9 @@ export default function CarWithDriverPage() {
                 <span className={s.heroEyebrow}>Hourly, daily or per trip</span>
                 <h1 className={s.heroTitle}>Rent a Car with Driver in Saudi Arabia</h1>
                 <p className={s.heroLead}>
-                  Your own car and professional driver for as long as you need them. No licence, deposit or fuel to sort out,
-                  and no parking to find: in Riyadh, Jeddah, Makkah, Madinah, Dammam and between cities.
+                  Your own car and professional driver for as long as you need them: a car with driver for rent by the hour,
+                  the day or the trip. No licence, deposit or fuel to sort out, and no parking to find: in Riyadh, Jeddah,
+                  Makkah, Madinah, Dammam and between cities.
                 </p>
                 <ul className={s.heroChips}>
                   <li className={s.heroChip}><Icon icon={Clock} size={16} /> 24/7</li>
@@ -355,6 +377,32 @@ export default function CarWithDriverPage() {
                 </li>
               ))}
             </ul>
+
+            {INTERCITY.length > 0 && (
+              <div style={{ marginTop: "var(--space-12)" }}>
+                <Head
+                  eyebrow="Intercity"
+                  title="Intercity Car with Driver: Starting Fares"
+                  intro="Per car, not per person, one way: the same starting fares as on each route page. Other routes, and hourly or daily hire, are quoted on WhatsApp."
+                />
+                <div className={s.tableWrap}>
+                  <table className={s.dataTable}>
+                    <thead>
+                      <tr><th scope="col">Route</th><th scope="col">Starting from</th><th scope="col">Route page</th></tr>
+                    </thead>
+                    <tbody>
+                      {INTERCITY.map((r) => (
+                        <tr key={r.slug}>
+                          <th scope="row">{r.label}</th>
+                          <td><strong className={s.em}>{r.fare}</strong></td>
+                          <td><Link className={s.tableLink} href={`/${r.slug}`}>{r.label} taxi<span className="sr-only">: prices and booking</span></Link></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 

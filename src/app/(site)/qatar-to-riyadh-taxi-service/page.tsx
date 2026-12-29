@@ -9,9 +9,9 @@ import DohaRiyadhPage from "@/components/DohaRiyadhPage";
 // Until now the page used RoutePage with routeData's qatarToRiyadh, which
 // stays in routeData for the route lists that read it.
 export const metadata = generatePageMetadata({
-  title: "Taxi from Doha to Riyadh from 1,500 SAR | Car with Driver",
+  title: "Doha to Riyadh Taxi from 1,500 SAR | Car with Driver 24/7",
   brandSuffix: false,
-  description: "Private taxi from Doha to Riyadh: car with driver, door to door via the Abu Samra–Salwa border, ~580 km. From 1,500 SAR per car, 24/7. Book online.",
+  description: "Book a taxi from Doha to Riyadh: private car with driver, door to door via the Abu Samra–Salwa border, ~580 km. From 1,500 SAR per car, 24/7.",
   path: "/qatar-to-riyadh-taxi-service",
   hreflangPath: "/qatar-to-riyadh-taxi-service",
   keywords: [

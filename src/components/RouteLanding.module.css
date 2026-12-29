@@ -2064,6 +2064,14 @@ a.inlineLink {
     font-weight: 700;
 }
 
+/* A link inside a data table cell (car-with-driver intercity fares). */
+.tableLink {
+    color: var(--rl-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .cellDetail {
     display: block;
     margin-top: 2px;

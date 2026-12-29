@@ -1591,8 +1591,8 @@ export const bahrainToRiyadh: RouteData = {
   isCrossBorder: true,
   borderCrossingName: "King Fahd Causeway",
   eyebrow: "Long-Distance Border Transfer",
-  h1: "Bahrain to Riyadh — Chauffeur & Car Transfer Service",
-  intro: "Private long-distance transfer from Bahrain across the King Fahd Causeway to Riyadh. One executive vehicle and a licensed driver, door to door from your Bahrain address to the capital.",
+  h1: "Bahrain to Riyadh Taxi: Private Car by Road over King Fahd Causeway",
+  intro: "Going from Bahrain to Riyadh by car? Our private taxi takes you by road from your Bahrain address over the King Fahd Causeway to your door in Riyadh: about 470 km and 4.5–5.5 hours, with one car and one licensed driver the whole way.",
   breadcrumbLabel: "Bahrain → Riyadh",
   distance: "~470 km",
   travelTime: "4.5 – 5.5 hours (incl. causeway)",
@@ -1608,6 +1608,28 @@ export const bahrainToRiyadh: RouteData = {
     "Your driver collects you in Bahrain and reaches the causeway entry point in roughly 20–25 minutes from central Manama, depending on traffic.",
     "At the Bahrain exit post, standard passport checks apply. On the Saudi side, GCC nationals cross with a national ID; other nationalities need a valid Saudi visa or Iqama if returning as a resident.",
     "Once you have cleared Saudi immigration and customs, the long final leg begins — roughly 4 hours via Highway 40 through Al-Ahsa and Dammam, with a scheduled rest stop along the way.",
+  ],
+  contentSections: [
+    {
+      id: "by-road",
+      placement: "afterOverview",
+      heading: "Bahrain to Riyadh by Road: Route, Distance and Time",
+      paragraphs: [
+        "Bahrain to Riyadh by car is about 470 km: the 25 km King Fahd Causeway, then Highway 40 west past Al Khobar and Dammam across the desert to the capital. You stay in the same car the whole way, border posts included.",
+      ],
+      table: {
+        head: ["Part of the journey", "Typical time"],
+        rows: [
+          ["Central Manama to the causeway", "About 20–25 minutes"],
+          ["King Fahd Causeway, Bahrain exit and Saudi entry", "Border time varies with the day and hour"],
+          ["Causeway to Riyadh on Highway 40, with a rest stop", "About 4 hours"],
+          ["Whole trip, door to door (about 470 km)", "4.5–5.5 hours"],
+        ],
+      },
+      outro: [
+        "Quickest crossings are usually on weekday mornings; Thursday and Saturday evenings and the Bahrain Grand Prix weekend are the slowest. Full breakdown: [Bahrain to Riyadh distance by road](/distance/bahrain-to-riyadh).",
+      ],
+    },
   ],
   documents: [
     "Valid passport (6+ months validity)",
@@ -1647,7 +1669,8 @@ export const bahrainToRiyadh: RouteData = {
   faqs: [
     { q: "How much is a taxi from Bahrain to Riyadh?", a: "From 1,250 SAR one way in a Toyota Camry, or 1,500 SAR in an SUV or premium sedan, per vehicle. Vans are quoted on WhatsApp." },
     { q: "Do I stay in the same vehicle across the causeway?", a: "Yes — one vehicle and driver cover the whole journey, from your Bahrain pickup through the crossing to your Riyadh address." },
-    { q: "How long is the full trip from Bahrain to Riyadh?", a: "Typically 4.5–5.5 hours total, including the causeway crossing and the drive on to the capital." },
+    { q: "How long is Bahrain to Riyadh by car?", a: "Typically 4.5–5.5 hours door to door, including the causeway crossing and the drive on to the capital." },
+    { q: "How far is Bahrain to Riyadh by road?", a: "About 470 km from central Manama to Riyadh, including the 25 km King Fahd Causeway." },
     { q: "Is this route busy during Bahrain Grand Prix weekends?", a: "Yes, demand and causeway traffic both increase significantly during F1 weekends — we recommend booking well in advance for those dates." },
     { q: "Do GCC nationals need a visa for this route?", a: "No, GCC nationals cross with just their national ID. Other nationalities need a valid Saudi visa or valid Iqama if returning as a resident." },
     { q: "Do you offer executive vehicles for this route?", a: "Yes, we offer executive sedans with extra comfort features suited to the longer Bahrain-to-Riyadh distance." },
@@ -2692,7 +2715,7 @@ export const riyadhToQatar: RouteData = {
   // H1, title and prices from the owner's Riyadh to Doha redesign brief
   // (4 Dec 2026). The page renders RiyadhDohaPage; this entry still feeds
   // the hubs, cards, sitemap and routeFare().
-  h1: "Riyadh to Doha Taxi: Book a Private Car with Driver Online, 24/7 Door to Door",
+  h1: "Riyadh to Doha Taxi: Private Car with Driver, Door to Door 24/7",
   intro: "Our Riyadh to Doha taxi is a private car that takes you from your door in Riyadh to your address in Doha in one vehicle, with the same driver all the way. The road distance is about 580 km and the trip takes 6.5–7.5 hours, including the Salwa (Saudi) and Abu Samra (Qatar) border posts and a rest stop near Al-Ahsa. Fares are per car, not per person: starting from 1,500 SAR one way in a Suzuki Ertiga or Toyota Veloz, 2,500 SAR in a Chevrolet Tahoe or GMC Yukon, and 4,500 SAR in a Force Urbania van for groups.",
   breadcrumbLabel: "Riyadh → Qatar",
   distance: "~580 km",

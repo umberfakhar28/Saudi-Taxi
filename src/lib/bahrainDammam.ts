@@ -27,7 +27,7 @@ export const BD_UPDATED = "15 December 2026";
 
 export const BD_H1 = "Bahrain to Dammam Taxi — Private Car over King Fahd Causeway";
 export const BD_SUB =
-  "One private car and driver from your hotel, home or Bahrain Airport, over the causeway and through both border posts, to your door in Dammam, Al Khobar, Dhahran or King Fahd International Airport.";
+  "Your taxi from Bahrain to Dammam: one private car and driver from your hotel, home or Bahrain Airport, over the causeway and through both border posts, to your door in Dammam, Al Khobar, Dhahran or King Fahd International Airport.";
 
 /** The crossing, left to right. `leg` is the time to the next step. */
 export const BD_STEPS: { title: string; place: string; note: string; leg?: string }[] = [
@@ -105,6 +105,9 @@ export type BDContent = {
   quoteWord: { wa: string; from: (p: string) => string };
   steps: BDStep[];
   cross: { kicker: string; title: string; intro: string; timeNote: string };
+  /** "Bahrain to Dammam distance by road" block (Dec 2026 GSC review): the
+   *  redesign had dropped the distance from the page. Figures = BD_FACTS. */
+  distance: { kicker: string; title: string; intro: string; cols: [string, string]; rows: [string, string][]; note: string };
   fares: {
     kicker: string; title: string; intro: string; caption: string;
     cols: [string, string, string, string];
@@ -156,6 +159,19 @@ export const BD_EN: BDContent = {
     title: "Manama to Dammam, Step by Step",
     intro: `**${BD_FACTS.distance}** by road, of which **${BD_FACTS.causeway}** is the causeway. Door to door takes ${BD_FACTS.total} to Dammam, Khobar or Dhahran, and ${BD_FACTS.totalAirport}. Step-by-step figures are in the [Bahrain to Dammam distance guide](/distance/bahrain-to-dammam).`,
     timeNote: `Driving times from OpenStreetMap road routing, checked ${BD_UPDATED}. Border time varies with the day and hour; Thursday and Friday evenings are the busiest.`,
+  },
+  distance: {
+    kicker: "Distance",
+    title: "Bahrain to Dammam Distance by Road",
+    intro: "Bahrain to Dammam is **about 70 km** by road from central Manama, including the **25 km** King Fahd Causeway. Dammam to Bahrain is the same road the other way.",
+    cols: ["From central Manama to", "Road distance"],
+    rows: [
+      ["Al Khobar", "about 50 km"],
+      ["Dhahran", "about 60 km"],
+      ["Dammam", "about 70 km"],
+      ["King Fahd International Airport (KFIA)", "about 105 km"],
+    ],
+    note: `Door to door: ${BD_FACTS.total} to Dammam, Khobar or Dhahran, ${BD_FACTS.totalAirport}. More detail: [Bahrain to Dammam distance guide](/distance/bahrain-to-dammam).`,
   },
   fares: {
     kicker: "Fares",

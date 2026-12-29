@@ -3,9 +3,9 @@ import ArticlePage from "@/components/ArticlePage";
 import { COVERS, type ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Rent a Car vs Private Driver vs Taxi in Saudi Arabia",
+  title: "Rent a Car with Driver vs Self-Drive in Saudi Arabia (2027)",
   brandSuffix: false,
-  description: "Self-drive rental, taxi or ride-hailing, or a car with driver in Saudi Arabia? Cost, navigation, parking and airport arrivals compared, by type of trip.",
+  description: "Rent a car with driver, self-drive or a taxi app in Saudi Arabia? Hourly, daily and intercity options, what is included, how to book and costs compared.",
   path: "/guides/rent-a-car-vs-private-driver",
 });
 
@@ -23,17 +23,22 @@ export const metadata = generatePageMetadata({
  * the transactional wording in its title.
  *
  * No fares: hourly and daily hire are quoted per trip.
+ *
+ * Dec 2026 GSC review (600 impressions, position 27 for the "rent a car
+ * with driver" cluster): "What rent a car with driver means" moved to the
+ * top with what is included and how to book; the guide sends the booking
+ * intent to /car-with-driver-saudi-arabia from the first screen.
  */
 
 const data: ArticleData = {
   path: "/guides/rent-a-car-vs-private-driver",
   kind: "guide",
   topic: "driver",
-  h1: "Rent a Car, Take a Taxi, or Book a Private Driver in Saudi Arabia?",
+  h1: "Rent a Car with Driver, Self-Drive or a Taxi App in Saudi Arabia?",
   lead: "**Rent a car** if you are confident driving in a new country and staying in one compact area. **Take a taxi or ride-hail** for a short, one-off hop in town. **Book a car with a driver** for airport arrivals, multi-stop days, long drives between cities, families with luggage and business schedules: one agreed price, and no navigating or parking.",
   description: "Self-drive rental, taxi and ride-hailing, and a car with driver in Saudi Arabia compared: cost, navigation, parking, airports, families and business.",
   published: "2026-09-01",
-  updated: "2026-11-20",
+  updated: "2026-12-29",
   cover: COVERS.CHAUFFEUR_LUGGAGE,
   quickAnswer: {
     stats: [
@@ -47,6 +52,7 @@ const data: ArticleData = {
       "**Taxis and ride-hailing** are easy for one short trip, but the car and price are set on the spot, and the car may not fit a family's bags.",
       "**A car with driver** is booked ahead for a journey, a few hours or whole days. The driver waits between stops, and fuel is in the price.",
       "Not sure? Mix them: a driver for the airport and busy city days, a rental for open-road days.",
+      "**Ready to book?** [Rent a car with driver in Saudi Arabia](/car-with-driver-saudi-arabia): hourly from 2 hours, by the day or city to city.",
     ],
   },
   cta: {
@@ -56,6 +62,48 @@ const data: ArticleData = {
     bookHref: "/book-online",
   },
   sections: [
+    {
+      id: "car-with-driver",
+      heading: "What rent a car with driver means in Saudi Arabia",
+      toc: "Car with driver explained",
+      blocks: [
+        { type: "p", text: "**Renting a car with driver means the car comes with its own professional driver.** You book it by the hour, the day or the journey; the driver handles the road, fuel and parking, and you choose the stops. It is also called a rental car with driver, car driver rental or a chauffeur." },
+        { type: "p", text: "Many people searching for a rental car don't want to drive: they want a car ready for them with someone else at the wheel. That is a car with driver (sometimes called a chauffeur). We don't rent self-drive cars; we provide the car **and** the driver." },
+        {
+          type: "table",
+          head: ["Booking", "What it suits", "How it is priced"],
+          rows: [
+            ["One journey", "Airport to hotel, or city to city", "One fare for the journey"],
+            ["By the hour", "A few meetings, shopping, a half-day out", "By the hour, with the driver waiting"],
+            ["By the day", "A full day of stops, or a long trip", "A day rate agreed in advance"],
+            ["Several days", "Touring or a business visit", "Days quoted together"],
+          ],
+        },
+        { type: "list", items: [
+          "Choose the car for your group and bags: sedan, SUV, van, or an executive car such as a Mercedes S-Class or BMW 7 Series.",
+          "No licence, deposit, insurance excess or fuel card in your name.",
+          "Stops and timing can change on the day; tell the driver.",
+          "It works in one city, across several, or over a land border on the routes we cover.",
+        ] },
+        { type: "subhead", text: "What is included" },
+        { type: "checklist", items: [
+          "**The car and the driver** for the hours, days or journey you book",
+          "**Fuel**, on every booking",
+          "**Waiting between stops** on hourly and daily hire",
+          "**Flight tracking** for airport pickups, with 60 minutes free waiting after landing",
+          "**Child seats** on request",
+        ] },
+        { type: "subhead", text: "How to book a car with driver" },
+        { type: "list", ordered: true, items: [
+          "**Tell us the plan:** city, date, pickup time, hours or days, passengers and bags.",
+          "**Get a fixed price** on WhatsApp before you book. Hourly hire starts at 2 hours.",
+          "**Meet your driver** at the address, hotel or airport arrivals.",
+          "**Pay after the ride:** cash to the driver, bank transfer after pickup, or a payment link (+15% card / payment link fee). No advance payment, free cancellation up to 24 hours before.",
+        ] },
+        { type: "cta", heading: "Rent a car with driver in Saudi Arabia", body: "Hourly from 2 hours, full days, several days or city to city. Sedan, SUV or van; the price is fixed before you book." },
+        { type: "p", text: "Book it on our [rent a car with driver](/car-with-driver-saudi-arabia) page, or send your dates on WhatsApp." },
+      ],
+    },
     {
       id: "compared",
       heading: "The four options compared",
@@ -75,7 +123,6 @@ const data: ArticleData = {
           ],
         },
         { type: "p", text: "The fourth option, a **private transfer**, is a car with driver booked for one journey: airport to hotel, or city to city. It is how most of our trips are booked." },
-        { type: "cta" },
       ],
     },
     {
@@ -94,31 +141,6 @@ const data: ArticleData = {
             { icon: "car", title: "A week exploring on your own", body: "Rental car, if you're happy driving and parking yourself. Add a driver for the airport and busiest city days." },
           ],
         },
-      ],
-    },
-    {
-      id: "car-with-driver",
-      heading: "How renting a car with a driver works",
-      toc: "Car with driver explained",
-      blocks: [
-        { type: "p", text: "Many people searching for a rental car don't want to drive: they want a car ready for them with someone else at the wheel. That is a car with driver (sometimes called a chauffeur). We don't rent self-drive cars; we provide the car **and** the driver." },
-        {
-          type: "table",
-          head: ["Booking", "What it suits", "How it is priced"],
-          rows: [
-            ["One journey", "Airport to hotel, or city to city", "One fare for the journey"],
-            ["By the hour", "A few meetings, shopping, a half-day out", "By the hour, with the driver waiting"],
-            ["By the day", "A full day of stops, or a long trip", "A day rate agreed in advance"],
-            ["Several days", "Touring or a business visit", "Days quoted together"],
-          ],
-        },
-        { type: "list", items: [
-          "Choose the car for your group and bags: sedan, SUV, van, or an executive car such as a Mercedes S-Class or BMW 7 Series.",
-          "No licence, deposit, insurance excess or fuel card in your name.",
-          "Stops and timing can change on the day; tell the driver.",
-          "It works in one city, across several, or over a land border on the routes we cover.",
-        ] },
-        { type: "p", text: "Book it on our [car with driver](/car-with-driver-saudi-arabia) page, or send your dates on WhatsApp." },
       ],
     },
     {
@@ -167,6 +189,7 @@ const data: ArticleData = {
             ["Your time navigating and parking", "Yours", "None"],
           ],
         },
+        { type: "cta" },
       ],
     },
     {

@@ -171,6 +171,22 @@ export default function BahrainDammamPage({ locale = "en" }: { locale?: "en" | "
         </div>
       </section>
 
+      {/* ── Distance by road (Dec 2026 GSC review) ── */}
+      <section className={`${s.sec} ${s.sand}`} aria-labelledby="bd-distance">
+        <div className="container">
+          <Head id="bd-distance" kicker={c.distance.kicker} title={c.distance.title} intro={rich(c.distance.intro)} />
+          <div className={s.tableWrap}>
+            <table className={s.distTable}>
+              <thead><tr><th scope="col">{c.distance.cols[0]}</th><th scope="col">{c.distance.cols[1]}</th></tr></thead>
+              <tbody>
+                {c.distance.rows.map(([place, km]) => <tr key={place}><th scope="row">{place}</th><td>{km}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+          <p className={s.small}><Clock {...I} size={15} /> <span>{rich(c.distance.note)}</span></p>
+        </div>
+      </section>
+
       {/* ── Fare table ── */}
       <section className={s.sec} aria-labelledby="bd-fares">
         <div className="container">

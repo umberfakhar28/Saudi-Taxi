@@ -36,9 +36,9 @@ const COUNTRIES: Record<Locale, {
       crossing: "King Fahd Causeway",
       hub: { href: "/saudi-arabia-to-bahrain-taxi-service", label: "Saudi Arabia to Bahrain taxi" },
       links: [
-        { href: "/riyadh-to-bahrain-taxi-service", label: "Riyadh to Bahrain" },
-        { href: "/dammam-to-bahrain-taxi-service", label: "Dammam to Bahrain" },
-        { href: "/bahrain-to-dammam-taxi-service", label: "Bahrain to Dammam" },
+        { href: "/riyadh-to-bahrain-taxi-service", label: "Riyadh to Bahrain taxi" },
+        { href: "/dammam-to-bahrain-taxi-service", label: "Dammam to Bahrain taxi" },
+        { href: "/bahrain-to-dammam-taxi-service", label: "Bahrain to Dammam taxi" },
       ],
     },
     {
@@ -46,9 +46,9 @@ const COUNTRIES: Record<Locale, {
       crossing: "Salwa / Abu Samra border",
       hub: { href: "/saudi-arabia-to-qatar-taxi-service", label: "Saudi Arabia to Qatar taxi" },
       links: [
-        { href: "/riyadh-to-qatar-taxi-service", label: "Riyadh to Qatar" },
-        { href: "/dammam-airport-to-qatar-taxi-service", label: "Dammam Airport to Qatar" },
-        { href: "/qatar-to-riyadh-taxi-service", label: "Qatar to Riyadh" },
+        { href: "/riyadh-to-qatar-taxi-service", label: "Riyadh to Doha taxi" },
+        { href: "/dammam-airport-to-qatar-taxi-service", label: "Dammam Airport to Qatar taxi" },
+        { href: "/qatar-to-riyadh-taxi-service", label: "Doha to Riyadh taxi" },
       ],
     },
     {
@@ -56,9 +56,9 @@ const COUNTRIES: Record<Locale, {
       crossing: "Al Batha / Ghuwaifat border",
       hub: { href: "/saudi-arabia-to-uae-taxi-service", label: "Saudi Arabia to UAE taxi" },
       links: [
-        { href: "/riyadh-to-dubai-taxi-service", label: "Riyadh to Dubai" },
-        { href: "/dammam-to-abu-dhabi-taxi-service", label: "Dammam to Abu Dhabi" },
-        { href: "/dammam-to-dubai-taxi-service", label: "Dammam to Dubai" },
+        { href: "/riyadh-to-dubai-taxi-service", label: "Riyadh to Dubai taxi" },
+        { href: "/dammam-to-abu-dhabi-taxi-service", label: "Dammam to Abu Dhabi taxi" },
+        { href: "/dammam-to-dubai-taxi-service", label: "Dammam to Dubai taxi" },
       ],
     },
     {
@@ -66,9 +66,9 @@ const COUNTRIES: Record<Locale, {
       crossing: "Al Khafji / Al Nuwaiseeb border",
       hub: { href: "/guides/saudi-arabia-to-kuwait-by-road", label: "Saudi Arabia to Kuwait by road" },
       links: [
-        { href: "/riyadh-to-kuwait-taxi-service", label: "Riyadh to Kuwait" },
-        { href: "/kuwait-to-riyadh-taxi-service", label: "Kuwait to Riyadh" },
-        { href: "/khafji-to-kuwait-taxi-service", label: "Khafji to Kuwait" },
+        { href: "/riyadh-to-kuwait-taxi-service", label: "Riyadh to Kuwait taxi" },
+        { href: "/kuwait-to-riyadh-taxi-service", label: "Kuwait to Riyadh taxi" },
+        { href: "/khafji-to-kuwait-taxi-service", label: "Khafji to Kuwait taxi" },
       ],
     },
   ],

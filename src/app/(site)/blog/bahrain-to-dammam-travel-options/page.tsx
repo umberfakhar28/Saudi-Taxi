@@ -3,7 +3,7 @@ import ArticlePage from "@/components/ArticlePage";
 import { COVERS, type ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Bahrain to Dammam by Road: Uber, Taxi, Bus or Private Car?",
+  title: "Bahrain to Dammam by Road: Uber, Bus or Private Car?",
   brandSuffix: false,
   description: "Bahrain to Dammam is ~65 km over King Fahd Causeway. Which options cross the border, Dammam station to Janabiya, and private cars from 500 SAR per car.",
   path: "/blog/bahrain-to-dammam-travel-options",
@@ -21,6 +21,11 @@ export const metadata = generatePageMetadata({
  * "uber taxi from dammam train station to janabiya bahrain" (23 / 9.2),
  * "careem dammam to bahrain", "can i uber from bahrain to saudi".
  *
+ * Dec 2026 GSC review: "Taxi" left the title and H1 so this guide stops
+ * competing with the booking page for "bahrain to dammam taxi" (route page
+ * 4.7 → 19.1 while this post took the impressions). The first screen links
+ * to the booking page instead.
+ *
  * Does not compete with:
  *   /bahrain-to-dammam-taxi-service, /dammam-to-bahrain-taxi-service (booking)
  *   /distance/bahrain-to-dammam (distance and time)
@@ -35,11 +40,11 @@ const data: ArticleData = {
   path: "/blog/bahrain-to-dammam-travel-options",
   kind: "blog",
   topic: "bahrain",
-  h1: "Bahrain to Dammam: Taxi, Uber, Bus or Private Car?",
+  h1: "Bahrain to Dammam by Road: Uber, Bus or Private Car?",
   lead: "Bahrain and Dammam are about **65 km** apart, **1 to 2 hours** door to door with the King Fahd Causeway. Only three options take you all the way across: a **pre-booked private car**, a **scheduled coach**, or **your own GCC car**. Uber, Careem and street taxis stop at the border.",
   description: "Which ways of travelling between Bahrain and Dammam actually cross the King Fahd Causeway: taxi, Uber and Careem, coach, self-drive and private car compared.",
   published: "2026-09-10",
-  updated: "2026-11-20",
+  updated: "2026-12-29",
   cover: COVERS.CAUSEWAY_D2B,
   ogImage: "/images/routes/dammam-to-bahrain/dammam-to-bahrain-taxi-king-fahd-causeway-og.jpg",
   quickAnswer: {
@@ -54,6 +59,7 @@ const data: ArticleData = {
       "**Stops at the border:** Uber, Careem and taxis hailed on the day. Nobody can walk across the causeway.",
       "**From the Dammam train station to Janabiya** (about 65 km): book a car that crosses, or take an app ride to the coach and check the timetable first.",
       "**Quickest time to cross:** weekday mornings. Thursday and Friday evenings are the busiest.",
+      "**Want it booked?** [Book a Bahrain to Dammam taxi](/bahrain-to-dammam-taxi-service): one car across the causeway, sedan starting from 500 SAR per car.",
     ],
   },
   cta: {

@@ -3,9 +3,9 @@ import TravelGuidePage from "@/components/TravelGuidePage";
 import type { ArticleData } from "@/lib/articles";
 
 export const metadata = generatePageMetadata({
-  title: "Riyadh Metro Guide: Lines, Fares, Airport & Tips",
+  title: "Riyadh Metro Guide 2027: Lines, Stations, Tickets & Hours",
   brandSuffix: false,
-  description: "The Riyadh Metro: the 6 lines, the 4 SAR two-hour ticket and Darb card, the airport line, where to change, and when a car is the easier choice.",
+  description: "Riyadh Metro 2027: 6 lines, 85 stations, the 4 SAR two-hour ticket, hours, the Yellow Line to the airport, and when a car is easier with luggage.",
   path: "/blog/riyadh-metro-guide",
 });
 
@@ -28,27 +28,34 @@ export const metadata = generatePageMetadata({
  * between sources, so the post points to the Darb app for those. No metro
  * station serves Diriyah or the Diplomatic Quarter (worded as "no station").
  * Airport drive times: our RUH page (OSRM, 1 Dec 2026).
+ *
+ * Dec 2026 GSC review (664 impressions, 0 clicks; "riyadh metro" at 8.3):
+ * title and meta rewritten for clicks, hours added, "metro vs private car"
+ * section. Hours: about 6 am to midnight, as reported at launch; the
+ * official sites (rpt.sa, rcrc.gov.sa) refuse automated reads, so the post
+ * points readers to the Darb app for the day's first and last trains.
  */
 const data: ArticleData = {
   path: "/blog/riyadh-metro-guide",
   kind: "blog",
   topic: "destinations",
-  h1: "Riyadh Metro Guide: Lines, Fares, Airport & Tips",
+  h1: "Riyadh Metro Guide 2027: Lines, Stations, Tickets & Hours",
   lead: "The **Riyadh Metro** has **six colour-coded lines** and **85 stations** over about **176 km**. A **two-hour ticket costs 4 SAR** (10 SAR in first class) and also covers **Riyadh Bus**. The **Yellow Line** runs from **KAFD to King Khalid International Airport**, and you can tap a contactless bank card at the gates.",
-  description: "The Riyadh Metro: the 6 lines, the 4 SAR two-hour ticket and Darb card, the airport line, where to change, and when a car is the easier choice.",
+  description: "Riyadh Metro 2027: 6 lines, 85 stations, the 4 SAR two-hour ticket, hours, the Yellow Line to the airport, and when a car is easier with luggage.",
   published: "2026-12-03",
-  updated: "2026-12-03",
+  updated: "2026-12-29",
   quickAnswer: {
     stats: [
       { icon: "train", label: "Network", value: "6 lines, 85 stations, ~176 km" },
       { icon: "wallet", label: "Fare", value: "4 SAR for 2 hours (first class 10 SAR)" },
       { icon: "plane", label: "Airport", value: "Yellow Line from KAFD" },
-      { icon: "calendar", label: "Opened", value: "December 2024 – January 2025" },
+      { icon: "clock", label: "Hours", value: "About 6 am to midnight (check the Darb app)" },
     ],
     points: [
       "One ticket works on the **metro and Riyadh Bus** for two hours.",
       "Change lines at **KAFD** (Blue, Yellow, Purple), **STC** (Blue, Red), **National Museum** (Blue, Green) and **Qasr Al Hokm** (Blue, Orange).",
       "There is **no metro station in Diriyah or the Diplomatic Quarter**: those trips are easier by car.",
+      "**Big bags or a family?** A [Riyadh airport taxi](/riyadh-airport-taxi-service) goes door to door from any RUH terminal.",
     ],
   },
   cta: {
@@ -137,6 +144,7 @@ const data: ArticleData = {
       heading: "Riyadh Metro to the airport",
       toc: "Metro to the airport",
       blocks: [
+        { type: "p", text: "**Key stations:** **KAFD** (Blue, Yellow and Purple) for the business district and the airport line; the **Blue Line stations along Olaya Street** for Kingdom Centre, Al Faisaliah and most big hotels, with **STC** as the change to the Red Line; and the **airport stations** at the end of the Yellow Line." },
         { type: "p", text: "The **Yellow Line (4)** runs from **KAFD** to **King Khalid International Airport**, about 30 km north. From Olaya, ride the Blue Line to KAFD and change to Yellow; from old Riyadh, the Blue Line runs straight up to KAFD. Check which airport station is closest to your terminal before you go: the airport has five passenger terminals." },
         {
           type: "callout",
@@ -145,6 +153,28 @@ const data: ArticleData = {
           text: "With **big suitcases**, a **family or group**, a **late-night arrival**, or a hotel in **Diriyah** or the **Diplomatic Quarter**, a car door to door is simpler. From the airport it is about **35–50 minutes** to Olaya or Diriyah and **30–45 minutes** to KAFD outside rush hours. See our [Riyadh Airport transfers](/riyadh-airport-taxi-service).",
         },
         { type: "cta", heading: "Landing at RUH with luggage?" },
+      ],
+    },
+    {
+      id: "metro-vs-car",
+      heading: "Metro vs private car for the airport and luggage",
+      toc: "Metro vs car",
+      blocks: [
+        { type: "p", text: "The metro is the cheapest way to and from King Khalid Airport for one person with a small bag. A private car wins when you have suitcases, children, a group, or a late arrival." },
+        {
+          type: "table",
+          head: ["", "Riyadh Metro", "Private car with driver"],
+          rows: [
+            ["Door to door", "No: walk to and from the stations, one change at KAFD from Olaya", "**Yes**, hotel or home to the terminal"],
+            ["Luggage", "What you can carry through stations and on to the train", "**Sedan up to 2 large bags, SUV up to 4, van up to 8**"],
+            ["Cost for a group", "4 SAR per person per 2 hours (10 SAR first class)", "One fare for the whole car"],
+            ["Late at night", "Check the last train in the Darb app", "**24/7**, with your flight tracked"],
+            ["Diriyah or the Diplomatic Quarter", "No station", "About 35–50 min from the airport"],
+          ],
+          caption: "Metro or car to King Khalid International Airport",
+          note: "Car times from our [Riyadh Airport page](/riyadh-airport-taxi-service), outside rush hours. Vehicle sizes: our [fleet](/fleet).",
+        },
+        { type: "cta", heading: "Book a Riyadh airport taxi", body: "Meet and greet at every RUH terminal, the right size car for your bags, and one fixed price per car." },
       ],
     },
     {
@@ -194,6 +224,7 @@ const data: ArticleData = {
     { q: "Does the metro ticket work on Riyadh buses?", a: "**Yes.** The 2-hour ticket covers the metro and **Riyadh Bus**." },
     { q: "How many lines does the Riyadh Metro have?", a: "**Six**: Blue, Red, Orange, Yellow, Green and Purple, with 85 stations." },
     { q: "Is there a metro station in Diriyah?", a: "**No.** Diriyah is about 20–35 minutes from Olaya by car." },
+    { q: "What time does the Riyadh Metro open and close?", a: "Trains have run from **about 6 am to midnight**; check the Darb app for the day's first and last trains, especially in Ramadan and on Eid." },
     { q: "What is the Darb card?", a: "The **reusable Riyadh transport card** (10 SAR), topped up for the metro and buses." },
   ],
   routes: [
@@ -203,7 +234,7 @@ const data: ArticleData = {
     { href: "/riyadh-to-bahrain-taxi-service", title: "Riyadh → Bahrain", body: "~470 km · 4.5–5.5 hrs · from 1,250 SAR", icon: "route" },
   ],
   related: ["/blog/getting-around-riyadh", "/blog/where-to-stay-in-riyadh", "/guides/king-khalid-airport"],
-  sourcesNote: "Lines, stations and opening dates: Riyadh Metro (Wikipedia, December 2026). Fares and the Darb card: Riyadh Public Transport. Car times: our Riyadh airport page and OSRM road routing (December 2026). Fares and hours change: check the Darb app before you travel.",
+  sourcesNote: "Lines, stations and opening dates: Riyadh Metro (Wikipedia, December 2026). Fares, hours and the Darb card: [Riyadh Public Transport](https://www.rpt.sa/en) and the Darb app; the network is a project of the [Royal Commission for Riyadh City](https://www.rcrc.gov.sa/en). Car times: our Riyadh airport page and OSRM road routing (December 2026). Fares and hours change: check the Darb app before you travel.",
 };
 
 export default function Page() {

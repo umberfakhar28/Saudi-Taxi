@@ -19,6 +19,10 @@ export const SITE_CONFIG = {
  * second brand suffix on top. Callers should pass ONLY the primary-keyword
  * portion — do not include the brand name in `title`.
  */
+function isArabicPath(path: string): boolean {
+  return path === "/ar" || path.startsWith("/ar/");
+}
+
 export function generatePageMetadata({
   title,
   description,
@@ -86,7 +90,10 @@ export function generatePageMetadata({
       description,
       url,
       siteName: SITE_CONFIG.siteName,
-      locale: SITE_CONFIG.locale,
+      // Arabic pages declare an Arabic locale (they said en_US until Dec 2026).
+      ...(isArabicPath(path)
+        ? { locale: "ar_SA", alternateLocale: [SITE_CONFIG.locale] }
+        : { locale: SITE_CONFIG.locale }),
       type: "website",
       images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },

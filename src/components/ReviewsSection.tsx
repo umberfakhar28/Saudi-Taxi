@@ -13,8 +13,11 @@ import {
  * 3 / 2 / 1 card carousel, dots and arrows, "Write a review".
  *
  * Plain HTML on purpose: NO Review or AggregateRating structured data.
- * Arabic pages keep the review text in English (it is the customer's own
- * words); only our labels, buttons, countries and dates are translated.
+ * Arabic pages (owner, 29 Dec 2026) show stars, name, country, date and a
+ * link to the review on Trustpilot, but not the English review title or
+ * text: ~240 English words (with "trip from Riyadh to Doha") made the
+ * Arabic route pages rank for English queries in place of the English
+ * pages. English pages show the full text, unchanged.
  */
 
 type Lang = 'en' | 'ar';
@@ -52,7 +55,9 @@ const COPY = {
   ar: {
     eyebrow: 'آراء العملاء',
     title: 'ماذا يقول مسافرونا',
-    intro: 'تقييمات حقيقية من عملاء حجزوا رحلات خاصة داخل السعودية ودول الخليج، تُعرض بلغتها الأصلية.',
+    intro: 'تقييمات حقيقية من عملاء حجزوا رحلات خاصة داخل السعودية ودول الخليج. نص كل تقييم بلغته الأصلية على Trustpilot.',
+    cardTitle: (n: number) => (n === 5 ? 'تقييم بخمس نجوم' : `تقييم ${n} من 5`),
+    cardNote: 'كتب العميل هذا التقييم بالإنجليزية. اقرأه كاملاً على Trustpilot.',
     countLong: (n: number) => <><strong>{n} تقييمات بخمس نجوم</strong> على Trustpilot</>,
     countPlain: (n: number) => `${n} تقييمات على Trustpilot`,
     readAll: 'اقرأ جميع التقييمات',
@@ -95,7 +100,8 @@ function formatDate(iso: string, lang: Lang): string {
 
 function ReviewCard({ r, lang, index, uid, here }: { r: CustomerReview; lang: Lang; index: number; uid: string; here?: ReviewRoute }) {
   const c = COPY[lang];
-  const long = r.text.join(' ').length > CLAMP_CHARS;
+  const ar = lang === 'ar';
+  const long = !ar && r.text.join(' ').length > CLAMP_CHARS;
   const bodyId = `${uid}-body-${r.id}`;
   const route = r.route ? c.routes[r.route] : undefined;
   return (
@@ -107,8 +113,15 @@ function ReviewCard({ r, lang, index, uid, here }: { r: CustomerReview; lang: La
         </div>
 
         {/* The customer's own words — dir="ltr" keeps English punctuation right on Arabic pages. */}
-        <h3 id={`${uid}-t-${r.id}`} className={styles.cardTitle} dir="ltr" lang="en">{r.title}</h3>
-        {r.text.length > 0 && (
+        {ar ? (
+          <>
+            <h3 id={`${uid}-t-${r.id}`} className={styles.cardTitle}>{COPY.ar.cardTitle(r.rating)}</h3>
+            <p className={styles.cardText}>{COPY.ar.cardNote}</p>
+          </>
+        ) : (
+          <h3 id={`${uid}-t-${r.id}`} className={styles.cardTitle} dir="ltr" lang="en">{r.title}</h3>
+        )}
+        {!ar && r.text.length > 0 && (
           <div id={bodyId} className={long ? `${styles.cardText} ${styles.clamp}` : styles.cardText} dir="ltr" lang="en">
             {r.text.map((p, k) => <p key={k}>{p}</p>)}
           </div>

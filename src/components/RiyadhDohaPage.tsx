@@ -150,6 +150,31 @@ export default function RiyadhDohaPage({ lang }: { lang: Lang }) {
           />
           <p className={s.routeTotal}><Clock size={18} strokeWidth={2} aria-hidden="true" /><span>{rich(c.routeTotal)}</span></p>
           <p className={s.note}>{rich(c.routeNote)}</p>
+
+          <div className={s.compare} id="distance">
+            <h2 className={s.h2}>{c.timeTitle}</h2>
+            <p className={s.sectionIntro}>{c.timeIntro}</p>
+            <div className={s.tableWrap} role="region" aria-label={c.timeTitle} tabIndex={0}>
+              <table className={s.table}>
+                <thead><tr>{c.timeHead.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {c.timeRows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+            {c.timeMore && <p className={s.note}>{rich(c.timeMore)}</p>}
+
+            <h2 className={`${s.h2} ${s.compareH2}`}>{c.vsTitle}</h2>
+            <p className={s.sectionIntro}>{c.vsIntro}</p>
+            <div className={s.tableWrap} role="region" aria-label={c.vsTitle} tabIndex={0}>
+              <table className={s.table}>
+                <thead><tr>{c.vsHead.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {c.vsRows.map(([k, a, b]) => <tr key={k}><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
